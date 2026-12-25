@@ -1,0 +1,386 @@
+{
+ "id": "damp-shelves",
+ "title": "Damp Shelves",
+ "topic": "arrays",
+ "order": 1,
+ "difficulty": "easy",
+ "statement": "A sensor visits a row of shelves. Each integer reading of 6 or more means damp. Return the zero-based indices of all damp shelves in visit order. The list may be empty.",
+ "examples": [
+  {
+   "input": [
+    [
+     6
+    ]
+   ],
+   "output": [
+    0
+   ],
+   "why": "The only shelf is at index 0."
+  },
+  {
+   "input": [
+    [
+     4,
+     8,
+     6
+    ]
+   ],
+   "output": [
+    1,
+    2
+   ],
+   "why": "Shelves 1 and 2 reach the cutoff."
+  }
+ ],
+ "function": "damp_shelves",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    []
+   ],
+   "expected": [],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     6
+    ]
+   ],
+   "expected": [
+    0
+   ],
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     4
+    ]
+   ],
+   "expected": [],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     8,
+     3
+    ]
+   ],
+   "expected": [
+    0
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     4,
+     8,
+     6
+    ]
+   ],
+   "expected": [
+    1,
+    2
+   ],
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     9,
+     9,
+     6
+    ]
+   ],
+   "expected": [
+    0,
+    1,
+    2
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     5,
+     3,
+     -2,
+     -2
+    ]
+   ],
+   "expected": [],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     0,
+     0,
+     3,
+     -1,
+     4
+    ]
+   ],
+   "expected": [],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     5,
+     2,
+     7,
+     8,
+     4,
+     4
+    ]
+   ],
+   "expected": [
+    2,
+    3
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     7,
+     7,
+     -1,
+     -1,
+     5,
+     9,
+     8
+    ]
+   ],
+   "expected": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     9,
+     2,
+     7,
+     8,
+     9,
+     7,
+     2,
+     -1
+    ]
+   ],
+   "expected": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -2,
+     2,
+     5,
+     0,
+     -2,
+     2,
+     5,
+     5,
+     3,
+     1
+    ]
+   ],
+   "expected": [],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     9,
+     4,
+     1,
+     1,
+     6,
+     2,
+     3,
+     2,
+     -2,
+     9,
+     7,
+     5,
+     2
+    ]
+   ],
+   "expected": [
+    0,
+    4,
+    9,
+    10
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     4,
+     0,
+     4,
+     4,
+     0,
+     -2,
+     2,
+     8,
+     5,
+     2,
+     9,
+     5,
+     3,
+     8,
+     8,
+     0,
+     -1,
+     3,
+     7
+    ]
+   ],
+   "expected": [
+    7,
+    10,
+    13,
+    14,
+    18
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     2,
+     -2,
+     8,
+     5,
+     0,
+     4,
+     9,
+     9,
+     2,
+     6,
+     4,
+     4,
+     7,
+     -2,
+     8,
+     2,
+     5,
+     -2,
+     7,
+     -1,
+     4,
+     5,
+     5,
+     -1,
+     -2,
+     5,
+     -1,
+     -2,
+     9,
+     8,
+     7,
+     3
+    ]
+   ],
+   "expected": [
+    2,
+    6,
+    7,
+    9,
+    12,
+    14,
+    18,
+    28,
+    29,
+    30
+   ],
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "off_by_one",
+  "wrong_return"
+ ],
+ "hints": [
+  "Which number tells you where a reading came from?",
+  "Keep the position alongside each reading.",
+  "Walk along the row. When a reading reaches the cutoff, save its position. Return the saved positions."
+ ],
+ "wrong": {
+  "wrong_1.py": "off_by_one",
+  "wrong_2.py": "wrong_return"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    0,
+    "wrong_answer",
+    [
+     [
+      6
+     ]
+    ],
+    [],
+    "ede3e398c97b93b2"
+   ],
+   "submit": [
+    10,
+    "wrong_answer",
+    [
+     [
+      6
+     ]
+    ],
+    [],
+    "89743719ace79509"
+   ]
+  },
+  "wrong_2.py": {
+   "run": [
+    0,
+    "wrong_answer",
+    [
+     [
+      6
+     ]
+    ],
+    [
+     6
+    ],
+    "1889de139620b9b1"
+   ],
+   "submit": [
+    5,
+    "wrong_answer",
+    [
+     [
+      6
+     ]
+    ],
+    [
+     6
+    ],
+    "379b355428bf89a6"
+   ]
+  }
+ }
+}

@@ -1,0 +1,284 @@
+{
+ "id": "popping-balloons",
+ "title": "Popping Balloons",
+ "topic": "dynamic-programming",
+ "order": 28,
+ "difficulty": "hard",
+ "statement": "Balloons with numbers hang in a row. If you pop one, you get its number times the numbers of its current left and right neighbours. Where a neighbour is missing, use 1. Then the gap closes. Return the most points you can get by popping all balloons.",
+ "examples": [
+  {
+   "input": [
+    [
+     3,
+     1,
+     5
+    ]
+   ],
+   "output": 35,
+   "why": "1 first: 3 x 1 x 5 = 15. Then 3: 1 x 3 x 5 = 15. Then 5: 5."
+  },
+  {
+   "input": [
+    [
+     4
+    ]
+   ],
+   "output": 4,
+   "why": "1 x 4 x 1."
+  }
+ ],
+ "constraints": [],
+ "function": "popping_balloons",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    []
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     4
+    ]
+   ],
+   "expected": 4,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     3
+    ]
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     3,
+     2
+    ]
+   ],
+   "expected": 9,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     3,
+     1,
+     5
+    ]
+   ],
+   "expected": 35,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     7,
+     7,
+     8
+    ]
+   ],
+   "expected": 456,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     3,
+     5,
+     5,
+     4
+    ]
+   ],
+   "expected": 176,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     6,
+     8,
+     4,
+     1,
+     1
+    ]
+   ],
+   "expected": 234,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     9,
+     4,
+     0,
+     5,
+     4,
+     7,
+     7,
+     5
+    ]
+   ],
+   "expected": 1445,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     3,
+     30,
+     22,
+     14,
+     22,
+     29,
+     30,
+     9,
+     26,
+     3,
+     27,
+     1,
+     6,
+     28,
+     10,
+     25,
+     6,
+     18,
+     28,
+     26
+    ]
+   ],
+   "expected": 239004,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     12,
+     0,
+     2,
+     3,
+     35,
+     48,
+     48,
+     41,
+     57,
+     87,
+     79,
+     51,
+     23,
+     27,
+     79,
+     9,
+     34,
+     50,
+     26,
+     77,
+     34,
+     59,
+     41,
+     46,
+     45,
+     47,
+     20,
+     4,
+     87,
+     42,
+     17,
+     68,
+     9,
+     6,
+     66,
+     4,
+     96,
+     30,
+     49,
+     61,
+     36,
+     5,
+     30,
+     16,
+     62,
+     32,
+     51,
+     80,
+     99,
+     95,
+     72,
+     68,
+     43,
+     85,
+     45,
+     37,
+     78,
+     60,
+     31,
+     56,
+     27,
+     37,
+     58,
+     97,
+     69,
+     44,
+     45,
+     57,
+     49,
+     7
+    ]
+   ],
+   "expected": 18517577,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "After the first pop, the two sides still influence each other. What about the last pop?",
+  "Choose the balloon that is popped last in a stretch.",
+  "For a stretch between two borders, the last balloon has exactly those borders as neighbours. Try each as the last one and add the best results of the stretches on both sides. Go from short to long."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 312. Burst Balloons",
+  "url": "https://leetcode.com/problems/burst-balloons/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     [
+      3,
+      1,
+      5
+     ]
+    ],
+    23,
+    "be658bc5a3e7b859"
+   ],
+   "submit": [
+    3,
+    "wrong_answer",
+    [
+     [
+      3,
+      2
+     ]
+    ],
+    12,
+    "ebef1baf86cd8821"
+   ]
+  }
+ }
+}

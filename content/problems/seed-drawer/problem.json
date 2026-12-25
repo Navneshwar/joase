@@ -1,0 +1,639 @@
+{
+ "id": "seed-drawer",
+ "title": "Seed Drawer",
+ "topic": "binary-search",
+ "order": 1,
+ "difficulty": "easy",
+ "statement": "Seed packets lie in a long drawer. Each has a different integer number, and they are sorted from low to high. Return the zero-based position of the packet numbered wanted, or -1 if it is not there. The drawer may be empty. Try to look at as few packets as you can.",
+ "examples": [
+  {
+   "input": [
+    [
+     3,
+     8,
+     11,
+     20
+    ],
+    11
+   ],
+   "output": 2,
+   "why": "Packet 11 lies at position 2."
+  },
+  {
+   "input": [
+    [
+     3,
+     8,
+     11,
+     20
+    ],
+    10
+   ],
+   "output": -1,
+   "why": "There is no packet 10."
+  }
+ ],
+ "function": "seed_drawer",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    [],
+    3
+   ],
+   "expected": -1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     4
+    ],
+    4
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     4
+    ],
+    9
+   ],
+   "expected": -1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     1,
+     6
+    ],
+    6
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     1,
+     6
+    ],
+    1
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     3,
+     8,
+     11,
+     20
+    ],
+    11
+   ],
+   "expected": 2,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     3,
+     8,
+     11,
+     20
+    ],
+    10
+   ],
+   "expected": -1,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     -14,
+     -11,
+     -1,
+     21,
+     30
+    ],
+    30
+   ],
+   "expected": 4,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -14,
+     -11,
+     -1,
+     21,
+     30
+    ],
+    61
+   ],
+   "expected": -1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -14,
+     -11,
+     -1,
+     21,
+     30
+    ],
+    -14
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -16,
+     -13,
+     -8,
+     7,
+     26,
+     44,
+     54
+    ],
+    54
+   ],
+   "expected": 6,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -16,
+     -13,
+     -8,
+     7,
+     26,
+     44,
+     54
+    ],
+    61
+   ],
+   "expected": -1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -16,
+     -13,
+     -8,
+     7,
+     26,
+     44,
+     54
+    ],
+    -16
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -13,
+     -12,
+     -9,
+     -5,
+     10,
+     33,
+     34,
+     35,
+     50
+    ],
+    50
+   ],
+   "expected": 8,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -13,
+     -12,
+     -9,
+     -5,
+     10,
+     33,
+     34,
+     35,
+     50
+    ],
+    -5
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -13,
+     -12,
+     -9,
+     -5,
+     10,
+     33,
+     34,
+     35,
+     50
+    ],
+    61
+   ],
+   "expected": -1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -13,
+     -12,
+     -9,
+     -5,
+     10,
+     33,
+     34,
+     35,
+     50
+    ],
+    -13
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -15,
+     -14,
+     -13,
+     -5,
+     -3,
+     -2,
+     3,
+     8,
+     17,
+     19,
+     30,
+     33,
+     51,
+     53,
+     54,
+     59
+    ],
+    59
+   ],
+   "expected": 15,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -15,
+     -14,
+     -13,
+     -5,
+     -3,
+     -2,
+     3,
+     8,
+     17,
+     19,
+     30,
+     33,
+     51,
+     53,
+     54,
+     59
+    ],
+    -5
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -15,
+     -14,
+     -13,
+     -5,
+     -3,
+     -2,
+     3,
+     8,
+     17,
+     19,
+     30,
+     33,
+     51,
+     53,
+     54,
+     59
+    ],
+    61
+   ],
+   "expected": -1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -15,
+     -14,
+     -13,
+     -5,
+     -3,
+     -2,
+     3,
+     8,
+     17,
+     19,
+     30,
+     33,
+     51,
+     53,
+     54,
+     59
+    ],
+    -15
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -16,
+     -15,
+     -13,
+     -12,
+     -10,
+     -9,
+     -8,
+     -5,
+     -2,
+     -1,
+     1,
+     4,
+     6,
+     8,
+     11,
+     12,
+     13,
+     16,
+     18,
+     20,
+     24,
+     26,
+     27,
+     29,
+     30,
+     34,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     59
+    ],
+    59
+   ],
+   "expected": 39,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -16,
+     -15,
+     -13,
+     -12,
+     -10,
+     -9,
+     -8,
+     -5,
+     -2,
+     -1,
+     1,
+     4,
+     6,
+     8,
+     11,
+     12,
+     13,
+     16,
+     18,
+     20,
+     24,
+     26,
+     27,
+     29,
+     30,
+     34,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     59
+    ],
+    -1
+   ],
+   "expected": 9,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -16,
+     -15,
+     -13,
+     -12,
+     -10,
+     -9,
+     -8,
+     -5,
+     -2,
+     -1,
+     1,
+     4,
+     6,
+     8,
+     11,
+     12,
+     13,
+     16,
+     18,
+     20,
+     24,
+     26,
+     27,
+     29,
+     30,
+     34,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     59
+    ],
+    61
+   ],
+   "expected": -1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -16,
+     -15,
+     -13,
+     -12,
+     -10,
+     -9,
+     -8,
+     -5,
+     -2,
+     -1,
+     1,
+     4,
+     6,
+     8,
+     11,
+     12,
+     13,
+     16,
+     18,
+     20,
+     24,
+     26,
+     27,
+     29,
+     30,
+     34,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     59
+    ],
+    -16
+   ],
+   "expected": 0,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "wrong_loop",
+  "off_by_one",
+  "pointer_not_moved",
+  "missed_empty"
+ ],
+ "hints": [
+  "If the middle packet is too low, which packets can you stop thinking about?",
+  "Keep two indexes around the part that could still hold the packet, and look in the middle of it.",
+  "While the part is not empty, compare its middle packet with the wanted one. Return the position on a match. Otherwise move the low end just past the middle, or the high end just before it. An empty part means it is missing."
+ ],
+ "wrong": {
+  "wrong_1.py": "wrong_loop",
+  "wrong_2.py": "pointer_not_moved"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 704. Binary Search",
+  "url": "https://leetcode.com/problems/binary-search/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": null,
+   "submit": [
+    13,
+    "wrong_answer",
+    [
+     [
+      4
+     ],
+     4
+    ],
+    -1,
+    "caa6de08a2b6d927"
+   ]
+  },
+  "wrong_2.py": {
+   "run": [
+    1,
+    "timeout",
+    [
+     [
+      3,
+      8,
+      11,
+      20
+     ],
+     10
+    ],
+    null,
+    null
+   ],
+   "submit": [
+    2,
+    "timeout",
+    [
+     [
+      4
+     ],
+     9
+    ],
+    null,
+    null
+   ]
+  }
+ }
+}

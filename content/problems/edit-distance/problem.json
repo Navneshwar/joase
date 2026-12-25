@@ -1,0 +1,161 @@
+{
+ "id": "edit-distance",
+ "title": "Edit Distance",
+ "topic": "dynamic-programming",
+ "order": 11,
+ "difficulty": "medium",
+ "statement": "The edit distance between two strings is the minimum number of operations required to transform one string into the other.\n\nThe allowed operations are:\n\n- Add one character to the string.\n\n- Remove one character from the string.\n\n- Replace one character in the string.\n\nFor example, the edit distance between LOVE and MOVIE is 2, because you can first replace L with M, and then add I.\n\nYour task is to calculate the edit distance between two strings.\n\nReturn the edit distance.",
+ "examples": [
+  {
+   "input": [
+    "LOVE",
+    "MOVIE"
+   ],
+   "output": 2,
+   "why": ""
+  },
+  {
+   "input": [
+    "A",
+    "A"
+   ],
+   "output": 0,
+   "why": ""
+  }
+ ],
+ "constraints": [
+  "1"
+ ],
+ "function": "edit_distance",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    "A",
+    "A"
+   ],
+   "expected": 0,
+   "visible": true
+  },
+  {
+   "args": [
+    "C",
+    "B"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "C",
+    "CBC"
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    "CB",
+    "CA"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "AAB",
+    "BBBAA"
+   ],
+   "expected": 4,
+   "visible": false
+  },
+  {
+   "args": [
+    "LOVE",
+    "MOVIE"
+   ],
+   "expected": 2,
+   "visible": true
+  },
+  {
+   "args": [
+    "AACBA",
+    "CAAC"
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    "BABCCABC",
+    "ABCCABBAA"
+   ],
+   "expected": 4,
+   "visible": false
+  },
+  {
+   "args": [
+    "BACBBBBBCBBBAAB",
+    "CCABBACAACCC"
+   ],
+   "expected": 11,
+   "visible": false
+  },
+  {
+   "args": [
+    "CAAAACCBCCBCBACCAABBBBABCCBAABABABBAABCBCACBABCBCAACABAAABBB",
+    "CCBBCACACCBBCBAAAAACBABBBBBABACAABCABABCBBCAABBCAC"
+   ],
+   "expected": 29,
+   "visible": false
+  },
+  {
+   "args": [
+    "AAAACBCBBCBBCCCACBACBBBBBAACBCACBCCBAAAACBABBACCCBABBACCCCBBCCAACCCCBBBBCBCCBAACCACACACCCABCCAACCCCBCCCACACBCACBABBBAACAAACBBBBABBCCCBCCCBACBCCCABBACACBCCCAABBCABBACBABAAABCACAAAAACABCCCAABABBCBACABAAAABBBACBCCBBABAAABABCCBBBAAAABBACACBACACBAAABBBACBBAABBBBCACBBCCABABBBABBABCCAABAACACACBCBACBCAAAABC",
+    "ABABBCABBBCABCBACAABBACAACAAAAACBBCBCAAAACCBABACCACBCBBAACCBCACBABAABBBBACAABCACBCCACBAACAAABABCCABCCBCAABBCBABBAAABBCCBBCCAABBBACABACAABACBCCAACBBBABAAAABBCBACBBCABCBACAACABCACBBBABCCACCACABCBBBACBABBACABACABCBBCACAAAABCACAABCAABBACAABCCCBCCBABAAABCBBCBCBCBBBBCAAABBBAABCBBBAABABCBBBBBCABBABCBABBCAB"
+   ],
+   "expected": 135,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "Look only at the last letters. What could the last edit be?",
+  "Solve it for every pair of beginnings of the two words.",
+  "For two beginnings there are three choices: remove the last letter, add one, or match the last letters, which is free if they are equal. Take the cheapest."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "From CSES, adapted (CC BY-NC-SA 4.0)",
+  "url": "https://cses.fi/problemset/task/1639"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    0,
+    "wrong_answer",
+    [
+     "A",
+     "A"
+    ],
+    1,
+    "b2116e56d7f8e21a"
+   ],
+   "submit": [
+    1,
+    "wrong_answer",
+    [
+     "A",
+     "A"
+    ],
+    1,
+    "7a22fb1c34a9ce39"
+   ]
+  }
+ }
+}

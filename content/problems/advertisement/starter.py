@@ -1,0 +1,2 @@
+def advertisement(boards):
+    pass

@@ -1,0 +1,39 @@
+{
+ "id": "two-pointers",
+ "title": "Two Pointers",
+ "order": 3,
+ "lesson": [
+  {
+   "heading": "Mark two places",
+   "body": "A pointer here is just an index. Put one finger on the first card in a row and another on the last. Read both cards without moving anything."
+  },
+  {
+   "heading": "Peel off a pair",
+   "body": "Try cards marked 7, 2, 8 and 7. The outer marks match. Slide both fingers inward. Now 2 faces 8. Step through the demo to see the two gaps, 0 and 6."
+  },
+  {
+   "heading": "Decide which finger moves",
+   "body": "For mirror pairs, both marks are finished after a comparison. In two sorted rows, you can read the smaller front card and move just that finger. The other card may still be needed."
+  },
+  {
+   "heading": "Know when to stop",
+   "body": "Use two fingers when a step lets you finish with one end or one front card. For pairs from one row, stop when the fingers meet or cross. A lone middle card has no partner."
+  },
+  {
+   "heading": "Watch the indices",
+   "body": "The last card is at length minus one. Check the bounds before reading. Each trip around the loop should move a finger closer to the stopping point."
+  }
+ ],
+ "demo": {
+  "code": "def facing_gaps(cards):\n    left = 0\n    right = len(cards) - 1\n    gaps = []\n    while left < right:\n        gaps.append(abs(cards[left] - cards[right]))\n        left += 1\n        right -= 1\n    return gaps",
+  "function": "facing_gaps",
+  "args": [
+   [
+    7,
+    2,
+    8,
+    7
+   ]
+  ]
+ }
+}

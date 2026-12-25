@@ -1,0 +1,2 @@
+def playlist(songs):
+    pass

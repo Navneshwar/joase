@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+gen/
+.venv/
+__pycache__/
+.pytest_cache/
+.superpowers/
+*.sqlite3
+*.sqlite3-*
+.env

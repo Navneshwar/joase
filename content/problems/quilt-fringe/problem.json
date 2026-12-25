@@ -1,0 +1,188 @@
+{
+ "id": "quilt-fringe",
+ "title": "Quilt Fringe",
+ "topic": "two-pointers",
+ "order": 4,
+ "difficulty": "easy",
+ "statement": "A string of lowercase English letters names fabric colors. Dots mark bare cloth. Trim all dots from both ends and return the remaining string exactly as it was. Keep dots between letters. An empty strip or a strip of only dots gives the empty string.",
+ "examples": [
+  {
+   "input": [
+    "..."
+   ],
+   "output": "",
+   "why": "There is no fabric color to keep."
+  },
+  {
+   "input": [
+    "..a.b."
+   ],
+   "output": "a.b",
+   "why": "The dot between a and b stays."
+  }
+ ],
+ "function": "quilt_fringe",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    ""
+   ],
+   "expected": "",
+   "visible": false
+  },
+  {
+   "args": [
+    "."
+   ],
+   "expected": "",
+   "visible": false
+  },
+  {
+   "args": [
+    ".a"
+   ],
+   "expected": "a",
+   "visible": false
+  },
+  {
+   "args": [
+    "..."
+   ],
+   "expected": "",
+   "visible": true
+  },
+  {
+   "args": [
+    ".a."
+   ],
+   "expected": "a",
+   "visible": false
+  },
+  {
+   "args": [
+    "...b"
+   ],
+   "expected": "b",
+   "visible": false
+  },
+  {
+   "args": [
+    "b.aa."
+   ],
+   "expected": "b.aa",
+   "visible": false
+  },
+  {
+   "args": [
+    "..a.b."
+   ],
+   "expected": "a.b",
+   "visible": true
+  },
+  {
+   "args": [
+    "..a.ba"
+   ],
+   "expected": "a.ba",
+   "visible": false
+  },
+  {
+   "args": [
+    "aaaaa.."
+   ],
+   "expected": "aaaaa",
+   "visible": false
+  },
+  {
+   "args": [
+    "ba..b..b"
+   ],
+   "expected": "ba..b..b",
+   "visible": false
+  },
+  {
+   "args": [
+    "ab..baa..b"
+   ],
+   "expected": "ab..baa..b",
+   "visible": false
+  },
+  {
+   "args": [
+    "baaaa.bb.ab.b"
+   ],
+   "expected": "baaaa.bb.ab.b",
+   "visible": false
+  },
+  {
+   "args": [
+    "..a..b..ba.b.a.abba"
+   ],
+   "expected": "a..b..ba.b.a.abba",
+   "visible": false
+  },
+  {
+   "args": [
+    "ba...b...bbb.b..ba...b..a.aa.a.."
+   ],
+   "expected": "ba...b...bbb.b..ba...b..a.aa.a",
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "off_by_one",
+  "misread"
+ ],
+ "hints": [
+  "Which dots are protected by fabric on both sides?",
+  "Find the first and last colored spots.",
+  "Move inward past dots on each edge. Return everything between the remaining edges, including both colored spots."
+ ],
+ "wrong": {
+  "wrong_1.py": "off_by_one",
+  "wrong_2.py": "misread"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     "..a.b."
+    ],
+    "a.",
+    "4ecc81d3e4f82a0c"
+   ],
+   "submit": [
+    3,
+    "wrong_answer",
+    [
+     ".a"
+    ],
+    "",
+    "2c9e23d7a91a8572"
+   ]
+  },
+  "wrong_2.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     "..a.b."
+    ],
+    "ab",
+    "02d7d6158391447c"
+   ],
+   "submit": [
+    7,
+    "wrong_answer",
+    [
+     "b.aa."
+    ],
+    "baa",
+    "e6fa86df1ef63cda"
+   ]
+  }
+ }
+}

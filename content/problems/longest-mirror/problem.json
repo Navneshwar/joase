@@ -1,0 +1,144 @@
+{
+ "id": "longest-mirror",
+ "title": "Longest Mirror",
+ "topic": "dynamic-programming",
+ "order": 19,
+ "difficulty": "medium",
+ "statement": "Return the longest stretch of the text that reads the same in both directions. If several are equally long, return the leftmost.",
+ "examples": [
+  {
+   "input": [
+    "bananas"
+   ],
+   "output": "anana",
+   "why": "Five letters."
+  },
+  {
+   "input": [
+    "abba"
+   ],
+   "output": "abba",
+   "why": "The middle lies between the two b."
+  }
+ ],
+ "constraints": [],
+ "function": "longest_mirror",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    ""
+   ],
+   "expected": "",
+   "visible": false
+  },
+  {
+   "args": [
+    "a"
+   ],
+   "expected": "a",
+   "visible": false
+  },
+  {
+   "args": [
+    "ab"
+   ],
+   "expected": "a",
+   "visible": false
+  },
+  {
+   "args": [
+    "aab"
+   ],
+   "expected": "aa",
+   "visible": false
+  },
+  {
+   "args": [
+    "abba"
+   ],
+   "expected": "abba",
+   "visible": true
+  },
+  {
+   "args": [
+    "cbbd"
+   ],
+   "expected": "bb",
+   "visible": false
+  },
+  {
+   "args": [
+    "aaaa"
+   ],
+   "expected": "aaaa",
+   "visible": false
+  },
+  {
+   "args": [
+    "bananas"
+   ],
+   "expected": "anana",
+   "visible": true
+  },
+  {
+   "args": [
+    "abcdcbx"
+   ],
+   "expected": "bcdcb",
+   "visible": false
+  },
+  {
+   "args": [
+    "bacaaacbbaccccabcbbbbaccacbbbcabaaacacccbcabbaacabcaacbbbaaa"
+   ],
+   "expected": "baccccab",
+   "visible": false
+  },
+  {
+   "args": [
+    "bbaababaabababbaaabbaabbaaabbabbaababbaababbbaabbaabaabbaaaaaabbabbaaaaaabbaabbbbaabbabbbaaabbabbabbaaaabbbbaabbaabbabaaaaabaaaaaababbabbbaaabbabbbbabbbbaaabaababaaababbaabbabbbbabbbbbbbabbbabbaaaaabbbbabaaabaaabbababaabbbabaabbbaabbbbbbbaababbaaaabbbbabaababbaabaaaabbaaabbabaaabbbabbbaaaaabaabbaabababaaaabaabbbbbbabaaaabbbabbbaaaabbaaaababababbbabaaabaaaabbbbababbabaaaaabbbbbbbbabaabababbabaabbaaabbabaabbbaabbabbbabbabaabbabaaaababbbbbbaabaabbbaaaabaaababaaaabbbaaabaabbbbaababaaabbabbbbbaaaaaaaaababbbaaaabaaababbbbbabaababbbabaaabaaabbbbaababbbaaabbbababbaaaaaabbaabbbababaababbabbbbabbaaaabaaabaababbabbbbaabaaababaabaabbaabbabbabababbbaabbbbabbaaaaababbbabbabaaabbbaabbbaaaabbaaaaabbbbaababaabbaaaabbaababaababaabaaabbbbbbbbbbaaabbaaaabbaabbabababaaababaaaabbbbbbbbaabbaaaaaaabaabbaaabbbbaabbbbaaaabaaaaabbbbbaaaabbbbbbabbbbababaabbaaaababbabaaaaabbabbbaabaabbaabaabbbbbababbbaaaaabbaaababab"
+   ],
+   "expected": "baabbaaaaaabbabbaaaaaabbaab",
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "If `anna` is a mirror, what do you know about `nn`?",
+  "Every mirror has a middle. Start there.",
+  "For each letter and each gap between two letters, grow outwards while both sides match. Keep the longest stretch you find."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 5. Longest Palindromic Substring",
+  "url": "https://leetcode.com/problems/longest-palindromic-substring/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     "abba"
+    ],
+    "a",
+    "b90f8d0143a52564"
+   ],
+   "submit": [
+    6,
+    "wrong_answer",
+    [
+     "aab"
+    ],
+    "a",
+    "10aedecfd877e742"
+   ]
+  }
+ }
+}

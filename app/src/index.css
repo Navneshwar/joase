@@ -1,0 +1,116 @@
+:root { font: 400 16px/1.5 'Gabarito Variable', system-ui, sans-serif; --code: 'Cascadia Code', Consolas, monospace }
+* { box-sizing: border-box; margin: 0; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--soft, #55617f) 55%, transparent) transparent }
+html, body, #root { height: 100% }
+body { overflow: hidden }
+button, input, select { font: inherit; color: inherit }
+
+/* One palette per world. Everything else reads these. */
+.app, .start { --ink: #17343b; --soft: #466268; --back: #f3b9a2; --panel: #eaf3f1; --deep: #d5e5e2; --act: #17555e; --on-act: #fff; --bad: #a8261f }
+.app.practice { --ink: #1d2b4f; --soft: #55617f; --back: #d2e5e2; --panel: #fff; --deep: #e6eef4; --act: #c5352a }
+.app.solve { --ink: #f1e8fb; --soft: #c3b0d8; --back: #321a45; --panel: #452a5c; --deep: #1d0f29; --act: #ffb02e; --on-act: #2a1533; --bad: #ff9b8f }
+.app.settings, .app.own { --ink: #1d2b4f; --soft: #55617f; --back: #dfe8f2; --panel: #fff; --deep: #edf2f8; --act: #2453bd }
+
+.app.journal { --ink: #eef2fb; --soft: #b3c0dc; --back: #1f2b47; --panel: #31436a; --deep: #1a2440; --act: #ffc861; --on-act: #1f2b47; --bad: #ffa294 }
+
+.app, .start { height: 100%; color: var(--ink); background: var(--back) }
+.start { display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 24px }
+.app { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) }
+.app > main { min-height: 0; position: relative }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; position: relative; z-index: 3 }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px }
+nav { display: flex; gap: 4px; padding: 4px; background: var(--panel); border-radius: 18px }
+nav button { padding: 7px 16px; border: 0; border-radius: 15px; background: none; cursor: pointer }
+nav [aria-current] { background: var(--ink); color: var(--back) }
+h1 { font-size: 30px; line-height: 1.1; font-weight: 800; text-wrap: balance }
+h2 { font-size: 19px; line-height: 1.25; margin-top: 20px }
+h3 { font-size: 16px }
+:focus-visible { outline: 3px solid var(--act); outline-offset: 2px }
+
+main button, .start button { padding: 8px 16px; border: 2px solid var(--ink); border-radius: 18px; background: none; font-weight: 600; cursor: pointer }
+main button:disabled { opacity: .5; cursor: default }
+main button.main, .start .main { background: var(--act); border-color: var(--act); color: var(--on-act) }
+main button.plain { text-align: left; padding: 0; border: 0; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px }
+main button.danger { background: var(--bad); border-color: var(--bad); color: #fff }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.soft { color: var(--soft) }
+/* Ligatures would show != as one symbol, which misleads someone learning to type it. */
+code, pre { font-variant-ligatures: none }
+code, pre { font-family: var(--code); font-size: 14px }
+pre { background: var(--deep); padding: 12px; border-radius: 6px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere }
+
+/* Worlds sit behind the panels and fill the window. */
+.world { position: absolute; inset: -72px 0 0; overflow: hidden }
+.world canvas, .figure canvas { position: absolute; inset: 0 }
+.world[data-failed]::before { content: '3D could not start on this PC. Everything still works without it.'; width: 100% }
+.world[data-failed] { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; padding: 100px 380px 28px 480px } main .world[data-failed] .tag { position: static }
+main .tag { position: absolute; top: 0; left: 0; padding: 3px 11px; border: 0; border-radius: 14px; background: var(--panel); color: var(--ink); font-size: 15px; white-space: nowrap }
+/* Mistake names are long, so they wrap. */
+.journal main .tag { max-width: 132px; white-space: normal; line-height: 1.15; padding: 5px 10px }
+main .tag.quiet { background: none; color: var(--ink); opacity: .75; font-size: 13px; font-weight: 400 } main .tag.quiet[aria-pressed='true'] { background: var(--ink); color: var(--back); opacity: 1 }
+main .tag:disabled { opacity: 1 }
+main .tag:not([aria-pressed="true"]) { font-size: 14px; font-weight: 500 }
+main .tag[aria-pressed='true'] { background: var(--ink); color: var(--back); z-index: 1 }
+.card.wide { width: 430px; top: 14px; bottom: auto; max-height: calc(100% - 42px) }
+.card { z-index: 2; position: absolute; left: 28px; bottom: 28px; width: 370px; max-height: calc(100% - 28px); overflow: auto; display: grid; gap: 10px; justify-items: start; padding: 24px; background: var(--panel); border-radius: 18px }
+.remind { padding-left: 12px; border-left: 4px solid var(--act) }
+.due, .problems { list-style: none; padding: 0; display: grid; gap: 6px; width: 100% }
+.due button, .problems button { width: 100%; display: flex; gap: 12px; align-items: baseline; text-align: left; border: 0; border-radius: 10px; background: var(--deep) }
+.problems span { flex: 1 }
+.problems small { color: var(--soft); font-weight: 400 }
+.problems .solved { color: #1a7049; font-weight: 700 } .problems .due { color: var(--bad); font-weight: 700 }
+
+.knight { position: absolute; z-index: 2; right: 20px; bottom: 16px; top: 84px; width: 330px; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none }
+.bubble::after { content: ''; position: absolute; left: 50%; bottom: -12px; border: 13px solid transparent; border-bottom: 0; border-top-color: var(--panel) } .small .bubble::after, .solve .bubble::after { left: 45% }
+.bubble { flex: none; margin-bottom: -8px; z-index: 1; position: relative; pointer-events: auto; padding: 12px 16px; background: var(--panel); border-radius: 18px }
+.figure { flex: 0 1 440px; min-height: 120px; margin: 0 -20px 0 -90px; position: relative; overflow: hidden }
+.knight.small { width: 260px } .knight.small .figure { flex-basis: 230px }
+
+.lesson { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 8px 370px 20px 28px }
+.lesson > * { overflow: auto; min-height: 0 }
+.lesson article { background: var(--panel); border-radius: 18px; padding: 24px; max-width: 70ch }
+.lesson article h1 { margin-top: 14px } .lesson article .main { margin-top: 20px }
+.lesson aside { display: flex; flex-direction: column; gap: 12px; align-items: flex-start } .lesson aside h2 { margin: 0 }
+.prose { display: grid; gap: 10px; margin-top: 6px } .prose code { background: var(--deep); padding: 1px 5px; border-radius: 5px } .prose pre code { padding: 0 }
+
+.solve main { padding: 0 }
+.app.solve > main > .solve { height: 100%; display: grid; grid-template-columns: minmax(250px, 25%) minmax(0, 1fr) 330px; gap: 16px; padding: 0 20px 16px 28px }
+.brief { overflow: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start }
+.brief ul { padding-left: 20px }
+.example { width: 100%; overflow-wrap: anywhere } .example h2 { margin: 6px 0 4px; font-size: 16px } .example p { border-left: 3px solid var(--panel); padding: 1px 0 1px 12px }
+.hint { width: 100% }
+.work { min-height: 0; display: flex; flex-direction: column; gap: 10px }
+.editor { width: 100%; border-radius: 6px; overflow: hidden; background: #fff; color: #1d2b4f; flex: none }
+.work .editor { flex: 1 1 58%; min-height: 150px }
+.editor .cm-editor { height: 100% } .editor .cm-scroller { font: 15px/1.55 var(--code); font-variant-ligatures: none; overflow: auto } .editor .cm-gutters { background: #eef2f8; border: 0; color: #55617f }
+.editor .line-bad { background: #ffd9d4 !important } .editor .line-now { background: #ffe9bd !important }
+.result { flex: 0 1 auto; max-height: 40%; overflow: auto; background: var(--panel); border-radius: 12px; padding: 12px 16px } .result:empty { display: none }
+.result h2 { margin: 0 } .result dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 6px 0 } .result dt { color: var(--soft) } .result dd { margin: 0; overflow-wrap: anywhere }
+.side { min-height: 0; display: flex; flex-direction: column; gap: 10px }
+.app.solve .knight { top: auto; height: 46%; width: 330px; right: 20px } .app.solve .figure { flex: 1 1 auto }
+.side .replay { height: 50% }
+.app.solve:has(.replay) .knight { height: 42% }
+.replay { width: 100%; display: flex; flex-direction: column; gap: 6px; background: #321a45; color: #f1e8fb; border-radius: 12px; --panel: #452a5c; --ink: #f1e8fb; --soft: #c3b0d8; --deep: #1d0f29 }
+.replay .world { position: relative; inset: 0; flex: 1 1 180px; min-height: 130px; border-radius: 12px; background: #2a1533 }
+.lesson .replay { flex: 1 0 300px; padding: 10px }
+.vars { display: flex; flex-wrap: wrap; gap: 4px 14px; max-height: 52px; overflow: auto; font: 13px/1.5 var(--code) } .vars div { display: flex; gap: 6px } .vars dt { color: var(--soft) } .vars dd { margin: 0; overflow-wrap: anywhere }
+.controls { display: flex; gap: 6px; align-items: center; font-size: 14px } .controls button { padding: 4px 10px } .controls input { flex: 1; min-width: 30px; accent-color: #ffb02e }
+.replay .note { font-size: 14px; color: var(--soft) }
+.ask { display: grid; gap: 6px } .ask label { display: grid } .ask input { padding: 8px 12px; border-radius: 10px; border: 0; background: var(--deep) }
+
+.page { height: 100%; overflow: auto; padding: 8px 380px 40px 28px; display: grid; gap: 14px; align-content: start }
+.page > * { max-width: 780px }
+fieldset { border: 0; padding: 0 0 18px }
+summary { cursor: pointer; font-weight: 600 }
+.attempt { width: 100% } .attempt > * + * { margin-top: 8px } .attempt label { display: block } .attempt pre { max-height: 260px }
+legend { float: left; width: 100%; font-weight: 700; font-size: 19px; margin-bottom: 8px } fieldset > * { clear: both } fieldset > * + * { margin-top: 10px } fieldset > label { display: block }
+.choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px } .choices label { background: var(--panel); display: grid; gap: 2px; justify-items: start; padding: 12px; border-radius: 12px; cursor: pointer } .choices label:has(:checked) { outline: 3px solid var(--act) } .choices span { color: var(--soft); font-size: 14px }
+select { padding: 5px 10px; border-radius: 10px; border: 2px solid var(--soft); background: var(--panel) }
+form.add { display: grid; gap: 14px; background: var(--panel); border-radius: 18px; padding: 20px }
+form.add label { display: grid; gap: 4px; font-weight: 600 } form.add small { font-weight: 400; color: var(--soft) }
+form.add input:not([type=checkbox]), form.add textarea { width: 100%; padding: 9px 12px; border: 2px solid var(--deep); border-radius: 10px; background: var(--deep); color: var(--ink) } form.add textarea { font: 14px/1.5 var(--code); font-variant-ligatures: none; resize: vertical } form.add .words { font: inherit; font-weight: 400 }
+form.add .check { display: flex; gap: 8px; font-weight: 400 } .wrong { color: var(--bad); font-weight: 600 }
+.own-list li { display: flex; gap: 8px } .own-list li > button:first-child { background: var(--panel) } .own-list li > button:last-child { width: auto; background: none; text-decoration: underline }
+.loading { padding: 28px }
+
+@media (max-width: 1180px) { .app.journal .figure, .app.journal .bubble::after { display: none } .app.journal .bubble { margin: 0 } .card.wide { width: 400px }  .app.solve > main > .solve { grid-template-columns: 240px minmax(0, 1fr) 260px } .app.solve .knight, .knight { width: 250px } .lesson, .page { padding-right: 290px } .lesson { grid-template-columns: 1fr; overflow: auto } .lesson > * { overflow: visible } .choices { grid-template-columns: 1fr 1fr } }
+@media (prefers-reduced-motion: no-preference) { nav button, main button { transition: background .15s } }

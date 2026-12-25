@@ -1,0 +1,10 @@
+def terrace_view(heights):
+    blockers = []
+    views = []
+    for index, height in enumerate(heights):
+        while blockers and heights[blockers[-1]] < height:
+            blockers.pop()
+        boundary = blockers[-1] if blockers else -1
+        views.append(index - boundary)
+        blockers.append(index)
+    return views

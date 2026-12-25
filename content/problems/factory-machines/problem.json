@@ -1,0 +1,299 @@
+{
+ "id": "factory-machines",
+ "title": "Factory Machines",
+ "topic": "binary-search",
+ "order": 9,
+ "difficulty": "medium",
+ "statement": "A factory has `n` machines which can be used to make products. Your goal is to make a total of `t` products.\n\nFor each machine, you know the number of seconds it needs to make a single product. The machines can work simultaneously, and you can freely decide their schedule.\n\nWhat is the shortest time needed to make `t` products?\n\nReturn the shortest time needed to make t products.",
+ "examples": [
+  {
+   "input": [
+    [
+     3,
+     2,
+     5
+    ],
+    7
+   ],
+   "output": 8,
+   "why": ""
+  },
+  {
+   "input": [
+    [
+     4
+    ],
+    3
+   ],
+   "output": 12,
+   "why": ""
+  }
+ ],
+ "constraints": [
+  "1",
+  "1",
+  "1"
+ ],
+ "function": "factory_machines",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    [
+     4
+    ],
+    3
+   ],
+   "expected": 12,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     10
+    ],
+    32
+   ],
+   "expected": 320,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     16,
+     5
+    ],
+    15
+   ],
+   "expected": 60,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     3,
+     2,
+     5
+    ],
+    7
+   ],
+   "expected": 8,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     17,
+     16,
+     12
+    ],
+    22
+   ],
+   "expected": 112,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     5,
+     5,
+     14,
+     5,
+     5
+    ],
+    11
+   ],
+   "expected": 15,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     19,
+     11,
+     19,
+     15,
+     6,
+     9,
+     9,
+     12
+    ],
+    32
+   ],
+   "expected": 48,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     4,
+     17,
+     3,
+     7,
+     11,
+     16,
+     1,
+     5,
+     6,
+     8,
+     12,
+     17,
+     1,
+     8,
+     18
+    ],
+    28
+   ],
+   "expected": 9,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     13,
+     10,
+     3,
+     5,
+     8,
+     17,
+     11,
+     12,
+     14,
+     12,
+     9,
+     14,
+     13,
+     18,
+     18,
+     1,
+     18,
+     2,
+     18,
+     12,
+     4,
+     16,
+     16,
+     13,
+     2,
+     6,
+     6,
+     1,
+     18,
+     14,
+     13,
+     1,
+     14,
+     8,
+     7,
+     2,
+     5,
+     1,
+     4,
+     2
+    ],
+    7
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     334871235,
+     329268764,
+     79934445,
+     988768296,
+     366953035,
+     932664940,
+     327788707,
+     84627760,
+     108363555,
+     758421857,
+     925353829,
+     960877394,
+     19417460,
+     599993425,
+     70715529,
+     899856348,
+     527372776,
+     612440340,
+     991982844,
+     885336661,
+     935989540,
+     951150223,
+     914361611,
+     263369832,
+     927576626,
+     466944551,
+     225045544,
+     735818989,
+     648253506,
+     866771721,
+     904668493,
+     88784862,
+     288375025,
+     556831283,
+     329581444,
+     668724725,
+     963168468,
+     16177158,
+     169339412,
+     567467279,
+     353449486,
+     300101142,
+     792108310,
+     260060861,
+     801462577,
+     345829756,
+     870721311,
+     549918100,
+     543430413,
+     552295106
+    ],
+    1000000000
+   ],
+   "expected": 3869948466294240,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "Someone claims 100 seconds is enough. How would you check?",
+  "If a time is enough, every longer time is too.",
+  "Search the time. For a guess, add up what each machine makes by then. Enough: try a shorter time but keep this one. Not enough: go longer."
+ ],
+ "wrong": {
+  "wrong_1.py": "off_by_one"
+ },
+ "link": {
+  "title": "From CSES, adapted (CC BY-NC-SA 4.0)",
+  "url": "https://cses.fi/problemset/task/1620"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": null,
+   "submit": [
+    7,
+    "wrong_answer",
+    [
+     [
+      19,
+      11,
+      19,
+      15,
+      6,
+      9,
+      9,
+      12
+     ],
+     32
+    ],
+    47,
+    "383f22d22c337850"
+   ]
+  }
+ }
+}

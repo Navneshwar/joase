@@ -1,0 +1,9 @@
+def quiet_strip(beats):
+    current = longest = 0
+    for beat in beats:
+        if beat == 0:
+            current += 1
+            longest = max(longest, current)
+        else:
+            current = 0
+    return current

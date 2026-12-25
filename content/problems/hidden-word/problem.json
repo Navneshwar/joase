@@ -1,0 +1,212 @@
+{
+ "id": "hidden-word",
+ "title": "Hidden Word",
+ "topic": "backtracking",
+ "order": 7,
+ "difficulty": "medium",
+ "statement": "Letters stand in a grid, given as a list of strings. Return `True` if you can spell the word by going from letter to letter, up, down, left or right. You may use each field only once.",
+ "examples": [
+  {
+   "input": [
+    [
+     "CAT",
+     "XRS",
+     "TAX"
+    ],
+    "CARS"
+   ],
+   "output": true,
+   "why": "C, A, R, S."
+  },
+  {
+   "input": [
+    [
+     "AB"
+    ],
+    "ABA"
+   ],
+   "output": false,
+   "why": "The first A is used already."
+  }
+ ],
+ "constraints": [],
+ "function": "hidden_word",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    [
+     "A"
+    ],
+    "A"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "A"
+    ],
+    "B"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "AB"
+    ],
+    "ABA"
+   ],
+   "expected": false,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     "AB",
+     "AA"
+    ],
+    "AAA"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "AAA",
+     "ABA"
+    ],
+    "AAAAAA"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "CAT",
+     "XRS",
+     "TAX"
+    ],
+    "CARS"
+   ],
+   "expected": true,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     "BCB",
+     "BBA",
+     "BBC"
+    ],
+    "BBCAB"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "CBCB",
+     "ABAC",
+     "BCBA",
+     "AABB"
+    ],
+    "BCABBAC"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "AAAA",
+     "AAAA",
+     "AAAA",
+     "AAAA"
+    ],
+    "AAAAAAAAAAAAB"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "AABBA",
+     "BAABB",
+     "ABAAB",
+     "BAABB",
+     "AAAAA"
+    ],
+    "ABABBABAA"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "DDBAAA",
+     "ACBBCC",
+     "BAABAB",
+     "DBCABB",
+     "ACACBB",
+     "ABDBDD"
+    ],
+    "AACACACBDDBB"
+   ],
+   "expected": true,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "You stand on the right first letter. What do you try next?",
+  "Follow one way as far as it fits, then step back.",
+  "From every field, try to match the word letter by letter. Mark the current field as used, try the four neighbours, and free it again if none works."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 79. Word Search",
+  "url": "https://leetcode.com/problems/word-search/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "error",
+    [
+     [
+      "AB"
+     ],
+     "ABA"
+    ],
+    null,
+    "3f83d95d43356758"
+   ],
+   "submit": [
+    5,
+    "error",
+    [
+     [
+      "AB"
+     ],
+     "ABA"
+    ],
+    null,
+    "3de0e5ee707522d6"
+   ]
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "backtracking",
+ "title": "Backtracking",
+ "order": 11,
+ "lesson": [
+  {
+   "heading": "Try, and take it back",
+   "body": "In a maze you choose a path. At a dead end you go back to the last crossing and try the next path. That is backtracking."
+  },
+  {
+   "heading": "Choose, go on, undo",
+   "body": "Every solution here has the same three steps. Make a choice, solve the rest, then undo the choice so the next one starts clean."
+  },
+  {
+   "heading": "Stop early",
+   "body": "If the start is already wrong, everything built on it is wrong too. Check the rule after each choice, and you skip a huge number of attempts."
+  },
+  {
+   "heading": "When to think of it",
+   "body": "The question asks for all ways, all combinations, or for one arrangement that follows many rules. The input is usually small, because the number of attempts grows very fast."
+  },
+  {
+   "heading": "Usual traps",
+   "body": "- Forgetting to undo.\n- Saving the list itself, not a copy: write `result.append(path[:])`.\n- Finding the same group twice in another order. Only pick from the items after the last one."
+  }
+ ],
+ "demo": {
+  "code": "def subsets(items):\n    result = []\n    path = []\n    def choose(start):\n        result.append(path[:])\n        for i in range(start, len(items)):\n            path.append(items[i])\n            choose(i + 1)\n            path.pop()\n    choose(0)\n    return len(result)",
+  "function": "subsets",
+  "args": [
+   [
+    1,
+    2,
+    3
+   ]
+  ]
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "id": "tile-square",
+ "title": "Biggest Tile Square",
+ "topic": "binary-search",
+ "order": 4,
+ "difficulty": "easy",
+ "statement": "You have some equal square tiles and want to lay the biggest full square you can. Tiles may be left over. Return how many tiles long its side is. The count is an integer from 0 up to 10,000,000,000,000,000, so trying every side one by one is too slow. Do not use a square root function.",
+ "examples": [
+  {
+   "input": [
+    10
+   ],
+   "output": 3,
+   "why": "A 3 by 3 square uses 9 tiles and leaves 1."
+  },
+  {
+   "input": [
+    25
+   ],
+   "output": 5,
+   "why": "A 5 by 5 square uses all 25."
+  }
+ ],
+ "function": "tile_square",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    0
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    1
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    2
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    3
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    4
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    8
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    9
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    10
+   ],
+   "expected": 3,
+   "visible": true
+  },
+  {
+   "args": [
+    24
+   ],
+   "expected": 4,
+   "visible": false
+  },
+  {
+   "args": [
+    25
+   ],
+   "expected": 5,
+   "visible": true
+  },
+  {
+   "args": [
+    26
+   ],
+   "expected": 5,
+   "visible": false
+  },
+  {
+   "args": [
+    99
+   ],
+   "expected": 9,
+   "visible": false
+  },
+  {
+   "args": [
+    1000
+   ],
+   "expected": 31,
+   "visible": false
+  },
+  {
+   "args": [
+    2147395600
+   ],
+   "expected": 46340,
+   "visible": false
+  },
+  {
+   "args": [
+    9999999999999999
+   ],
+   "expected": 99999999,
+   "visible": false
+  },
+  {
+   "args": [
+    10000000000000000
+   ],
+   "expected": 100000000,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "too_slow",
+  "wrong_loop",
+  "off_by_one"
+ ],
+ "hints": [
+  "If a side of 100 needs too many tiles, what do you know about 101?",
+  "Sides that fit come first, then sides that do not. Look for the last one that fits.",
+  "Search the sides from 0 to the number of tiles. If the middle side fits, remember it and try bigger. If it needs too many tiles, try smaller."
+ ],
+ "wrong": {
+  "wrong_1.py": "too_slow",
+  "wrong_2.py": "wrong_loop"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 69. Sqrt(x)",
+  "url": "https://leetcode.com/problems/sqrtx/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": null,
+   "submit": [
+    14,
+    "timeout",
+    [
+     9999999999999999
+    ],
+    null,
+    null
+   ]
+  },
+  "wrong_2.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     25
+    ],
+    4,
+    "77df6df5ef4af096"
+   ],
+   "submit": [
+    10,
+    "wrong_answer",
+    [
+     1
+    ],
+    0,
+    "9cf95fb4c607e23c"
+   ]
+  }
+ }
+}

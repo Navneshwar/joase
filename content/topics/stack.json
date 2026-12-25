@@ -1,0 +1,39 @@
+{
+ "id": "stack",
+ "title": "Stack & Queue",
+ "order": 7,
+ "lesson": [
+  {
+   "heading": "Pile up unfinished work",
+   "body": "Hang a red apron on a peg, then a blue apron on top. The next apron you can lift off is blue. A stack remembers items in just this order."
+  },
+  {
+   "heading": "Use the end of a list",
+   "body": "Start with an empty list. Append puts an item on top. Pop takes the last item off and tells you what it was. Both act at the same end."
+  },
+  {
+   "heading": "Follow one removal",
+   "body": "In the demo, red and blue are hung up. Take lifts blue. Green then covers red. Watch the pile after each event. Read the final pile from bottom to top."
+  },
+  {
+   "heading": "Recognize the pattern",
+   "body": "Use a stack when the newest unfinished item must be handled first. Think about undoing a brush stroke or closing the innermost box before its outer box."
+  },
+  {
+   "heading": "Check before taking",
+   "body": "An empty pile has no top. Decide what an extra removal means in your problem. Also check what should happen to items still waiting when the input ends."
+  }
+ ],
+ "demo": {
+  "code": "def apron_peg(events):\n    pile = []\n    for event in events:\n        if event == \"take\":\n            if pile:\n                pile.pop()\n        else:\n            pile.append(event)\n    return pile",
+  "function": "apron_peg",
+  "args": [
+   [
+    "red",
+    "blue",
+    "take",
+    "green"
+   ]
+  ]
+ }
+}

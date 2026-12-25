@@ -1,0 +1,50 @@
+{
+ "id": "linked-list",
+ "title": "Linked Lists",
+ "order": 6,
+ "lesson": [
+  {
+   "heading": "A treasure hunt",
+   "body": "In a treasure hunt, each note tells you where the next one is. You cannot jump to note 5. You start at note 1 and follow the trail. A linked list works the same way."
+  },
+  {
+   "heading": "One node",
+   "body": "Each node holds a value in `node.val` and the way to the next node in `node.next`. At the last node, `next` is `None`. You are given only the first node, called `head`. An empty list is `None`."
+  },
+  {
+   "heading": "Walk along it",
+   "body": "Use a second name for walking, so you do not lose the start:\n\n```python\nnode = head\nwhile node:\n    print(node.val)\n    node = node.next\n```"
+  },
+  {
+   "heading": "Change a link",
+   "body": "To skip a node, let the one before it point past it: `node.next = node.next.next`. Before you overwrite a link, save where it went. Otherwise the rest of the list is gone."
+  },
+  {
+   "heading": "A helper in front",
+   "body": "The first node is special, because nothing points to it. Put a spare node in front: `front = ListNode(0, head)`. Now every real node has one before it. Return `front.next` at the end."
+  },
+  {
+   "heading": "Two walkers",
+   "body": "Let one walker take two steps for each step of the other. When the fast one reaches the end, the slow one is in the middle. If the list runs in a circle, the fast one catches the slow one."
+  },
+  {
+   "heading": "Usual traps",
+   "body": "- Reading `node.next` when `node` is `None`.\n- Returning `head` after the first node has changed.\n- Leaving an old link in place, so the list runs in a circle and your loop never ends."
+  }
+ ],
+ "demo": {
+  "code": "def turn(head):\n    done = None\n    while head:\n        rest = head.next\n        head.next = done\n        done = head\n        head = rest\n    return done",
+  "function": "turn",
+  "args": [
+   [
+    3,
+    1,
+    4,
+    2
+   ]
+  ],
+  "kinds": [
+   "list"
+  ]
+ }
+}

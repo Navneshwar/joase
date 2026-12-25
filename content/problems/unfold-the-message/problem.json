@@ -1,0 +1,150 @@
+{
+ "id": "unfold-the-message",
+ "title": "Unfold the Message",
+ "topic": "stack",
+ "order": 12,
+ "difficulty": "medium",
+ "statement": "A short form of messages uses a number and square brackets: `3[ab]` means `ababab`. Brackets can stand inside brackets. Return the full message. Digits only appear as repeat numbers, and all brackets match.",
+ "examples": [
+  {
+   "input": [
+    "2[a3[b]]c"
+   ],
+   "output": "abbbabbbc",
+   "why": "The inner bracket gives bbb."
+  },
+  {
+   "input": [
+    "xy"
+   ],
+   "output": "xy",
+   "why": "Nothing to unfold."
+  }
+ ],
+ "constraints": [],
+ "function": "unfold_the_message",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    ""
+   ],
+   "expected": "",
+   "visible": false
+  },
+  {
+   "args": [
+    "a"
+   ],
+   "expected": "a",
+   "visible": false
+  },
+  {
+   "args": [
+    "xy"
+   ],
+   "expected": "xy",
+   "visible": true
+  },
+  {
+   "args": [
+    "ccb"
+   ],
+   "expected": "ccb",
+   "visible": false
+  },
+  {
+   "args": [
+    "1[z]"
+   ],
+   "expected": "z",
+   "visible": false
+  },
+  {
+   "args": [
+    "10[a]"
+   ],
+   "expected": "aaaaaaaaaa",
+   "visible": false
+  },
+  {
+   "args": [
+    "12[ab]x"
+   ],
+   "expected": "ababababababababababababx",
+   "visible": false
+  },
+  {
+   "args": [
+    "100[abc]"
+   ],
+   "expected": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc",
+   "visible": false
+  },
+  {
+   "args": [
+    "2[a3[b]]c"
+   ],
+   "expected": "abbbabbbc",
+   "visible": true
+  },
+  {
+   "args": [
+    "2[2[2[q]]]"
+   ],
+   "expected": "qqqqqqqq",
+   "visible": false
+  },
+  {
+   "args": [
+    "ab3[c]2[de]"
+   ],
+   "expected": "abcccdede",
+   "visible": false
+  },
+  {
+   "args": [
+    "cb3[bc3[2[cacc]1[c]]]"
+   ],
+   "expected": "cbbccacccaccccacccaccccacccacccbccacccaccccacccaccccacccacccbccacccaccccacccaccccacccaccc",
+   "visible": false
+  },
+  {
+   "args": [
+    "2[3[1[ccabc]2[a]]3[2[cbaab]1[aaa]c]]"
+   ],
+   "expected": "ccabcaaccabcaaccabcaacbaabcbaabaaaccbaabcbaabaaaccbaabcbaabaaacccabcaaccabcaaccabcaacbaabcbaabaaaccbaabcbaabaaaccbaabcbaabaaac",
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "In 2[a3[b]], which bracket can you unfold first?",
+  "Put unfinished work on a pile when a bracket opens.",
+  "At an opening bracket, store the text so far and the number, then start fresh. At a closing bracket, repeat the current text and attach it to the stored one."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 394. Decode String",
+  "url": "https://leetcode.com/problems/decode-string/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": null,
+   "submit": [
+    10,
+    "wrong_answer",
+    [
+     "10[a]"
+    ],
+    "",
+    "c2b31e0d1b2c09bd"
+   ]
+  }
+ }
+}

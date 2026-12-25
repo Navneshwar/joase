@@ -1,0 +1,39 @@
+{
+ "id": "arrays",
+ "title": "Arrays & Strings",
+ "order": 1,
+ "lesson": [
+  {
+   "heading": "Read a row",
+   "body": "Picture four trays holding 3, 0, 4 and 2 buttons. A Python list keeps those counts in order. The empty tray still has a place in the row."
+  },
+  {
+   "heading": "Find a place",
+   "body": "Python calls a place an index. Count from zero. In our row, index 2 holds 4 buttons. The last index is one less than the length."
+  },
+  {
+   "heading": "Carry a total",
+   "body": "Walk along the trays. After each tray, write down how many buttons you have seen so far. You get 3, 3, 7 and 9. Step through the demo and watch the new list grow."
+  },
+  {
+   "heading": "Choose what to keep",
+   "body": "Scan a list when each item can tell you something about the answer. For a total, carry a number. For a change between neighbors, remember the previous item too."
+  },
+  {
+   "heading": "Check the ends",
+   "body": "A row with no trays has no first item. Starting a total at zero lets you handle that row without reading a tray. For neighbor comparisons, start at the second item so the first comparison stays inside the row."
+  }
+ ],
+ "demo": {
+  "code": "def tray_totals(trays):\n    totals = []\n    total = 0\n    for index in range(len(trays)):\n        total += trays[index]\n        totals.append(total)\n    return totals",
+  "function": "tray_totals",
+  "args": [
+   [
+    3,
+    0,
+    4,
+    2
+   ]
+  ]
+ }
+}

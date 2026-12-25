@@ -1,0 +1,40 @@
+{
+ "id": "hashing",
+ "title": "Hashing",
+ "order": 2,
+ "lesson": [
+  {
+   "heading": "Ask, do not search",
+   "body": "A cloakroom gives you a number, and your coat hangs at exactly that hook. Nobody searches through all coats. A dictionary in Python works like that: give it a key, and it finds the value at once."
+  },
+  {
+   "heading": "Set and dictionary",
+   "body": "A set answers one question: is this in there? A dictionary also stores something with each key, such as a count or a position. Both take about the same time with ten entries or a million."
+  },
+  {
+   "heading": "Trade a loop for a memory",
+   "body": "A slow answer often compares every item with every other. Instead, walk through once and remember what you have seen. For each new item, ask your memory."
+  },
+  {
+   "heading": "Choose the key",
+   "body": "The hard part is the key. To put `rat` and `tar` together, they need the same key, for example their sorted letters: `art`."
+  },
+  {
+   "heading": "Usual traps",
+   "body": "- Storing an item before you ask, so it finds itself.\n- Using a list as a key. Turn it into a tuple first.\n- Forgetting what should happen when a key is missing."
+  }
+ ],
+ "demo": {
+  "code": "def first_repeat(numbers):\n    seen = []\n    for index in range(len(numbers)):\n        number = numbers[index]\n        if number in seen:\n            return number\n        seen.append(number)\n    return None",
+  "function": "first_repeat",
+  "args": [
+   [
+    4,
+    7,
+    1,
+    7,
+    4
+   ]
+  ]
+ }
+}

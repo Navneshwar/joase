@@ -1,0 +1,175 @@
+{
+ "id": "woven-words",
+ "title": "Woven Words",
+ "topic": "dynamic-programming",
+ "order": 24,
+ "difficulty": "medium",
+ "statement": "Two texts are woven into one: letters are taken from either text, always from its front, until both are used up. Return `True` if `mixed` can come from `first` and `second` in this way.",
+ "examples": [
+  {
+   "input": [
+    "ace",
+    "bd",
+    "abcde"
+   ],
+   "output": true,
+   "why": "a, b, c, d, e."
+  },
+  {
+   "input": [
+    "ab",
+    "cd",
+    "acdbb"
+   ],
+   "output": false,
+   "why": "One letter too many."
+  }
+ ],
+ "constraints": [],
+ "function": "woven_words",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    "",
+    "",
+    ""
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "a",
+    "",
+    "a"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "",
+    "b",
+    "c"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "ab",
+    "cd",
+    "adbc"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "ab",
+    "cd",
+    "acdbb"
+   ],
+   "expected": false,
+   "visible": true
+  },
+  {
+   "args": [
+    "ace",
+    "bd",
+    "abcde"
+   ],
+   "expected": true,
+   "visible": true
+  },
+  {
+   "args": [
+    "bbb",
+    "aaa",
+    "aaabbb"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "bbbab",
+    "aaba",
+    "babbababa"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "bbaabaabb",
+    "bbabbaaab",
+    "bbbbaababbaaaaabbb"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "aabaabaaaaabababbbba",
+    "aabbaaabaaaaaaaaabaa",
+    "aaabbabaabaaaaababaabbabbbaaaaaaaaaabaaa"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "babbcccbcbaccbcbcbcccbabbbcaaaababcbccabcbcabbbbbbccabccbbacccaabcbbabacbaaaaacbbbccccabbcabbbcbcccaccaabbaaaabbcaabbacabcacabacaaabcbcaaaaacaccaabccabbcbcbcabbbacaaabbcacacbaacbcacbcabaaaacccbbbbacac",
+    "bcbbcabcbbabbacccccaacabaabcbcacccbcccacabbabbbbbbabcacabcabbabbbcbbcbacacbacbabcbbaaacbabacabcccbcaccacaaaccbccabbbbcbaacbbbcabcbabbcaaacabacbabcbbccacacbcccccbabbbaccaccbbabbccacccacccaccbcbaaaabbbc",
+    "bbcabbcccbcbbbcaaccbbccbbcbbcccbababbbcabaaababcabccabccbcabcbbcbcbcbccaaabccabaacbbbacbccacccccaabcccbcabcabbabbabacbbabaaaabbcbbabbccccbcaacbbcababcabbbbacbccbcabcbccababcbbbaacacbaaaacbbbacaabbcbbbaaacacababcacbacabaabcccbccaaccaaacbacbcaaaacacaacaccbccaababbbcbcacbbabacbcbcbbbccaabbbcbabbbacaacaaaacabbabccabcaacbbcaabbcbccaccbcabaaacaaacbccccccbbcbcbbaabbbacacccaccbbabbccacccacccaccbcbaaaabbbc"
+   ],
+   "expected": true,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "missed_empty",
+  "off_by_one"
+ ],
+ "hints": [
+  "Both texts have the next letter. Which one do you take?",
+  "You cannot know, so keep track of all possible states.",
+  "A state is how many letters you have used from each text. A state is possible if the last letter came from one of the two texts and the state before was possible."
+ ],
+ "wrong": {
+  "wrong_1.py": "missed_empty"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 97. Interleaving String",
+  "url": "https://leetcode.com/problems/interleaving-string/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     "ab",
+     "cd",
+     "acdbb"
+    ],
+    true,
+    "73ac9bc040000cf2"
+   ],
+   "submit": [
+    10,
+    "wrong_answer",
+    [
+     "ab",
+     "cd",
+     "acdbb"
+    ],
+    true,
+    "912a1a5a57080d9e"
+   ]
+  }
+ }
+}

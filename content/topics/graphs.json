@@ -1,0 +1,49 @@
+{
+ "id": "graphs",
+ "title": "Graphs",
+ "order": 10,
+ "lesson": [
+  {
+   "heading": "Places and connections",
+   "body": "Cities with roads, people who know each other, squares of a maze: each is a set of places with connections. That is a graph."
+  },
+  {
+   "heading": "Write it down",
+   "body": "For each place, keep a list of its neighbours. From a list of roads, add `b` to the neighbours of `a`. If the road goes both ways, also add `a` to those of `b`."
+  },
+  {
+   "heading": "Walk without going in circles",
+   "body": "Keep a to-do list and a set of places you have seen. Take a place, add its unseen neighbours to both, and repeat. The set stops you from walking in circles."
+  },
+  {
+   "heading": "Nearest first",
+   "body": "If you take the oldest item from the to-do list, you visit places in order of distance. If roads have lengths, take the closest place instead. A heap does that."
+  },
+  {
+   "heading": "Usual traps",
+   "body": "- Marking a place as seen when you leave it, not when you add it. Then it lands on the list twice.\n- Forgetting that a road can be one way.\n- Forgetting places with no roads at all."
+  }
+ ],
+ "demo": {
+  "code": "def visit(near):\n    seen = {0}\n    todo = [0]\n    order = []\n    while todo:\n        place = todo.pop()\n        order.append(place)\n        for other in near[place]:\n            if other not in seen:\n                seen.add(other)\n                todo.append(other)\n    return order",
+  "function": "visit",
+  "args": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "others",
+ "title": "Others",
+ "order": 14,
+ "lesson": [
+  {
+   "heading": "The rest of the toolbox",
+   "body": "Some interview questions need a small special tool: a bit trick, a rule about numbers, or a clever way to store words. You meet the most common ones here."
+  },
+  {
+   "heading": "Bits",
+   "body": "A computer stores 6 as `110`. `n & 1` is the last bit. `n >> 1` drops it. `a ^ b` keeps the bits that differ, so `a ^ a` is 0."
+  },
+  {
+   "heading": "Look for a pattern",
+   "body": "For number puzzles, work out the first few answers by hand. Often you see a rule that needs no loop over all numbers."
+  },
+  {
+   "heading": "Halve the work",
+   "body": "To compute 3 to the power of 16, square four times: 3, 9, 81, 6561 and so on. Halving works for powers just as it does for searching."
+  },
+  {
+   "heading": "Prepare once, answer often",
+   "body": "If many questions come about the same data, prepare a table first. With running totals, the sum of any stretch is one subtraction."
+  }
+ ],
+ "demo": {
+  "code": "def bits(number):\n    found = []\n    while number:\n        found.append(number & 1)\n        number = number >> 1\n    return found[::-1]",
+  "function": "bits",
+  "args": [
+   13
+  ]
+ }
+}

@@ -1,0 +1,2 @@
+def subordinates(bosses):
+    pass

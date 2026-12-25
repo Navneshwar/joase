@@ -1,0 +1,373 @@
+{
+ "id": "balanced-mobile",
+ "title": "Balanced Mobile",
+ "topic": "trees",
+ "order": 7,
+ "difficulty": "easy",
+ "statement": "A mobile hangs well if, at every node, the number of floors on the left and on the right differs by at most one. Return `True` if the whole tree hangs well.",
+ "examples": [
+  {
+   "input": [
+    [
+     3,
+     9,
+     20,
+     null,
+     null,
+     15,
+     7
+    ]
+   ],
+   "output": true,
+   "why": "The sides have 1 and 2 floors."
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     null,
+     3
+    ]
+   ],
+   "output": false,
+   "why": "Two floors on the left, none on the right."
+  }
+ ],
+ "constraints": [],
+ "function": "balanced_mobile",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    []
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     1
+    ]
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     null,
+     3
+    ]
+   ],
+   "expected": false,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     2,
+     7,
+     null,
+     7,
+     10
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     null,
+     null,
+     5
+    ]
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     null,
+     8
+    ]
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     3,
+     9,
+     20,
+     null,
+     null,
+     15,
+     7
+    ]
+   ],
+   "expected": true,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     8,
+     null,
+     9,
+     3,
+     null,
+     11,
+     null,
+     9,
+     null,
+     5
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     2,
+     3,
+     null,
+     null,
+     3,
+     4,
+     null,
+     null,
+     4
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     4,
+     1,
+     0,
+     null,
+     null,
+     11,
+     6,
+     20,
+     15,
+     null,
+     null,
+     19,
+     2,
+     null,
+     null,
+     null,
+     7,
+     6,
+     null,
+     16,
+     null,
+     17,
+     null,
+     null,
+     8,
+     null,
+     null,
+     17
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     10,
+     14,
+     null,
+     19,
+     16,
+     11,
+     null,
+     9,
+     null,
+     6,
+     null,
+     null,
+     9,
+     19,
+     19,
+     null,
+     null,
+     1,
+     20,
+     7,
+     null,
+     6,
+     5,
+     null,
+     null,
+     8,
+     5,
+     null,
+     15,
+     13,
+     20,
+     10,
+     null,
+     9,
+     null,
+     7,
+     5,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1,
+     20,
+     6,
+     1,
+     null,
+     null,
+     null,
+     7,
+     12,
+     null,
+     16,
+     0,
+     null,
+     null,
+     7,
+     2,
+     12,
+     null,
+     null,
+     null,
+     17,
+     8,
+     12,
+     null,
+     null,
+     6,
+     null,
+     null,
+     3,
+     20,
+     null,
+     null,
+     20,
+     null,
+     12,
+     2,
+     null,
+     null,
+     null,
+     15,
+     null,
+     1,
+     15,
+     null,
+     3,
+     17,
+     10,
+     null,
+     null,
+     null,
+     11,
+     null,
+     null,
+     null,
+     16,
+     null,
+     null,
+     14,
+     null,
+     null,
+     null,
+     null,
+     0,
+     5,
+     null,
+     9,
+     null,
+     4,
+     null,
+     null,
+     16,
+     1,
+     17
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "Is it enough to compare the two sides of the root?",
+  "Count the floors from the bottom up, and report a problem on the way.",
+  "Let each node return its number of floors, or -1 if it is out of balance or one of its children reported -1."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 110. Balanced Binary Tree",
+  "url": "https://leetcode.com/problems/balanced-binary-tree/"
+ },
+ "kinds": [
+  "tree"
+ ],
+ "nodes_out": false,
+ "signs": {
+  "wrong_1.py": {
+   "run": null,
+   "submit": [
+    9,
+    "wrong_answer",
+    [
+     [
+      1,
+      2,
+      2,
+      3,
+      null,
+      null,
+      3,
+      4,
+      null,
+      null,
+      4
+     ]
+    ],
+    true,
+    "5e8ddd626d6cf2c7"
+   ]
+  }
+ }
+}

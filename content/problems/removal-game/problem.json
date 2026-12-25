@@ -1,0 +1,519 @@
+{
+ "id": "removal-game",
+ "title": "Removal Game",
+ "topic": "dynamic-programming",
+ "order": 26,
+ "difficulty": "hard",
+ "statement": "There is a list of `n` numbers and two players who move alternately. On each move, a player removes either the first or last number from the list, and their score increases by that number. Both players try to maximize their scores.\n\nWhat is the maximum possible score for the first player when both players play optimally?\n\nReturn the largest score of the first player.",
+ "examples": [
+  {
+   "input": [
+    [
+     4,
+     5,
+     1,
+     3
+    ]
+   ],
+   "output": 8,
+   "why": ""
+  },
+  {
+   "input": [
+    [
+     2,
+     9,
+     1
+    ]
+   ],
+   "output": 3,
+   "why": ""
+  }
+ ],
+ "constraints": [
+  "1",
+  "-10^9"
+ ],
+ "function": "removal_game",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    [
+     -3
+    ]
+   ],
+   "expected": -3,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     0,
+     2
+    ]
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     2,
+     9,
+     1
+    ]
+   ],
+   "expected": 3,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     -3,
+     -4,
+     3
+    ]
+   ],
+   "expected": -1,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     4,
+     5,
+     1,
+     3
+    ]
+   ],
+   "expected": 8,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     -5,
+     -8,
+     8,
+     9
+    ]
+   ],
+   "expected": 4,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -18,
+     13,
+     -5,
+     17,
+     3,
+     15
+    ]
+   ],
+   "expected": 45,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     -28,
+     20,
+     24,
+     19,
+     -16,
+     -24,
+     6,
+     27,
+     17
+    ]
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     1,
+     39,
+     39,
+     -48,
+     -33,
+     4,
+     -14,
+     -57,
+     -5,
+     -59,
+     -17,
+     -23,
+     31,
+     49,
+     -21,
+     51,
+     -7,
+     -33,
+     6,
+     43
+    ]
+   ],
+   "expected": 20,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     398,
+     288,
+     709,
+     556,
+     628,
+     -166,
+     -191,
+     -959,
+     316,
+     -279,
+     -331,
+     -429,
+     457,
+     -214,
+     -175,
+     -348,
+     669,
+     -293,
+     50,
+     770,
+     818,
+     -920,
+     306,
+     -308,
+     417,
+     144,
+     5,
+     -388,
+     -289,
+     346,
+     -672,
+     526,
+     -775,
+     -268,
+     1,
+     424,
+     -985,
+     -384,
+     446,
+     -118,
+     -425,
+     661,
+     804,
+     -783,
+     195,
+     114,
+     616,
+     23,
+     -993,
+     563,
+     -535,
+     85,
+     348,
+     138,
+     115,
+     -776,
+     782,
+     798,
+     -341,
+     668,
+     -602,
+     109,
+     896,
+     -423,
+     -911,
+     684,
+     316,
+     -156,
+     778,
+     -350,
+     575,
+     -308,
+     -312,
+     825,
+     -438,
+     -717,
+     872,
+     769,
+     903,
+     389,
+     428,
+     573,
+     226,
+     310,
+     -747,
+     728,
+     941,
+     -923,
+     458,
+     53,
+     -433,
+     454,
+     -603,
+     -400,
+     -212,
+     870,
+     -6,
+     -755,
+     -623,
+     -125,
+     -176,
+     -668,
+     69,
+     333,
+     385,
+     636,
+     685,
+     -663,
+     471,
+     806,
+     337,
+     -64,
+     445,
+     781,
+     -407,
+     145,
+     428,
+     512,
+     405,
+     -360,
+     -723,
+     -165,
+     267,
+     -205,
+     -405,
+     893,
+     -183,
+     -483,
+     816,
+     544,
+     910,
+     412,
+     -215,
+     915,
+     475,
+     740,
+     793,
+     173,
+     -197,
+     -951,
+     -564,
+     960,
+     614,
+     790,
+     297,
+     359,
+     -169,
+     -309,
+     299,
+     -931,
+     -234,
+     233,
+     184,
+     908,
+     974,
+     -583,
+     -893,
+     -714,
+     744,
+     -408,
+     -125,
+     802,
+     273,
+     745,
+     -349,
+     936,
+     -291,
+     375,
+     438,
+     200,
+     -528,
+     158,
+     998,
+     85,
+     -170,
+     -32,
+     -188,
+     786,
+     53,
+     -731,
+     44,
+     685,
+     186,
+     -27,
+     -961,
+     605,
+     121,
+     808,
+     -813,
+     -597,
+     36,
+     -879,
+     934,
+     698,
+     -598,
+     -969,
+     -54,
+     178,
+     647,
+     -704,
+     -377,
+     -174,
+     363,
+     360,
+     982,
+     766,
+     763,
+     545,
+     325,
+     -187,
+     -932,
+     769,
+     -769,
+     309,
+     615,
+     650,
+     980,
+     266,
+     -380,
+     -960,
+     -312,
+     774,
+     -172,
+     25,
+     502,
+     95,
+     987,
+     550,
+     -655,
+     956,
+     -198,
+     -68,
+     550,
+     68,
+     -403,
+     152,
+     738,
+     -240,
+     42,
+     -770,
+     116,
+     714,
+     -196,
+     -595,
+     360,
+     -789,
+     -462,
+     -923,
+     41,
+     529,
+     982,
+     -22,
+     201,
+     439,
+     751,
+     205,
+     -948,
+     398,
+     772,
+     661,
+     240,
+     -996,
+     -145,
+     -436,
+     -135,
+     -463,
+     313,
+     -204,
+     882,
+     -873,
+     503,
+     849,
+     918,
+     -352,
+     -858,
+     288,
+     201,
+     -826,
+     -997,
+     223,
+     104,
+     338,
+     175,
+     -923,
+     -848,
+     -809,
+     887,
+     -121,
+     754,
+     544,
+     -514,
+     -700,
+     959,
+     31,
+     123,
+     -965,
+     -495,
+     90,
+     761,
+     945
+    ]
+   ],
+   "expected": 16237,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "Always taking the larger end can lose. Try 1, 9, 2 as the rest after your move.",
+  "After your move, the other player is in the same situation with a shorter list.",
+  "For every stretch, store how far ahead the player to move can finish. Taking an end gives its value minus the lead of the other player on the rest. The score follows from the lead and the total."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "From CSES, adapted (CC BY-NC-SA 4.0)",
+  "url": "https://cses.fi/problemset/task/1097"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     [
+      2,
+      9,
+      1
+     ]
+    ],
+    7,
+    "8b8e55e51d9be064"
+   ],
+   "submit": [
+    4,
+    "wrong_answer",
+    [
+     [
+      2,
+      9,
+      1
+     ]
+    ],
+    7,
+    "11477525ad601878"
+   ]
+  }
+ }
+}

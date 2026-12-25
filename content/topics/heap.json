@@ -1,0 +1,40 @@
+{
+ "id": "heap",
+ "title": "Heap",
+ "order": 8,
+ "lesson": [
+  {
+   "heading": "Only the first one matters",
+   "body": "In a clinic, the most urgent patient goes next. You do not need everyone in order. You need to know who is first, again and again, while new people arrive."
+  },
+  {
+   "heading": "What a heap does",
+   "body": "A heap gives you the smallest item at once. Adding an item or removing the smallest takes very few steps, even with a million items inside."
+  },
+  {
+   "heading": "In Python",
+   "body": "A heap is a normal list that you change only with `heappush` and `heappop`. The smallest item is always `heap[0]`. The rest of the list is not sorted, so do not read meaning into it."
+  },
+  {
+   "heading": "Largest instead of smallest",
+   "body": "Python only gives you the smallest. For the largest, push the negative: `heappush(heap, -value)`. Put the sign back when you take it out."
+  },
+  {
+   "heading": "When to think of it",
+   "body": "Look for words like next, cheapest, earliest or closest, together with a group that keeps changing. If nothing is ever added, sorting once is simpler."
+  }
+ ],
+ "demo": {
+  "code": "def first_three(times):\n    heap = []\n    taken = []\n    for time in times:\n        heappush(heap, time)\n    while heap and len(taken) < 3:\n        taken.append(heappop(heap))\n    return taken",
+  "function": "first_three",
+  "args": [
+   [
+    7,
+    2,
+    9,
+    4,
+    1
+   ]
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "binary-search",
+ "title": "Binary Search",
+ "order": 5,
+ "lesson": [
+  {
+   "heading": "Open the book in the middle",
+   "body": "You want one name in a thick, sorted address book. You would not read every page. You open the middle, see whether the name comes earlier or later, and forget the other half."
+  },
+  {
+   "heading": "Half is a lot",
+   "body": "Each look throws away half of what is left. With 1,000 names you need about 10 looks. With 1,000,000 you need about 20. This only works because the names are in order."
+  },
+  {
+   "heading": "Keep a range, not a guess",
+   "body": "Use two indexes, `low` and `high`, for the part that could still hold the answer. Look at `middle`. If its value is too small, the answer is to the right, so `low` becomes `middle + 1`. If it is too big, `high` becomes `middle - 1`."
+  },
+  {
+   "heading": "Find an edge",
+   "body": "Often you do not want a value but a border: the first day it rained, the smallest box that fits. Ask a yes or no question whose answers go no, no, no, yes, yes. Then search for the first yes."
+  },
+  {
+   "heading": "Search without a list",
+   "body": "The range can be plain numbers. If a speed of 7 works, every faster speed works too. So you can halve the range of speeds and test the middle one each time."
+  },
+  {
+   "heading": "Usual traps",
+   "body": "- Forgetting the `+ 1` or `- 1`, so the range stops shrinking and the loop never ends.\n- Using `low < high` when one last item still needs a look.\n- Searching a list that is not sorted."
+  }
+ ],
+ "demo": {
+  "code": "def find(pages, wanted):\n    low = 0\n    high = len(pages) - 1\n    while low <= high:\n        middle = (low + high) // 2\n        if pages[middle] == wanted:\n            return middle\n        if pages[middle] < wanted:\n            low = middle + 1\n        else:\n            high = middle - 1\n    return -1",
+  "function": "find",
+  "args": [
+   [
+    2,
+    5,
+    8,
+    12,
+    16,
+    23,
+    38,
+    41
+   ],
+   23
+  ]
+ }
+}

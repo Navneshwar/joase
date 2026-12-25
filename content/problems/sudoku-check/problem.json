@@ -1,0 +1,277 @@
+{
+ "id": "sudoku-check",
+ "title": "Sudoku Check",
+ "topic": "hashing",
+ "order": 10,
+ "difficulty": "medium",
+ "statement": "A sudoku board has 9 rows of 9 characters: digits from 1 to 9, and dots for empty squares. Return `True` if no digit appears twice in any row, any column or any of the nine 3 by 3 boxes. The board does not have to be solvable.",
+ "examples": [
+  {
+   "input": [
+    [
+     "..4.78912",
+     "..21..348",
+     "1.834256.",
+     "8.9.61...",
+     "...85....",
+     "71.9.48.6",
+     "9615.7.84",
+     "2.7..9635",
+     "34.....79"
+    ]
+   ],
+   "output": true,
+   "why": "No group has a repeated digit."
+  },
+  {
+   "input": [
+    [
+     "5........",
+     ".5.......",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     "........."
+    ]
+   ],
+   "output": false,
+   "why": "Both 5s are in the first box."
+  }
+ ],
+ "constraints": [],
+ "function": "sudoku_check",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    [
+     "..4.78912",
+     "..21..348",
+     "1.834256.",
+     "8.9.61...",
+     "...85....",
+     "71.9.48.6",
+     "9615.7.84",
+     "2.7..9635",
+     "34.....79"
+    ]
+   ],
+   "expected": true,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     "5........",
+     ".5.......",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     "........."
+    ]
+   ],
+   "expected": false,
+   "visible": true
+  },
+  {
+   "args": [
+    [
+     "534678912",
+     "672195348",
+     "198342567",
+     "859761423",
+     "426853791",
+     "713924856",
+     "961537284",
+     "287419635",
+     "345286179"
+    ]
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     "........."
+    ]
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "11.......",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     "........."
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "1........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     "1........"
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "334678912",
+     "6.219.348",
+     "19834..67",
+     ".5.761423",
+     "426.5379.",
+     "7.392....",
+     ".6.53728.",
+     ".8....635",
+     "34.2861.."
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "534.7.912",
+     "6721.53..",
+     "1.834256.",
+     "859.614..",
+     "4.682.79.",
+     "7139.48.6",
+     "9615.7.84",
+     ".874..635",
+     "345.8..7."
+    ]
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     ".346789.2",
+     "6.21..348",
+     ".98.42.67",
+     "859.614..",
+     ".2685.7..",
+     "713.2485.",
+     "961537284",
+     "28741.635",
+     "3..2.6175"
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    [
+     "5.4.7.912",
+     "672.95.48",
+     "19834..1.",
+     "8.9761423",
+     ".2..53..1",
+     "7139.48..",
+     "9615...84",
+     "..7419635",
+     "345286179"
+    ]
+   ],
+   "expected": false,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "For one digit, which three groups must it be unique in?",
+  "Write down a note for each group and check whether the note exists.",
+  "For each digit, build a mark for its row, its column and its box. The box is the row and the column divided by 3. A mark seen before breaks the rule."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 36. Valid Sudoku",
+  "url": "https://leetcode.com/problems/valid-sudoku/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     [
+      "5........",
+      ".5.......",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+     ]
+    ],
+    true,
+    "f1483dae6407968a"
+   ],
+   "submit": [
+    9,
+    "wrong_answer",
+    [
+     [
+      "5........",
+      ".5.......",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+     ]
+    ],
+    true,
+    "f1483dae6407968a"
+   ]
+  }
+ }
+}

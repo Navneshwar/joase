@@ -1,0 +1,40 @@
+{
+ "id": "trees",
+ "title": "Trees",
+ "order": 9,
+ "lesson": [
+  {
+   "heading": "A family with one start",
+   "body": "A company has one head. Everyone else has exactly one boss. There are no circles, and there is one way between any two people. That is a tree."
+  },
+  {
+   "heading": "The same question, smaller",
+   "body": "How many people work under you? One for each person who reports to you, plus everyone under them. The answer for you comes from the answers of the people below."
+  },
+  {
+   "heading": "Bottom up",
+   "body": "List the nodes so that each comes after its parent. Go through that list backwards, and every child is finished before its parent."
+  },
+  {
+   "heading": "Why not always recursion",
+   "body": "A function that calls itself reads well. But Python stops after about 1,000 nested calls, and a tree can be deeper. A list of nodes in visiting order avoids that."
+  },
+  {
+   "heading": "Usual traps",
+   "body": "- Walking back to the parent and never stopping. Remember where you came from.\n- Forgetting the tree with a single node."
+  }
+ ],
+ "demo": {
+  "code": "def team_sizes(boss):\n    size = [1] * len(boss)\n    worker = len(boss) - 1\n    while worker > 0:\n        leader = boss[worker]\n        size[leader] += size[worker]\n        worker -= 1\n    return size",
+  "function": "team_sizes",
+  "args": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  ]
+ }
+}

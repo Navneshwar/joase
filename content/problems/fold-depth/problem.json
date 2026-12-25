@@ -1,0 +1,192 @@
+{
+ "id": "fold-depth",
+ "title": "Fold Depth",
+ "topic": "stack",
+ "order": 3,
+ "difficulty": "easy",
+ "statement": "A paper artist logs F to start a fold inside the current one and U to unfold the latest open fold. The string is balanced: every U has a fold to undo and all folds end closed. Return the greatest number open at once. An empty log has depth 0.",
+ "examples": [
+  {
+   "input": [
+    "FUFU"
+   ],
+   "output": 1,
+   "why": "Each fold closes before the next one starts."
+  },
+  {
+   "input": [
+    "FFUFUU"
+   ],
+   "output": 2,
+   "why": "Two folds are open at the deepest points."
+  }
+ ],
+ "function": "fold_depth",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    ""
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFU"
+   ],
+   "expected": 1,
+   "visible": true
+  },
+  {
+   "args": [
+    "FFUFUU"
+   ],
+   "expected": 2,
+   "visible": true
+  },
+  {
+   "args": [
+    "FUFUFFUU"
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFU"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFFFUUU"
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFU"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFUFFUU"
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFUFUFU"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFUFUFFFUUU"
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFUFUFUFUFU"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFUFUFUFUFUFFUU"
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFUFUFUFUFUFUFU"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFUFUFUFUFUFUFFFUUU"
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    "FUFUFUFUFUFUFUFUFUFUFUFUFUFU"
+   ],
+   "expected": 1,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "wrong_return",
+  "wrong_start"
+ ],
+ "hints": [
+  "What changes by one each time the artist folds or unfolds?",
+  "Track how many folds are open and the most ever open.",
+  "Increase the open count for a fold and compare it with the peak. Decrease the count on every unfold. Return the peak."
+ ],
+ "wrong": {
+  "wrong_1.py": "wrong_return",
+  "wrong_2.py": "wrong_start"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 1614. Maximum Nesting Depth of the Parentheses",
+  "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    0,
+    "wrong_answer",
+    [
+     "FUFU"
+    ],
+    0,
+    "026f44eb2e9ba3f2"
+   ],
+   "submit": [
+    1,
+    "wrong_answer",
+    [
+     "FUFU"
+    ],
+    0,
+    "5fa5163a0d0d271f"
+   ]
+  },
+  "wrong_2.py": {
+   "run": [
+    0,
+    "wrong_answer",
+    [
+     "FUFU"
+    ],
+    2,
+    "cf3f9dffc7bd6226"
+   ],
+   "submit": [
+    0,
+    "wrong_answer",
+    [
+     ""
+    ],
+    1,
+    "276af303c9f8a64a"
+   ]
+  }
+ }
+}

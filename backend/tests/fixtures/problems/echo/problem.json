@@ -1,0 +1,58 @@
+{
+ "id": "echo",
+ "title": "Echo",
+ "topic": "arrays",
+ "order": 1,
+ "difficulty": "easy",
+ "statement": "Copy the list.",
+ "examples": [],
+ "function": "solve",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    [
+     1
+    ]
+   ],
+   "expected": [
+    1
+   ],
+   "visible": true
+  },
+  {
+   "args": [
+    []
+   ],
+   "expected": [],
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "missed_empty"
+ ],
+ "hints": [
+  "What changes?",
+  "Inspect the input.",
+  "Return a copy."
+ ],
+ "wrong": {
+  "wrong_1.py": "missed_empty"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": null,
+   "submit": [
+    1,
+    "wrong_answer",
+    [
+     []
+    ],
+    [
+     1
+    ],
+    "a28417e90ed74140"
+   ]
+  }
+ }
+}

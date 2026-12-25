@@ -1,0 +1,137 @@
+{
+ "id": "roman-year",
+ "title": "Roman Year",
+ "topic": "arrays",
+ "order": 9,
+ "difficulty": "easy",
+ "statement": "Old buildings show the year in Roman numerals: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. The values are added. But when a smaller value stands before a larger one, it is subtracted: IV is 4 and CM is 900. Return the number. The numeral is valid.",
+ "examples": [
+  {
+   "input": [
+    "XIV"
+   ],
+   "output": 14,
+   "why": "10 - 1 + 5."
+  },
+  {
+   "input": [
+    "MCMXCIX"
+   ],
+   "output": 1999,
+   "why": "1000 + 900 + 90 + 9."
+  }
+ ],
+ "constraints": [],
+ "function": "roman_year",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    "I"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "IX"
+   ],
+   "expected": 9,
+   "visible": false
+  },
+  {
+   "args": [
+    "XIV"
+   ],
+   "expected": 14,
+   "visible": true
+  },
+  {
+   "args": [
+    "III"
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    "DCCC"
+   ],
+   "expected": 800,
+   "visible": false
+  },
+  {
+   "args": [
+    "LVIII"
+   ],
+   "expected": 58,
+   "visible": false
+  },
+  {
+   "args": [
+    "CDXLIV"
+   ],
+   "expected": 444,
+   "visible": false
+  },
+  {
+   "args": [
+    "MMXXVI"
+   ],
+   "expected": 2026,
+   "visible": false
+  },
+  {
+   "args": [
+    "MCMXCIX"
+   ],
+   "expected": 1999,
+   "visible": true
+  },
+  {
+   "args": [
+    "MMMDCCCLXXXVIII"
+   ],
+   "expected": 3888,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "In XIV, which letter does not count as plus?",
+  "Look at each letter together with the next one.",
+  "Add the value of each letter. If the next letter is worth more, subtract it instead."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 13. Roman to Integer",
+  "url": "https://leetcode.com/problems/roman-to-integer/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    0,
+    "wrong_answer",
+    [
+     "XIV"
+    ],
+    16,
+    "51638e5799e6dee0"
+   ],
+   "submit": [
+    6,
+    "wrong_answer",
+    [
+     "IX"
+    ],
+    11,
+    "7a69d1d458a4f86c"
+   ]
+  }
+ }
+}

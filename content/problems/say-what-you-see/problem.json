@@ -1,0 +1,137 @@
+{
+ "id": "say-what-you-see",
+ "title": "Say What You See",
+ "topic": "arrays",
+ "order": 24,
+ "difficulty": "medium",
+ "statement": "A game starts with the text `1`. Each next text describes the one before by reading it aloud in groups of equal digits: the count, then the digit. `1` is one 1, so the second text is `11`. That is two 1s, so the third is `21`, then `1211`. Return text number `n`.",
+ "examples": [
+  {
+   "input": [
+    4
+   ],
+   "output": "1211",
+   "why": "21 is one 2, then one 1."
+  },
+  {
+   "input": [
+    1
+   ],
+   "output": "1",
+   "why": "The game starts here."
+  }
+ ],
+ "constraints": [],
+ "function": "say_what_you_see",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    4
+   ],
+   "expected": "1211",
+   "visible": true
+  },
+  {
+   "args": [
+    1
+   ],
+   "expected": "1",
+   "visible": true
+  },
+  {
+   "args": [
+    2
+   ],
+   "expected": "11",
+   "visible": false
+  },
+  {
+   "args": [
+    3
+   ],
+   "expected": "21",
+   "visible": false
+  },
+  {
+   "args": [
+    5
+   ],
+   "expected": "111221",
+   "visible": false
+  },
+  {
+   "args": [
+    6
+   ],
+   "expected": "312211",
+   "visible": false
+  },
+  {
+   "args": [
+    8
+   ],
+   "expected": "1113213211",
+   "visible": false
+  },
+  {
+   "args": [
+    11
+   ],
+   "expected": "11131221133112132113212221",
+   "visible": false
+  },
+  {
+   "args": [
+    15
+   ],
+   "expected": "311311222113111231131112132112311321322112111312211312111322212311322113212221",
+   "visible": false
+  },
+  {
+   "args": [
+    25
+   ],
+   "expected": "132113213221133112132123123112111311222112132113311213211231232112311311222112111312211311123113322112132113212231121113112221121321132132211231232112311321322112311311222113111231133221121113122113121113221112131221123113111231121123222112132113213221133112132123123112111312111312212231131122211311123113322112111312211312111322111213122112311311123112112322211211131221131211132221232112111312111213111213211231132132211211131221232112111312212221121123222112132113213221133112132123123112111311222112132113213221132213211321322112311311222113311213212322211211131221131211221321123113213221121113122113121132211332113221122112133221123113112221131112311332111213122112311311123112111331121113122112132113121113222112311311221112131221123113112221121113311211131122211211131221131211132221121321132132212321121113121112133221123113112221131112212211131221121321131211132221123113112221131112311332211211133112111311222112111312211311123113322112111312211312111322212321121113121112133221121321132132211331121321231231121113112221121321132122311211131122211211131221131211322113322112111312211322132113213221123113112221131112311311121321122112132231121113122113322113111221131221",
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "How would you read 1211 aloud, group by group?",
+  "One step turns a text into groups. Repeat the step.",
+  "Find where each group of equal digits ends. Write its length and its digit. Do this n - 1 times, starting from 1."
+ ],
+ "wrong": {
+  "wrong_1.py": "off_by_one"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 38. Count and Say",
+  "url": "https://leetcode.com/problems/count-and-say/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    0,
+    "wrong_answer",
+    [
+     4
+    ],
+    "111221",
+    "c7c055e358b52720"
+   ],
+   "submit": [
+    0,
+    "wrong_answer",
+    [
+     4
+    ],
+    "111221",
+    "6f9f86eb311db9b3"
+   ]
+  }
+ }
+}

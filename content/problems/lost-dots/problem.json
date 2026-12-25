@@ -1,0 +1,175 @@
+{
+ "id": "lost-dots",
+ "title": "Lost Dots",
+ "topic": "backtracking",
+ "order": 9,
+ "difficulty": "medium",
+ "statement": "A network address has four numbers from 0 to 255, separated by dots, such as `10.0.0.7`. No number starts with 0, except 0 itself. The dots got lost. Return all addresses that these digits could mean. The order does not matter.",
+ "examples": [
+  {
+   "input": [
+    "1002"
+   ],
+   "output": [
+    "1.0.0.2"
+   ],
+   "why": "Every number has one digit."
+  },
+  {
+   "input": [
+    "256256256256"
+   ],
+   "output": [],
+   "why": "256 is too large."
+  }
+ ],
+ "constraints": [],
+ "function": "lost_dots",
+ "compare": "return_unordered",
+ "tests": [
+  {
+   "args": [
+    "1"
+   ],
+   "expected": [],
+   "visible": false
+  },
+  {
+   "args": [
+    "1002"
+   ],
+   "expected": [
+    "1.0.0.2"
+   ],
+   "visible": true
+  },
+  {
+   "args": [
+    "0000"
+   ],
+   "expected": [
+    "0.0.0.0"
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    "1111"
+   ],
+   "expected": [
+    "1.1.1.1"
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    "10203"
+   ],
+   "expected": [
+    "1.0.20.3",
+    "10.2.0.3"
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    "101023"
+   ],
+   "expected": [
+    "1.0.10.23",
+    "1.0.102.3",
+    "10.1.0.23",
+    "10.10.2.3",
+    "101.0.2.3"
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    "111111"
+   ],
+   "expected": [
+    "1.1.1.111",
+    "1.1.11.11",
+    "1.1.111.1",
+    "1.11.1.11",
+    "1.11.11.1",
+    "1.111.1.1",
+    "11.1.1.11",
+    "11.1.11.1",
+    "11.11.1.1",
+    "111.1.1.1"
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    "010010"
+   ],
+   "expected": [
+    "0.10.0.10",
+    "0.100.1.0"
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    "25525511135"
+   ],
+   "expected": [
+    "255.255.11.135",
+    "255.255.111.35"
+   ],
+   "visible": false
+  },
+  {
+   "args": [
+    "256256256256"
+   ],
+   "expected": [],
+   "visible": true
+  },
+  {
+   "args": [
+    "1234567890123"
+   ],
+   "expected": [],
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "How many digits can one number have?",
+  "Cut off the next number and check it at once.",
+  "Try one, two and three digits for each of the four numbers. Skip numbers above 255 and those with a useless 0 in front. Save the address if all digits are used."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 93. Restore IP Addresses",
+  "url": "https://leetcode.com/problems/restore-ip-addresses/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": null,
+   "submit": [
+    8,
+    "wrong_answer",
+    [
+     "10203"
+    ],
+    [
+     "1.0.2.03",
+     "1.0.20.3",
+     "1.02.0.3",
+     "10.2.0.3"
+    ],
+    "b4a7e3fa02f534af"
+   ]
+  }
+ }
+}

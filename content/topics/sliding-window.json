@@ -1,0 +1,41 @@
+{
+ "id": "sliding-window",
+ "title": "Sliding Window",
+ "order": 4,
+ "lesson": [
+  {
+   "heading": "A frame that moves",
+   "body": "Lay a picture frame over a row of photos. You see only the photos inside it. Move it one step: one photo comes in on the right and one leaves on the left. The rest stays."
+  },
+  {
+   "heading": "Do not count again",
+   "body": "The sum of the next window is the old sum plus the new item minus the one that left. You never add up the whole window twice."
+  },
+  {
+   "heading": "A frame that stretches",
+   "body": "Sometimes the size is not fixed. Then stretch the frame to the right. When it breaks the rule, pull in the left side until the rule holds again."
+  },
+  {
+   "heading": "When to think of it",
+   "body": "The question is about neighbours: a stretch, a run, a part of a text. It asks for the longest, the shortest or the number of such stretches."
+  },
+  {
+   "heading": "Usual traps",
+   "body": "- Moving the left side only once when it must move several times.\n- Forgetting to remove what leaves the window.\n- Stretching works only if a longer window cannot suddenly become good again. Negative numbers often break this."
+  }
+ ],
+ "demo": {
+  "code": "def best_sum(photos, size):\n    left = 0\n    total = 0\n    best = 0\n    for right in range(len(photos)):\n        total += photos[right]\n        if right - left + 1 > size:\n            total -= photos[left]\n            left += 1\n        best = max(best, total)\n    return best",
+  "function": "best_sum",
+  "args": [
+   [
+    2,
+    5,
+    1,
+    8,
+    3
+   ],
+   2
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "dynamic-programming",
+ "title": "Dynamic Programming",
+ "order": 13,
+ "lesson": [
+  {
+   "heading": "Do not solve it twice",
+   "body": "You climb stairs, one or two steps at a time. The ways to reach step 10 come from step 9 and step 8. If you worked those out before, step 10 is one addition."
+  },
+  {
+   "heading": "Three questions",
+   "body": "- What do I store? For example, the ways to reach each step.\n- How does a new answer come from older ones?\n- What do I know at the start?"
+  },
+  {
+   "heading": "Fill a table",
+   "body": "Make a list for the answers. Write in the ones you know. Then fill the rest in an order where everything you need is already there."
+  },
+  {
+   "heading": "When to think of it",
+   "body": "The question asks for the number of ways, the most or the fewest. You make a series of choices, and different choices lead to the same smaller problem. Taking what looks best now can go wrong."
+  },
+  {
+   "heading": "Usual traps",
+   "body": "- A wrong start value. There is one way to make 0: do nothing.\n- The wrong order, so a value is read before it is ready.\n- Using something twice that may be used once."
+  }
+ ],
+ "demo": {
+  "code": "def stairs(top):\n    ways = [1, 1]\n    for step in range(2, top + 1):\n        one = ways[step - 1]\n        two = ways[step - 2]\n        ways.append(one + two)\n    return ways[top]",
+  "function": "stairs",
+  "args": [
+   6
+  ]
+ }
+}

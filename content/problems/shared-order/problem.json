@@ -1,0 +1,150 @@
+{
+ "id": "shared-order",
+ "title": "Shared Order",
+ "topic": "dynamic-programming",
+ "order": 15,
+ "difficulty": "medium",
+ "statement": "Delete any letters from two texts, without changing the order of the rest, until both are equal. Return the largest length the common rest can have.",
+ "examples": [
+  {
+   "input": [
+    "planet",
+    "pants"
+   ],
+   "output": 4,
+   "why": "p, a, n, t."
+  },
+  {
+   "input": [
+    "ab",
+    "cd"
+   ],
+   "output": 0,
+   "why": "No common letter."
+  }
+ ],
+ "constraints": [],
+ "function": "shared_order",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    "a",
+    "b"
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    "",
+    "abb"
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    "ab",
+    "cd"
+   ],
+   "expected": 0,
+   "visible": true
+  },
+  {
+   "args": [
+    "aaa",
+    "aa"
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    "acc",
+    "bcbc"
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    "planet",
+    "pants"
+   ],
+   "expected": 4,
+   "visible": true
+  },
+  {
+   "args": [
+    "cbccaa",
+    "ccbcb"
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    "ccccbccba",
+    "cddaabccc"
+   ],
+   "expected": 4,
+   "visible": false
+  },
+  {
+   "args": [
+    "bddbddabbccbdbdacacd",
+    "aadacccdaabddbb"
+   ],
+   "expected": 8,
+   "visible": false
+  },
+  {
+   "args": [
+    "aacaabcbaccbbbbcaabbbbbbbbabcacbcbbbccbbcbacbccabaaabcccabcc",
+    "acbaacccaabbbbabcbbcabcbaabccaaccacbabcaccccacbaabaccacbaaba"
+   ],
+   "expected": 41,
+   "visible": false
+  },
+  {
+   "args": [
+    "addddaadaadcbaddabcabbcdbcdbadbdbdcbadbaabbabccdcdbacbadabbddcaccadcdbcbcccdacbcbbcddccabccccdddadcbabbdadcccbdcddbadcdddadaaadacacdaadadbbcacaaaaadbcddbddcadacbdbddcdcaacaddcadadbdcddcabbabbadddabcdbdccbddacbbbdcdcdcabaccccddcbccdcdcaabbaaddcccaccddaaddbccaacaacaacccbdddadbbabccbdbdadabaadcbbdbacddcbcacbdbadccbdcaabaaddbbdbcbcdcbbdabbbbdcddcbbbdcccaaacaccbdabcdccaabadaabdddcddaabccbdbacaddcdacaaddbbdacaabbbcaaddbdcbaaadabdbbdbcccbdbcaaaadccaabaabccddacbdccaccabaaadccdbadaaaacddcbbdcdbdcbbdbbaabbabbdcddbbbbdcadcbbcaddaacbccbdbabcddbcdddbdbddaccbaaacabbcbadadccadcabaacbbdcbcabadaddbbaabbdcddccddcbcdcbdabaadccbabbdcadcbcacccdddcbbcaadbdadcbdccdddcdacbcbdbbbbcdcdcccaabababcaacbccdccbdccabbadddc",
+    "bdabacdbdbabbbadcdddabbccdabdadaccadabcbacdacdbbdaaaaaccddabacbdbabadaacacbcaabadadabbdccdbaaaccbdaddbbcbdcdcbddbbbacdacaadbcbadbcbbacdaaccacbdabbbcddaccdaddcbcabacbbcaddcccddaaacbdacabccccdcdcbaddaadddbccaabbcaccbcadabdaccacddadbdaabccddbdbbbccddbcacbaddcdddbbdcccdacdbdcdccacadaadbcccbcdddcdddcadadaabcccbcdcbdabddcadcaaccdbbdbddacdaddcaacddcacdccbbacdabadccddbcdacdbdabdbdaabdcacdacabbbaaaadcbbcbdadccaabaadcccbbcddcbaaadaacadaddaddcaaaddbdbadddcbaddbbbbcaccbcdbbaabbcdbbdabbbcbcccdabcadaaccacdbbbbdcbddabacbcddddbdaccccbdaddaccbdcacaabbdbadcdbccdabddcaadaccadcdcdcadbbaacbcaadaaabbdcdbbbabcdcdbcd"
+   ],
+   "expected": 420,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "Both texts end with the same letter. What does that give you?",
+  "Solve it for all pairs of beginnings of the two texts.",
+  "If the last letters are equal, they add one to the answer without both of them. If not, drop the last letter of one text or the other and take the better result."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 1143. Longest Common Subsequence",
+  "url": "https://leetcode.com/problems/longest-common-subsequence/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": null,
+   "submit": [
+    6,
+    "wrong_answer",
+    [
+     "cbccaa",
+     "ccbcb"
+    ],
+    4,
+    "faae0b779e0ca9dd"
+   ]
+  }
+ }
+}

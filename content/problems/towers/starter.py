@@ -1,0 +1,2 @@
+def towers(cubes):
+    pass

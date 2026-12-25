@@ -1,0 +1,228 @@
+{
+ "id": "route-thread",
+ "title": "Route Thread",
+ "topic": "two-pointers",
+ "order": 3,
+ "difficulty": "easy",
+ "statement": "A trail log is a string of lowercase English letters, one per sign. Return True if you can read wanted by keeping some signs in their original order. You may skip any signs. Each sign can be used once. Both strings may be empty. An empty wanted string always fits.",
+ "examples": [
+  {
+   "input": [
+    "rk",
+    "brisk"
+   ],
+   "output": true,
+   "why": "The r comes before the k."
+  },
+  {
+   "input": [
+    "kk",
+    "brisk"
+   ],
+   "output": false,
+   "why": "One k sign cannot supply two matches."
+  }
+ ],
+ "function": "route_thread",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    "",
+    ""
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "a",
+    "c"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "aa",
+    "a"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "ba",
+    "ab"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "ba",
+    "ca"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "",
+    "abacc"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "aaa",
+    "aac"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "rk",
+    "brisk"
+   ],
+   "expected": true,
+   "visible": true
+  },
+  {
+   "args": [
+    "kk",
+    "brisk"
+   ],
+   "expected": false,
+   "visible": true
+  },
+  {
+   "args": [
+    "b",
+    "babcaa"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "abab",
+    "aaab"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "bb",
+    "bcabcab"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "",
+    "cacbcbaaba"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "aaa",
+    "bbcaabcb"
+   ],
+   "expected": false,
+   "visible": false
+  },
+  {
+   "args": [
+    "b",
+    "bbcbabaaaba"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "aaab",
+    "accababca"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "bb",
+    "aacbbbcaabca"
+   ],
+   "expected": true,
+   "visible": false
+  },
+  {
+   "args": [
+    "aab",
+    "cbcaaccaaacbb"
+   ],
+   "expected": true,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "off_by_one",
+  "misread"
+ ],
+ "hints": [
+  "Once a sign matches the next wanted letter, could keeping it hurt?",
+  "Track the next letter you still need.",
+  "Scan the trail once. Advance through the requested letters only on a match. At the end check whether all were matched."
+ ],
+ "wrong": {
+  "wrong_1.py": "off_by_one",
+  "wrong_2.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 392. Is Subsequence",
+  "url": "https://leetcode.com/problems/is-subsequence/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     "rk",
+     "brisk"
+    ],
+    false,
+    "29d15d2c417ea887"
+   ],
+   "submit": [
+    9,
+    "error",
+    [
+     "",
+     "abacc"
+    ],
+    null,
+    "4b343910554038e5"
+   ]
+  },
+  "wrong_2.py": {
+   "run": null,
+   "submit": [
+    16,
+    "wrong_answer",
+    [
+     "ba",
+     "ab"
+    ],
+    true,
+    "747320e68862494a"
+   ]
+  }
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "count-the-trees",
+ "title": "Count the Trees",
+ "topic": "dynamic-programming",
+ "order": 23,
+ "difficulty": "medium",
+ "statement": "In a search tree, smaller values are on the left of each node and larger ones on the right. Return how many different search trees hold exactly the values 1 to `n`.",
+ "examples": [
+  {
+   "input": [
+    3
+   ],
+   "output": 5,
+   "why": "Two with root 1, one with root 2, two with root 3."
+  },
+  {
+   "input": [
+    1
+   ],
+   "output": 1,
+   "why": "One node."
+  }
+ ],
+ "constraints": [],
+ "function": "count_the_trees",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    3
+   ],
+   "expected": 5,
+   "visible": true
+  },
+  {
+   "args": [
+    1
+   ],
+   "expected": 1,
+   "visible": true
+  },
+  {
+   "args": [
+    0
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    2
+   ],
+   "expected": 2,
+   "visible": false
+  },
+  {
+   "args": [
+    4
+   ],
+   "expected": 14,
+   "visible": false
+  },
+  {
+   "args": [
+    5
+   ],
+   "expected": 42,
+   "visible": false
+  },
+  {
+   "args": [
+    6
+   ],
+   "expected": 132,
+   "visible": false
+  },
+  {
+   "args": [
+    8
+   ],
+   "expected": 1430,
+   "visible": false
+  },
+  {
+   "args": [
+    12
+   ],
+   "expected": 208012,
+   "visible": false
+  },
+  {
+   "args": [
+    19
+   ],
+   "expected": 1767263190,
+   "visible": false
+  },
+  {
+   "args": [
+    60
+   ],
+   "expected": 1583850964596120042686772779038896,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "The root is 3 and n is 5. Which values go to the left, and which to the right?",
+  "Only the number of values on each side matters, not the values.",
+  "For every possible root, multiply the number of trees for the left side by the number for the right side. Add up all roots. An empty side counts as one tree."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 96. Unique Binary Search Trees",
+  "url": "https://leetcode.com/problems/unique-binary-search-trees/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    0,
+    "wrong_answer",
+    [
+     3
+    ],
+    18,
+    "43bb16060c4b615e"
+   ],
+   "submit": [
+    1,
+    "wrong_answer",
+    [
+     3
+    ],
+    18,
+    "0858577f00aab339"
+   ]
+  }
+ }
+}

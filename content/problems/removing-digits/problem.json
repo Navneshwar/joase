@@ -1,0 +1,160 @@
+{
+ "id": "removing-digits",
+ "title": "Removing Digits",
+ "topic": "dynamic-programming",
+ "order": 2,
+ "difficulty": "easy",
+ "statement": "You are given an integer `n`. On each step, you may subtract one of the digits from the number.\n\nHow many steps are required to make the number equal to `0`?\n\nReturn the smallest number of steps.",
+ "examples": [
+  {
+   "input": [
+    27
+   ],
+   "output": 5,
+   "why": ""
+  },
+  {
+   "input": [
+    10
+   ],
+   "output": 2,
+   "why": ""
+  }
+ ],
+ "constraints": [
+  "1"
+ ],
+ "function": "removing_digits",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    1
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    5
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    9
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    27
+   ],
+   "expected": 5,
+   "visible": true
+  },
+  {
+   "args": [
+    10
+   ],
+   "expected": 2,
+   "visible": true
+  },
+  {
+   "args": [
+    11
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    19
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    30
+   ],
+   "expected": 6,
+   "visible": false
+  },
+  {
+   "args": [
+    99
+   ],
+   "expected": 16,
+   "visible": false
+  },
+  {
+   "args": [
+    100
+   ],
+   "expected": 17,
+   "visible": false
+  },
+  {
+   "args": [
+    101
+   ],
+   "expected": 18,
+   "visible": false
+  },
+  {
+   "args": [
+    555
+   ],
+   "expected": 96,
+   "visible": false
+  },
+  {
+   "args": [
+    9999
+   ],
+   "expected": 1412,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "From 27 you can go to 25 or 20. How do you choose without guessing?",
+  "If you know the steps for all smaller numbers, one more is easy.",
+  "For each number from 1 to n, try subtracting each of its digits except 0. Take the best result and add one step."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "From CSES, adapted (CC BY-NC-SA 4.0)",
+  "url": "https://cses.fi/problemset/task/1637"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     27
+    ],
+    15,
+    "8c384a425244ff8a"
+   ],
+   "submit": [
+    5,
+    "wrong_answer",
+    [
+     27
+    ],
+    15,
+    "3cb8e086eec5bac6"
+   ]
+  }
+ }
+}

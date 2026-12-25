@@ -1,0 +1,167 @@
+{
+ "id": "hidden-copies",
+ "title": "Hidden Copies",
+ "topic": "dynamic-programming",
+ "order": 30,
+ "difficulty": "hard",
+ "statement": "Cross out letters of the text so that exactly the word is left. Return the number of ways to do this. Two ways are different if the positions of the kept letters differ.",
+ "examples": [
+  {
+   "input": [
+    "seees",
+    "see"
+   ],
+   "output": 3,
+   "why": "Choose two of the three e."
+  },
+  {
+   "input": [
+    "abc",
+    "d"
+   ],
+   "output": 0,
+   "why": "There is no d."
+  }
+ ],
+ "constraints": [],
+ "function": "hidden_copies",
+ "compare": "return",
+ "tests": [
+  {
+   "args": [
+    "",
+    "a"
+   ],
+   "expected": 0,
+   "visible": false
+  },
+  {
+   "args": [
+    "a",
+    "a"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "abc",
+    ""
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "abc",
+    "d"
+   ],
+   "expected": 0,
+   "visible": true
+  },
+  {
+   "args": [
+    "aaa",
+    "aa"
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    "seees",
+    "see"
+   ],
+   "expected": 3,
+   "visible": true
+  },
+  {
+   "args": [
+    "babgbag",
+    "bag"
+   ],
+   "expected": 5,
+   "visible": false
+  },
+  {
+   "args": [
+    "bbabbaabb",
+    "aaa"
+   ],
+   "expected": 1,
+   "visible": false
+  },
+  {
+   "args": [
+    "rabbbit",
+    "rabbit"
+   ],
+   "expected": 3,
+   "visible": false
+  },
+  {
+   "args": [
+    "abbbabaabaaaaabaabaa",
+    "baaaa"
+   ],
+   "expected": 1942,
+   "visible": false
+  },
+  {
+   "args": [
+    "aaaabaaababbbaaaaaabaaabbbbaababbabbaabaabbbbabbabaaabbababa",
+    "bbbbbbbb"
+   ],
+   "expected": 2220075,
+   "visible": false
+  },
+  {
+   "args": [
+    "abbbbabaabababbbabbaabbabababbbbbaaaaabaababaabbabbaabaababbaababaababaaabaabbaabbabbbbbbabaabaababbbabbabbabbaabababbabbbabaaababbaabbbababbaaabbbabbbaaabbbabbbbabaaabbabbbaabaababbbbbbbbabaaaabbbabaaabaabaabbaabbbaabbaabbbbaabaabaaaaabbabbbbaabbbbbaaabababbbaabababbaaabbbbbaabbbaabbabaaabbbaaaabbbabbbabaabbbaabbbbbbabbbaabbbaaababbaabbbaaaaabababbbabbbbbbababbaabababaabbbaabaaaaaaababbbabababaaaabaabbabbababababbbaaaababbaabbbabababababababbbbbabbbabaabbabbaaaabbbbaaabbbaabbabaaaabbaaaaaabaaaabbaabaabaabbaaaababbbababaaababaababaababbaababbbbabaabaaaaaaaababaabbabbaabaabaaaabbbbaababaaaaabab",
+    "aaaababbaabbbbbbaaab"
+   ],
+   "expected": 10356985102812120304443155896155,
+   "visible": false
+  }
+ ],
+ "mistakes": [
+  "misread",
+  "off_by_one"
+ ],
+ "hints": [
+  "The last letters of text and word are equal. Must you use this one?",
+  "For each beginning of the word, count the ways with the text so far.",
+  "Read the text letter by letter. If it equals letter j of the word, every way to form the first j - 1 letters gives a new way to form j letters. Update from the end of the word."
+ ],
+ "wrong": {
+  "wrong_1.py": "misread"
+ },
+ "link": {
+  "title": "Similar on LeetCode: 115. Distinct Subsequences",
+  "url": "https://leetcode.com/problems/distinct-subsequences/"
+ },
+ "signs": {
+  "wrong_1.py": {
+   "run": [
+    1,
+    "wrong_answer",
+    [
+     "seees",
+     "see"
+    ],
+    6,
+    "5ec4fc0da8fe27db"
+   ],
+   "submit": [
+    5,
+    "wrong_answer",
+    [
+     "aaa",
+     "aa"
+    ],
+    6,
+    "2248a447a99fbb4c"
+   ]
+  }
+ }
+}

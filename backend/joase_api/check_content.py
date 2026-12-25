@@ -1,0 +1,59 @@
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+
+from .content import Catalog
+from .memory import sign
+from .runner import execute
+
+
+def check_one(root, topics, p, write):
+    errors = []
+    pid = p["id"]
+    folder = root/"problems"/pid
+    if p["topic"] not in topics:
+        errors.append(f"{pid}: unknown topic")
+    wrong = set(p["wrong"])
+    if not wrong or wrong != {f.name for f in folder.glob("wrong_*.py")}:
+        errors.append(f"{pid}: wrong solution files do not match the manifest")
+    nodes = p.get("kinds"), p.get("nodes_out",False)
+    signs = {}
+    for filename in ["solution.py",*sorted(wrong)]:
+        code = (folder/filename).read_text(encoding="utf-8-sig")
+        r = execute(code,p["function"],p["tests"],p["compare"],*nodes)
+        if filename != "solution.py":
+            visible = [t for t in p["tests"] if t["visible"]]
+            signs[filename] = dict(run=sign(execute(code,p["function"],visible,p["compare"],*nodes)),submit=sign(r))
+        if r["passed"] != (filename=="solution.py"):
+            errors.append(f"{pid}/{filename}: unexpected test result {str(r['failure'])[:300]}")
+    # Learners see the class form, so it must pass as well.
+    if not execute(p["solution"],p["function"],p["tests"],p["compare"],*nodes)["passed"]:
+        errors.append(f"{pid}: the class form of the solution fails")
+    if write:
+        path = folder/"problem.json"
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        path.write_text(json.dumps(data | dict(signs=signs),ensure_ascii=False,indent=1),encoding="utf8",newline="\n")
+    elif p.get("signs") != signs:
+        errors.append(f"{pid}: known failure signs are out of date, run with --write")
+    return errors
+
+
+def check(root, write=False):
+    catalog = Catalog(root)
+    if not catalog.problems:
+        return ["No problems found."]
+    with ThreadPoolExecutor(4) as pool:
+        found = pool.map(lambda p: check_one(root,catalog.topics,p,write),catalog.problems.values())
+        return [e for errors in found for e in errors]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--content",type=Path,default=Path(__file__).resolve().parents[2]/"content")
+    parser.add_argument("--write",action="store_true",help="record how each wrong answer fails")
+    args = parser.parse_args()
+    errors = check(args.content,args.write)
+    print("\n".join(errors) or "Every reference passed and every wrong solution failed.")
+    raise SystemExit(bool(errors))
+
