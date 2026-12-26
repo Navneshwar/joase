@@ -42,8 +42,7 @@ How it works: `backend/joase_api/phone.py` runs the same backend on Python in We
 
 ## Build the installer
 ```powershell
-backend\.venv\Scripts\python tools\bundle.py
-cd app; npx tauri build --config src-tauri/tauri.installer.json
+backend\.venv\Scripts\python tools\bundle.py --installer
 ```
 The result is in `app/src-tauri/target/release/bundle/nsis`. If Tauri's own download of NSIS times out, download its two files by hand and point `TAURI_BUNDLER_TOOLS_GITHUB_MIRROR_TEMPLATE` at a local copy. Tauri still checks their fingerprints.
 
