@@ -1,0 +1,38 @@
+{
+ "id": "dock-tag-ledger",
+ "title": "Dock Tag Ledger",
+ "topic": "sql-joins",
+ "method": "left-join",
+ "order": 114,
+ "difficulty": "easy",
+ "statement": "A dock ledger has one line per boat, showing its pier tag and boat label. Use NULL for a missing pier. Keep repeated output lines when different boats share both displayed values. Return `pier`, `label` in that column order.",
+ "examples": [
+  {"input": [{"Boat": [[4, "Kite"], [8, "Kite"], [9, "Fern"]], "Berth": [[9, "West"]]}], "output": [[null, "Kite"], [null, "Kite"], ["West", "Fern"]], "why": "The two boats named Kite each contribute a separate line with a NULL pier."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Boat": [], "Berth": []}], "expected": [], "visible": false},
+  {"args": [{"Boat": [[0, "Kite"]], "Berth": []}], "expected": [[null, "Kite"]], "visible": false},
+  {"args": [{"Boat": [[2, "Ash"], [0, "Ash"], [1, "Fern"]], "Berth": [[0, "West"]]}], "expected": [[null, "Ash"], ["West", "Ash"], [null, "Fern"]], "visible": false},
+  {"args": [{"Boat": [[4, "Kite"], [8, "Kite"], [9, "Fern"]], "Berth": [[9, "West"]]}], "expected": [[null, "Kite"], [null, "Kite"], ["West", "Fern"]], "visible": true},
+  {"args": [{"Boat": [[6, "Ash"], [3, "Ash"], [4, "Kite"], [7, "Ash"], [8, "Fern"], [9, "Kite"], [1, "Ash"], [2, "Kite"], [5, "Kite"], [0, "Kite"]], "Berth": [[2, "West"], [3, "East"], [4, "East"], [0, "East"]]}], "expected": [[null, "Ash"], ["East", "Ash"], ["East", "Kite"], [null, "Ash"], [null, "Fern"], [null, "Kite"], [null, "Ash"], ["West", "Kite"], [null, "Kite"], ["East", "Kite"]], "visible": false},
+  {"args": [{"Boat": [[10, "Kite"], [9, "Ash"], [8, "Fern"], [3, "Ash"], [6, "Fern"], [0, "Ash"], [14, "Kite"], [7, "Ash"], [16, "Ash"], [4, "Ash"], [11, "Fern"], [13, "Fern"], [12, "Ash"], [5, "Fern"], [1, "Ash"], [2, "Kite"], [15, "Kite"]], "Berth": [[13, "West"], [6, "West"], [11, "West"], [14, "West"], [3, "East"], [4, "East"], [7, "West"], [16, "East"], [10, "East"]]}], "expected": [["East", "Kite"], [null, "Ash"], [null, "Fern"], ["East", "Ash"], ["West", "Fern"], [null, "Ash"], ["West", "Kite"], ["West", "Ash"], ["East", "Ash"], ["East", "Ash"], ["West", "Fern"], ["West", "Fern"], [null, "Ash"], [null, "Fern"], [null, "Ash"], [null, "Kite"], [null, "Kite"]], "visible": false},
+  {"args": [{"Boat": [[9, "Fern"], [21, "Kite"], [26, "Kite"], [13, "Fern"], [15, "Kite"], [20, "Fern"], [1, "Ash"], [7, "Kite"], [23, "Kite"], [6, "Fern"], [18, "Fern"], [22, "Kite"], [16, "Fern"], [2, "Fern"], [14, "Ash"], [11, "Ash"], [0, "Kite"], [10, "Ash"], [17, "Ash"], [8, "Kite"], [3, "Kite"], [12, "Kite"], [19, "Fern"], [25, "Fern"], [4, "Kite"], [27, "Kite"], [5, "Ash"], [24, "Kite"]], "Berth": [[15, "East"], [5, "West"], [13, "West"], [1, "East"], [7, "West"], [21, "East"], [0, "East"], [17, "East"], [20, "East"], [18, "West"], [25, "West"]]}], "expected": [[null, "Fern"], ["East", "Kite"], [null, "Kite"], ["West", "Fern"], ["East", "Kite"], ["East", "Fern"], ["East", "Ash"], ["West", "Kite"], [null, "Kite"], [null, "Fern"], ["West", "Fern"], [null, "Kite"], [null, "Fern"], [null, "Fern"], [null, "Ash"], [null, "Ash"], ["East", "Kite"], [null, "Ash"], ["East", "Ash"], [null, "Kite"], [null, "Kite"], [null, "Kite"], [null, "Fern"], ["West", "Fern"], [null, "Kite"], [null, "Kite"], ["West", "Ash"], [null, "Kite"]], "visible": false},
+  {"args": [{"Boat": [[42, "Fern"], [41, "Fern"], [31, "Kite"], [2, "Ash"], [22, "Fern"], [7, "Fern"], [13, "Kite"], [34, "Fern"], [25, "Kite"], [3, "Fern"], [12, "Fern"], [39, "Ash"], [16, "Kite"], [38, "Ash"], [27, "Kite"], [14, "Kite"], [40, "Kite"], [1, "Kite"], [26, "Ash"], [5, "Ash"], [15, "Ash"], [4, "Kite"], [8, "Fern"], [35, "Kite"], [19, "Ash"], [23, "Kite"], [17, "Ash"], [10, "Kite"], [0, "Fern"], [9, "Fern"], [32, "Kite"], [24, "Ash"], [37, "Fern"], [29, "Ash"], [30, "Fern"], [36, "Kite"], [18, "Ash"], [11, "Fern"], [33, "Kite"], [21, "Ash"], [20, "Fern"], [6, "Kite"], [28, "Fern"]], "Berth": [[10, "West"], [19, "East"], [27, "West"], [2, "West"], [14, "West"], [17, "West"], [26, "East"], [36, "West"], [20, "West"], [15, "East"], [34, "West"], [42, "East"], [31, "East"], [12, "West"], [37, "West"], [0, "East"], [18, "West"], [11, "West"], [30, "West"], [16, "West"], [35, "West"]]}], "expected": [["East", "Fern"], [null, "Fern"], ["East", "Kite"], ["West", "Ash"], [null, "Fern"], [null, "Fern"], [null, "Kite"], ["West", "Fern"], [null, "Kite"], [null, "Fern"], ["West", "Fern"], [null, "Ash"], ["West", "Kite"], [null, "Ash"], ["West", "Kite"], ["West", "Kite"], [null, "Kite"], [null, "Kite"], ["East", "Ash"], [null, "Ash"], ["East", "Ash"], [null, "Kite"], [null, "Fern"], ["West", "Kite"], ["East", "Ash"], [null, "Kite"], ["West", "Ash"], ["West", "Kite"], ["East", "Fern"], [null, "Fern"], [null, "Kite"], [null, "Ash"], ["West", "Fern"], [null, "Ash"], ["West", "Fern"], ["West", "Kite"], ["West", "Ash"], ["West", "Fern"], [null, "Kite"], [null, "Ash"], ["West", "Fern"], [null, "Kite"], [null, "Fern"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "Can two ledger lines look identical?",
+  "Keep one left-join row per boat.",
+  "Attach the pier when it exists. Project the two display columns while preserving repeated rows."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/"},
+ "tables": [{"name": "Boat", "columns": [["id", "INT"], ["label", "TEXT"]], "note": "Each boat has a unique id. Labels may repeat. All columns are non-NULL."}, {"name": "Berth", "columns": [["boat", "INT"], ["pier", "TEXT"]], "note": "At most one berth per boat. All columns are non-NULL."}],
+ "columns": ["pier", "label"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Boat": [[4, "Kite"], [8, "Kite"], [9, "Fern"]], "Berth": [[9, "West"]]}], [[null, "Kite"], ["West", "Fern"]], "b1da0337cee74a47"], "submit": [3, "wrong_answer", [{"Boat": [[4, "Kite"], [8, "Kite"], [9, "Fern"]], "Berth": [[9, "West"]]}], [[null, "Kite"], ["West", "Fern"]], "cefc9582948a5ebe"]}}
+}

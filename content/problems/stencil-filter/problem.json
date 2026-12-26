@@ -1,0 +1,42 @@
+{
+ "id": "stencil-filter",
+ "title": "Stencil Filter",
+ "topic": "dynamic-programming",
+ "method": "two-text-dp",
+ "order": 137,
+ "difficulty": "hard",
+ "statement": "A shelf filter must match the entire lowercase `label` against `stencil`. A lowercase letter matches itself, ? matches exactly one letter, and * matches any sequence of letters, including none. Return True if the whole label matches, otherwise False. Both strings may be empty.",
+ "examples": [
+  {"input": ["cedar", "c*?r"], "output": true, "why": "The star can cover ed and the question mark can cover a."},
+  {"input": ["mint", "*in"], "output": false, "why": "There is still a t after in."}
+ ],
+ "constraints": ["Each string has at most 700 characters."],
+ "function": "stencil_filter",
+ "compare": "return",
+ "tests": [
+  {"args": ["", ""], "expected": true, "visible": false},
+  {"args": ["", "?"], "expected": false, "visible": false},
+  {"args": ["a", ""], "expected": false, "visible": false},
+  {"args": ["", "**"], "expected": true, "visible": false},
+  {"args": ["aa", "a"], "expected": false, "visible": false},
+  {"args": ["bb", "*?"], "expected": true, "visible": false},
+  {"args": ["ab", "a**b"], "expected": true, "visible": false},
+  {"args": ["mint", "*in"], "expected": false, "visible": true},
+  {"args": ["abc", "*b*?"], "expected": true, "visible": false},
+  {"args": ["abac", "?*a?"], "expected": true, "visible": false},
+  {"args": ["cedar", "c*?r"], "expected": true, "visible": true},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*ab"], "expected": false, "visible": false},
+  {"args": ["abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab", "*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*ab*"], "expected": true, "visible": false}
+ ],
+ "time": "O(len(label) × len(stencil))",
+ "space": "O(len(stencil))",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "What can the final star consume?",
+  "Track matches of pairs of prefixes.",
+  "A star can disappear or consume the latest letter while staying active. A literal or question mark must extend a match of both shorter prefixes."
+ ],
+ "wrong": {"wrong_1.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/wildcard-matching/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cedar", "c*?r"], false, "680a8168a4d5faaf"], "submit": [8, "wrong_answer", ["ab", "a**b"], false, "6bb74be1a9c74b2b"]}}
+}

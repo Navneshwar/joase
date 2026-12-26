@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, date
 import difflib
 import hmac
 import json
+import logging
 from typing import Literal
 
 import httpx
@@ -10,10 +11,11 @@ from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field, StrictBool
+from pydantic import BaseModel, Field, StrictBool, field_validator
 from starlette.concurrency import run_in_threadpool
 
-from . import ai, custom, memory, review, runner
+from . import interview as interviews
+from . import ai, cards, custom, friend, games, learn, memory, notebook, notes, report, review, runner, scratch, today, tools
 from .content import Catalog
 from .db import DEFAULTS, MODELS, Store, progress, settings
 
@@ -27,6 +29,11 @@ class Code(BaseModel):
 
 class Run(Code):
     mode: Literal["run","submit"]
+    seconds: int = Field(0, ge=0, le=7200)  # working time since the last report
+
+
+class Spent(BaseModel):
+    seconds: int = Field(ge=0, le=7200)
 
 
 class Replay(Code):
@@ -37,6 +44,7 @@ class Demo(Code):
     function: str
     args: list
     kinds: list[Literal["list","lists","tree"] | None] | None = None
+    tables: list[dict] | None = None
 
 
 class Hint(BaseModel):
@@ -49,16 +57,19 @@ class Correction(BaseModel):
 
 class Chat(BaseModel):
     problem_id: str
-    message: str
+    message: str = Field(max_length=2000)
 
 
 class Own(BaseModel):
     title: str = Field("", max_length=120)
     statement: str = Field(max_length=40000)
-    code: str = Field(max_length=5000)
+    code: str = Field("", max_length=5000)
     tests: str = Field("", max_length=200000)
     link: str = Field("", max_length=500)
     any_order: bool = False
+    kind: Literal["python","sql"] = "python"
+    tables: str = Field("", max_length=200000)
+    answer: str = Field("", max_length=20000)
 
 
 class Confirm(BaseModel):
@@ -71,6 +82,18 @@ class Settings(BaseModel):
     reduced_motion: bool
     quality: Literal["low","high"]
     ai: bool
+    goal: int = Field(3, ge=1, le=20)
+    roast: Literal["kind","cheeky","savage"] = "cheeky"
+    exam: str = Field("", pattern=r"^(\d{4}-\d\d-\d\d)?$")
+    focus: str = Field("", max_length=40)
+    code_size: int = Field(15, ge=12, le=24)
+
+    @field_validator("exam")
+    @classmethod
+    def real_day(cls, v):
+        if v:
+            date.fromisoformat(v)
+        return v
 
 
 def taken(solved, total):
@@ -89,30 +112,41 @@ def attempt(db, aid):
     return row
 
 
-def checklist(db):
+def checklist(db, sql):
     rows = db.execute("""SELECT label,COUNT(*) AS n FROM
         (SELECT DISTINCT label,problem,day FROM attempts WHERE label IS NOT NULL AND label!='other')
-        GROUP BY label ORDER BY n DESC,label LIMIT 3""")
-    return [memory.TITLES[r["label"]] for r in rows]
+        GROUP BY label ORDER BY n DESC,label""")
+    fits = [r["label"] for r in rows if r["label"] in memory.BOTH or (r["label"] in memory.SQL_ONLY) == sql]
+    return [memory.TITLES[label] for label in fits[:3]]
 
 
-def row_for(db, p, hide=False):
-    r = progress(db,p["id"])
-    tried = db.execute("SELECT 1 FROM attempts WHERE problem=? LIMIT 1",(p["id"],)).fetchone()
-    return dict(id=p["id"],title=p["title"],topic=None if hide else p["topic"],difficulty=p["difficulty"],
-                status=review.status(r,tried,review.today()))
+def rows_for(db, problems, hide=False):
+    """List entries for many problems with two queries. A review does not show the topic or the method."""
+    known = {r["problem"]:r for r in db.execute("SELECT * FROM progress")}
+    tried = {r["problem"] for r in db.execute("SELECT DISTINCT problem FROM attempts")}
+    day = review.today()
+    empty = dict(due=None,revealed=None,solved=0,help=0,code=None)
+    found = []
+    for p in problems:
+        r = known.get(p["id"],empty)
+        found.append(dict(id=p["id"],title=p["title"],scene=p.get("scene"),topic=None if hide else p["topic"],method=None if hide else p.get("method"),
+                          asked=p.get("asked"),lists=p.get("lists",[]),lang="sql" if p.get("tables") else "python",difficulty=p["difficulty"],solved=bool(r["solved"]),
+                          status=review.status(r,p["id"] in tried or bool(r["code"] and r["code"].strip()!=p["starter"].strip()),day)))
+    return found
 
 
 def journal(db):
-    groups = []
+    groups, held = [], interviews.running(db)
     day = date.fromisoformat(review.today())
     for key,title in memory.TITLES.items():
         history = []
         recent, previous = set(),set()
         rows = db.execute("""SELECT a.*, EXISTS(SELECT 1 FROM attempts b WHERE b.problem=a.problem
-            AND b.id>a.id AND b.passed=1 AND b.mode='submit') AS later FROM attempts a
+            AND b.id>a.id AND b.old=a.old AND b.passed=1 AND b.mode='submit') AS later FROM attempts a
             WHERE a.label=? ORDER BY id DESC""",(key,))
         for r in rows:
+            if r["problem"] in held:
+                continue  # no old code of a question that is being asked right now
             age = (day-date.fromisoformat(r["day"])).days
             if 0<=age<14:
                 (recent if age<7 else previous).add((r["problem"],r["day"]))
@@ -142,12 +176,23 @@ def create_app(data, content, token):
     secret = token.encode()
     app = FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
     store = app.state.store = Store(data)
-    catalog = Catalog(content)
-    with store.connect() as db:
-        for r in db.execute("SELECT data FROM custom ORDER BY at, id"):
-            own = json.loads(r["data"])
-            own.setdefault("params", custom.signature(own["starter"])[1])
-            catalog.problems[own["id"]] = own
+    catalog = app.state.catalog = Catalog(content)
+
+    def load_own():
+        for pid in [k for k,p in catalog.problems.items() if p["topic"]==custom.TOPIC]:
+            del catalog.problems[pid]
+        with store.connect() as db:
+            for r in db.execute("SELECT data FROM custom ORDER BY at, id"):
+                own = json.loads(r["data"])
+                if "params" not in own:  # saved by an older version
+                    own["params"] = custom.signature(own["starter"])[1]
+                catalog.problems[own["id"]] = own
+
+    def restored():
+        resets[0] += 1
+        load_own()
+
+    load_own()
     backfill_lock = asyncio.Lock()
     resets = [0]
 
@@ -172,6 +217,16 @@ def create_app(data, content, token):
             raise HTTPException(404,"Problem not found.")
         return catalog.problems[pid]
 
+    def free_now(pid):
+        """A question that is not part of the running interview. There, help and old answers are closed on every path."""
+        with store.connect() as db:
+            if pid in interviews.running(db):
+                raise HTTPException(409,"This question belongs to your running interview. Finish that first.")
+        return problem(pid)
+
+    def again(r):
+        return review.status(r,True,review.today()) == "due"
+
     @app.exception_handler(RequestValidationError)
     async def invalid(request, exc):
         return JSONResponse({"detail":"The request contains an invalid or missing value."},422)
@@ -181,7 +236,12 @@ def create_app(data, content, token):
         provided = request.headers.get("x-joase-token","").encode()
         if not hmac.compare_digest(secret,provided):
             return JSONResponse({"detail":"A valid JOASE token is required."},401)
-        return await call_next(request)
+        try:
+            return await call_next(request)
+        except Exception:
+            # Answered here, inside of the CORS layer. Otherwise the page believes the backend is gone.
+            logging.getLogger("joase").exception("%s %s",request.method,request.url.path)
+            return JSONResponse({"detail":"Something went wrong inside JOASE. Your work is saved. Try again, or open the app again."},500)
 
     app.add_middleware(CORSMiddleware, allow_origins=ORIGINS,allow_headers=["X-Joase-Token","Content-Type"],
                        allow_methods=["GET","PUT","PATCH","POST","DELETE"])
@@ -193,6 +253,18 @@ def create_app(data, content, token):
         if name.lower() not in ("localhost","127.0.0.1") or (port and not port.isascii()) or (port and not port.isdigit()):
             return JSONResponse({"detail":"Unknown host."},400)
         return await call_next(request)
+
+    learn.add(app,store,catalog,problem,rows_for,free_now)
+    interviews.add(app,store,catalog,rows_for)
+    notes.add(app,store)
+    games.add(app,store,catalog,problem,free_now)
+    friend.add(app,store,catalog)
+    tools.add(app,store,catalog,problem,rows_for)
+    report.add(app,store,catalog,rows_for)
+    cards.add(app,store,catalog.theory)
+    today.add(app,store,catalog,rows_for)
+    notebook.add(app,store,catalog,Settings,restored)
+    scratch.add(app,store)
 
     @app.get("/api/health")
     def health():
@@ -224,15 +296,27 @@ def create_app(data, content, token):
         with store.connect() as db:
             cfg = settings(db)
             topics = []
+            every = rows_for(db,catalog.problems.values())
             for t in catalog.topics.values():
-                rows = [row_for(db,p) for p in catalog.problems.values() if p["topic"]==t["id"]]
-                solved = sum(bool(progress(db,r["id"])["solved"]) for r in rows)
-                topics.append(dict(id=t["id"],title=t["title"],available=True,solved=solved,total=len(rows),gold=taken(solved,len(rows))))
-            due = [dict(r,topic=None) for r in (row_for(db,p) for p in catalog.problems.values()) if r["status"]=="due"]
+                rows = [r for r in every if r["topic"]==t["id"]]
+                solved = sum(r["solved"] for r in rows)
+                topics.append(dict(id=t["id"],title=t["title"],track=t.get("track","python"),available=True,solved=solved,total=len(rows),gold=taken(solved,len(rows))))
+            due = [dict(r,topic=None,method=None) for r in every if r["status"]=="due"]
             current = next((t["id"] for t in topics if not t["gold"]),topics[-1]["id"] if topics else None)
+            coming = {}
+            held = interviews.running(db)
+            # Solving it on the day its solution was read would prove nothing.
+            shut = set(held) | {r["problem"] for r in db.execute("SELECT problem FROM progress WHERE revealed=?",(review.today(),))}
+            for track in ("python","sql"):
+                rows = [r for r in every if r["lang"]==track and r["asked"] and r["topic"] in catalog.topics]
+                rows = today.in_order(catalog,every,[r for r in rows if r["status"] in ("new","tried") and r["id"] not in shut])
+                if rows:
+                    coming[track] = dict(rows[0],begun=rows[0]["status"]=="tried")
             last = db.execute("SELECT * FROM attempts ORDER BY id DESC LIMIT 1").fetchone()
             matches = memory.matches(db,last) if last else []
-        return dict(topics=topics,due=due,current_topic=current,reminder=memory.reminder(matches[0] if matches else None),
+            days = learn.practised(db)
+            done = dict(solved=days.get(review.today(),{}).get("solved",0),streak=learn.streak(days))
+        return dict(topics=topics,due=due,next=coming,today=done,current_topic=current,reminder=memory.reminder(matches[0] if matches else None),
                     settings=public(cfg),ai=await model_status(cfg,background))
 
     @app.get("/api/topics/{pid}")
@@ -242,12 +326,12 @@ def create_app(data, content, token):
         t = catalog.topics[pid]
         with store.connect() as db:
             return dict(id=pid,title=t["title"],lesson=t["lesson"],demo=t["demo"],
-                        problems=[row_for(db,p) for p in catalog.problems.values() if p["topic"]==pid])
+                        problems=rows_for(db,[p for p in catalog.problems.values() if p["topic"]==pid]))
 
     @app.get("/api/own")
     def own_problems():
         with store.connect() as db:
-            return [row_for(db,p) for p in catalog.problems.values() if p["topic"]==custom.TOPIC]
+            return rows_for(db,[p for p in catalog.problems.values() if p["topic"]==custom.TOPIC])
 
     @app.post("/api/own")
     def add_own(body: Own):
@@ -260,6 +344,33 @@ def create_app(data, content, token):
         catalog.problems[p["id"]] = p
         return dict(id=p["id"])
 
+    @app.get("/api/own/{pid}")
+    def read_own(pid: str):
+        if problem(pid)["topic"] != custom.TOPIC:
+            raise HTTPException(409,"Only problems you added can be changed.")
+        return custom.source(problem(pid))
+
+    @app.put("/api/own/{pid}")
+    def change_own(pid: str, body: Own):
+        if problem(pid)["topic"] != custom.TOPIC:
+            raise HTTPException(409,"Only problems you added can be changed.")
+        try:
+            p = dict(custom.build(**body.model_dump()),id=pid)
+        except ValueError as exc:
+            raise HTTPException(422,str(exc)) from None
+        with store.connect() as db:
+            db.execute("UPDATE custom SET data=? WHERE id=?",(json.dumps(p),pid))
+            old = problem(pid)
+            # Code for another function or language would be useless as a start.
+            if (p["function"],p["params"],bool(p.get("tables"))) != (old["function"],old["params"],bool(old.get("tables"))):
+                db.execute("UPDATE progress SET code=NULL WHERE problem=?",(pid,))
+            # With other tests it is another question, so it is not solved any more.
+            if any(p.get(k) != old.get(k) for k in ("function","compare","kinds","nodes_out","tables","tests","solution")):
+                db.execute("UPDATE progress SET solved=0,help=0,revealed=NULL,level=0,due=NULL,pointer_used=0,redo=NULL WHERE problem=?",(pid,))
+                db.execute("UPDATE attempts SET old=old+1 WHERE problem=?",(pid,))
+        catalog.problems[pid] = p
+        return dict(id=pid)
+
     @app.delete("/api/own/{pid}")
     def delete_own(pid: str):
         if problem(pid)["topic"] != custom.TOPIC:
@@ -267,32 +378,59 @@ def create_app(data, content, token):
         with store.connect() as db:
             db.execute("DELETE FROM custom WHERE id=?",(pid,))
             db.execute("DELETE FROM progress WHERE problem=?",(pid,))
+            db.execute("DELETE FROM remarks WHERE problem=?",(pid,))
         del catalog.problems[pid]
         return OK
 
     @app.get("/api/problems/{pid}")
-    def get_problem(pid: str, review: bool=False):
+    def get_problem(pid: str, review: bool=False, interview: int | None=None):
         p = problem(pid)
         with store.connect() as db:
+            # Keeps what was written in an interview, even if its time ran out on another page.
+            interviews.close_old(db)
             r = progress(db,pid)
+            code, fresh = r["code"], review and again(r)
+            live = interviews.running(db).get(pid)
+            if fresh:
+                code = r["redo"]
+            if interview is not None:
+                # An interview begins with an empty editor and keeps its own drafts, so older code is neither shown nor lost.
+                held = db.execute("SELECT drafts FROM interviews WHERE id=?",(interview,)).fetchone()
+                code = json.loads(held["drafts"]).get(pid) if held else None
             submitted = db.execute("SELECT 1 FROM attempts WHERE problem=? AND mode='submit'",(pid,)).fetchone()
             steps = p["hints"]+[p["solution"]]*bool(p["solution"])
-            return dict(**row_for(db,p,review),link=None if review else p.get("link"),hint_steps=len(steps),statement=p["statement"],examples=p["examples"],function=p["function"],params=p["params"],constraints=p.get("constraints",[]),
-                        starter=p["starter"],code=p["starter"] if r["code"] is None else r["code"],
-                        hints=[dict(step=i+1,text=h) for i,h in enumerate(steps[:r["help"]])],
-                        checklist=[] if submitted else checklist(db),solution_open=r["help"]==4)
+            hidden = fresh or live
+            done = bool(r["solved"] or r["help"]==4) and not hidden
+            note = db.execute("SELECT text FROM remarks WHERE problem=?",(pid,)).fetchone()
+            shown = app.state.methods.get(p.get("method"))
+            return dict(**rows_for(db,[p],review)[0],method_title=shown["title"] if shown and not review else None,time=p.get("time"),space=p.get("space"),
+                        solution=p["solution"] if done else None,again=fresh,interview=live,remark=note["text"] if note and not hidden else "",link=None if review else p.get("link"),hint_steps=len(steps),statement=p["statement"],examples=p["examples"],function=p["function"],params=p["params"],constraints=p.get("constraints",[]),
+                        tables=p.get("tables"),columns=p.get("columns"),kinds=None if p.get("kinds")=="design" else p.get("kinds"),network=p.get("network"),
+                        starter=p["starter"],code=p["starter"] if code is None else code,
+                        hints=[dict(step=i+1,text=h) for i,h in enumerate(steps[:0 if hidden else r["help"]])],
+                        checklist=[] if submitted else checklist(db,bool(p.get("tables"))),solution_open=r["help"]==4 and not hidden)
 
     @app.put("/api/problems/{pid}/draft")
-    def draft(pid: str, body: Code):
+    def draft(pid: str, body: Code, interview: int | None=None, review: bool=False):
         problem(pid)
         with store.connect() as db:
-            progress(db,pid)
-            db.execute("UPDATE progress SET code=? WHERE problem=?",(body.code,pid))
+            db.execute("BEGIN IMMEDIATE")
+            r = progress(db,pid)
+            if interview is not None:
+                held = db.execute("SELECT drafts, result FROM interviews WHERE id=?",(interview,)).fetchone()
+                if held is None:
+                    raise HTTPException(404,"Interview not found.")
+                db.execute("UPDATE interviews SET drafts=? WHERE id=?",(json.dumps(dict(json.loads(held["drafts"]),**{pid:body.code})),interview))
+                if held["result"]:  # the last words typed before the bell
+                    db.execute("UPDATE progress SET code=? WHERE problem=? AND (code IS NULL OR code=?)",(body.code,pid,json.loads(held["drafts"]).get(pid)))
+                return OK
+            # A review that is due has its own draft, so it begins empty and the old code stays.
+            db.execute(f"UPDATE progress SET {'redo' if review and again(r) else 'code'}=? WHERE problem=?",(body.code,pid))
         return OK
 
     @app.post("/api/problems/{pid}/hint")
     def hint(pid: str, body: Hint | None = None):
-        p = problem(pid)
+        p = free_now(pid)
         with store.connect() as db:
             r = progress(db,pid)
             steps = p["hints"]+[p["solution"]]*bool(p["solution"])
@@ -300,16 +438,19 @@ def create_app(data, content, token):
             wanted = body.step if body and body.step else r["help"]+1
             step = max(1,min(len(steps),r["help"]+1,wanted))
             db.execute("UPDATE progress SET help=MAX(help,?) WHERE problem=?",(step,pid))
-            if step==4 and r["help"]<4 and not r["solved"]:
-                db.execute("UPDATE progress SET revealed=? WHERE problem=?",(review.today(),pid))
+            if step==4 and (again(r) or (r["help"]<4 and not r["solved"])):
+                # Tomorrow it comes back as a review, as the knight promises. A review keeps its own date and what was typed.
+                db.execute("UPDATE progress SET revealed=?,due=COALESCE(due,?),code=COALESCE(redo,code),redo=NULL WHERE problem=?",
+                           (review.today(),(date.fromisoformat(review.today())+timedelta(1)).isoformat(),pid))
         return dict(step=step,text=steps[step-1],move="think" if step==1 else "point")
 
     @app.post("/api/problems/{pid}/run")
     async def run(pid: str, body: Run):
         p = problem(pid)
         started = resets[0]
+        received = datetime.now().astimezone()
         cases = [c for c in p["tests"] if body.mode=="submit" or c["visible"]]
-        result = await run_in_threadpool(runner.execute,body.code,p["function"],cases,p["compare"],p.get("kinds"),p.get("nodes_out",False))
+        result = await run_in_threadpool(runner.execute,body.code,p["function"],cases,p["compare"],p.get("kinds"),p.get("nodes_out",False),p.get("tables"),p.get("after"))
         failure = result["failure"]
         label = None
         if failure:
@@ -328,26 +469,45 @@ def create_app(data, content, token):
             db.execute("BEGIN IMMEDIATE")
             if started != resets[0] or pid not in catalog.problems:
                 raise HTTPException(409,"This was deleted while your code ran, so the result was not saved.")
+            if catalog.problems[pid] is not p:
+                raise HTTPException(409,"This question was changed while your code ran. Run it again.")
             r = progress(db,pid)
+            if not r["solved"]:
+                db.execute("UPDATE progress SET seconds=seconds+? WHERE problem=?",(body.seconds,pid))
             if failure or body.mode=="submit":
                 old = db.execute("SELECT code FROM attempts WHERE problem=? ORDER BY id DESC LIMIT 1",(pid,)).fetchone()
                 diff = "\n".join(difflib.unified_diff((old[0] if old else p["starter"]).splitlines(),body.code.splitlines(),lineterm=""))
                 description = f"{memory.TITLES[label]}: {failure['error'][:200]}" if label else None
                 aid = db.execute("""INSERT INTO attempts(problem,topic,title,at,day,code,diff,mode,passed,
                     failure,help,label,description,ms) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                    (pid,p["topic"],p["title"],datetime.now().astimezone().isoformat(),day,body.code,diff,body.mode,passed,
+                    (pid,p["topic"],p["title"],received.isoformat(),day,body.code,diff,body.mode,passed,
                      json.dumps(failure),max(r["help"],r["pointer_used"]),label,description,result["ms"])).lastrowid
                 if label:
                     label_data = dict(type=label,title=memory.TITLES[label],count=memory.episodes(db,label))
                 if body.mode=="submit":
+                    due = again(r)
+                    if due and pid not in interviews.running(db):
+                        db.execute("UPDATE progress SET code=?,redo=NULL WHERE problem=?",(body.code,pid))
                     if review.after_submit(db,r,passed,day):
                         move = "cheer"
                     if passed and progress(db,pid)["solved"]:
-                        db.execute("UPDATE attempts SET qualified=1 WHERE id=?",(aid,))
+                        # The daily goal wants a first solve or a finished review, not the same code once more.
+                        db.execute("UPDATE attempts SET qualified=1,counted=?,seconds=? WHERE id=?",(not r["solved"] or due,None if r["solved"] else r["seconds"]+body.seconds,aid))
                         earned = memory.beaten(db,catalog,pid)
+            else:
+                db.execute("INSERT INTO activity VALUES(?,1) ON CONFLICT(day) DO UPDATE SET runs=runs+1",(day,))
             group = [q["id"] for q in catalog.problems.values() if q["topic"]==p["topic"]]
             solved = sum(bool(progress(db,q)["solved"]) for q in group)
-        return dict(**result,attempt_id=aid,move=move,label=label_data,beaten=earned,gold=p["topic"]!=custom.TOPIC and taken(solved,len(group)))
+        return dict(**result,seconds=None if r["solved"] else r["seconds"]+body.seconds,attempt_id=aid,move=move,label=label_data,beaten=earned,gold=p["topic"]!=custom.TOPIC and taken(solved,len(group)))
+
+    @app.post("/api/problems/{pid}/time")
+    def spent(pid: str, body: Spent):
+        """Working time that did not end in a run."""
+        problem(pid)
+        with store.connect() as db:
+            progress(db,pid)
+            db.execute("UPDATE progress SET seconds=seconds+? WHERE problem=? AND solved=0",(body.seconds,pid))
+        return OK
 
     @app.post("/api/attempts/{aid}/pointer")
     async def pointer(aid: int):
@@ -382,12 +542,12 @@ def create_app(data, content, token):
     @app.post("/api/problems/{pid}/trace")
     def problem_trace(pid: str, body: Replay):
         p = problem(pid)
-        args = body.args if body.args is not None else next(c["args"] for c in p["tests"] if c["visible"])
-        return runner.replay(body.code,p["function"],args,p.get("kinds"))
+        args = body.args if body.args is not None else learn.smallest(p)
+        return runner.replay(body.code,p["function"],args,p.get("kinds"),p.get("tables"),p.get("after"))
 
     @app.post("/api/trace")
     def demo(body: Demo):
-        return runner.replay(body.code,body.function,body.args,body.kinds)
+        return runner.replay(body.code,body.function,body.args,body.kinds,body.tables)
 
     @app.get("/api/journal")
     def get_journal():
@@ -413,7 +573,7 @@ def create_app(data, content, token):
 
     @app.post("/api/chat")
     async def chat(body: Chat):
-        p = problem(body.problem_id)
+        p = free_now(body.problem_id)
         with store.connect() as db:
             r = progress(db,p["id"])
             if not r["solved"] and r["help"]!=4:
@@ -421,7 +581,7 @@ def create_app(data, content, token):
             cfg = settings(db)
         if cfg["ai"] and cfg["chat_model"]:
             try:
-                msg = await asyncio.wait_for(ai.chat(cfg["chat_model"],json.dumps(dict(task="You are a friendly coach. Answer the learner's message in at most four short sentences with simple words. Use the problem and their Python code.",problem=p["statement"],
+                msg = await asyncio.wait_for(ai.chat(cfg["chat_model"],json.dumps(dict(task="You are a friendly coach. Answer the learner's message in at most four short sentences with simple words. Use the problem and their "+("SQLite query. Do not talk about Python." if p.get("tables") else "Python code."),problem=p["statement"],
                           code=r["code"],message=body.message))),ai.BUDGET)
                 return dict(text=f"AI, may be wrong. {msg}",move="think")
             except (httpx.HTTPError,ValueError,KeyError,TypeError,TimeoutError):
@@ -432,7 +592,7 @@ def create_app(data, content, token):
     def export():
         with store.connect() as db:
             db.execute("BEGIN")
-            data = {k:[dict(r) for r in db.execute(f"SELECT * FROM {k}")] for k in ("settings","attempts","progress","custom")}
+            data = {k:[dict(r) for r in db.execute(f"SELECT * FROM {k}")] for k in ("settings","attempts","progress","custom","notes","remarks","quiz","interviews","training","activity","cards")}
         return JSONResponse(data,headers={"Content-Disposition":'attachment; filename="joase.json"'})
 
     @app.delete("/api/data")
@@ -444,11 +604,15 @@ def create_app(data, content, token):
             resets[0] += 1
             db.execute("DELETE FROM attempts")
             db.execute("DELETE FROM progress")
-            db.execute("DELETE FROM custom")
+            for table in ("custom","notes","remarks","quiz","interviews","training","activity","cards"):
+                db.execute(f"DELETE FROM {table}")
             for pid in [k for k,p in catalog.problems.items() if p["topic"]==custom.TOPIC]:
                 del catalog.problems[pid]
             db.executemany("UPDATE settings SET value=? WHERE key=?",[(json.dumps(v),k) for k,v in
                            dict(DEFAULTS,**MODELS).items()])
+        # The safety copies made before an update hold the same history.
+        for copy in store.path.parent.glob("joase-*.sqlite3"):
+            copy.unlink(missing_ok=True)
         return OK
 
     return app

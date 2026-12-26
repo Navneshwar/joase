@@ -1,0 +1,41 @@
+{
+ "id": "cinema-row-numbers",
+ "title": "Cinema Row Numbers",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 125,
+ "difficulty": "easy",
+ "statement": "A huge cinema names its rows A, B, ... Z, then AA, AB, ... AZ, BA and so on. Given the `name` of a row, return its number, counted from 1.",
+ "examples": [
+  {"input": ["AB"], "output": 28, "why": "26 + 2."},
+  {"input": ["ZY"], "output": 701, "why": "26 · 26 + 25."}
+ ],
+ "constraints": ["1 <= len(name) <= 7"],
+ "function": "cinema_row_numbers",
+ "compare": "return",
+ "tests": [
+  {"args": ["A"], "expected": 1, "visible": false},
+  {"args": ["Z"], "expected": 26, "visible": false},
+  {"args": ["AB"], "expected": 28, "visible": true},
+  {"args": ["ZY"], "expected": 701, "visible": true},
+  {"args": ["AA"], "expected": 27, "visible": false},
+  {"args": ["AZ"], "expected": 52, "visible": false},
+  {"args": ["BA"], "expected": 53, "visible": false},
+  {"args": ["ZZ"], "expected": 702, "visible": false},
+  {"args": ["QQ"], "expected": 459, "visible": false},
+  {"args": ["AAA"], "expected": 703, "visible": false},
+  {"args": ["ABC"], "expected": 731, "visible": false},
+  {"args": ["FXSHRXW"], "expected": 2147483647, "visible": false}
+ ],
+ "time": "O(length)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "What is the row after Z? And after AZ?",
+  "Read it like a number with 26 different digits, worth 1 to 26.",
+  "Go from left to right. Multiply what you have by 26 and add the value of the next letter, with A = 1."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/excel-sheet-column-number/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["AB"], 1, "62a584917da23fa1"], "submit": [0, "wrong_answer", ["A"], 0, "dddbbf1a5110b960"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["AB"], 12, "853df8f0a443c3d6"], "submit": [2, "wrong_answer", ["AB"], 12, "e57499d116a2decf"]}}
+}

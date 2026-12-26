@@ -1,0 +1,155 @@
+[
+ {
+  "id": "tree-depth-first",
+  "title": "Go Deep First",
+  "time": "O(n)",
+  "space": "O(height)",
+  "idea": "Solve the question for the left and the right subtree with the same function, then combine both answers with the current node. The function trusts itself.",
+  "signs": [
+   "A tree, and the answer for a node depends on its children",
+   "Height, sum, equal, path"
+  ],
+  "steps": [
+   "What is the answer for an empty tree? That is the first line",
+   "Ask the function about left and right",
+   "Combine both with this node's value and return"
+  ],
+  "traps": [
+   "Forgetting the case of no node",
+   "Returning nothing in one of the branches"
+  ],
+  "demo": {
+   "code": "def height(node):\n    if not node:\n        return 0\n    left = height(node.left)\n    right = height(node.right)\n    return 1 + max(left, right)",
+   "function": "height",
+   "args": [
+    [
+     3,
+     9,
+     20,
+     null,
+     null,
+     15,
+     7
+    ]
+   ],
+   "kinds": [
+    "tree"
+   ]
+  }
+ },
+ {
+  "id": "tree-level-order",
+  "title": "Level by Level",
+  "time": "O(n)",
+  "space": "O(widest level)",
+  "idea": "A queue holds the nodes of one level. Take them all out, and put in their children: that is the next level.",
+  "signs": [
+   "\"Level\", \"row\", \"depth\" or \"seen from the side\"",
+   "The nearest leaf"
+  ],
+  "steps": [
+   "Start with the first node in the queue",
+   "Note how many nodes the level has",
+   "Take out exactly that many and add their children",
+   "Do the work of the level, then repeat"
+  ],
+  "traps": [
+   "Reading the length of the queue while it changes",
+   "Adding children that do not exist"
+  ],
+  "demo": {
+   "code": "def levels(root):\n    rows = []\n    queue = deque([root]) if root else deque()\n    while queue:\n        row = []\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            row.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        rows.append(row)\n    return rows",
+   "function": "levels",
+   "args": [
+    [
+     3,
+     9,
+     20,
+     null,
+     null,
+     15,
+     7
+    ]
+   ],
+   "kinds": [
+    "tree"
+   ]
+  }
+ },
+ {
+  "id": "search-tree-order",
+  "title": "Use the Order of a Search Tree",
+  "time": "O(height)",
+  "space": "O(1)",
+  "idea": "In a search tree everything on the left is smaller and everything on the right is larger. One comparison tells you where to go, and reading left, node, right gives sorted values.",
+  "signs": [
+   "\"Binary search tree\"",
+   "k-th smallest, insert, delete or check"
+  ],
+  "steps": [
+   "Compare the wanted value with the node",
+   "Smaller: go left. Larger: go right",
+   "For questions about order, walk left, node, right"
+  ],
+  "traps": [
+   "Checking only a node against its children. All nodes below must fit the limits",
+   "Visiting both sides although one is enough"
+  ],
+  "demo": {
+   "code": "def contains(node, wanted):\n    while node:\n        if node.val == wanted:\n            return True\n        if wanted < node.val:\n            node = node.left\n        else:\n            node = node.right\n    return False",
+   "function": "contains",
+   "args": [
+    [
+     8,
+     3,
+     10,
+     1,
+     6,
+     null,
+     14
+    ],
+    6
+   ],
+   "kinds": [
+    "tree",
+    null
+   ]
+  }
+ },
+ {
+  "id": "tree-dp",
+  "title": "Two Answers per Node",
+  "time": "O(n)",
+  "space": "O(height)",
+  "idea": "Sometimes a parent needs more than one fact from its child. Return a small pair, for example the best result with this node and without it.",
+  "signs": [
+   "Longest path or largest choice in a tree",
+   "Neighbours in the tree must not both be chosen",
+   "The best path may bend at any node"
+  ],
+  "steps": [
+   "List what a parent must know about a child",
+   "Return exactly these facts",
+   "Update the overall best when both children are known"
+  ],
+  "traps": [
+   "Mixing up what goes up to the parent and what is the final answer. A path that bends cannot go further up"
+  ],
+  "demo": {
+   "code": "def widest(root):\n    best = 0\n    def reach(node):\n        nonlocal best\n        if not node:\n            return 0\n        left, right = reach(node.left), reach(node.right)\n        best = max(best, left + right)\n        return 1 + max(left, right)\n    reach(root)\n    return best",
+   "function": "widest",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "kinds": [
+    "tree"
+   ]
+  }
+ }
+]

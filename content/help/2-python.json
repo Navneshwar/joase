@@ -1,0 +1,171 @@
+[
+ {
+  "id": "py-lists",
+  "title": "Lists",
+  "group": "Python reference",
+  "words": [
+   "array",
+   "append",
+   "pop",
+   "slice",
+   "insert",
+   "remove"
+  ],
+  "body": "```python\na = [4, 1, 7]\na.append(9)        # add at the end\na.pop()            # take the last one\na[0], a[-1]        # first and last\na[1:3]             # places 1 and 2, a new list\na[::-1]            # turned round, a new list\nlen(a), sum(a), min(a), max(a)\na.sort()           # changes a\nb = sorted(a)      # a stays as it is\n```\n`a.insert(0, x)`, `a.pop(0)` and `x in a` walk through the whole list. That is slow inside a loop."
+ },
+ {
+  "id": "py-loops",
+  "title": "Loops",
+  "group": "Python reference",
+  "words": [
+   "for",
+   "while",
+   "range",
+   "enumerate",
+   "zip",
+   "backwards",
+   "reverse"
+  ],
+  "body": "```python\nfor value in a:                # values\nfor i in range(len(a)):        # places 0 to len(a) - 1\nfor i, value in enumerate(a):  # both\nfor i in range(len(a) - 1, -1, -1):  # backwards\nfor x, y in zip(a, b):         # two lists side by side\nwhile left < right:            # until a condition fails\n```\n`break` leaves the loop, `continue` jumps to the next round. Do not add or remove items of the list you are looping over."
+ },
+ {
+  "id": "py-dicts",
+  "title": "Dictionaries",
+  "group": "Python reference",
+  "words": [
+   "dict",
+   "hash",
+   "map",
+   "key",
+   "count",
+   "lookup",
+   "get"
+  ],
+  "body": "```python\ncount = {}\ncount[x] = count.get(x, 0) + 1   # 0 if x is new\nif x in count: ...               # fast\nfor key, value in count.items(): ...\ngroups.setdefault(key, []).append(x)\nCounter(\"banana\")                # counts for you\ndefaultdict(list)                # makes an empty list for a new key\n```\nKeys must not change: numbers, texts and tuples are fine, lists are not."
+ },
+ {
+  "id": "py-sets",
+  "title": "Sets",
+  "group": "Python reference",
+  "words": [
+   "set",
+   "unique",
+   "distinct",
+   "membership",
+   "union"
+  ],
+  "body": "```python\nseen = set()\nseen.add(x)\nif x in seen: ...      # fast, no matter how large\nlen(set(a))            # number of different values\na_set & b_set          # in both\na_set | b_set          # in at least one\na_set - b_set          # only in the first\n```\nA set has no order and no repeats. `{}` is an empty dictionary, not a set."
+ },
+ {
+  "id": "py-strings",
+  "title": "Texts",
+  "group": "Python reference",
+  "words": [
+   "string",
+   "split",
+   "join",
+   "character",
+   "letter",
+   "ord",
+   "chr"
+  ],
+  "body": "```python\ns[0], s[-1], s[1:4]\n\"a b c\".split()          # [\"a\", \"b\", \"c\"]\n\"\".join(letters)         # list to text\ns.lower(), s.upper(), s.strip()\ns.isdigit(), s.isalpha(), s.isalnum()\nord(\"c\") - ord(\"a\")      # 2\nchr(ord(\"a\") + 2)        # \"c\"\n```\nA text cannot be changed. To change letters, use `letters = list(s)` and join at the end. Adding to a text again and again is slow."
+ },
+ {
+  "id": "py-sorting",
+  "title": "Sorting",
+  "group": "Python reference",
+  "words": [
+   "sort",
+   "sorted",
+   "key",
+   "lambda",
+   "reverse",
+   "order",
+   "tuple"
+  ],
+  "body": "```python\nsorted(words, key=len)\nsorted(pairs, key=lambda p: p[1])          # by the second value\nsorted(people, key=lambda p: (-p[1], p[0]))  # high to low, then by name\na.sort(reverse=True)\n```\nEqual items keep their order. Sorting costs O(n log n), which is fine for 100 000 values."
+ },
+ {
+  "id": "py-heap",
+  "title": "Heaps",
+  "group": "Python reference",
+  "words": [
+   "heapq",
+   "priority",
+   "queue",
+   "smallest",
+   "largest",
+   "heappush",
+   "heappop"
+  ],
+  "body": "```python\nheap = []\nheappush(heap, x)\nheap[0]                 # the smallest, without removing it\nsmallest = heappop(heap)\nheapify(a)              # turns a list into a heap\nheappush(heap, -x)      # for the largest: store negative numbers\nheappush(heap, (cost, name))   # compares cost first\n```\nOnly `heap[0]` is certain. The rest is not sorted."
+ },
+ {
+  "id": "py-deque",
+  "title": "Queues",
+  "group": "Python reference",
+  "words": [
+   "deque",
+   "queue",
+   "popleft",
+   "bfs"
+  ],
+  "body": "```python\nqueue = deque([start])\nqueue.append(x)         # join at the back\nfirst = queue.popleft() # leave at the front, fast\nwhile queue: ...\n```\n`list.pop(0)` does the same but gets slow, because every item moves."
+ },
+ {
+  "id": "py-bisect",
+  "title": "Binary search that is built in",
+  "group": "Python reference",
+  "words": [
+   "bisect",
+   "sorted",
+   "insert",
+   "position"
+  ],
+  "body": "```python\nbisect_left(a, x)   # first place where x could stand\nbisect_right(a, x)  # place after the last x\ninsort(a, x)        # insert and keep it sorted\n```\nThe list must be sorted. The number of x in a is `bisect_right(a, x) - bisect_left(a, x)`."
+ },
+ {
+  "id": "py-grids",
+  "title": "Grids",
+  "group": "Python reference",
+  "words": [
+   "matrix",
+   "grid",
+   "neighbours",
+   "rows",
+   "columns",
+   "2d"
+  ],
+  "body": "```python\nrows, cols = len(grid), len(grid[0])\nnew = [[0] * cols for _ in range(rows)]   # right\nfor r in range(rows):\n    for c in range(cols):\n        for y, x in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n            if 0 <= y < rows and 0 <= x < cols: ...\n```\n`[[0] * cols] * rows` is wrong: all rows are then the same list."
+ },
+ {
+  "id": "py-recursion",
+  "title": "Functions that call themselves",
+  "group": "Python reference",
+  "words": [
+   "recursion",
+   "recursive",
+   "memo",
+   "cache",
+   "lru_cache",
+   "nonlocal"
+  ],
+  "body": "Every such function needs a case that ends at once.\n```python\ndef total(node):\n    if not node:\n        return 0\n    return node.val + total(node.left) + total(node.right)\n```\nPut `@lru_cache(None)` above a function to remember its results. Its inputs must be numbers, texts or tuples. Use `nonlocal best` to change a variable of the outer function. Python allows about 1000 open calls."
+ },
+ {
+  "id": "py-numbers",
+  "title": "Numbers",
+  "group": "Python reference",
+  "words": [
+   "integer",
+   "division",
+   "modulo",
+   "remainder",
+   "float",
+   "round",
+   "infinity"
+  ],
+  "body": "```python\n7 // 2, 7 % 2      # 3 and 1\n-7 // 2            # -4, rounded down\nint(-7 / 2)        # -3, toward zero\ndivmod(17, 5)      # (3, 2)\n2 ** 10            # power. ^ is xor\ninf, -inf          # larger or smaller than every number\nabs(x), max(a, b), gcd(a, b)\n```\nWhole numbers never overflow in Python."
+ }
+]

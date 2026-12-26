@@ -1,0 +1,45 @@
+{
+ "id": "divisible-pegs",
+ "title": "Divisible Pegs",
+ "topic": "backtracking",
+ "method": "arrangements",
+ "order": 149,
+ "difficulty": "medium",
+ "statement": "A rack has pegs numbered 1 through `n` and one tile with each of those numbers. Place one tile on every peg, using each tile once. A tile fits if its number divides the peg number evenly or the peg number divides the tile number evenly. Return the number of different complete placements. There is one way to fill an empty rack.",
+ "examples": [
+  {"input": [3], "output": 3, "why": "Besides the numbered order, tile 1 can trade pegs with either 2 or 3."},
+  {"input": [0], "output": 1, "why": "The empty placement uses every tile."}
+ ],
+ "constraints": ["0 <= n <= 15."],
+ "function": "divisible_pegs",
+ "compare": "return",
+ "tests": [
+  {"args": [3], "expected": 3, "visible": true},
+  {"args": [0], "expected": 1, "visible": true},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 2, "visible": false},
+  {"args": [4], "expected": 8, "visible": false},
+  {"args": [5], "expected": 10, "visible": false},
+  {"args": [6], "expected": 36, "visible": false},
+  {"args": [7], "expected": 41, "visible": false},
+  {"args": [8], "expected": 132, "visible": false},
+  {"args": [9], "expected": 250, "visible": false},
+  {"args": [10], "expected": 700, "visible": false},
+  {"args": [11], "expected": 750, "visible": false},
+  {"args": [12], "expected": 4010, "visible": false},
+  {"args": [13], "expected": 4237, "visible": false},
+  {"args": [14], "expected": 10680, "visible": false},
+  {"args": [15], "expected": 24679, "visible": false}
+ ],
+ "time": "O(n * n!)",
+ "space": "O(n²)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which pegs accept the fewest different tiles?",
+  "Backtrack through the pegs, using a set of occupied tile numbers.",
+  "Try each fitting unused tile, then release it after counting the completions. Filling restrictive pegs first reduces the number of partial placements."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/beautiful-arrangement/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3], 1, "b49b8574f3ed26bd"], "submit": [2, "wrong_answer", [3], 1, "c6d27b1d58252432"]}}
+}

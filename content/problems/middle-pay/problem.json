@@ -1,0 +1,38 @@
+{
+ "id": "middle-pay",
+ "title": "Middle Pay",
+ "topic": "sql-windows",
+ "method": "row-ranking",
+ "order": 151,
+ "difficulty": "hard",
+ "statement": "Sort the workers of each firm by `pay`, and equal pay by `id`. Return `id`, `firm` and `pay` of the worker in the middle. If a firm has an even number of workers, return both in the middle.",
+ "examples": [
+  {"input": [{"Worker": [[1, "A", 2341], [2, "A", 341], [3, "A", 15], [4, "A", 15314], [5, "B", 45], [6, "B", 7], [7, "B", 45]]}], "output": [[2, "A", 341], [1, "A", 2341], [5, "B", 45]], "why": "A has four workers, so two are in the middle. In B, 5 comes before 7."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Worker": []}], "expected": [], "visible": false},
+  {"args": [{"Worker": [[1, "A", 5]]}], "expected": [[1, "A", 5]], "visible": false},
+  {"args": [{"Worker": [[2, "A", 5], [1, "A", 5]]}], "expected": [[1, "A", 5], [2, "A", 5]], "visible": false},
+  {"args": [{"Worker": [[3, "A", 5], [2, "A", 5], [1, "A", 5]]}], "expected": [[2, "A", 5]], "visible": false},
+  {"args": [{"Worker": [[1, "A", 2341], [2, "A", 341], [3, "A", 15], [4, "A", 15314], [5, "B", 45], [6, "B", 7], [7, "B", 45]]}], "expected": [[2, "A", 341], [1, "A", 2341], [5, "B", 45]], "visible": true},
+  {"args": [{"Worker": [[34, "B", 10], [13, "A", 5], [44, "B", 4], [25, "B", 9], [8, "B", 2], [70, "C", 9], [41, "C", 1], [73, "B", 2]]}], "expected": [[13, "A", 5], [44, "B", 4], [41, "C", 1], [70, "C", 9]], "visible": false},
+  {"args": [{"Worker": [[51, "B", 9], [95, "A", 9], [33, "A", 9], [26, "B", 3], [57, "C", 10], [48, "B", 11], [89, "B", 11], [25, "B", 7], [35, "C", 3], [53, "B", 6], [69, "C", 4], [17, "A", 8], [74, "C", 6], [11, "A", 3], [15, "C", 6], [56, "A", 8], [36, "A", 4], [75, "A", 10], [85, "A", 6], [96, "A", 9]]}], "expected": [[56, "A", 8], [25, "B", 7], [51, "B", 9], [15, "C", 6]], "visible": false},
+  {"args": [{"Worker": [[79, "A", 2], [81, "C", 3], [44, "C", 6], [37, "C", 1], [22, "B", 4], [3, "A", 10], [17, "B", 5], [8, "A", 8], [9, "A", 1], [93, "A", 7], [24, "A", 9], [95, "B", 12], [59, "A", 11], [23, "A", 6], [54, "B", 12], [83, "A", 1], [71, "A", 8], [72, "B", 1], [39, "C", 10], [64, "B", 6], [26, "A", 1], [88, "B", 3], [32, "B", 5], [86, "B", 6], [20, "B", 4], [85, "B", 11], [74, "B", 1], [67, "B", 10], [34, "A", 11], [65, "B", 11], [52, "C", 5], [94, "B", 2], [15, "C", 4], [46, "B", 7], [58, "A", 2], [92, "A", 1], [47, "B", 6], [60, "C", 2], [27, "B", 1], [80, "B", 1], [40, "C", 6], [41, "C", 3], [55, "C", 6], [48, "B", 1], [70, "C", 1]]}], "expected": [[23, "A", 6], [93, "A", 7], [17, "B", 5], [32, "B", 5], [15, "C", 4]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "Which places are in the middle of 5 rows? And of 6?",
+  "Number the rows of each firm and also count them.",
+  "For 5 rows it is place 3, for 6 rows places 3 and 4. With whole-number division, `(size + 1) / 2` and `size / 2 + 1` give both cases. Number with ROW_NUMBER and count with a window."
+ ],
+ "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/median-employee-salary/"},
+ "tables": [{"name": "Worker", "columns": [["id", "INT"], ["firm", "TEXT"], ["pay", "INT"]], "note": "`id` is unique."}],
+ "columns": ["id", "firm", "pay"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Worker": [[1, "A", 2341], [2, "A", 341], [3, "A", 15], [4, "A", 15314], [5, "B", 45], [6, "B", 7], [7, "B", 45]]}], [[2, "A", 341], [5, "B", 45]], "84265116cf392229"], "submit": [3, "wrong_answer", [{"Worker": [[2, "A", 5], [1, "A", 5]]}], [[1, "A", 5]], "0c8d5e7cd0a5b163"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Worker": [[1, "A", 2341], [2, "A", 341], [3, "A", 15], [4, "A", 15314], [5, "B", 45], [6, "B", 7], [7, "B", 45]]}], [[2, "A", 341], [3, "A", 15], [6, "B", 7]], "eaee86677fd32339"], "submit": [4, "wrong_answer", [{"Worker": [[1, "A", 2341], [2, "A", 341], [3, "A", 15], [4, "A", 15314], [5, "B", 45], [6, "B", 7], [7, "B", 45]]}], [[2, "A", 341], [3, "A", 15], [6, "B", 7]], "523fc1079bd07c74"]}}
+}

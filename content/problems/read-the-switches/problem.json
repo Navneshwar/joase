@@ -1,0 +1,43 @@
+{
+ "id": "read-the-switches",
+ "title": "Read The Switches",
+ "topic": "linked-list",
+ "method": "rewire-links",
+ "order": 139,
+ "difficulty": "easy",
+ "statement": "A row of switches forms a singly linked chain `head`. Each switch holds 0 or 1, and the first switch is the most significant bit. Return the nonnegative integer shown in binary by the row. Leading zeroes are allowed and an empty row represents 0.",
+ "examples": [
+  {"input": [[0, 1, 1, 0]], "output": 6, "why": "The set bits have weights four and two."},
+  {"input": [[1, 0, 0, 1, 1]], "output": 19, "why": "The set bits have weights sixteen, two and one."}
+ ],
+ "constraints": ["0 to 30 switches."],
+ "function": "read_the_switches",
+ "compare": "return",
+ "tests": [
+  {"args": [[]], "expected": 0, "visible": false},
+  {"args": [[0]], "expected": 0, "visible": false},
+  {"args": [[1]], "expected": 1, "visible": false},
+  {"args": [[1, 0]], "expected": 2, "visible": false},
+  {"args": [[0, 0, 1]], "expected": 1, "visible": false},
+  {"args": [[1, 0, 1]], "expected": 5, "visible": false},
+  {"args": [[0, 1, 1, 0]], "expected": 6, "visible": true},
+  {"args": [[1, 0, 0, 1, 1]], "expected": 19, "visible": true},
+  {"args": [[0, 1, 1, 0, 1]], "expected": 13, "visible": false},
+  {"args": [[0, 1, 1, 1, 0, 1, 1, 0]], "expected": 118, "visible": false},
+  {"args": [[0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1]], "expected": 1035, "visible": false},
+  {"args": [[1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0]], "expected": 612218, "visible": false},
+  {"args": [[1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1]], "expected": 841465953, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "What happens to the current value when you append a binary digit?",
+  "Accumulate the value from the most significant bit.",
+  "Double the running value to make room. Add the next switch value and advance."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/"},
+ "kinds": ["list"],
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[0, 1, 1, 0]], 2, "cf3f9dffc7bd6226"], "submit": [4, "wrong_answer", [[1, 0]], 1, "b34ad1a0e9785509"]}}
+}

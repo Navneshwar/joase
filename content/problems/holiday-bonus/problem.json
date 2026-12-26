@@ -1,0 +1,37 @@
+{
+ "id": "holiday-bonus",
+ "title": "Holiday Bonus",
+ "topic": "sql-select",
+ "method": "case-labels",
+ "order": 105,
+ "difficulty": "easy",
+ "statement": "Clerks with an odd `id` whose name does not begin with a capital M get a bonus as large as their pay. All others get 0. Return `id` and `bonus`, sorted by `id`.",
+ "examples": [
+  {"input": [{"Clerk": [[1, "Ann", 300], [2, "Bo", 400], [3, "Mia", 500], [5, "Tom", 250]]}], "output": [[1, 300], [2, 0], [3, 0], [5, 250]], "why": "2 is even and Mia begins with M."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"Clerk": []}], "expected": [], "visible": false},
+  {"args": [{"Clerk": [[9, "Mo", 5]]}], "expected": [[9, 0]], "visible": false},
+  {"args": [{"Clerk": [[9, "TOM", 5], [3, "Tim", 7]]}], "expected": [[3, 7], [9, 5]], "visible": false},
+  {"args": [{"Clerk": [[1, "Ann", 300], [2, "Bo", 400], [3, "Mia", 500], [5, "Tom", 250]]}], "expected": [[1, 300], [2, 0], [3, 0], [5, 250]], "visible": true},
+  {"args": [{"Clerk": [[16, "Oz1", 146], [35, "Yan1", 373], [81, "Dee1", 271], [67, "Xia", 291], [37, "Mia1", 155], [97, "Ray", 804]]}], "expected": [[16, 0], [35, 373], [37, 0], [67, 291], [81, 271], [97, 804]], "visible": false},
+  {"args": [{"Clerk": [[88, "Bo1", 262], [62, "Pia", 407], [44, "Yan", 313], [80, "Ivy", 531], [70, "Ned1", 787], [73, "Jo1", 108], [96, "Pia1", 343], [52, "Ned1", 308], [33, "Wes1", 352], [78, "Bo1", 647], [65, "Eli", 414], [56, "Leo", 866], [58, "Leo", 833], [77, "Ann", 781], [6, "Tom1", 689], [61, "Pia", 892], [26, "Sue1", 659], [66, "Xia1", 890], [69, "Pia", 832], [93, "Quin", 587]]}], "expected": [[6, 0], [26, 0], [33, 352], [44, 0], [52, 0], [56, 0], [58, 0], [61, 892], [62, 0], [65, 414], [66, 0], [69, 832], [70, 0], [73, 108], [77, 781], [78, 0], [80, 0], [88, 0], [93, 587], [96, 0]], "visible": false},
+  {"args": [{"Clerk": [[77, "Sue", 793], [90, "Jo", 458], [21, "Yan1", 725], [82, "Sue1", 747], [36, "Hal1", 548], [11, "Cy1", 413], [86, "Quin", 402], [52, "Pia1", 305], [45, "Ann1", 806], [88, "Cy", 212], [54, "Eli1", 312], [43, "Pia1", 747], [5, "Dee1", 339], [42, "Jo", 126], [98, "Leo", 175], [31, "Dee", 560], [95, "Eli", 171], [6, "Eli1", 823], [79, "Bo1", 380], [34, "Ivy", 329], [97, "Hal", 751], [57, "Tom1", 838], [63, "Jo", 764], [72, "Ivy1", 312], [8, "Pia1", 736], [80, "Hal", 223], [68, "Hal", 205], [33, "Ned", 211], [51, "Wes1", 161], [73, "Jo", 576], [59, "Wes", 897], [76, "Uma1", 650], [87, "Pia", 308], [20, "Mia", 295], [1, "Ray", 756], [19, "Ned1", 561], [50, "Sue1", 240], [58, "Ray", 243], [25, "Eli1", 501], [10, "Sue", 892], [64, "Dee", 165], [47, "Pia1", 649], [9, "Quin1", 280], [24, "Xia1", 560], [39, "Bo1", 242], [67, "Gus1", 377], [2, "Pia", 229], [81, "Uma", 831], [75, "Quin", 567], [28, "Uma", 179], [74, "Pia", 607], [3, "Yan", 308], [93, "Oz", 704], [69, "Cy1", 793], [44, "Vic1", 752], [14, "Eli", 848], [38, "Hal", 650], [48, "Sue", 261], [55, "Ray", 613], [16, "Ivy", 453]]}], "expected": [[1, 756], [2, 0], [3, 308], [5, 339], [6, 0], [8, 0], [9, 280], [10, 0], [11, 413], [14, 0], [16, 0], [19, 561], [20, 0], [21, 725], [24, 0], [25, 501], [28, 0], [31, 560], [33, 211], [34, 0], [36, 0], [38, 0], [39, 242], [42, 0], [43, 747], [44, 0], [45, 806], [47, 649], [48, 0], [50, 0], [51, 161], [52, 0], [54, 0], [55, 613], [57, 838], [58, 0], [59, 897], [63, 764], [64, 0], [67, 377], [68, 0], [69, 793], [72, 0], [73, 576], [74, 0], [75, 567], [76, 0], [77, 793], [79, 380], [80, 0], [81, 831], [82, 0], [86, 0], [87, 308], [88, 0], [90, 0], [93, 704], [95, 171], [97, 751], [98, 0]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null"],
+ "hints": [
+  "Should clerks without a bonus disappear from the list?",
+  "Every row stays. Only the value depends on a condition.",
+  "Use CASE WHEN with both conditions, give the pay in one case and 0 otherwise. Without ELSE you would get NULL."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/calculate-special-bonus/"},
+ "tables": [{"name": "Clerk", "columns": [["id", "INT"], ["name", "TEXT"], ["pay", "INT"]], "note": "`id` is unique."}],
+ "columns": ["id", "bonus"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Clerk": [[1, "Ann", 300], [2, "Bo", 400], [3, "Mia", 500], [5, "Tom", 250]]}], [[1, 300], [2, null], [3, null], [5, 250]], "000768ac3d7d9228"], "submit": [2, "wrong_answer", [{"Clerk": [[9, "Mo", 5]]}], [[9, null]], "ca3167c86253972a"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Clerk": [[1, "Ann", 300], [2, "Bo", 400], [3, "Mia", 500], [5, "Tom", 250]]}], [[1, 300], [2, 0], [3, 0], [5, 0]], "82de31b97670b297"], "submit": [4, "wrong_answer", [{"Clerk": [[9, "TOM", 5], [3, "Tim", 7]]}], [[3, 0], [9, 0]], "acf873b17ab3e282"]}}
+}

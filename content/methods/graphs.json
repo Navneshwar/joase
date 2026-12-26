@@ -1,0 +1,381 @@
+[
+ {
+  "id": "flood-fill",
+  "title": "Flood Fill",
+  "time": "O(cells)",
+  "space": "O(cells)",
+  "idea": "From one cell, visit every connected cell of the same kind, and mark each as you enter it. One flood covers one whole area.",
+  "signs": [
+   "A map or grid with areas",
+   "Count, measure or colour connected parts"
+  ],
+  "steps": [
+   "Go through all cells",
+   "At a cell that is not marked yet, start a flood and count one area",
+   "The flood marks the cell and goes on to its four neighbours",
+   "It stops at the edge, at other cells and at marked ones"
+  ],
+  "traps": [
+   "Marking too late, so a cell is visited many times",
+   "Python stops at 1000 nested calls. For large grids use a list as a stack"
+  ],
+  "demo": {
+   "code": "def count_areas(grid):\n    height, width = len(grid), len(grid[0])\n    areas = 0\n    for r in range(height):\n        for c in range(width):\n            if grid[r][c] != 1:\n                continue\n            areas += 1\n            grid[r][c] = 2\n            todo = [(r, c)]\n            while todo:\n                row, col = todo.pop()\n                for y, x in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):\n                    if 0 <= y < height and 0 <= x < width and grid[y][x] == 1:\n                        grid[y][x] = 2\n                        todo.append((y, x))\n    return areas",
+   "function": "count_areas",
+   "args": [
+    [
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "breadth-first-search",
+  "title": "Wave by Wave",
+  "time": "O(places + links)",
+  "space": "O(places)",
+  "idea": "Visit everything one step away, then two steps away, and so on, like a wave in water. The first time you reach a place, you came by a shortest way.",
+  "signs": [
+   "Fewest steps, moves or changes",
+   "All links cost the same",
+   "Something spreads"
+  ],
+  "steps": [
+   "Put the start in a queue and mark it",
+   "Take the place at the front",
+   "Put all new neighbours at the back and mark them at once",
+   "The distance of a neighbour is one more"
+  ],
+  "traps": [
+   "Marking when taking out instead of when putting in, which stores places twice",
+   "Using it when links have different costs"
+  ],
+  "demo": {
+   "code": "def fewest_steps(near, start, goal):\n    distance = {start: 0}\n    queue = deque([start])\n    while queue:\n        place = queue.popleft()\n        if place == goal:\n            return distance[place]\n        for other in near[place]:\n            if other not in distance:\n                distance[other] = distance[place] + 1\n                queue.append(other)\n    return -1",
+   "function": "fewest_steps",
+   "args": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2,
+      4
+     ],
+     [
+      3
+     ]
+    ],
+    0,
+    4
+   ]
+  }
+ },
+ {
+  "id": "graph-depth-first",
+  "title": "Follow One Path to Its End",
+  "time": "O(places + links)",
+  "space": "O(places)",
+  "idea": "Follow one way as far as it goes, then step back and try the next one. A mark on every visited place keeps you from walking in circles. The way back is a good moment to combine results.",
+  "signs": [
+   "Everything that can be reached from one place",
+   "All routes, or a circle in the links",
+   "The answer for a place depends on the places behind it"
+  ],
+  "steps": [
+   "Mark the place when you enter it",
+   "Go on to each neighbour that has no mark",
+   "When all neighbours are done, combine what they gave you",
+   "For all routes keep the current path, and take the last place off again on the way back"
+  ],
+  "traps": [
+   "Without marks a circle never ends",
+   "It does not find the shortest way. Use the wave for that",
+   "Python stops at 1000 nested calls. For long chains use a list as a stack"
+  ],
+  "demo": {
+   "code": "def routes(near, goal):\n    found, path = [], [0]\n    def visit(place):\n        if place == goal:\n            found.append(path[:])\n            return\n        for other in near[place]:\n            path.append(other)\n            visit(other)\n            path.pop()\n    visit(0)\n    return found",
+   "function": "routes",
+   "args": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ],
+     []
+    ],
+    3
+   ]
+  }
+ },
+ {
+  "id": "topological-sort",
+  "title": "First Things First",
+  "time": "O(tasks + rules)",
+  "space": "O(tasks + rules)",
+  "idea": "Some tasks must come before others. Do any task that waits for nothing, cross it off, and see which tasks are free now. If tasks are left but none is free, the rules form a circle.",
+  "signs": [
+   "\"Before\", \"needs\" or \"depends on\"",
+   "Is there a valid order? Which one?"
+  ],
+  "steps": [
+   "Count for each task how many others it waits for",
+   "Put all tasks with count 0 in a queue",
+   "Take one out and lower the count of those that waited for it",
+   "If a count reaches 0, add that task"
+  ],
+  "traps": [
+   "Drawing the arrows the wrong way round",
+   "Forgetting to check that every task was done"
+  ],
+  "demo": {
+   "code": "def order(count, rules):\n    waits = [0] * count\n    opens = [[] for _ in range(count)]\n    for first, then in rules:\n        opens[first].append(then)\n        waits[then] += 1\n    ready = deque(i for i in range(count) if waits[i] == 0)\n    done = []\n    while ready:\n        task = ready.popleft()\n        done.append(task)\n        for other in opens[task]:\n            waits[other] -= 1\n            if waits[other] == 0:\n                ready.append(other)\n    return done if len(done) == count else []",
+   "function": "order",
+   "args": [
+    5,
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "union-find",
+  "title": "Join the Groups",
+  "time": "almost O(1) per step",
+  "space": "O(places)",
+  "idea": "Everyone belongs to a group with one leader. To join two groups, make one leader follow the other. Two places are connected if they have the same leader.",
+  "signs": [
+   "Links arrive one after another",
+   "Are these two connected? How many groups are left?",
+   "Which link closes a circle?"
+  ],
+  "steps": [
+   "At first everyone leads their own group",
+   "To find the leader, follow the parents to the top",
+   "For each link find both leaders",
+   "Different: join them. Equal: this link closes a circle"
+  ],
+  "traps": [
+   "Joining the places themselves instead of their leaders",
+   "Not shortening the way to the leader, which makes it slow"
+  ],
+  "demo": {
+   "code": "def groups(count, links):\n    parent = list(range(count))\n    def leader(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    left = count\n    for a, b in links:\n        first, second = leader(a), leader(b)\n        if first != second:\n            parent[first] = second\n            left -= 1\n    return left",
+   "function": "groups",
+   "args": [
+    5,
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "dijkstra",
+  "title": "Cheapest Way",
+  "time": "O(links · log places)",
+  "space": "O(places + links)",
+  "idea": "Links have different costs. Always go on from the place you can reach most cheaply. Because no cost is negative, no later way can make it cheaper.",
+  "signs": [
+   "Shortest time or lowest cost with different costs per link",
+   "No negative costs"
+  ],
+  "steps": [
+   "Put the start with cost 0 in a heap",
+   "Take out the cheapest place. If you already know a cheaper way, skip it",
+   "For each link work out the new cost",
+   "If it is lower than the known one, store it and push it"
+  ],
+  "traps": [
+   "Not skipping old entries in the heap",
+   "Using it with negative costs"
+  ],
+  "demo": {
+   "code": "def cheapest(near, start):\n    cost = [inf] * len(near)\n    cost[start] = 0\n    heap = [(0, start)]\n    while heap:\n        paid, place = heappop(heap)\n        if paid > cost[place]:\n            continue\n        for other, price in near[place]:\n            if paid + price < cost[other]:\n                cost[other] = paid + price\n                heappush(heap, (cost[other], other))\n    return cost",
+   "function": "cheapest",
+   "args": [
+    [
+     [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     [
+      [
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     []
+    ],
+    0
+   ]
+  }
+ },
+ {
+  "id": "spanning-tree",
+  "title": "Connect Everything Cheaply",
+  "time": "O(links · log links)",
+  "space": "O(places)",
+  "idea": "To connect all places at the lowest total cost, look at the links from cheap to dear. Take a link if it joins two separate groups. Skip it if both ends are already connected.",
+  "signs": [
+   "\"Connect all\" with the lowest cost",
+   "Cables, roads or pipes"
+  ],
+  "steps": [
+   "Sort the links by cost",
+   "For each, find the groups of both ends",
+   "Different groups: take the link and join them",
+   "Stop after places - 1 links"
+  ],
+  "traps": [
+   "Taking a cheap link that only closes a circle",
+   "Not noticing that some places cannot be reached"
+  ],
+  "demo": {
+   "code": "def lowest_total(count, links):\n    group = list(range(count))\n    total = 0\n    for a, b, cost in sorted(links, key=lambda link: link[2]):\n        if group[a] != group[b]:\n            total += cost\n            old, new = group[a], group[b]\n            group = [new if g == old else g for g in group]\n    return total",
+   "function": "lowest_total",
+   "args": [
+    4,
+    [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      1,
+      2,
+      1
+     ],
+     [
+      0,
+      2,
+      2
+     ],
+     [
+      2,
+      3,
+      5
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "all-pairs-paths",
+  "title": "All Ways at Once",
+  "time": "O(places³)",
+  "space": "O(places²)",
+  "idea": "Allow one more stop at a time. After allowing a stop, every pair checks whether going through it is shorter. When all stops are allowed, all distances are right.",
+  "signs": [
+   "Distances between all pairs of places",
+   "Few places, up to about 400",
+   "Negative costs are possible"
+  ],
+  "steps": [
+   "Make a table with 0 on the diagonal, the direct costs, and infinity elsewhere",
+   "For each stop, for each start, for each goal: compare the direct way with the way through the stop"
+  ],
+  "traps": [
+   "The loop over the stop must be the outer one",
+   "Several links between the same pair: keep the cheapest"
+  ],
+  "demo": {
+   "code": "def all_distances(count, links):\n    far = [[0 if a == b else 99 for b in range(count)] for a in range(count)]\n    for a, b, cost in links:\n        far[a][b] = min(far[a][b], cost)\n    for stop in range(count):\n        for a in range(count):\n            for b in range(count):\n                far[a][b] = min(far[a][b], far[a][stop] + far[stop][b])\n    return far",
+   "function": "all_distances",
+   "args": [
+    3,
+    [
+     [
+      0,
+      1,
+      4
+     ],
+     [
+      1,
+      2,
+      1
+     ],
+     [
+      2,
+      0,
+      2
+     ]
+    ]
+   ]
+  }
+ }
+]

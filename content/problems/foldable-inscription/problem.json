@@ -1,0 +1,42 @@
+{
+ "id": "foldable-inscription",
+ "title": "Foldable Inscription",
+ "topic": "dynamic-programming",
+ "method": "interval-dp",
+ "order": 128,
+ "difficulty": "medium",
+ "statement": "A sign maker may erase letters from `letters` without moving the remaining ones. Return the greatest number of letters that can remain while reading the same forwards and backwards. The letters kept need not be adjacent. Empty text gives 0.",
+ "examples": [
+  {"input": ["lacbal"], "output": 5, "why": "Keep l, a, c, a, l for length 5."},
+  {"input": [""], "output": 0, "why": ""}
+ ],
+ "constraints": ["0 <= len(letters) <= 520. Only lowercase English letters occur."],
+ "function": "foldable_inscription",
+ "compare": "return",
+ "tests": [
+  {"args": [""], "expected": 0, "visible": true},
+  {"args": ["a"], "expected": 1, "visible": false},
+  {"args": ["d"], "expected": 1, "visible": false},
+  {"args": ["adc"], "expected": 1, "visible": false},
+  {"args": ["dcba"], "expected": 1, "visible": false},
+  {"args": ["aaaaa"], "expected": 5, "visible": false},
+  {"args": ["lacbal"], "expected": 5, "visible": true},
+  {"args": ["aaabbb"], "expected": 3, "visible": false},
+  {"args": ["abababab"], "expected": 7, "visible": false},
+  {"args": ["cbddcaccc"], "expected": 5, "visible": false},
+  {"args": ["cdbaabbdcbcbdc"], "expected": 9, "visible": false},
+  {"args": ["bcacbadaadcddaacbbdab"], "expected": 13, "visible": false},
+  {"args": ["baddbbabdabbcacbacbbcdaadbbddbdacdcbddbcbdcbdbaacbcabaabbdbdcbbbdcccccccbdaacbbbbbddbdbcaaadbcdadcabbcabdabdbbaaacdbbccccbdbbbdbbbdcbacbdabbbcaccbbcbcacbbcacdbdbabcbcddbdbaccbcdddabadddccccabcbdaabccccdacdbacdbbabbcaabcbbadddcbbbcbccaaabccbabacccdddcabcaddabbcadadccdbbcbdadcaaddacaaadcddcbccadddbcacadcbbcabdadbbdddbcdcadccdbcdbcaddbdcacbaddacdcdacdcdababdbccacbadbcaabdaabbddabcdbdacccbcddbbbdaacddcacdccdcdacaadbadaadcbcabacbbddccadbbbcddabacacbcacadbaacababbbdcbdccbabddbdccdaadbbbcacdaccadbbacdaabcbdcbdbccbcadabbdd"], "expected": 344, "visible": false}
+ ],
+ "time": "O(n²)",
+ "space": "O(n)",
+ "mistakes": ["misread", "wrong_structure"],
+ "hints": [
+  "How do matching end letters affect the inside?",
+  "Solve progressively larger intervals.",
+  "Keep one row of interval lengths. Save the old diagonal entry before overwriting it so a matching pair can surround that inner result."
+ ],
+ "wrong": {"wrong_1.py": "wrong_structure"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-palindromic-subsequence/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", ["aaaaa"], 9, "4cbed319184e8f41"]}}
+}

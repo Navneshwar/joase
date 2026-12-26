@@ -6,156 +6,35 @@
  "difficulty": "medium",
  "statement": "Given an `a x b` rectangle, your task is to cut it into squares. On each move you can select a rectangle and cut it into two rectangles in such a way that all side lengths remain integers. What is the minimum possible number of moves?\n\nReturn the smallest number of cuts.",
  "examples": [
-  {
-   "input": [
-    3,
-    5
-   ],
-   "output": 3,
-   "why": ""
-  },
-  {
-   "input": [
-    4,
-    4
-   ],
-   "output": 0,
-   "why": ""
-  }
+  {"input": [3, 5], "output": 3, "why": ""},
+  {"input": [4, 4], "output": 0, "why": ""}
  ],
- "constraints": [
-  "1"
- ],
+ "constraints": ["1 ≤ a,b ≤ 500"],
  "function": "rectangle_cutting",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    3,
-    5
-   ],
-   "expected": 3,
-   "visible": true
-  },
-  {
-   "args": [
-    4,
-    4
-   ],
-   "expected": 0,
-   "visible": true
-  },
-  {
-   "args": [
-    1,
-    1
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    1,
-    2
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    2,
-    1
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    1,
-    7
-   ],
-   "expected": 6,
-   "visible": false
-  },
-  {
-   "args": [
-    6,
-    5
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    5,
-    8
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    11,
-    13
-   ],
-   "expected": 7,
-   "visible": false
-  },
-  {
-   "args": [
-    20,
-    30
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    60,
-    61
-   ],
-   "expected": 9,
-   "visible": false
-  }
+  {"args": [3, 5], "expected": 3, "visible": true},
+  {"args": [4, 4], "expected": 0, "visible": true},
+  {"args": [1, 1], "expected": 0, "visible": false},
+  {"args": [1, 2], "expected": 1, "visible": false},
+  {"args": [2, 1], "expected": 1, "visible": false},
+  {"args": [1, 7], "expected": 6, "visible": false},
+  {"args": [6, 5], "expected": 4, "visible": false},
+  {"args": [5, 8], "expected": 4, "visible": false},
+  {"args": [11, 13], "expected": 7, "visible": false},
+  {"args": [20, 30], "expected": 2, "visible": false},
+  {"args": [60, 61], "expected": 9, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one"
- ],
+ "mistakes": ["misread", "off_by_one"],
  "hints": [
   "The first cut gives two smaller rectangles. Do you know their answers?",
   "Is cutting off the largest square always best? Try 6 by 5.",
   "For every size from small to large, try each place for the first cut. Add the answers of the two parts and one. A square needs no cut."
  ],
- "wrong": {
-  "wrong_1.py": "off_by_one"
- },
- "link": {
-  "title": "From CSES, adapted (CC BY-NC-SA 4.0)",
-  "url": "https://cses.fi/problemset/task/1744"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    0,
-    "error",
-    [
-     3,
-     5
-    ],
-    null,
-    "ddf2c1b3345dc551"
-   ],
-   "submit": [
-    2,
-    "error",
-    [
-     3,
-     5
-    ],
-    null,
-    "b63fc5429549318e"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "From CSES, adapted (CC BY-NC-SA 4.0)", "url": "https://cses.fi/problemset/task/1744"},
+ "signs": {"wrong_1.py": {"run": [0, "error", [3, 5], null, "ddf2c1b3345dc551"], "submit": [2, "error", [3, 5], null, "b63fc5429549318e"]}},
+ "method": "interval-dp",
+ "time": "O(a · b · (a + b))",
+ "space": "O(a · b)"
 }

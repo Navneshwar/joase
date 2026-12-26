@@ -1,0 +1,38 @@
+{
+ "id": "winter-rack-pivot",
+ "title": "Winter Rack Pivot",
+ "topic": "sql-analytics",
+ "method": "pivot",
+ "order": 148,
+ "difficulty": "easy",
+ "statement": "Print one winter dispatch line for every pump model in the book, even if it appears only outside the season. Show its units in January, February and March of 2026 in separate columns. Use NULL for an unrecorded month and preserve a recorded zero. Return `model`, `jan`, `feb`, `mar` in that column order.",
+ "examples": [
+  {"input": [{"Batch": [[2, "2025-01", 9], [3, "2026-01", 0], [3, "2026-03", 7], [4, "2026-02", 5]]}], "output": [[2, null, null, null], [3, 0, null, 7], [4, null, 5, null]], "why": "Model 2 has three NULL cells. Model 3 has a recorded zero in January and no February value."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Batch": []}], "expected": [], "visible": false},
+  {"args": [{"Batch": [[0, "2025-10", 5]]}], "expected": [[0, null, null, null]], "visible": false},
+  {"args": [{"Batch": [[2, "2025-12", 5], [0, "2025-10", 0], [1, "2025-11", 8]]}], "expected": [[0, null, null, null], [1, null, null, null], [2, null, null, null]], "visible": false},
+  {"args": [{"Batch": [[2, "2025-01", 9], [3, "2026-01", 0], [3, "2026-03", 7], [4, "2026-02", 5]]}], "expected": [[2, null, null, null], [3, 0, null, 7], [4, null, 5, null]], "visible": true},
+  {"args": [{"Batch": [[2, "2025-12", 5], [1, "2026-08", 2], [0, "2026-03", 4], [0, "2026-07", 1], [2, "2026-05", 6], [1, "2025-11", 0], [1, "2026-04", 7], [0, "2025-10", 3], [3, "2026-01", 8], [3, "2026-06", 0]]}], "expected": [[0, null, null, 4], [1, null, null, null], [2, null, null, null], [3, 8, null, null]], "visible": false},
+  {"args": [{"Batch": [[2, "2027-01", 5], [3, "2027-02", 2], [0, "2025-10", 2], [0, "2026-11", 5], [0, "2026-07", 4], [1, "2026-08", 5], [3, "2026-10", 6], [2, "2026-09", 5], [3, "2026-01", 7], [1, "2026-04", 3], [2, "2025-12", 2], [3, "2026-06", 0], [1, "2025-11", 0], [2, "2026-05", 3], [0, "2026-03", 6], [0, "2027-03", 3], [1, "2026-12", 0]]}], "expected": [[0, null, null, 6], [1, null, null, null], [2, null, null, null], [3, 7, null, null]], "visible": false},
+  {"args": [{"Batch": [[1, "2025-11", 4], [3, "2026-10", 2], [1, "2027-08", 8], [1, "2027-12", 8], [0, "2027-11", 5], [1, "2026-04", 8], [3, "2027-10", 6], [0, "2026-03", 3], [0, "2027-07", 6], [2, "2026-05", 2], [2, "2027-05", 6], [2, "2026-09", 7], [3, "2026-06", 0], [0, "2027-03", 6], [3, "2026-01", 5], [0, "2026-07", 1], [2, "2027-09", 3], [1, "2026-08", 0], [3, "2028-02", 0], [3, "2027-02", 3], [1, "2027-04", 6], [0, "2025-10", 7], [1, "2026-12", 4], [0, "2026-11", 5], [3, "2027-06", 5], [2, "2025-12", 4], [2, "2028-01", 3], [2, "2027-01", 3]]}], "expected": [[0, null, null, 3], [1, null, null, null], [2, null, null, null], [3, 5, null, null]], "visible": false},
+  {"args": [{"Batch": [[1, "2027-04", 0], [1, "2027-08", 5], [3, "2026-10", 4], [0, "2028-07", 7], [1, "2026-12", 6], [2, "2027-09", 6], [0, "2026-03", 7], [1, "2025-11", 2], [0, "2026-07", 5], [0, "2025-10", 7], [0, "2027-07", 4], [2, "2027-01", 4], [2, "2026-09", 1], [0, "2027-11", 7], [1, "2027-12", 6], [0, "2028-11", 8], [2, "2026-05", 6], [3, "2027-02", 8], [1, "2026-08", 2], [2, "2028-05", 7], [3, "2029-02", 1], [1, "2028-08", 7], [2, "2029-01", 4], [3, "2028-06", 1], [2, "2029-05", 6], [2, "2027-05", 2], [1, "2028-04", 4], [3, "2027-06", 5], [0, "2028-03", 7], [3, "2027-10", 2], [0, "2026-11", 7], [1, "2028-12", 3], [3, "2028-10", 7], [0, "2029-03", 1], [0, "2027-03", 6], [3, "2028-02", 5], [2, "2025-12", 8], [3, "2026-01", 6], [3, "2026-06", 2], [2, "2028-09", 1], [1, "2029-04", 3], [1, "2026-04", 5], [2, "2028-01", 0]]}], "expected": [[0, null, null, 7], [1, null, null, null], [2, null, null, null], [3, 6, null, null]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null"],
+ "hints": [
+  "What should a missing month's cell contain?",
+  "Pivot the month with conditional aggregation.",
+  "Group all records by model. Populate each cell from its one matching month."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reformat-department-table/"},
+ "tables": [{"name": "Batch", "columns": [["model", "INT"], ["month", "TEXT"], ["units", "INT"]], "note": "One row per model and recorded month. Month is YYYY-MM. All columns are non-NULL."}],
+ "columns": ["model", "jan", "feb", "mar"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Batch": [[2, "2025-01", 9], [3, "2026-01", 0], [3, "2026-03", 7], [4, "2026-02", 5]]}], [[2, 0, 0, 0], [3, 0, 0, 7], [4, 0, 5, 0]], "30333b186fd6d014"], "submit": [1, "wrong_answer", [{"Batch": [[0, "2025-10", 5]]}], [[0, 0, 0, 0]], "a9c037cb78514e2e"]}}
+}

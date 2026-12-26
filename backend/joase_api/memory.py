@@ -6,7 +6,13 @@ TITLES = dict(off_by_one="Off by one", missed_empty="Missed empty or single inpu
               wrong_start="Wrong starting value", wrong_loop="Wrong loop condition",
               pointer_not_moved="Pointer not moved", changed_while_looping="Changed a list while looping",
               wrong_structure="Wrong data structure", too_slow="Too slow", misread="Misread the problem",
-              wrong_return="Wrong return value", python_slip="Python slip", other="Other")
+              wrong_return="Wrong return value", python_slip="Python slip", sql_slip="SQL slip",
+              missed_null="Forgot about NULL", wrong_join="Wrong join", wrong_group="Wrong grouping",
+              wrong_duplicates="Duplicates kept or lost", wrong_order="Wrong order or ties", other="Other")
+
+# These can only happen in a query. The others in this list can happen in both languages.
+SQL_ONLY = {"sql_slip","missed_null","wrong_join","wrong_group","wrong_duplicates","wrong_order"}
+BOTH = {"misread","too_slow","wrong_return"}
 
 
 def sign(result):
@@ -38,6 +44,8 @@ def rule(f, small_only):
         return "changed_while_looping"
     if f["error"].startswith("IndexError"):
         return "off_by_one"
+    if f["error"].startswith(("OperationalError", "ProgrammingError", "IntegrityError", "DatabaseError")):
+        return "sql_slip"
     if f["kind"] == "error":
         return "python_slip"
     if small_only and f["kind"] == "wrong_answer":
@@ -98,12 +106,13 @@ def beaten(db, catalog, pid):
         for r in db.execute("SELECT problem,label,qualified FROM attempts ORDER BY id"):
             newly_beaten = False
             problem = r["problem"]
-            if tag not in catalog.problems.get(problem,{}).get("mistakes",[]):
-                continue
+            # The mistake counts wherever it happens. Only questions that can cause it count as proof against it.
             if r["label"] == tag:
                 recorded = True
                 pending.add(problem)
                 seen.clear()
+            elif tag not in catalog.problems.get(problem,{}).get("mistakes",[]):
+                continue
             elif r["qualified"]:
                 if problem in pending:
                     pending.remove(problem)

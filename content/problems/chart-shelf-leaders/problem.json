@@ -1,0 +1,39 @@
+{
+ "id": "chart-shelf-leaders",
+ "title": "Chart Shelf Leaders",
+ "topic": "sql-windows",
+ "method": "row-ranking",
+ "order": 127,
+ "difficulty": "medium",
+ "statement": "A record shop counts chart appearances in positions 1 through 10 inclusive. Every qualifying row counts, even for a repeat track. Rank artists with any qualifying rows by decreasing count, with ties sharing a rank and no rank skipped. Show artists at ranks 1 through 5. Return `artist`, `place` in that column order.",
+ "examples": [
+  {"input": [{"Spin": [[2, 20, 10], [2, 20, 1], [3, 30, 2], [4, 40, 11]]}], "output": [[2, 1], [3, 2]], "why": "Artist 2 has two qualifying appearances. Artist 4 has none."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Spin": []}], "expected": [], "visible": false},
+  {"args": [{"Spin": [[8, 81, 1]]}], "expected": [[8, 1]], "visible": false},
+  {"args": [{"Spin": [[2, 22, 6], [9, 92, 10], [4, 40, 1]]}], "expected": [[2, 1], [4, 1], [9, 1]], "visible": false},
+  {"args": [{"Spin": [[2, 20, 10], [2, 20, 1], [3, 30, 2], [4, 40, 11]]}], "expected": [[2, 1], [3, 2]], "visible": true},
+  {"args": [{"Spin": [[1, 12, 5], [7, 70, 4], [7, 71, 1], [9, 90, 10], [1, 10, 7], [9, 92, 1], [7, 72, 2], [8, 81, 5], [7, 70, 4], [9, 90, 3]]}], "expected": [[7, 1], [9, 2], [1, 3], [8, 4]], "visible": false},
+  {"args": [{"Spin": [[4, 42, 7], [3, 30, 9], [9, 92, 8], [4, 42, 1], [7, 70, 2], [1, 10, 5], [7, 71, 10], [9, 92, 9], [9, 92, 11], [9, 91, 12], [1, 12, 6], [2, 20, 7], [2, 20, 4], [5, 51, 9], [8, 80, 10], [2, 21, 3], [3, 31, 12]]}], "expected": [[2, 1], [1, 2], [4, 2], [7, 2], [9, 2], [3, 3], [5, 3], [8, 3]], "visible": false},
+  {"args": [{"Spin": [[7, 70, 2], [4, 42, 7], [8, 81, 10], [6, 62, 11], [3, 32, 10], [1, 12, 4], [9, 91, 11], [1, 11, 6], [6, 60, 3], [5, 50, 2], [5, 52, 8], [5, 52, 1], [7, 71, 4], [1, 12, 5], [2, 20, 11], [7, 71, 3], [5, 50, 12], [5, 50, 6], [3, 30, 8], [6, 60, 9], [2, 22, 7], [7, 71, 12], [4, 40, 12], [1, 10, 2], [3, 31, 10], [2, 22, 11], [8, 80, 6], [2, 20, 6]]}], "expected": [[1, 1], [5, 1], [3, 2], [7, 2], [2, 3], [6, 3], [8, 3], [4, 4]], "visible": false},
+  {"args": [{"Spin": [[0, 0, 10], [0, 0, 10], [0, 0, 10], [0, 0, 10], [0, 0, 10], [0, 0, 10], [0, 0, 10], [1, 10, 10], [1, 10, 10], [1, 10, 10], [1, 10, 10], [1, 10, 10], [1, 10, 10], [1, 10, 10], [2, 20, 10], [2, 20, 10], [2, 20, 10], [2, 20, 10], [2, 20, 10], [2, 20, 10], [3, 30, 10], [3, 30, 10], [3, 30, 10], [3, 30, 10], [3, 30, 10], [4, 40, 10], [4, 40, 10], [4, 40, 10], [4, 40, 10], [5, 50, 10], [5, 50, 10], [5, 50, 10], [6, 60, 10], [6, 60, 10], [6, 60, 10], [7, 70, 10], [7, 70, 10], [8, 80, 10]]}], "expected": [[0, 1], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 5]], "visible": false},
+  {"args": [{"Spin": [[5, 52, 5], [4, 41, 11], [6, 60, 10], [2, 21, 12], [5, 51, 4], [1, 10, 11], [3, 30, 6], [9, 91, 3], [5, 51, 2], [8, 81, 11], [2, 22, 2], [8, 81, 3], [5, 51, 10], [9, 90, 8], [9, 90, 5], [7, 70, 2], [2, 21, 4], [4, 40, 1], [6, 60, 1], [5, 52, 8], [5, 50, 4], [8, 81, 7], [4, 42, 6], [2, 20, 11], [6, 60, 8], [4, 42, 3], [7, 70, 5], [4, 40, 2], [1, 12, 7], [9, 91, 9], [9, 92, 1], [9, 92, 12], [5, 50, 6], [5, 50, 7], [2, 20, 9], [9, 91, 3], [5, 51, 2], [1, 11, 2], [5, 51, 2], [8, 82, 11], [8, 80, 6], [6, 62, 11], [5, 52, 1]]}], "expected": [[5, 1], [9, 2], [4, 3], [2, 4], [6, 4], [8, 4], [1, 5], [7, 5]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Does a repeat track still earn its artist a point?",
+  "Count appearances before ranking artists.",
+  "Discard positions outside the cutoff. Rank the grouped counts densely and keep the first five levels."
+ ],
+ "wrong": {"wrong_1.sql": "off_by_one"},
+ "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/top-fans-rank"},
+ "tables": [{"name": "Spin", "columns": [["artist", "INT"], ["track", "INT"], ["place", "INT"]], "note": "One chart appearance per row. Place is a positive integer. Each track belongs to one artist. All columns are non-NULL."}],
+ "columns": ["artist", "place"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Spin": [[2, 20, 10], [2, 20, 1], [3, 30, 2], [4, 40, 11]]}], [[2, 1], [3, 1]], "600ce5ad8616c69d"], "submit": [2, "wrong_answer", [{"Spin": [[2, 22, 6], [9, 92, 10], [4, 40, 1]]}], [[2, 1], [4, 1]], "35bd9682bcec5a83"]}}
+}

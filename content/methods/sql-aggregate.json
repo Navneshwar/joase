@@ -1,0 +1,441 @@
+[
+ {
+  "id": "group-rows",
+  "title": "One Row per Group",
+  "time": null,
+  "space": null,
+  "idea": "GROUP BY collects rows with the same value. Functions such as COUNT, SUM, AVG, MIN and MAX then give one number per group.",
+  "signs": [
+   "\"For each\", \"per\" or \"every\"",
+   "A number about many rows"
+  ],
+  "steps": [
+   "What does one row of the answer stand for? Group by that",
+   "Choose the function",
+   "Give the result a name"
+  ],
+  "traps": [
+   "Columns that are neither grouped nor inside a function",
+   "COUNT(*) counts rows, COUNT(DISTINCT x) counts different values"
+  ],
+  "demo": {
+   "code": "SELECT dish, COUNT(*) AS sold, SUM(price) AS money\nFROM Meal\nGROUP BY dish;",
+   "function": "query",
+   "args": [
+    {
+     "Guest": [
+      [
+       1,
+       "Ann",
+       "Rome",
+       null
+      ],
+      [
+       2,
+       "Bo",
+       "Oslo",
+       1
+      ],
+      [
+       3,
+       "Cy",
+       "Rome",
+       1
+      ],
+      [
+       4,
+       "Dee",
+       null,
+       3
+      ]
+     ],
+     "Meal": [
+      [
+       1,
+       1,
+       "soup",
+       6,
+       "2026-03-01"
+      ],
+      [
+       2,
+       1,
+       "pie",
+       9,
+       "2026-03-02"
+      ],
+      [
+       3,
+       3,
+       "soup",
+       6,
+       "2026-03-02"
+      ],
+      [
+       4,
+       3,
+       "fish",
+       14,
+       "2026-03-04"
+      ],
+      [
+       5,
+       2,
+       "pie",
+       9,
+       "2026-03-04"
+      ],
+      [
+       6,
+       1,
+       "fish",
+       14,
+       "2026-03-03"
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "name": "Guest",
+     "columns": [
+      [
+       "id",
+       "INT"
+      ],
+      [
+       "name",
+       "TEXT"
+      ],
+      [
+       "city",
+       "TEXT"
+      ],
+      [
+       "host_id",
+       "INT"
+      ]
+     ]
+    },
+    {
+     "name": "Meal",
+     "columns": [
+      [
+       "id",
+       "INT"
+      ],
+      [
+       "guest_id",
+       "INT"
+      ],
+      [
+       "dish",
+       "TEXT"
+      ],
+      [
+       "price",
+       "INT"
+      ],
+      [
+       "day",
+       "TEXT"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "filter-groups",
+  "title": "Keep Some Groups",
+  "time": null,
+  "space": null,
+  "idea": "HAVING works like WHERE, but on groups. It runs after the counting, so it can use COUNT and SUM.",
+  "signs": [
+   "\"At least five orders\"",
+   "A condition on a total"
+  ],
+  "steps": [
+   "Remove single rows with WHERE first",
+   "Group",
+   "Put the condition on the count or sum in HAVING"
+  ],
+  "traps": [
+   "COUNT inside WHERE is an error",
+   "A condition on single rows in HAVING works, but is slower and confusing"
+  ],
+  "demo": {
+   "code": "SELECT guest_id, COUNT(*) AS meals\nFROM Meal\nGROUP BY guest_id\nHAVING COUNT(*) >= 2;",
+   "function": "query",
+   "args": [
+    {
+     "Guest": [
+      [
+       1,
+       "Ann",
+       "Rome",
+       null
+      ],
+      [
+       2,
+       "Bo",
+       "Oslo",
+       1
+      ],
+      [
+       3,
+       "Cy",
+       "Rome",
+       1
+      ],
+      [
+       4,
+       "Dee",
+       null,
+       3
+      ]
+     ],
+     "Meal": [
+      [
+       1,
+       1,
+       "soup",
+       6,
+       "2026-03-01"
+      ],
+      [
+       2,
+       1,
+       "pie",
+       9,
+       "2026-03-02"
+      ],
+      [
+       3,
+       3,
+       "soup",
+       6,
+       "2026-03-02"
+      ],
+      [
+       4,
+       3,
+       "fish",
+       14,
+       "2026-03-04"
+      ],
+      [
+       5,
+       2,
+       "pie",
+       9,
+       "2026-03-04"
+      ],
+      [
+       6,
+       1,
+       "fish",
+       14,
+       "2026-03-03"
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "name": "Guest",
+     "columns": [
+      [
+       "id",
+       "INT"
+      ],
+      [
+       "name",
+       "TEXT"
+      ],
+      [
+       "city",
+       "TEXT"
+      ],
+      [
+       "host_id",
+       "INT"
+      ]
+     ]
+    },
+    {
+     "name": "Meal",
+     "columns": [
+      [
+       "id",
+       "INT"
+      ],
+      [
+       "guest_id",
+       "INT"
+      ],
+      [
+       "dish",
+       "TEXT"
+      ],
+      [
+       "price",
+       "INT"
+      ],
+      [
+       "day",
+       "TEXT"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "conditional-counting",
+  "title": "Count with a Condition",
+  "time": null,
+  "space": null,
+  "idea": "Put CASE inside SUM or AVG. Each row adds 1 or 0, so one query can count several things at once.",
+  "signs": [
+   "\"How many of them are ...\" next to a total",
+   "Percentages",
+   "Several counts in one row"
+  ],
+  "steps": [
+   "Group as usual",
+   "Write SUM(CASE WHEN condition THEN 1 ELSE 0 END)",
+   "For a share use AVG with 1.0 and 0"
+  ],
+  "traps": [
+   "Whole numbers: 1 / 2 is 0 in SQLite and PostgreSQL. Multiply by 1.0 first",
+   "Filtering with WHERE would also change the total"
+  ],
+  "demo": {
+   "code": "SELECT guest_id,\n       COUNT(*) AS meals,\n       SUM(CASE WHEN price >= 9 THEN 1 ELSE 0 END) AS dear_meals\nFROM Meal\nGROUP BY guest_id;",
+   "function": "query",
+   "args": [
+    {
+     "Guest": [
+      [
+       1,
+       "Ann",
+       "Rome",
+       null
+      ],
+      [
+       2,
+       "Bo",
+       "Oslo",
+       1
+      ],
+      [
+       3,
+       "Cy",
+       "Rome",
+       1
+      ],
+      [
+       4,
+       "Dee",
+       null,
+       3
+      ]
+     ],
+     "Meal": [
+      [
+       1,
+       1,
+       "soup",
+       6,
+       "2026-03-01"
+      ],
+      [
+       2,
+       1,
+       "pie",
+       9,
+       "2026-03-02"
+      ],
+      [
+       3,
+       3,
+       "soup",
+       6,
+       "2026-03-02"
+      ],
+      [
+       4,
+       3,
+       "fish",
+       14,
+       "2026-03-04"
+      ],
+      [
+       5,
+       2,
+       "pie",
+       9,
+       "2026-03-04"
+      ],
+      [
+       6,
+       1,
+       "fish",
+       14,
+       "2026-03-03"
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "name": "Guest",
+     "columns": [
+      [
+       "id",
+       "INT"
+      ],
+      [
+       "name",
+       "TEXT"
+      ],
+      [
+       "city",
+       "TEXT"
+      ],
+      [
+       "host_id",
+       "INT"
+      ]
+     ]
+    },
+    {
+     "name": "Meal",
+     "columns": [
+      [
+       "id",
+       "INT"
+      ],
+      [
+       "guest_id",
+       "INT"
+      ],
+      [
+       "dish",
+       "TEXT"
+      ],
+      [
+       "price",
+       "INT"
+      ],
+      [
+       "day",
+       "TEXT"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+]

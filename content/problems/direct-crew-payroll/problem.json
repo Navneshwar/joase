@@ -1,0 +1,38 @@
+{
+ "id": "direct-crew-payroll",
+ "title": "Direct Crew Payroll",
+ "topic": "sql-joins",
+ "method": "self-join",
+ "order": 111,
+ "difficulty": "easy",
+ "statement": "A ferry reviews its team payroll. For each lead with at least one direct report, give the lead's id, the number of direct reports and their mean pay rounded to the nearest whole unit, with halves rounded up. Exclude the lead's own pay. Return `id`, `reports`, `mean_pay` in that column order.",
+ "examples": [
+  {"input": [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [4, 9, 31], [5, 9, 38], [7, 3, 55]]}], "output": [[3, 1, 55], [9, 5, 37]], "why": "Member 3 has just one direct report, member 7. Member 9 has five."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Crew": []}], "expected": [], "visible": false},
+  {"args": [{"Crew": [[0, null, 35]]}], "expected": [], "visible": false},
+  {"args": [{"Crew": [[1, 0, 15], [2, null, 20], [0, null, 35]]}], "expected": [[0, 1, 15]], "visible": false},
+  {"args": [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [4, 9, 31], [5, 9, 38], [7, 3, 55]]}], "expected": [[3, 1, 55], [9, 5, 37]], "visible": true},
+  {"args": [{"Crew": [[4, 1, 25], [2, null, 15], [1, 0, 25], [7, 3, 30], [8, 0, 15], [6, null, 40], [9, 0, 20], [5, 0, 25], [0, null, 30], [3, 0, 20]]}], "expected": [[0, 5, 21], [1, 1, 25], [3, 1, 30]], "visible": false},
+  {"args": [{"Crew": [[16, 0, 15], [4, 0, 20], [11, 0, 40], [14, 12, 35], [12, 0, 10], [8, 5, 30], [3, 0, 35], [1, 0, 25], [10, 4, 40], [9, 0, 30], [5, 0, 35], [2, 0, 15], [13, 0, 30], [0, null, 20], [15, 0, 30], [6, 0, 25], [7, 0, 30]]}], "expected": [[0, 13, 26], [4, 1, 40], [5, 1, 30], [12, 1, 35]], "visible": false},
+  {"args": [{"Crew": [[14, 0, 30], [25, 20, 40], [6, null, 15], [10, null, 15], [15, 0, 15], [5, 3, 20], [23, 0, 40], [18, 4, 15], [17, 14, 20], [7, 0, 30], [27, 0, 20], [24, 10, 40], [22, 13, 25], [8, null, 40], [2, 0, 35], [26, 0, 10], [19, 16, 10], [4, null, 30], [16, 2, 10], [13, 2, 40], [3, 0, 15], [11, 2, 20], [12, 0, 30], [20, 0, 25], [9, 3, 25], [1, null, 10], [21, 0, 40], [0, null, 15]]}], "expected": [[0, 11, 26], [2, 3, 23], [3, 2, 23], [4, 1, 15], [10, 1, 40], [13, 1, 25], [14, 1, 20], [16, 1, 10], [20, 1, 40]], "visible": false},
+  {"args": [{"Crew": [[10, 0, 15], [2, 0, 10], [7, 1, 10], [5, null, 35], [13, 10, 40], [40, 0, 15], [27, 9, 10], [19, 0, 15], [35, 0, 30], [25, 16, 30], [23, 0, 25], [28, 0, 15], [33, null, 25], [0, null, 15], [34, 0, 30], [20, null, 40], [18, 3, 30], [24, 0, 40], [4, 0, 40], [11, 0, 40], [3, null, 20], [12, 0, 35], [15, 0, 10], [22, 19, 10], [14, 7, 10], [38, 0, 40], [16, null, 25], [9, 6, 30], [31, 27, 10], [8, 0, 40], [17, 8, 20], [6, null, 40], [41, 0, 25], [30, null, 15], [26, null, 35], [29, 0, 15], [42, 0, 30], [32, 0, 30], [21, 16, 40], [1, 0, 25], [39, null, 35], [36, null, 10], [37, 19, 10]]}], "expected": [[0, 20, 26], [1, 1, 10], [3, 1, 30], [6, 1, 30], [7, 1, 10], [8, 1, 20], [9, 1, 10], [10, 1, 40], [16, 2, 35], [19, 2, 10], [27, 1, 10]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "Which side of the match supplies the pay?",
+  "Match each lead with their direct reports.",
+  "Group matches by the lead's id. Count the reports and average their pay."
+ ],
+ "wrong": {"wrong_1.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/"},
+ "tables": [{"name": "Crew", "columns": [["id", "INT"], ["lead", "INT"], ["pay", "INT"]], "note": "Unique id. A lead is another crew member or NULL. Pay is non-NULL. All other columns are non-NULL."}],
+ "columns": ["id", "reports", "mean_pay"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [4, 9, 31], [5, 9, 38], [7, 3, 55]]}], [[3, 1, 55], [9, 5, 40]], "9c1f277339cba22b"], "submit": [2, "wrong_answer", [{"Crew": [[1, 0, 15], [2, null, 20], [0, null, 35]]}], [[0, 1, 35]], "4e98ab24d4b240f5"]}}
+}

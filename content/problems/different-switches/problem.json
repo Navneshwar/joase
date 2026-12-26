@@ -1,0 +1,40 @@
+{
+ "id": "different-switches",
+ "title": "Different Switches",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 117,
+ "difficulty": "easy",
+ "statement": "Two machines store their switches as whole numbers `a` and `b`. Compare their binary forms digit by digit, with zeros added in front of the shorter one. Return at how many places they differ.",
+ "examples": [
+  {"input": [1, 4], "output": 2, "why": "001 and 100 differ at two places."},
+  {"input": [3, 1], "output": 1, "why": ""}
+ ],
+ "constraints": ["0 <= a, b < 2³¹"],
+ "function": "different_switches",
+ "compare": "return",
+ "tests": [
+  {"args": [1, 4], "expected": 2, "visible": true},
+  {"args": [3, 1], "expected": 1, "visible": true},
+  {"args": [0, 0], "expected": 0, "visible": false},
+  {"args": [7, 7], "expected": 0, "visible": false},
+  {"args": [8, 7], "expected": 4, "visible": false},
+  {"args": [6, 9], "expected": 4, "visible": false},
+  {"args": [0, 255], "expected": 8, "visible": false},
+  {"args": [93, 73], "expected": 2, "visible": false},
+  {"args": [1023, 0], "expected": 10, "visible": false},
+  {"args": [2147483647, 0], "expected": 31, "visible": false},
+  {"args": [123456, 654321], "expected": 8, "visible": false}
+ ],
+ "time": "O(number of digits)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which operation gives 1 for different digits and 0 for equal ones?",
+  "Combine both numbers with xor.",
+  "The xor of the numbers has a 1 at every place where they differ. Count these ones."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/hamming-distance/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [8, 7], 1, "fc9e22c824e88a77"]}, "wrong_2.py": {"run": [1, "wrong_answer", [3, 1], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [3, 1], 2, "990d20399ea85847"]}}
+}

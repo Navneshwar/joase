@@ -6,310 +6,41 @@
  "difficulty": "medium",
  "statement": "A painter has several fences, each a positive whole number of meters long. They choose one speed: a whole number of meters per hour, at least 1. In each hour they work on one fence only. If a fence is finished early, they rest until the hour ends. Return the slowest speed that finishes every fence within the given hours. The hours are at least the number of fences, and there is at least one fence. A fence can be up to 1,000,000,000,000 meters, so trying every speed is too slow.",
  "examples": [
-  {
-   "input": [
-    [
-     4,
-     7,
-     10
-    ],
-    6
-   ],
-   "output": 4,
-   "why": "At 4 meters an hour the fences take 1, 2 and 3 hours. At 3 they take 2, 3 and 4."
-  },
-  {
-   "input": [
-    [
-     4,
-     7,
-     10
-    ],
-    3
-   ],
-   "output": 10,
-   "why": "With one hour per fence, the speed must match the longest."
-  }
+  {"input": [[4, 7, 10], 6], "output": 4, "why": "At 4 meters an hour the fences take 1, 2 and 3 hours. At 3 they take 2, 3 and 4."},
+  {"input": [[4, 7, 10], 3], "output": 10, "why": "With one hour per fence, the speed must match the longest."}
  ],
  "function": "fence_painter",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    [
-     1
-    ],
-    1
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     9
-    ],
-    1
-   ],
-   "expected": 9,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     9
-    ],
-    3
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     9
-    ],
-    20
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     23,
-     21
-    ],
-    3
-   ],
-   "expected": 21,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     23,
-     21
-    ],
-    7
-   ],
-   "expected": 7,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     4,
-     7,
-     10
-    ],
-    6
-   ],
-   "expected": 4,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     4,
-     7,
-     10
-    ],
-    3
-   ],
-   "expected": 10,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     4,
-     7,
-     10
-    ],
-    21
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     987654321987
-    ],
-    2
-   ],
-   "expected": 493827160994,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     22,
-     36,
-     30
-    ],
-    4
-   ],
-   "expected": 36,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     22,
-     36,
-     30
-    ],
-    18
-   ],
-   "expected": 6,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     25,
-     22,
-     34,
-     19,
-     33,
-     5
-    ],
-    9
-   ],
-   "expected": 22,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     25,
-     22,
-     34,
-     19,
-     33,
-     5
-    ],
-    35
-   ],
-   "expected": 5,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1000000000000,
-     3,
-     999999999993
-    ],
-    5
-   ],
-   "expected": 500000000000,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     15,
-     7,
-     6,
-     17,
-     18,
-     3,
-     12,
-     18,
-     9
-    ],
-    36
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     15,
-     7,
-     6,
-     17,
-     18,
-     3,
-     12,
-     18,
-     9
-    ],
-    52
-   ],
-   "expected": 3,
-   "visible": false
-  }
+  {"args": [[1], 1], "expected": 1, "visible": false},
+  {"args": [[9], 1], "expected": 9, "visible": false},
+  {"args": [[9], 3], "expected": 3, "visible": false},
+  {"args": [[9], 20], "expected": 1, "visible": false},
+  {"args": [[23, 21], 3], "expected": 21, "visible": false},
+  {"args": [[23, 21], 7], "expected": 7, "visible": false},
+  {"args": [[4, 7, 10], 6], "expected": 4, "visible": true},
+  {"args": [[4, 7, 10], 3], "expected": 10, "visible": true},
+  {"args": [[4, 7, 10], 21], "expected": 1, "visible": false},
+  {"args": [[987654321987], 2], "expected": 493827160994, "visible": false},
+  {"args": [[2, 22, 36, 30], 4], "expected": 36, "visible": false},
+  {"args": [[2, 22, 36, 30], 18], "expected": 6, "visible": false},
+  {"args": [[25, 22, 34, 19, 33, 5], 9], "expected": 22, "visible": false},
+  {"args": [[25, 22, 34, 19, 33, 5], 35], "expected": 5, "visible": false},
+  {"args": [[1000000000000, 3, 999999999993], 5], "expected": 500000000000, "visible": false},
+  {"args": [[15, 7, 6, 17, 18, 3, 12, 18, 9], 36], "expected": 3, "visible": false},
+  {"args": [[15, 7, 6, 17, 18, 3, 12, 18, 9], 52], "expected": 3, "visible": false}
  ],
- "mistakes": [
-  "too_slow",
-  "misread",
-  "wrong_start",
-  "off_by_one"
- ],
+ "mistakes": ["too_slow", "misread", "wrong_start", "off_by_one"],
  "hints": [
   "If a speed of 6 is fast enough, what about 7? And if 3 is too slow?",
   "Speeds that are too slow come first, then all that work. Search for the first that works.",
   "Search speeds from 1 to the longest fence. For the middle speed, add up the hours for each fence, rounding each up to a whole hour. If the total fits, try slower but keep this speed. If not, go faster."
  ],
- "wrong": {
-  "wrong_1.py": "too_slow",
-  "wrong_2.py": "misread"
- },
- "link": {
-  "title": "Similar on LeetCode: 875. Koko Eating Bananas",
-  "url": "https://leetcode.com/problems/koko-eating-bananas/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": null,
-   "submit": [
-    9,
-    "timeout",
-    [
-     [
-      987654321987
-     ],
-     2
-    ],
-    null,
-    null
-   ]
-  },
-  "wrong_2.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      4,
-      7,
-      10
-     ],
-     3
-    ],
-    7,
-    "527bae6fa94b0316"
-   ],
-   "submit": [
-    10,
-    "wrong_answer",
-    [
-     [
-      23,
-      21
-     ],
-     3
-    ],
-    15,
-    "d120ad99037bda19"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "too_slow", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode: 875. Koko Eating Bananas", "url": "https://leetcode.com/problems/koko-eating-bananas/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "timeout", [[987654321987], 2], null, null]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 7, 10], 3], 7, "527bae6fa94b0316"], "submit": [10, "wrong_answer", [[23, 21], 3], 15, "d120ad99037bda19"]}},
+ "method": "search-the-answer",
+ "time": "O(n log(largest))",
+ "space": "O(1)",
+ "constraints": ["1 <= len(fences) <= 9", "1 <= fences[i] <= 1000000000000", "1 <= hours <= 52"]
 }

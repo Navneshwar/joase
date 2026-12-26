@@ -1,0 +1,38 @@
+{
+ "id": "crew-pay-bands",
+ "title": "Crew Pay Bands",
+ "topic": "sql-analytics",
+ "method": "pivot",
+ "order": 150,
+ "difficulty": "easy",
+ "statement": "A payroll sheet always shows three bands. Label pay below 30 'low', pay from 30 through 50 inclusive 'mid', and pay above 50 'high'. Count workers in each band. Include all three rows even for an empty crew. Return `band`, `workers` in that column order.",
+ "examples": [
+  {"input": [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], "output": [["high", 1], ["low", 0], ["mid", 2]], "why": "Both endpoints fall in mid. High has one worker and low has zero."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Crew": []}], "expected": [["high", 0], ["low", 0], ["mid", 0]], "visible": false},
+  {"args": [{"Crew": [[0, null, 40]]}], "expected": [["high", 0], ["low", 0], ["mid", 1]], "visible": false},
+  {"args": [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], "expected": [["high", 1], ["low", 0], ["mid", 2]], "visible": true},
+  {"args": [{"Crew": [[1, 0, 40], [0, null, 30], [2, 1, 20]]}], "expected": [["high", 0], ["low", 1], ["mid", 2]], "visible": false},
+  {"args": [{"Crew": [[7, 0, 10], [0, null, 10], [8, null, 10], [4, 0, 40], [9, 3, 10], [6, 3, 10], [1, 0, 10], [3, 0, 20], [2, 0, 20], [5, 2, 35]]}], "expected": [["high", 0], ["low", 8], ["mid", 2]], "visible": false},
+  {"args": [{"Crew": [[16, 0, 35], [10, 0, 35], [13, 0, 40], [5, 2, 35], [2, 1, 40], [1, 0, 15], [15, 9, 20], [7, 1, 40], [3, 0, 20], [11, 10, 20], [14, 0, 15], [8, 0, 30], [4, 0, 35], [0, null, 20], [9, 2, 40], [12, 4, 35], [6, 0, 10]]}], "expected": [["high", 0], ["low", 7], ["mid", 10]], "visible": false},
+  {"args": [{"Crew": [[2, 1, 30], [21, null, 15], [1, 0, 20], [18, 0, 25], [11, null, 15], [5, 4, 25], [7, 5, 25], [12, null, 40], [19, 0, 15], [17, 0, 40], [26, 4, 30], [3, 2, 40], [6, 0, 40], [9, 6, 10], [10, 9, 10], [20, 16, 15], [0, null, 15], [13, 0, 20], [16, 6, 35], [23, 0, 20], [24, 0, 20], [14, 0, 15], [27, 16, 20], [22, 0, 15], [8, 0, 25], [15, null, 15], [4, null, 10], [25, 12, 25]]}], "expected": [["high", 0], ["low", 21], ["mid", 7]], "visible": false},
+  {"args": [{"Crew": [[16, 0, 40], [37, 16, 25], [20, 8, 30], [9, null, 30], [25, 0, 15], [3, 0, 35], [17, 1, 25], [2, 0, 15], [28, 0, 15], [26, 0, 20], [27, 7, 20], [38, 0, 40], [11, 7, 25], [29, 0, 40], [32, 27, 15], [34, null, 25], [5, 0, 40], [10, 0, 10], [33, null, 25], [41, 0, 40], [7, null, 25], [30, null, 35], [40, 0, 40], [4, 3, 15], [23, 0, 20], [19, 12, 15], [13, 0, 10], [18, 0, 15], [8, 1, 30], [36, 0, 20], [21, 0, 25], [31, 4, 10], [12, 11, 15], [42, 0, 40], [39, 7, 25], [6, 5, 25], [22, 9, 15], [0, null, 25], [35, 3, 10], [1, 0, 30], [14, 0, 30], [15, null, 15], [24, 0, 35]]}], "expected": [["high", 0], ["low", 28], ["mid", 15]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Where do rows for empty bands come from?",
+  "Start with a fixed list of bands.",
+  "Label each worker by pay. Attach the workers to the band list and count matched ids."
+ ],
+ "wrong": {"wrong_1.sql": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-salary-categories/"},
+ "tables": [{"name": "Crew", "columns": [["id", "INT"], ["lead", "INT"], ["pay", "INT"]], "note": "Unique id. A lead is another crew member or NULL. Pay is non-NULL. All other columns are non-NULL."}],
+ "columns": ["band", "workers"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], [["high", 1], ["low", 1], ["mid", 1]], "96c5d75f4b880075"], "submit": [3, "wrong_answer", [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], [["high", 1], ["low", 1], ["mid", 1]], "16dc72387eff92ad"]}}
+}

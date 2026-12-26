@@ -6,145 +6,37 @@
  "difficulty": "medium",
  "statement": "Read a whole number from the start of a text. Skip spaces at the start. Then there may be one `+` or `-`. Then read digits until something else comes or the text ends. Return the number, or 0 if there are no digits. If it is below -2147483648 or above 2147483647, return that limit instead.",
  "examples": [
-  {
-   "input": [
-    "  -42 apples"
-   ],
-   "output": -42,
-   "why": "Reading stops at the space after 42."
-  },
-  {
-   "input": [
-    "word 7"
-   ],
-   "output": 0,
-   "why": "The text does not start with a number."
-  }
+  {"input": ["  -42 apples"], "output": -42, "why": "Reading stops at the space after 42."},
+  {"input": ["word 7"], "output": 0, "why": "The text does not start with a number."}
  ],
- "constraints": [],
+ "constraints": ["0 <= len(text) <= 12"],
  "function": "read_the_number",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    ""
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "0"
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "+5"
-   ],
-   "expected": 5,
-   "visible": false
-  },
-  {
-   "args": [
-    "+-3"
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "   "
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "3.9"
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    "- 5"
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "007x"
-   ],
-   "expected": 7,
-   "visible": false
-  },
-  {
-   "args": [
-    "word 7"
-   ],
-   "expected": 0,
-   "visible": true
-  },
-  {
-   "args": [
-    "2147483648"
-   ],
-   "expected": 2147483647,
-   "visible": false
-  },
-  {
-   "args": [
-    "99999999999"
-   ],
-   "expected": 2147483647,
-   "visible": false
-  },
-  {
-   "args": [
-    "  -42 apples"
-   ],
-   "expected": -42,
-   "visible": true
-  },
-  {
-   "args": [
-    "-99999999999"
-   ],
-   "expected": -2147483648,
-   "visible": false
-  }
+  {"args": [""], "expected": 0, "visible": false},
+  {"args": ["0"], "expected": 0, "visible": false},
+  {"args": ["+5"], "expected": 5, "visible": false},
+  {"args": ["+-3"], "expected": 0, "visible": false},
+  {"args": ["   "], "expected": 0, "visible": false},
+  {"args": ["3.9"], "expected": 3, "visible": false},
+  {"args": ["- 5"], "expected": 0, "visible": false},
+  {"args": ["007x"], "expected": 7, "visible": false},
+  {"args": ["word 7"], "expected": 0, "visible": true},
+  {"args": ["2147483648"], "expected": 2147483647, "visible": false},
+  {"args": ["99999999999"], "expected": 2147483647, "visible": false},
+  {"args": ["  -42 apples"], "expected": -42, "visible": true},
+  {"args": ["-99999999999"], "expected": -2147483648, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one"
- ],
+ "mistakes": ["misread", "off_by_one"],
  "hints": [
   "Which steps does the text describe, and in which order?",
   "Use one position that only moves forward through the steps.",
   "Skip spaces, read at most one sign, then collect digits. Stop at the first other character. Cut the result to the limits at the end."
  ],
- "wrong": {
-  "wrong_1.py": "misread"
- },
- "link": {
-  "title": "Similar on LeetCode: 8. String to Integer (atoi)",
-  "url": "https://leetcode.com/problems/string-to-integer-atoi/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": null,
-   "submit": [
-    10,
-    "wrong_answer",
-    [
-     "2147483648"
-    ],
-    2147483648,
-    "598975705b2f2703"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode: 8. String to Integer (atoi)", "url": "https://leetcode.com/problems/string-to-integer-atoi/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", ["2147483648"], 2147483648, "598975705b2f2703"]}},
+ "method": "simulation",
+ "time": "O(n)",
+ "space": "O(1)"
 }

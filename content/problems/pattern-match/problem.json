@@ -6,153 +6,37 @@
  "difficulty": "hard",
  "statement": "A pattern has letters, dots and stars. A letter stands for itself. A dot stands for any one letter. A star means that the sign before it can appear any number of times, also zero. Return `True` if the pattern fits the whole text. A star never comes first or directly after another star.",
  "examples": [
-  {
-   "input": [
-    "aab",
-    "c*a*b"
-   ],
-   "output": true,
-   "why": "No c, two a, one b."
-  },
-  {
-   "input": [
-    "ab",
-    "a*"
-   ],
-   "output": false,
-   "why": "Nothing fits the b."
-  }
+  {"input": ["aab", "c*a*b"], "output": true, "why": "No c, two a, one b."},
+  {"input": ["ab", "a*"], "output": false, "why": "Nothing fits the b."}
  ],
- "constraints": [],
+ "constraints": ["0 <= len(text) <= 200", "0 <= len(pattern) <= 10"],
  "function": "pattern_match",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    "",
-    ""
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "a",
-    ""
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    "",
-    "a*"
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "aa",
-    "a"
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    "ab",
-    "a*"
-   ],
-   "expected": false,
-   "visible": true
-  },
-  {
-   "args": [
-    "ab",
-    ".*"
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "abc",
-    "a.c"
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "aab",
-    "c*a*b"
-   ],
-   "expected": true,
-   "visible": true
-  },
-  {
-   "args": [
-    "aaa",
-    "ab*a*c*a"
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "mississippi",
-    "mis*is*p*."
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "a*.*a"
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "a*a*a*b"
-   ],
-   "expected": false,
-   "visible": false
-  }
+  {"args": ["", ""], "expected": true, "visible": false},
+  {"args": ["a", ""], "expected": false, "visible": false},
+  {"args": ["", "a*"], "expected": true, "visible": false},
+  {"args": ["", "bb"], "expected": false, "visible": false},
+  {"args": ["aa", "a"], "expected": false, "visible": false},
+  {"args": ["ab", "a*"], "expected": false, "visible": true},
+  {"args": ["ab", ".*"], "expected": true, "visible": false},
+  {"args": ["abc", "a.c"], "expected": true, "visible": false},
+  {"args": ["aab", "c*a*b"], "expected": true, "visible": true},
+  {"args": ["aaa", "ab*a*c*a"], "expected": true, "visible": false},
+  {"args": ["mississippi", "mis*is*p*."], "expected": false, "visible": false},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a*.*a"], "expected": true, "visible": false},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a*a*a*b"], "expected": false, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one"
- ],
+ "mistakes": ["misread", "off_by_one"],
  "hints": [
   "The pattern begins with `a*`. Which two things can you do with it?",
   "Compare every beginning of the text with every beginning of the pattern.",
   "A letter or dot matches if the parts before it match. For a star, either ignore it together with its sign, or let it take one more letter if that letter fits."
  ],
- "wrong": {
-  "wrong_1.py": "misread"
- },
- "link": {
-  "title": "Similar on LeetCode: 10. Regular Expression Matching",
-  "url": "https://leetcode.com/problems/regular-expression-matching/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": null,
-   "submit": [
-    11,
-    "wrong_answer",
-    [
-     "aaa",
-     "ab*a*c*a"
-    ],
-    false,
-    "d679909face1fcf7"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode: 10. Regular Expression Matching", "url": "https://leetcode.com/problems/regular-expression-matching/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["aaa", "ab*a*c*a"], false, "b110fce29f8803bf"]}},
+ "method": "two-text-dp",
+ "time": "O(n · m)",
+ "space": "O(n · m)"
 }

@@ -1,0 +1,37 @@
+{
+ "id": "not-invited-by-two",
+ "title": "Not Invited by Number Two",
+ "topic": "sql-select",
+ "method": "null-handling",
+ "order": 101,
+ "difficulty": "easy",
+ "statement": "Return the `name` of every guest who was not invited by guest 2. Guests whom nobody invited belong in the answer.",
+ "examples": [
+  {"input": [{"Guest": [[1, "Ann", null], [2, "Bo", null], [3, "Cy", 2], [4, "Dee", 1]]}], "output": [["Ann"], ["Bo"], ["Dee"]], "why": "Only Cy was invited by guest 2."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Guest": []}], "expected": [], "visible": false},
+  {"args": [{"Guest": [[1, "Ann", 2]]}], "expected": [], "visible": false},
+  {"args": [{"Guest": [[7, "Ann", null]]}], "expected": [["Ann"]], "visible": false},
+  {"args": [{"Guest": [[1, "Ann", null], [2, "Bo", null], [3, "Cy", 2], [4, "Dee", 1]]}], "expected": [["Ann"], ["Bo"], ["Dee"]], "visible": true},
+  {"args": [{"Guest": [[1, "Bo", 1], [2, "Cy", 3], [3, "Dee", null], [4, "Eli", null], [5, "Fay", 3], [6, "Gus", 1]]}], "expected": [["Bo"], ["Cy"], ["Dee"], ["Eli"], ["Fay"], ["Gus"]], "visible": false},
+  {"args": [{"Guest": [[1, "Bo", 1], [2, "Cy", 1], [3, "Dee", 1], [4, "Eli", 2], [5, "Fay", null], [6, "Gus", null], [7, "Hal", 1], [8, "Ivy", 2], [9, "Jo", null], [10, "Kim", 1], [11, "Leo", 1], [12, "Mia", 2], [13, "Ned", 3], [14, "Oz", null], [15, "Pia", 2], [16, "Quin", 3], [17, "Ray", null], [18, "Sue", null], [19, "Tom", 2]]}], "expected": [["Bo"], ["Cy"], ["Dee"], ["Fay"], ["Gus"], ["Hal"], ["Jo"], ["Kim"], ["Leo"], ["Ned"], ["Oz"], ["Quin"], ["Ray"], ["Sue"]], "visible": false},
+  {"args": [{"Guest": [[1, "Bo", 2], [2, "Cy", 3], [3, "Dee", 3], [4, "Eli", null], [5, "Fay", 1], [6, "Gus", 1], [7, "Hal", 2], [8, "Ivy", 1], [9, "Jo", 3], [10, "Kim", 2], [11, "Leo", 2], [12, "Mia", 2], [13, "Ned", 1], [14, "Oz", 2], [15, "Pia", null], [16, "Quin", 2], [17, "Ray", 3], [18, "Sue", 3], [19, "Tom", 3], [20, "Uma", null], [21, "Vic", 2], [22, "Wes", 3], [23, "Xia", 2], [24, "Yan", 2], [25, "Zed", 2], [26, "Ann1", 1], [27, "Bo1", 2], [28, "Cy1", 2], [29, "Dee1", 2], [30, "Eli1", 1], [31, "Fay1", 2], [32, "Gus1", 2], [33, "Hal1", 1], [34, "Ivy1", 2], [35, "Jo1", 2], [36, "Kim1", 1], [37, "Leo1", null], [38, "Mia1", 2], [39, "Ned1", 2], [40, "Oz1", 2], [41, "Pia1", 1], [42, "Quin1", 2], [43, "Ray1", 2], [44, "Sue1", 2], [45, "Tom1", 3], [46, "Uma1", 2], [47, "Vic1", 2], [48, "Wes1", null], [49, "Xia1", null], [50, "Yan1", null], [51, "Zed1", 1], [52, "Ann2", 1], [53, "Bo2", 2], [54, "Cy2", 2], [55, "Dee2", 3], [56, "Eli2", 2], [57, "Fay2", 1], [58, "Gus2", 2], [59, "Hal2", null]]}], "expected": [["Cy"], ["Dee"], ["Eli"], ["Fay"], ["Gus"], ["Ivy"], ["Jo"], ["Ned"], ["Pia"], ["Ray"], ["Sue"], ["Tom"], ["Uma"], ["Wes"], ["Ann1"], ["Eli1"], ["Hal1"], ["Kim1"], ["Leo1"], ["Pia1"], ["Tom1"], ["Wes1"], ["Xia1"], ["Yan1"], ["Zed1"], ["Ann2"], ["Dee2"], ["Fay2"], ["Hal2"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null"],
+ "hints": [
+  "What does `NULL <> 2` give?",
+  "A comparison with NULL is neither true nor false, so the row is dropped.",
+  "Keep the rows with another number than 2, and add the rows without a number with `IS NULL`."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "missed_null"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-customer-referee/"},
+ "tables": [{"name": "Guest", "columns": [["id", "INT"], ["name", "TEXT"], ["invited_by", "INT"]], "note": "`id` is unique. `invited_by` is the id of another guest, or NULL if nobody invited this guest."}],
+ "columns": ["name"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", null], [2, "Bo", null], [3, "Cy", 2], [4, "Dee", 1]]}], [["Dee"]], "44efad8718bb2b3e"], "submit": [2, "wrong_answer", [{"Guest": [[7, "Ann", null]]}], [], "232de1704cc58b51"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", null], [2, "Bo", null], [3, "Cy", 2], [4, "Dee", 1]]}], [["Dee"]], "44efad8718bb2b3e"], "submit": [2, "wrong_answer", [{"Guest": [[7, "Ann", null]]}], [], "232de1704cc58b51"]}}
+}

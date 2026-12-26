@@ -1,0 +1,997 @@
+[
+ {
+  "id": "lambda",
+  "title": "lambda: a function without a name",
+  "track": "python",
+  "group": "Small functions",
+  "needs": [
+   "Lambda"
+  ],
+  "what": "`lambda x: x[1]` is a tiny function: it takes `x` and gives back `x[1]`. Professionals use it where a function is needed once, most often as the `key` of `sort`, `min` or `max`.",
+  "before": "def by_age(people):\n    def age_of(person):\n        return person[1]\n    return sorted(people, key=age_of)\n",
+  "after": "def by_age(people):\n    return sorted(people, key=lambda person: person[1])\n",
+  "function": "by_age",
+  "cases": [
+   [
+    [
+     [
+      "Ann",
+      31
+     ],
+     [
+      "Bo",
+      22
+     ],
+     [
+      "Cy",
+      27
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "Di",
+      5
+     ]
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "when": "A sort, `min`, `max` or `groupby` needs to know which part of each item counts.",
+  "trap": "A lambda holds one expression only, no `return` and no `=`. If it gets long, write a normal function with a good name."
+ },
+ {
+  "id": "sort-key",
+  "title": "sorted with two rules",
+  "track": "python",
+  "group": "Small functions",
+  "needs": [
+   "Lambda",
+   "Tuple",
+   "sorted|sort"
+  ],
+  "what": "Give `key` a tuple to sort by two things: Python compares the first part, and uses the second one for ties. A minus sign turns a number around, so large ones come first.",
+  "before": "def ranking(players):\n    out = sorted(players, key=lambda p: p[0])\n    out.sort(key=lambda p: p[1], reverse=True)\n    return out\n",
+  "after": "def ranking(players):\n    return sorted(players, key=lambda p: (-p[1], p[0]))\n",
+  "function": "ranking",
+  "cases": [
+   [
+    [
+     [
+      "Bo",
+      7
+     ],
+     [
+      "Ann",
+      9
+     ],
+     [
+      "Al",
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "X",
+      1
+     ],
+     [
+      "B",
+      1
+     ]
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "when": "The question says “highest first, ties in alphabetical order”.",
+  "trap": "The minus sign works for numbers only. For a text in reverse order, sort twice: the sort is stable, so the last sort wins."
+ },
+ {
+  "id": "min-max-key",
+  "title": "min and max with a key",
+  "track": "python",
+  "group": "Small functions",
+  "needs": [
+   "key",
+   "max"
+  ],
+  "what": "`max(words, key=len)` returns the word itself, not its length. No loop and no extra variable for the best one so far.",
+  "before": "def longest(words):\n    best = words[0]\n    for word in words:\n        if len(word) > len(best):\n            best = word\n    return best\n",
+  "after": "def longest(words):\n    return max(words, key=len)\n",
+  "function": "longest",
+  "cases": [
+   [
+    [
+     "a",
+     "kiwi",
+     "fig"
+    ]
+   ],
+   [
+    [
+     "one",
+     "two"
+    ]
+   ],
+   [
+    [
+     "x"
+    ]
+   ]
+  ],
+  "when": "You look for one item, and something about it is largest or smallest.",
+  "trap": "An empty list raises an error. Give a fallback: `max(words, key=len, default='')`. With a tie, the first one wins."
+ },
+ {
+  "id": "any-all",
+  "title": "any and all",
+  "track": "python",
+  "group": "Small functions",
+  "needs": [
+   "any|all",
+   "GeneratorExp|ListComp|map"
+  ],
+  "what": "`any(...)` is True as soon as one item fits, `all(...)` as soon as none fails. Both stop early, like a loop with `return`.",
+  "before": "def has_negative(numbers):\n    for n in numbers:\n        if n < 0:\n            return True\n    return False\n",
+  "after": "def has_negative(numbers):\n    return any(n < 0 for n in numbers)\n",
+  "function": "has_negative",
+  "cases": [
+   [
+    [
+     3,
+     -1,
+     4
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "when": "The answer is yes or no, and one item can decide it.",
+  "trap": "`all([])` is True and `any([])` is False. Check whether that is right for an empty input."
+ },
+ {
+  "id": "sum-generator",
+  "title": "sum with a condition",
+  "track": "python",
+  "group": "Small functions",
+  "needs": [
+   "sum",
+   "GeneratorExp|ListComp"
+  ],
+  "what": "A loop inside of the brackets of `sum` adds things up without building a list first. `sum(1 for x in items if ...)` counts.",
+  "before": "def total_even(numbers):\n    total = 0\n    for n in numbers:\n        if n % 2 == 0:\n            total += n\n    return total\n",
+  "after": "def total_even(numbers):\n    return sum(n for n in numbers if n % 2 == 0)\n",
+  "function": "total_even",
+  "cases": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   [
+    []
+   ],
+   [
+    [
+     7,
+     -2
+    ]
+   ]
+  ],
+  "when": "A total or a count with a condition.",
+  "trap": "Do not use `sum` for texts. `''.join(...)` is made for that and much faster."
+ },
+ {
+  "id": "enumerate",
+  "title": "enumerate: item and position",
+  "track": "python",
+  "group": "Loops",
+  "needs": [
+   "enumerate"
+  ],
+  "what": "`enumerate(items)` gives the position and the item together, so `items[i]` disappears from the loop.",
+  "before": "def places_of(items, wanted):\n    out = []\n    for i in range(len(items)):\n        if items[i] == wanted:\n            out.append(i)\n    return out\n",
+  "after": "def places_of(items, wanted):\n    return [i for i, item in enumerate(items) if item == wanted]\n",
+  "function": "places_of",
+  "cases": [
+   [
+    [
+     4,
+     7,
+     4
+    ],
+    4
+   ],
+   [
+    [],
+    1
+   ],
+   [
+    [
+     "a",
+     "b"
+    ],
+    "b"
+   ]
+  ],
+  "when": "You need both the position and the value.",
+  "trap": "The position comes first: `for i, item in ...`. To count from 1, write `enumerate(items, 1)`."
+ },
+ {
+  "id": "zip",
+  "title": "zip: walk two lists together",
+  "track": "python",
+  "group": "Loops",
+  "needs": [
+   "zip"
+  ],
+  "what": "`zip(a, b)` pairs the first with the first, the second with the second. `zip(a, a[1:])` gives every item with its right neighbour.",
+  "before": "def steps_up(heights):\n    count = 0\n    for i in range(len(heights) - 1):\n        if heights[i + 1] > heights[i]:\n            count += 1\n    return count\n",
+  "after": "def steps_up(heights):\n    return sum(b > a for a, b in zip(heights, heights[1:]))\n",
+  "function": "steps_up",
+  "cases": [
+   [
+    [
+     1,
+     3,
+     2,
+     5
+    ]
+   ],
+   [
+    [
+     5
+    ]
+   ],
+   [
+    []
+   ]
+  ],
+  "when": "Two lists belong together, or you compare neighbours.",
+  "trap": "`zip` stops at the shorter list without a word. `zip(a, b, strict=True)` complains instead."
+ },
+ {
+  "id": "zip-star",
+  "title": "zip(*grid): turn rows into columns",
+  "track": "python",
+  "group": "Loops",
+  "needs": [
+   "zip",
+   "Starred"
+  ],
+  "what": "The star hands over each row as its own argument, so `zip` pairs up the first values of all rows: that is the first column.",
+  "before": "def columns(grid):\n    out = []\n    for c in range(len(grid[0])):\n        column = []\n        for row in grid:\n            column.append(row[c])\n        out.append(column)\n    return out\n",
+  "after": "def columns(grid):\n    return [list(column) for column in zip(*grid)]\n",
+  "function": "columns",
+  "cases": [
+   [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      7
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "a"
+     ],
+     [
+      "b"
+     ]
+    ]
+   ]
+  ],
+  "when": "You need the columns of a grid, or want to turn it: `zip(*grid[::-1])` is a quarter turn.",
+  "trap": "`zip` gives tuples. Wrap them in `list(...)` if the answer must hold lists."
+ },
+ {
+  "id": "unpacking",
+  "title": "Take values apart in one line",
+  "track": "python",
+  "group": "Loops",
+  "needs": [
+   "Tuple|List",
+   "Starred"
+  ],
+  "what": "The left side can have several names. The star takes everything that is left over. `a, b = b, a` swaps without a helper variable.",
+  "before": "def around(items):\n    first = items[0]\n    middle = items[1:-1]\n    last = items[-1]\n    return [last, middle, first]\n",
+  "after": "def around(items):\n    first, *middle, last = items\n    return [last, middle, first]\n",
+  "function": "around",
+  "cases": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     "a",
+     "b",
+     "c"
+    ]
+   ]
+  ],
+  "when": "Pairs in a loop, swaps, or a first and a rest.",
+  "trap": "The right side needs enough values, or you get a ValueError. In a swap such as `a[i], a[a[i]] = ...` the left side is filled from left to right."
+ },
+ {
+  "id": "list-comprehension",
+  "title": "List comprehension",
+  "track": "python",
+  "group": "Short and clear",
+  "needs": [
+   "ListComp"
+  ],
+  "what": "`[what for item in items if condition]` builds a list in one line. Read it from the `for`: for each item, if the condition holds, take this.",
+  "before": "def squares_of_odd(numbers):\n    out = []\n    for n in numbers:\n        if n % 2 == 1:\n            out.append(n * n)\n    return out\n",
+  "after": "def squares_of_odd(numbers):\n    return [n * n for n in numbers if n % 2 == 1]\n",
+  "function": "squares_of_odd",
+  "cases": [
+   [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    []
+   ],
+   [
+    [
+     4,
+     6
+    ]
+   ]
+  ],
+  "when": "A loop does nothing but `append`.",
+  "trap": "For a grid, write `[[0] * w for _ in range(h)]`. `[[0] * w] * h` holds the same row h times."
+ },
+ {
+  "id": "dict-comprehension",
+  "title": "Dictionary comprehension",
+  "track": "python",
+  "group": "Short and clear",
+  "needs": [
+   "DictComp"
+  ],
+  "what": "The same idea with `key: value`. Together with `enumerate` it builds a lookup table in one line.",
+  "before": "def place_of_each(letters):\n    out = {}\n    for i in range(len(letters)):\n        out[letters[i]] = i\n    return out\n",
+  "after": "def place_of_each(letters):\n    return {letter: i for i, letter in enumerate(letters)}\n",
+  "function": "place_of_each",
+  "cases": [
+   [
+    "cab"
+   ],
+   [
+    "aba"
+   ],
+   [
+    ""
+   ]
+  ],
+  "when": "You will ask “where is x?” again and again.",
+  "trap": "If a key comes twice, the last value stays."
+ },
+ {
+  "id": "conditional",
+  "title": "A choice in one line",
+  "track": "python",
+  "group": "Short and clear",
+  "needs": [
+   "IfExp"
+  ],
+  "what": "`a if condition else b` is a value, so it fits after `return`, in a call or in a comprehension.",
+  "before": "def sign(n):\n    if n >= 0:\n        word = 'plus'\n    else:\n        word = 'minus'\n    return word\n",
+  "after": "def sign(n):\n    return 'plus' if n >= 0 else 'minus'\n",
+  "function": "sign",
+  "cases": [
+   [
+    3
+   ],
+   [
+    -3
+   ],
+   [
+    0
+   ]
+  ],
+  "when": "Two short values, one condition.",
+  "trap": "Do not nest them. Three cases read better as a normal `if`."
+ },
+ {
+  "id": "join",
+  "title": "join texts instead of adding them",
+  "track": "python",
+  "group": "Short and clear",
+  "needs": [
+   "join"
+  ],
+  "what": "Texts cannot change, so each `+=` can copy all of the text so far. Collect the parts and join them once.",
+  "before": "def spell(words):\n    out = ''\n    for word in words:\n        out += word[0].upper()\n    return out\n",
+  "after": "def spell(words):\n    return ''.join(word[0].upper() for word in words)\n",
+  "function": "spell",
+  "cases": [
+   [
+    [
+     "just",
+     "one",
+     "more"
+    ]
+   ],
+   [
+    []
+   ],
+   [
+    [
+     "a"
+    ]
+   ]
+  ],
+  "when": "You build a text piece by piece.",
+  "trap": "Every part must be a text already: `','.join(map(str, numbers))`."
+ },
+ {
+  "id": "slices",
+  "title": "Slices, and [::-1] for backwards",
+  "track": "python",
+  "group": "Short and clear",
+  "needs": [
+   "Slice"
+  ],
+  "what": "`items[start:stop:step]` takes a part. Leaving out a number means “from the start” or “to the end”. A step of -1 walks backwards.",
+  "before": "def mirrored(text):\n    back = ''\n    for letter in text:\n        back = letter + back\n    return text == back\n",
+  "after": "def mirrored(text):\n    return text == text[::-1]\n",
+  "function": "mirrored",
+  "cases": [
+   [
+    "anna"
+   ],
+   [
+    "ab"
+   ],
+   [
+    ""
+   ]
+  ],
+  "when": "First k, last k, every second one, or backwards.",
+  "trap": "A slice is a copy and costs time for each item. Inside of a loop that can turn O(n) into O(n²)."
+ },
+ {
+  "id": "truthy",
+  "title": "Ask the list itself",
+  "track": "python",
+  "group": "Short and clear",
+  "needs": [
+   "Not"
+  ],
+  "what": "An empty list, text or dictionary counts as False, and so do 0 and None. `if not items` reads like English.",
+  "before": "def first_or_none(items):\n    if len(items) == 0:\n        return None\n    return items[0]\n",
+  "after": "def first_or_none(items):\n    if not items:\n        return None\n    return items[0]\n",
+  "function": "first_or_none",
+  "cases": [
+   [
+    [
+     1
+    ]
+   ],
+   [
+    []
+   ],
+   [
+    [
+     "x",
+     "y"
+    ]
+   ]
+  ],
+  "when": "You check for “nothing in here”.",
+  "trap": "If 0 is a normal value, `if not x` is a bug. Then write `if x is None`."
+ },
+ {
+  "id": "counter",
+  "title": "Counter: count anything",
+  "track": "python",
+  "group": "Counting and collecting",
+  "needs": [
+   "Counter"
+  ],
+  "what": "`Counter(items)` counts in one step. A missing key gives 0 instead of an error, and `most_common(k)` gives the k most frequent ones.",
+  "before": "def most_frequent(words):\n    counts = {}\n    for word in words:\n        if word in counts:\n            counts[word] += 1\n        else:\n            counts[word] = 1\n    best = max(counts.values())\n    return min(w for w in counts if counts[w] == best)\n",
+  "after": "def most_frequent(words):\n    counts = Counter(words)\n    best = max(counts.values())\n    return min(w for w in counts if counts[w] == best)\n",
+  "function": "most_frequent",
+  "cases": [
+   [
+    [
+     "a",
+     "b",
+     "a"
+    ]
+   ],
+   [
+    [
+     "z",
+     "y"
+    ]
+   ],
+   [
+    [
+     "q"
+    ]
+   ]
+  ],
+  "when": "How often, most common, same letters.",
+  "trap": "`Counter(a) == Counter(b)` checks for an anagram. `most_common` keeps ties in the order of their first appearance, not in the order of the alphabet."
+ },
+ {
+  "id": "defaultdict",
+  "title": "defaultdict: groups without the first step",
+  "track": "python",
+  "group": "Counting and collecting",
+  "needs": [
+   "defaultdict"
+  ],
+  "what": "`defaultdict(list)` makes an empty list the first time a key is used, so the check “is the key there yet?” disappears.",
+  "before": "def by_first_letter(words):\n    groups = {}\n    for word in words:\n        if word[0] not in groups:\n            groups[word[0]] = []\n        groups[word[0]].append(word)\n    return sorted(groups.values())\n",
+  "after": "def by_first_letter(words):\n    groups = defaultdict(list)\n    for word in words:\n        groups[word[0]].append(word)\n    return sorted(groups.values())\n",
+  "function": "by_first_letter",
+  "cases": [
+   [
+    [
+     "ant",
+     "bee",
+     "ape"
+    ]
+   ],
+   [
+    []
+   ],
+   [
+    [
+     "x"
+    ]
+   ]
+  ],
+  "when": "Grouping, and the neighbour lists of a graph.",
+  "trap": "Only looking at `groups[key]` already creates the key. Use `key in groups` to check."
+ },
+ {
+  "id": "sets",
+  "title": "Set operations",
+  "track": "python",
+  "group": "Counting and collecting",
+  "needs": [
+   "set|Set|SetComp",
+   "BitAnd|intersection"
+  ],
+  "what": "`a & b` is what both have, `a | b` everything, `a - b` what only a has. Checking `x in a_set` takes the same short time for any size.",
+  "before": "def shared(a, b):\n    out = []\n    for x in a:\n        if x in b and x not in out:\n            out.append(x)\n    return sorted(out)\n",
+  "after": "def shared(a, b):\n    return sorted(set(a) & set(b))\n",
+  "function": "shared",
+  "cases": [
+   [
+    [
+     1,
+     2,
+     2,
+     3
+    ],
+    [
+     2,
+     3,
+     9
+    ]
+   ],
+   [
+    [],
+    [
+     1
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ]
+  ],
+  "when": "In both, in only one, or seen before.",
+  "trap": "A set has no order and forgets duplicates. Lists cannot go into a set, but tuples can."
+ },
+ {
+  "id": "deque",
+  "title": "deque: quick at both ends",
+  "track": "python",
+  "group": "Data structures that are ready",
+  "needs": [
+   "deque"
+  ],
+  "what": "`popleft()` takes the first item at once. `items.pop(0)` has to move all the others, which makes a queue slow.",
+  "before": "def last_standing(n, k):\n    people = list(range(1, n + 1))\n    while len(people) > 1:\n        for _ in range(k - 1):\n            people.append(people.pop(0))\n        people.pop(0)\n    return people[0]\n",
+  "after": "def last_standing(n, k):\n    people = deque(range(1, n + 1))\n    while len(people) > 1:\n        people.rotate(-(k - 1))\n        people.popleft()\n    return people[0]\n",
+  "function": "last_standing",
+  "cases": [
+   [
+    5,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "when": "Breadth-first search, or a window that loses items on the left.",
+  "trap": "`queue[i]` in the middle of a long deque is slow. Use it for the ends."
+ },
+ {
+  "id": "heapq",
+  "title": "heapq: always the smallest next",
+  "track": "python",
+  "group": "Data structures that are ready",
+  "needs": [
+   "nsmallest|heappop"
+  ],
+  "what": "A heap keeps the smallest item in front. `heappush` and `heappop` cost O(log n). `nsmallest(k, items)` and `nlargest(k, items)` do the whole job in one call.",
+  "before": "def k_smallest(numbers, k):\n    numbers = numbers[:]\n    out = []\n    for _ in range(min(k, len(numbers))):\n        smallest = min(numbers)\n        numbers.remove(smallest)\n        out.append(smallest)\n    return out\n",
+  "after": "def k_smallest(numbers, k):\n    return nsmallest(k, numbers)\n",
+  "function": "k_smallest",
+  "cases": [
+   [
+    [
+     5,
+     1,
+     4,
+     1
+    ],
+    2
+   ],
+   [
+    [
+     3
+    ],
+    2
+   ],
+   [
+    [],
+    1
+   ]
+  ],
+  "when": "The k best, or “take the smallest, add new ones, repeat”.",
+  "trap": "Python has only a smallest-first heap. Push `-x` to get the largest. For equal first parts, tuples compare their second part, so put a number there."
+ },
+ {
+  "id": "bisect",
+  "title": "bisect: binary search that is ready",
+  "track": "python",
+  "group": "Data structures that are ready",
+  "needs": [
+   "bisect_left"
+  ],
+  "what": "`bisect_left(items, x)` gives the first place where x fits into a sorted list. That is also the number of items smaller than x.",
+  "before": "def smaller_than(items, x):\n    low, high = 0, len(items)\n    while low < high:\n        middle = (low + high) // 2\n        if items[middle] < x:\n            low = middle + 1\n        else:\n            high = middle\n    return low\n",
+  "after": "def smaller_than(items, x):\n    return bisect_left(items, x)\n",
+  "function": "smaller_than",
+  "cases": [
+   [
+    [
+     1,
+     3,
+     3,
+     8
+    ],
+    3
+   ],
+   [
+    [],
+    1
+   ],
+   [
+    [
+     2,
+     4
+    ],
+    9
+   ]
+  ],
+  "when": "The list is sorted and you look for a value or a border.",
+  "trap": "The list must be sorted. `bisect_right` goes behind equal values. In an interview, ask whether you may use it: often they want the loop."
+ },
+ {
+  "id": "cache",
+  "title": "cache: remember the answers",
+  "track": "python",
+  "group": "Remember and combine",
+  "needs": [
+   "cache|lru_cache"
+  ],
+  "what": "`@cache` above a function stores each answer. The second call with the same values returns at once. That turns slow recursion into dynamic programming.",
+  "before": "def ways(n):\n    known = {}\n    def climb(k):\n        if k < 2:\n            return 1\n        if k not in known:\n            known[k] = climb(k - 1) + climb(k - 2)\n        return known[k]\n    return climb(n)\n",
+  "after": "def ways(n):\n    @cache\n    def climb(k):\n        return 1 if k < 2 else climb(k - 1) + climb(k - 2)\n    return climb(n)\n",
+  "function": "ways",
+  "cases": [
+   [
+    1
+   ],
+   [
+    5
+   ],
+   [
+    30
+   ]
+  ],
+  "when": "A function that calls itself with the same values again.",
+  "trap": "The values must be hashable: pass tuples, not lists. Very deep recursion still fails, then build the table with a loop."
+ },
+ {
+  "id": "accumulate",
+  "title": "accumulate: running totals",
+  "track": "python",
+  "group": "Remember and combine",
+  "needs": [
+   "accumulate"
+  ],
+  "what": "`accumulate(numbers)` gives the total after each item. With another function it does more: `accumulate(numbers, max)` is the largest one so far.",
+  "before": "def running(numbers):\n    out = []\n    total = 0\n    for n in numbers:\n        total += n\n        out.append(total)\n    return out\n",
+  "after": "def running(numbers):\n    return list(accumulate(numbers))\n",
+  "function": "running",
+  "cases": [
+   [
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    []
+   ],
+   [
+    [
+     5,
+     -5
+    ]
+   ]
+  ],
+  "when": "Prefix sums, or the best value so far.",
+  "trap": "For the sum of a part you often need a 0 in front: `accumulate(numbers, initial=0)`."
+ },
+ {
+  "id": "itertools",
+  "title": "combinations, permutations and product",
+  "track": "python",
+  "group": "Remember and combine",
+  "needs": [
+   "combinations"
+  ],
+  "what": "`combinations(items, 2)` gives each pair once. `permutations` gives every order, `product` every choice from several lists.",
+  "before": "def pairs_with_sum(numbers, goal):\n    count = 0\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if numbers[i] + numbers[j] == goal:\n                count += 1\n    return count\n",
+  "after": "def pairs_with_sum(numbers, goal):\n    return sum(a + b == goal for a, b in combinations(numbers, 2))\n",
+  "function": "pairs_with_sum",
+  "cases": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    5
+   ],
+   [
+    [],
+    1
+   ],
+   [
+    [
+     2,
+     2,
+     2
+    ],
+    4
+   ]
+  ],
+  "when": "The input is small and you may try everything.",
+  "trap": "The number grows very fast: 20 items have over a million selections. Say so in the interview, and offer the better method."
+ },
+ {
+  "id": "groupby",
+  "title": "groupby: runs of equal items",
+  "track": "python",
+  "group": "Remember and combine",
+  "needs": [
+   "groupby"
+  ],
+  "what": "`groupby(text)` cuts a text or list into runs of equal neighbours, each with its value.",
+  "before": "def runs(text):\n    out = []\n    for letter in text:\n        if out and out[-1][0] == letter:\n            out[-1][1] += 1\n        else:\n            out.append([letter, 1])\n    return out\n",
+  "after": "def runs(text):\n    return [[letter, len(list(group))] for letter, group in groupby(text)]\n",
+  "function": "runs",
+  "cases": [
+   [
+    "aabccc"
+   ],
+   [
+    ""
+   ],
+   [
+    "zz"
+   ]
+  ],
+  "when": "Equal neighbours belong together, as in run-length encoding.",
+  "trap": "It joins neighbours only. To group everything, sort first, or use a defaultdict."
+ },
+ {
+  "id": "walrus",
+  "title": "The walrus := keeps a value",
+  "track": "python",
+  "group": "Short and clear",
+  "needs": [
+   "NamedExpr"
+  ],
+  "what": "`(x := f())` stores the value and uses it at once, so it is worked out only one time.",
+  "before": "def halves(n):\n    out = []\n    n = n // 2\n    while n > 0:\n        out.append(n)\n        n = n // 2\n    return out\n",
+  "after": "def halves(n):\n    out = []\n    while (n := n // 2) > 0:\n        out.append(n)\n    return out\n",
+  "function": "halves",
+  "cases": [
+   [
+    10
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "when": "A loop needs the same line before it and at its end.",
+  "trap": "Put brackets around it. If the line gets hard to read, use two lines."
+ },
+ {
+  "id": "sql-case",
+  "title": "CASE: a choice inside of a query",
+  "track": "sql",
+  "group": "SQL",
+  "needs": [
+   "CASE"
+  ],
+  "what": "`CASE WHEN ... THEN ... ELSE ... END` is the `if` of SQL. Inside of `SUM` it counts only some rows, so one query gives several counts.",
+  "before": "SELECT (SELECT COUNT(*) FROM Sale WHERE price >= 50) AS big,\n       (SELECT COUNT(*) FROM Sale WHERE price < 50) AS small\n",
+  "after": "SELECT SUM(CASE WHEN price >= 50 THEN 1 ELSE 0 END) AS big,\n       SUM(CASE WHEN price < 50 THEN 1 ELSE 0 END) AS small\nFROM Sale\n",
+  "when": "Several counts side by side, or rows that should become columns.",
+  "trap": "Without `ELSE` the value is NULL. `SUM` over no rows at all is NULL as well."
+ },
+ {
+  "id": "sql-cte",
+  "title": "WITH: name your steps",
+  "track": "sql",
+  "group": "SQL",
+  "needs": [
+   "WITH"
+  ],
+  "what": "`WITH totals AS (...)` gives a query a name. The main query then reads from top to bottom like a recipe.",
+  "before": "SELECT shop, total\nFROM (SELECT shop, SUM(price) AS total FROM Sale GROUP BY shop) AS t\nWHERE total > (SELECT AVG(total) FROM (SELECT SUM(price) AS total FROM Sale GROUP BY shop) AS u)\n",
+  "after": "WITH totals AS (\n    SELECT shop, SUM(price) AS total\n    FROM Sale\n    GROUP BY shop\n)\nSELECT shop, total\nFROM totals\nWHERE total > (SELECT AVG(total) FROM totals)\n",
+  "when": "A step is used twice, or the brackets get deep.",
+  "trap": "Put a comma between two steps, and none before the main `SELECT`."
+ },
+ {
+  "id": "sql-row-number",
+  "title": "ROW_NUMBER: the best row of each group",
+  "track": "sql",
+  "group": "SQL",
+  "needs": [
+   "ROW_NUMBER",
+   "OVER",
+   "PARTITION"
+  ],
+  "what": "`ROW_NUMBER() OVER (PARTITION BY shop ORDER BY price DESC)` numbers the rows of each shop from the most expensive one. Keep number 1.",
+  "before": "SELECT shop, item, price\nFROM Sale AS s\nWHERE NOT EXISTS (SELECT 1 FROM Sale AS o WHERE o.shop = s.shop AND (o.price > s.price OR (o.price = s.price AND o.id < s.id)))\n",
+  "after": "SELECT shop, item, price\nFROM (\n    SELECT shop, item, price,\n           ROW_NUMBER() OVER (PARTITION BY shop ORDER BY price DESC, id) AS place\n    FROM Sale\n) AS numbered\nWHERE place = 1\n",
+  "when": "Newest, largest or first row for each group, with all of its columns.",
+  "trap": "You cannot use the number in the `WHERE` of the same query. Wrap it. For ties, `RANK` and `DENSE_RANK` give equal places."
+ },
+ {
+  "id": "sql-lag",
+  "title": "LAG: look at the row before",
+  "track": "sql",
+  "group": "SQL",
+  "needs": [
+   "LAG",
+   "OVER"
+  ],
+  "what": "`LAG(price) OVER (ORDER BY day)` gives the value of the row before, without joining the table to itself.",
+  "before": "SELECT s.day, s.price - (SELECT p.price FROM Sale AS p WHERE p.day < s.day ORDER BY p.day DESC LIMIT 1) AS change\nFROM Sale AS s\n",
+  "after": "SELECT day, price - LAG(price) OVER (ORDER BY day) AS change\nFROM Sale\n",
+  "when": "Compare with yesterday, or find gaps and rows in a row.",
+  "trap": "The first row has nothing before it and gets NULL. `LAG` takes the row before, even if a day is missing."
+ },
+ {
+  "id": "sql-running",
+  "title": "Running totals with SUM OVER",
+  "track": "sql",
+  "group": "SQL",
+  "needs": [
+   "SUM",
+   "OVER"
+  ],
+  "what": "`SUM(price) OVER (ORDER BY day)` adds up everything until this row, and keeps all rows.",
+  "before": "SELECT s.day, (SELECT SUM(p.price) FROM Sale AS p WHERE p.day <= s.day) AS total\nFROM Sale AS s\n",
+  "after": "SELECT day, SUM(price) OVER (ORDER BY day) AS total\nFROM Sale\n",
+  "when": "A total so far, or a share of the whole with `SUM(price) OVER ()`.",
+  "trap": "Rows with the same day get the same total. Add `ROWS UNBOUNDED PRECEDING` to go row by row."
+ },
+ {
+  "id": "sql-coalesce",
+  "title": "COALESCE: a value instead of NULL",
+  "track": "sql",
+  "group": "SQL",
+  "needs": [
+   "COALESCE"
+  ],
+  "what": "`COALESCE(a, b)` gives the first value that is not NULL. After a `LEFT JOIN` it turns “nothing found” into 0.",
+  "before": "SELECT shop, CASE WHEN SUM(discount) IS NULL THEN 0 ELSE SUM(discount) END AS saved\nFROM Sale\nGROUP BY shop\n",
+  "after": "SELECT shop, COALESCE(SUM(discount), 0) AS saved\nFROM Sale\nGROUP BY shop\n",
+  "when": "A `LEFT JOIN`, a sum over nothing, or a column with gaps.",
+  "trap": "`AVG` leaves NULL out. `AVG(COALESCE(x, 0))` counts it as 0: two different answers."
+ },
+ {
+  "id": "sql-exists",
+  "title": "EXISTS: is there one?",
+  "track": "sql",
+  "group": "SQL",
+  "needs": [
+   "EXISTS"
+  ],
+  "what": "`EXISTS (...)` is true as soon as one row is found. With `NOT` it finds what is missing, and NULL cannot break it.",
+  "before": "SELECT DISTINCT a.shop\nFROM Sale AS a\nJOIN Sale AS b ON b.shop = a.shop AND b.price >= 50\n",
+  "after": "SELECT DISTINCT shop\nFROM Sale AS a\nWHERE EXISTS (SELECT 1 FROM Sale AS b WHERE b.shop = a.shop AND b.price >= 50)\n",
+  "when": "“Customers who have”, “customers who never”.",
+  "trap": "`NOT IN` gives no rows at all if its list holds one NULL. `NOT EXISTS` does not have this trap."
+ }
+]

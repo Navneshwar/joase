@@ -1,0 +1,154 @@
+{
+ "id": "sql-dates-text",
+ "title": "SQL: Text and Dates",
+ "order": 26,
+ "track": "sql",
+ "lesson": [
+  {
+   "heading": "Dates as text",
+   "body": "Here dates look like `2026-03-01`. Written this way, the later date is also the larger text, so `<` and MAX just work."
+  },
+  {
+   "heading": "Ranges without surprises",
+   "body": "For March write `day >= '2026-03-01' AND day < '2026-04-01'`. This is also right when the column holds a time of day."
+  },
+  {
+   "heading": "Calculating with dates",
+   "body": "SQLite: `DATE(day, '+7 days')`, `STRFTIME('%Y-%m', day)` for the month, `JULIANDAY(a) - JULIANDAY(b)` for the days between. PostgreSQL and MySQL have other names for the same ideas."
+  },
+  {
+   "heading": "Working with text",
+   "body": "`LENGTH`, `UPPER`, `LOWER`, `SUBSTR(text, start, count)` and `REPLACE`. Counting starts at 1. `||` joins two texts."
+  },
+  {
+   "heading": "Searching in text",
+   "body": "In LIKE, `%` stands for any text and `_` for one character. `LIKE 'A%'` finds what begins with A."
+  }
+ ],
+ "demo": {
+  "code": "SELECT STRFTIME('%d', day) AS day_of_month, UPPER(SUBSTR(dish, 1, 1)) || SUBSTR(dish, 2) AS dish\nFROM Meal\nWHERE day >= '2026-03-02' AND day < '2026-03-05'\nORDER BY day, dish;",
+  "function": "query",
+  "args": [
+   {
+    "Guest": [
+     [
+      1,
+      "Ann",
+      "Rome",
+      34
+     ],
+     [
+      2,
+      "Bo",
+      "Oslo",
+      17
+     ],
+     [
+      3,
+      "Cy",
+      "Rome",
+      52
+     ],
+     [
+      4,
+      "Dee",
+      "Lima",
+      28
+     ]
+    ],
+    "Meal": [
+     [
+      1,
+      1,
+      "soup",
+      6,
+      "2026-03-01"
+     ],
+     [
+      2,
+      1,
+      "pie",
+      9,
+      "2026-03-02"
+     ],
+     [
+      3,
+      3,
+      "soup",
+      6,
+      "2026-03-02"
+     ],
+     [
+      4,
+      3,
+      "fish",
+      14,
+      "2026-03-04"
+     ],
+     [
+      5,
+      2,
+      "pie",
+      9,
+      "2026-03-04"
+     ],
+     [
+      6,
+      1,
+      "fish",
+      14,
+      "2026-03-05"
+     ]
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "name": "Guest",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "name",
+      "TEXT"
+     ],
+     [
+      "city",
+      "TEXT"
+     ],
+     [
+      "age",
+      "INT"
+     ]
+    ]
+   },
+   {
+    "name": "Meal",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "guest_id",
+      "INT"
+     ],
+     [
+      "dish",
+      "TEXT"
+     ],
+     [
+      "price",
+      "INT"
+     ],
+     [
+      "day",
+      "TEXT"
+     ]
+    ]
+   }
+  ]
+ }
+}

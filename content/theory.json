@@ -1,0 +1,818 @@
+[
+ {
+  "id": "dsa-1",
+  "subject": "Data structures and algorithms",
+  "q": "When do you take an array, and when a linked list?",
+  "a": "An array finds item number i at once, and its items lie side by side in memory, which is fast to read. Putting something in the middle is slow, because the rest must move. A linked list adds and removes at a known place at once, but to find item i you must walk there."
+ },
+ {
+  "id": "dsa-2",
+  "subject": "Data structures and algorithms",
+  "q": "What is the difference between a stack and a queue?",
+  "a": "A stack gives back what came last (LIFO), like a pile of plates. It fits undo, brackets and depth-first search. A queue gives back what came first (FIFO), like a line at a shop. It fits printers and breadth-first search."
+ },
+ {
+  "id": "dsa-3",
+  "subject": "Data structures and algorithms",
+  "q": "What does Big O notation tell you?",
+  "a": "How the work grows when the input grows, without constant factors. O(n) means twice the input, twice the work. O(n²) means four times the work. It says nothing about which program is faster for small inputs."
+ },
+ {
+  "id": "dsa-4",
+  "subject": "Data structures and algorithms",
+  "q": "Order the usual costs from fast to slow.",
+  "a": "O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!). With a million items, up to O(n log n) is fine, and O(n²) is far too slow."
+ },
+ {
+  "id": "dsa-5",
+  "subject": "Data structures and algorithms",
+  "q": "What is a hash table, and what happens at a collision?",
+  "a": "A hash function turns the key into a place in an array, so finding it costs O(1) on average. If two keys land in the same place, either that place holds a small list (chaining), or the table looks for the next free place (open addressing). When it gets too full, it grows and sorts everything in anew."
+ },
+ {
+  "id": "dsa-6",
+  "subject": "Data structures and algorithms",
+  "q": "What is a binary search tree, and when does it become slow?",
+  "a": "Everything left of a node is smaller, everything right of it is larger. Searching costs O(height), about log n if the tree is balanced. If you insert sorted values, it becomes a long chain and costs O(n). AVL and red-black trees keep themselves balanced."
+ },
+ {
+  "id": "dsa-7",
+  "subject": "Data structures and algorithms",
+  "q": "What is a heap, and what is it good for?",
+  "a": "A tree stored in an array. In a min-heap no parent is larger than its children, so the smallest item is on top. In a max-heap it is the other way round. Python's `heapq` is a min-heap. Adding and removing it costs O(log n), looking at it O(1). It fits priority queues, the k largest items and Dijkstra. It is not sorted."
+ },
+ {
+  "id": "dsa-8",
+  "subject": "Data structures and algorithms",
+  "q": "What is the difference between BFS and DFS?",
+  "a": "Breadth-first search uses a queue and visits everything near first, so it finds the shortest way when all steps cost the same. Depth-first search uses a stack or recursion and goes deep first. It fits cycles, components and trying out all choices. Both cost O(places + links)."
+ },
+ {
+  "id": "dsa-9",
+  "subject": "Data structures and algorithms",
+  "q": "How do you store a graph?",
+  "a": "As a neighbour list: for each place, its neighbours. That needs little space for few links. Or as a matrix with a cell for each pair: “is there a link?” is answered at once, but it always needs n² cells."
+ },
+ {
+  "id": "dsa-10",
+  "subject": "Data structures and algorithms",
+  "q": "Compare merge sort and quicksort.",
+  "a": "Merge sort always costs O(n log n) and is stable, but needs extra memory. Quicksort costs O(n log n) on average and works in place, but O(n²) if it picks bad pivots. A random pivot makes that very unlikely."
+ },
+ {
+  "id": "dsa-11",
+  "subject": "Data structures and algorithms",
+  "q": "What does it mean that a sort is stable?",
+  "a": "Equal items keep their order. Then you can sort by name first and by class second, and inside of each class the names stay sorted. Python's `sorted` is stable."
+ },
+ {
+  "id": "dsa-12",
+  "subject": "Data structures and algorithms",
+  "q": "Why can no comparison sort be faster than O(n log n)?",
+  "a": "There are n! possible orders, and each comparison gives only a yes or no. To tell them all apart you need about log₂(n!) comparisons, and that grows like n log n. Counting sort is faster because it does not compare."
+ },
+ {
+  "id": "dsa-13",
+  "subject": "Data structures and algorithms",
+  "q": "What is dynamic programming?",
+  "a": "A problem consists of smaller ones that come up again and again. You solve each of them once and store the answer. Top-down: recursion with a memory. Bottom-up: fill a table from the small cases to the large ones."
+ },
+ {
+  "id": "dsa-14",
+  "subject": "Data structures and algorithms",
+  "q": "What is the difference between greedy and dynamic programming?",
+  "a": "Greedy takes the best-looking step and never looks back. It is fast, but right only if you can show that this never hurts. Dynamic programming compares all choices. Paying 6 with coins of 1, 3 and 4 shows it: greedy takes 4 + 1 + 1, the best is 3 + 3."
+ },
+ {
+  "id": "dsa-15",
+  "subject": "Data structures and algorithms",
+  "q": "What is recursion, and what must it never lack?",
+  "a": "A function that calls itself on a smaller problem. It needs a base case that stops it, and every call must get closer to it. Otherwise the stack overflows."
+ },
+ {
+  "id": "dsa-16",
+  "subject": "Data structures and algorithms",
+  "q": "What does amortised cost mean?",
+  "a": "The average over many steps. `append` on a list is nearly always O(1). Sometimes the list must move to a bigger place, which costs O(n). That happens so rarely that each append still costs O(1) on average."
+ },
+ {
+  "id": "dsa-17",
+  "subject": "Data structures and algorithms",
+  "q": "How does binary search work, and what does it need?",
+  "a": "It needs sorted data. Look at the middle: if it is too small, forget the left half, otherwise the right half. Each step halves the rest, so a million items need about 20 steps."
+ },
+ {
+  "id": "dsa-18",
+  "subject": "Data structures and algorithms",
+  "q": "How do you find a cycle in a linked list without extra memory?",
+  "a": "With two pointers: one goes one step at a time, the other two. If there is a cycle, the fast one catches up with the slow one. If the fast one reaches the end, there is none."
+ },
+ {
+  "id": "dsa-19",
+  "subject": "Data structures and algorithms",
+  "q": "What is a trie?",
+  "a": "A tree for words, with one letter per step. Finding a word costs only its length, no matter how many words are stored, and all words with the same beginning hang below the same node. It fits suggestions while you type."
+ },
+ {
+  "id": "dsa-20",
+  "subject": "Data structures and algorithms",
+  "q": "What is a minimum spanning tree, and how do you find one?",
+  "a": "The cheapest set of links that connects all places without a cycle. Kruskal takes the cheapest links first and skips those that would close a cycle, using union-find. Prim grows one tree, always by its cheapest link to a new place."
+ },
+ {
+  "id": "dsa-21",
+  "subject": "Data structures and algorithms",
+  "q": "Why does Dijkstra fail with negative links?",
+  "a": "It believes that the nearest place is final, because every further step can only add cost. A negative link breaks that. Bellman-Ford can handle negative links and also notices a negative cycle."
+ },
+ {
+  "id": "db-1",
+  "subject": "Databases",
+  "q": "What is a primary key, and how does it differ from a unique key?",
+  "a": "A primary key names each row. It is unique and never NULL, and a table has only one. A unique key also forbids duplicates, but a table can have several of them, and in most databases it may hold NULL."
+ },
+ {
+  "id": "db-2",
+  "subject": "Databases",
+  "q": "What is a foreign key?",
+  "a": "A column that points to the primary key of another table, such as `Order.customer_id`. The database then refuses an order for a customer who does not exist. This is called referential integrity."
+ },
+ {
+  "id": "db-3",
+  "subject": "Databases",
+  "q": "What does ACID mean?",
+  "a": "Four promises of a transaction.\n- Atomicity: all of it happens or nothing.\n- Consistency: the rules of the database hold before and after.\n- Isolation: transactions running at the same time do not disturb each other.\n- Durability: once confirmed, it survives a crash.\n\nA money transfer is the usual example."
+ },
+ {
+  "id": "db-4",
+  "subject": "Databases",
+  "q": "What is normalisation, and why do we do it?",
+  "a": "Splitting tables so that each fact is stored once. That avoids three problems: changing the same fact in many rows, not being able to add a fact without another one, and losing a fact when you delete a row."
+ },
+ {
+  "id": "db-5",
+  "subject": "Databases",
+  "q": "Explain the first, second and third normal form.",
+  "a": "- 1NF: every field holds one value, no lists.\n- 2NF: 1NF, and every other column depends on the whole key, not on a part of it.\n- 3NF: 2NF, and no column depends on another column that is not a key.\n\nA short way to say it: each fact depends on the key, the whole key, and nothing but the key."
+ },
+ {
+  "id": "db-6",
+  "subject": "Databases",
+  "q": "What is denormalisation, and when is it a good idea?",
+  "a": "Storing some facts twice on purpose, so that reading needs fewer joins. It fits data that is read very often and changed rarely, such as reports. The price is more work to keep the copies equal."
+ },
+ {
+  "id": "db-7",
+  "subject": "Databases",
+  "q": "What is an index, and what does it cost?",
+  "a": "A sorted structure, usually a B+ tree, that finds rows without reading the whole table. Reading gets much faster. Every insert, update and delete gets a little slower, because the index must change too, and it needs space."
+ },
+ {
+  "id": "db-8",
+  "subject": "Databases",
+  "q": "What is the difference between a clustered and a non-clustered index?",
+  "a": "A clustered index decides the order in which the rows themselves are stored, so there can be only one. A non-clustered index is a separate structure that points to the rows, so there can be many."
+ },
+ {
+  "id": "db-9",
+  "subject": "Databases",
+  "q": "Why do databases use B+ trees for indexes?",
+  "a": "One node holds many keys, so the tree is very flat: three or four levels reach millions of rows, and each level is one read from the disk. All leaves are linked in order, which makes ranges such as `BETWEEN` fast."
+ },
+ {
+  "id": "db-10",
+  "subject": "Databases",
+  "q": "Name the joins and say what each one keeps.",
+  "a": "- INNER JOIN: only rows with a partner on both sides.\n- LEFT JOIN: all rows of the left table, with NULL where there is no partner.\n- RIGHT JOIN: the same for the right table.\n- FULL JOIN: all rows of both.\n- CROSS JOIN: every row with every row."
+ },
+ {
+  "id": "db-11",
+  "subject": "Databases",
+  "q": "What is the difference between WHERE and HAVING?",
+  "a": "`WHERE` filters single rows before they are grouped. `HAVING` filters groups after `GROUP BY`, so it can use `COUNT` or `SUM`."
+ },
+ {
+  "id": "db-12",
+  "subject": "Databases",
+  "q": "What is the difference between DELETE, TRUNCATE and DROP?",
+  "a": "`DELETE` removes chosen rows and can have a `WHERE`. `TRUNCATE` empties the whole table quickly. `DROP` removes the table itself. In many databases `DELETE` can be rolled back, while `TRUNCATE` and `DROP` often cannot. That depends on the database."
+ },
+ {
+  "id": "db-13",
+  "subject": "Databases",
+  "q": "What is the difference between UNION and UNION ALL?",
+  "a": "`UNION` removes duplicate rows, which costs time. `UNION ALL` keeps everything and is faster. Use `UNION ALL` if there cannot be duplicates."
+ },
+ {
+  "id": "db-14",
+  "subject": "Databases",
+  "q": "What is a transaction?",
+  "a": "A group of statements that counts as one step. `COMMIT` makes it final, `ROLLBACK` undoes it. If something fails in the middle, no half of it stays."
+ },
+ {
+  "id": "db-15",
+  "subject": "Databases",
+  "q": "Which problems can happen when transactions run at the same time?",
+  "a": "- Dirty read: you see a change that is later undone.\n- Non-repeatable read: the same row has another value when you read it again.\n- Phantom read: the same query suddenly finds new rows.\n- Lost update: two people write, and one change disappears."
+ },
+ {
+  "id": "db-16",
+  "subject": "Databases",
+  "q": "Name the isolation levels.",
+  "a": "From weak to strong: Read Uncommitted, Read Committed, Repeatable Read, Serializable. A stronger level prevents more of the problems, but transactions wait for each other more often."
+ },
+ {
+  "id": "db-17",
+  "subject": "Databases",
+  "q": "What is a deadlock in a database?",
+  "a": "Transaction A waits for a lock that B holds, and B waits for one that A holds. The database notices it, stops one of them and rolls it back. Taking locks always in the same order avoids it."
+ },
+ {
+  "id": "db-18",
+  "subject": "Databases",
+  "q": "What is a view?",
+  "a": "A saved query that looks like a table. It stores no rows of its own. It hides complicated joins, and it can show people only the columns they may see. A materialised view does store its rows and must be refreshed."
+ },
+ {
+  "id": "db-19",
+  "subject": "Databases",
+  "q": "What is a stored procedure, and what is a trigger?",
+  "a": "A stored procedure is code kept in the database that you call by name. A trigger is code that the database runs by itself when a row is inserted, changed or deleted."
+ },
+ {
+  "id": "db-20",
+  "subject": "Databases",
+  "q": "SQL or NoSQL: how do you choose?",
+  "a": "SQL databases fit data with clear relations and strict rules, such as payments. NoSQL databases fit data whose shape changes, or that must be spread over many servers. Many of them promise less about consistency in return."
+ },
+ {
+  "id": "db-21",
+  "subject": "Databases",
+  "q": "What does the CAP theorem say?",
+  "a": "If the network between servers breaks, a distributed system must choose: stay consistent and refuse some requests, or stay available and maybe answer with old data. It cannot promise both during the break."
+ },
+ {
+  "id": "db-22",
+  "subject": "Databases",
+  "q": "What is SQL injection, and how do you prevent it?",
+  "a": "An attacker types SQL into a form, and the program glues it into its query. Prevent it with parameters: `execute(\"SELECT * FROM User WHERE name = ?\", (name,))`. Then the text is only ever a value, never a command."
+ },
+ {
+  "id": "db-23",
+  "subject": "Databases",
+  "q": "What are super key, candidate key and composite key?",
+  "a": "A super key is any set of columns that names a row. A candidate key is a super key without a column too many. One candidate key becomes the primary key. A composite key consists of more than one column."
+ },
+ {
+  "id": "db-24",
+  "subject": "Databases",
+  "q": "What is the difference between CHAR and VARCHAR?",
+  "a": "`CHAR(10)` always takes up ten characters and fills the rest with spaces. `VARCHAR(10)` stores only what is there, up to ten. `CHAR` fits codes of a fixed length, `VARCHAR` nearly everything else."
+ },
+ {
+  "id": "db-25",
+  "subject": "Databases",
+  "q": "What is sharding, and how does it differ from replication?",
+  "a": "Sharding splits the rows over several servers, so each one holds a part. Replication copies the same data to several servers. Sharding helps with size and many writes, replication with many reads and with failures."
+ },
+ {
+  "id": "oop-1",
+  "subject": "Object-oriented programming",
+  "q": "What are the four pillars of OOP?",
+  "a": "- Encapsulation: data and the code that works on it belong together, and the inside is protected.\n- Abstraction: show what it does, hide how.\n- Inheritance: a class takes over what another one has.\n- Polymorphism: the same call does the right thing for each type."
+ },
+ {
+  "id": "oop-2",
+  "subject": "Object-oriented programming",
+  "q": "What is the difference between a class and an object?",
+  "a": "The class is the plan, the object is a thing made from it. `Dog` is a class. `rex = Dog(\"Rex\")` is an object with its own data."
+ },
+ {
+  "id": "oop-3",
+  "subject": "Object-oriented programming",
+  "q": "What is encapsulation? Give an example.",
+  "a": "The data of an object is changed only through its methods. A bank account offers `deposit()` and `withdraw()`, so nobody can set the balance to a wrong value from outside. In Python a leading underscore, `_balance`, says “please do not touch”."
+ },
+ {
+  "id": "oop-4",
+  "subject": "Object-oriented programming",
+  "q": "What is the difference between abstraction and encapsulation?",
+  "a": "Abstraction is about the design: which few things does the outside need to know? Encapsulation is about the protection: how do I keep the rest closed? Driving a car with a pedal is abstraction, the closed engine cover is encapsulation."
+ },
+ {
+  "id": "oop-5",
+  "subject": "Object-oriented programming",
+  "q": "What is the difference between overloading and overriding?",
+  "a": "Overloading: several methods with the same name but other parameters in one class, chosen when the program is compiled. Overriding: a child class replaces a method of its parent, chosen while the program runs. Python has overriding, but no real overloading. It uses default values instead."
+ },
+ {
+  "id": "oop-6",
+  "subject": "Object-oriented programming",
+  "q": "What is the difference between an abstract class and an interface?",
+  "a": "An abstract class can hold finished code and data, and a class usually extends only one. An interface mainly lists what a class must be able to do, and a class can have many. Use an abstract class for “is a kind of”, an interface for “can do”."
+ },
+ {
+  "id": "oop-7",
+  "subject": "Object-oriented programming",
+  "q": "What is a constructor?",
+  "a": "The method that runs when an object is made and gives it its first values. In Python it is `__init__`, in Java and C++ it has the name of the class."
+ },
+ {
+  "id": "oop-8",
+  "subject": "Object-oriented programming",
+  "q": "What are the kinds of inheritance?",
+  "a": "Single (one parent), multiple (several parents), multilevel (a chain), hierarchical (several children of one parent) and hybrid (a mix). Java does not allow several parent classes. Python and C++ do."
+ },
+ {
+  "id": "oop-9",
+  "subject": "Object-oriented programming",
+  "q": "What is the diamond problem?",
+  "a": "B and C both inherit from A, and D inherits from B and C. If both changed a method, which one does D get? Python answers with a fixed order, the MRO: `D.__mro__` shows it. C++ needs virtual inheritance."
+ },
+ {
+  "id": "oop-10",
+  "subject": "Object-oriented programming",
+  "q": "Why do people say “composition over inheritance”?",
+  "a": "Inheritance ties the child tightly to its parent. With composition, an object holds others and uses them: a car has an engine, it is not an engine. Parts can be exchanged, and changes stay small."
+ },
+ {
+  "id": "oop-11",
+  "subject": "Object-oriented programming",
+  "q": "What do the SOLID principles say?",
+  "a": "- S: a class has one job.\n- O: open to extend, closed to change.\n- L: a child can stand in for its parent.\n- I: several small interfaces instead of one big one.\n- D: depend on abstractions, not on details."
+ },
+ {
+  "id": "oop-12",
+  "subject": "Object-oriented programming",
+  "q": "What is the difference between static and instance methods?",
+  "a": "An instance method works on one object and gets it as `self` or `this`. A static method belongs to the class and needs no object, for example a small helper such as `Temperature.to_fahrenheit(20)`."
+ },
+ {
+  "id": "oop-13",
+  "subject": "Object-oriented programming",
+  "q": "What are public, private and protected?",
+  "a": "Public: everyone may use it. Private: only the class itself. Protected: the class and its children. Java and C++ enforce this. Python only marks it with underscores."
+ },
+ {
+  "id": "oop-14",
+  "subject": "Object-oriented programming",
+  "q": "What is a virtual function?",
+  "a": "In C++, a method that a child may override and that is chosen by the real type of the object, even through a pointer to the parent. The program looks it up in a table, the vtable. In Java and Python, normal methods always behave like this."
+ },
+ {
+  "id": "oop-15",
+  "subject": "Object-oriented programming",
+  "q": "What is the singleton pattern?",
+  "a": "A class of which only one object may exist, such as the settings of a program. It is easy to use, but it is a hidden global variable and makes testing harder."
+ },
+ {
+  "id": "oop-16",
+  "subject": "Object-oriented programming",
+  "q": "What is the difference between a shallow copy and a deep copy?",
+  "a": "A shallow copy makes a new outer object, but the things inside are shared. A deep copy also copies everything inside. In Python: `copy.copy(x)` and `copy.deepcopy(x)`."
+ },
+ {
+  "id": "oop-17",
+  "subject": "Object-oriented programming",
+  "q": "What is coupling, and what is cohesion?",
+  "a": "Coupling is how much classes depend on each other: you want little. Cohesion is how well the parts of one class belong together: you want much."
+ },
+ {
+  "id": "oop-18",
+  "subject": "Object-oriented programming",
+  "q": "Explain the factory and the observer pattern in one sentence each.",
+  "a": "Factory: one method decides which class to create, so the caller does not need to know them. Observer: objects sign up with another one and are told when it changes, like followers of a channel."
+ },
+ {
+  "id": "os-1",
+  "subject": "Operating systems",
+  "q": "What is the difference between a process and a thread?",
+  "a": "A process is a running program with its own memory. Threads are lines of work inside of one process, and they share its memory. Threads are cheaper to start and to switch, but a mistake in one can damage the others."
+ },
+ {
+  "id": "os-2",
+  "subject": "Operating systems",
+  "q": "What is a context switch?",
+  "a": "The CPU puts one process or thread aside and goes on with another. The system stores the registers and the place in the code, and loads those of the other one. That time does no useful work, so too many switches slow everything down."
+ },
+ {
+  "id": "os-3",
+  "subject": "Operating systems",
+  "q": "Name the states of a process.",
+  "a": "New, ready, running, waiting, terminated. Ready means it waits only for the CPU. Waiting means it waits for something else, such as a file or a key."
+ },
+ {
+  "id": "os-4",
+  "subject": "Operating systems",
+  "q": "What is a deadlock, and which four conditions does it need?",
+  "a": "Processes wait for each other forever. All four must be true:\n- Mutual exclusion: only one can hold a resource.\n- Hold and wait: it holds one and waits for another.\n- No preemption: nobody can take it away.\n- Circular wait: the waiting forms a ring.\n\nBreak one of them, and there is no deadlock."
+ },
+ {
+  "id": "os-5",
+  "subject": "Operating systems",
+  "q": "How can you prevent a deadlock in your own code?",
+  "a": "Take the locks always in the same order, so that no ring can form. Other ways: take all locks at once, or give up after a time limit and try again."
+ },
+ {
+  "id": "os-6",
+  "subject": "Operating systems",
+  "q": "What is the difference between a mutex and a semaphore?",
+  "a": "A mutex is a key for one: only the thread that locked it may unlock it. A semaphore is a counter that lets up to n threads in, and any thread may raise it. A mutex protects data, a semaphore counts free places."
+ },
+ {
+  "id": "os-7",
+  "subject": "Operating systems",
+  "q": "What is a race condition?",
+  "a": "The result depends on which thread is faster. Two threads read 5, both add 1, both write 6, and one addition is lost. A lock around the critical section prevents it."
+ },
+ {
+  "id": "os-8",
+  "subject": "Operating systems",
+  "q": "What is a critical section?",
+  "a": "The part of the code that uses shared data and in which only one thread may be at a time. Keep it short, because the others wait outside."
+ },
+ {
+  "id": "os-9",
+  "subject": "Operating systems",
+  "q": "Name some CPU scheduling algorithms.",
+  "a": "- First come, first served: simple, but one long job blocks all others.\n- Shortest job first: the smallest average waiting time, but you must know the lengths.\n- Round robin: everyone gets a short turn, good for interactive systems.\n- Priority: important ones first. Long waiting ones may starve."
+ },
+ {
+  "id": "os-10",
+  "subject": "Operating systems",
+  "q": "What is starvation, and what is ageing?",
+  "a": "Starvation: a process never gets its turn, because others are always preferred. Ageing solves it: the longer a process waits, the higher its priority becomes."
+ },
+ {
+  "id": "os-11",
+  "subject": "Operating systems",
+  "q": "What is virtual memory?",
+  "a": "Each process sees its own large memory. The system maps its pages to real memory, and pages that are not needed can wait on the disk. So programs are protected from each other, and together they may be larger than the RAM."
+ },
+ {
+  "id": "os-12",
+  "subject": "Operating systems",
+  "q": "What is paging?",
+  "a": "Memory is cut into blocks of equal size: pages in the program, frames in the RAM. A page table says which page is in which frame. Any free frame fits, so there are no gaps between blocks. A little space is wasted inside of the last page."
+ },
+ {
+  "id": "os-13",
+  "subject": "Operating systems",
+  "q": "What is the difference between paging and segmentation?",
+  "a": "Pages all have the same size and mean nothing to the programmer. Segments have different sizes and follow the program: code, data, stack. Paging wastes a little inside of a page, segmentation leaves gaps between the segments."
+ },
+ {
+  "id": "os-14",
+  "subject": "Operating systems",
+  "q": "What is a page fault?",
+  "a": "The program uses a page that is not in the RAM. The system stops it, loads the page from the disk, updates the table and lets it go on. Some are normal, very many are slow."
+ },
+ {
+  "id": "os-15",
+  "subject": "Operating systems",
+  "q": "What is thrashing?",
+  "a": "The RAM is so full that the system only moves pages in and out and hardly does any work. It helps to run fewer programs at once or to add memory."
+ },
+ {
+  "id": "os-16",
+  "subject": "Operating systems",
+  "q": "Which page replacement algorithms do you know?",
+  "a": "- FIFO: the oldest page leaves.\n- LRU: the page that was not used for the longest time leaves. It works well in practice.\n- Optimal: the page that is needed latest leaves. It is impossible to know, so it only serves as a yardstick."
+ },
+ {
+  "id": "os-17",
+  "subject": "Operating systems",
+  "q": "What is the difference between the stack and the heap?",
+  "a": "The stack holds the calls and their local variables, is very fast and cleans itself up when a function ends. The heap holds data that lives longer. It is bigger and slower, and somebody must free it: you, or a garbage collector. Too deep recursion gives a stack overflow."
+ },
+ {
+  "id": "os-18",
+  "subject": "Operating systems",
+  "q": "What is a system call?",
+  "a": "The way in which a program asks the kernel for something it may not do itself, such as opening a file or starting a process. The CPU changes from user mode to kernel mode and back."
+ },
+ {
+  "id": "os-19",
+  "subject": "Operating systems",
+  "q": "What is the difference between user mode and kernel mode?",
+  "a": "In user mode a program can use only its own memory and no hardware. In kernel mode everything is allowed. A crash in user mode ends one program, a crash in kernel mode stops the whole computer."
+ },
+ {
+  "id": "os-20",
+  "subject": "Operating systems",
+  "q": "How do processes talk to each other?",
+  "a": "Through pipes, message queues, shared memory, sockets and signals. Shared memory is the fastest, but it needs locks. Sockets also work between two computers."
+ },
+ {
+  "id": "os-21",
+  "subject": "Operating systems",
+  "q": "What is a zombie process, and what is an orphan?",
+  "a": "A zombie has ended, but its parent has not asked for its result yet, so an entry stays in the process table. An orphan still runs, but its parent has ended. On Linux another process, usually `init`, adopts it."
+ },
+ {
+  "id": "os-22",
+  "subject": "Operating systems",
+  "q": "What is the difference between concurrency and parallelism?",
+  "a": "Concurrency: several tasks are in progress and take turns, even on one core. Parallelism: they really run at the same moment on several cores."
+ },
+ {
+  "id": "net-1",
+  "subject": "Networks",
+  "q": "Name the seven layers of the OSI model.",
+  "a": "From bottom to top: Physical, Data Link, Network, Transport, Session, Presentation, Application. A sentence to remember them: “Please Do Not Throw Sausage Pizza Away.”"
+ },
+ {
+  "id": "net-2",
+  "subject": "Networks",
+  "q": "What is the difference between the OSI and the TCP/IP model?",
+  "a": "OSI is a teaching model with seven layers. TCP/IP is what the internet uses and has four: Link, Internet, Transport, Application. Its application layer covers the top three of OSI."
+ },
+ {
+  "id": "net-3",
+  "subject": "Networks",
+  "q": "What is the difference between TCP and UDP?",
+  "a": "TCP builds a connection, sends lost packets again and keeps the order. UDP just sends. TCP fits web pages, files and mail. UDP fits calls, games and DNS, where being late is worse than losing a bit."
+ },
+ {
+  "id": "net-4",
+  "subject": "Networks",
+  "q": "Explain the three-way handshake of TCP.",
+  "a": "- Client: SYN, “can we talk?”\n- Server: SYN-ACK, “yes, can you hear me?”\n- Client: ACK, “yes.”\n\nNow both know that sending and receiving work, and which numbers they start counting from."
+ },
+ {
+  "id": "net-5",
+  "subject": "Networks",
+  "q": "What happens when you type a web address and press Enter?",
+  "a": "- The browser asks DNS for the IP address, if it is not in a cache.\n- It opens a TCP connection, and TLS makes it secret for https.\n- It sends an HTTP request.\n- The server answers with HTML.\n- The browser loads the CSS, scripts and pictures, and draws the page."
+ },
+ {
+  "id": "net-6",
+  "subject": "Networks",
+  "q": "What is DNS?",
+  "a": "The phone book of the internet: it turns names such as example.com into IP addresses. The question goes from your resolver to the root servers, then to those of `.com`, then to those of the domain. Caches on the way make it fast."
+ },
+ {
+  "id": "net-7",
+  "subject": "Networks",
+  "q": "What is the difference between HTTP and HTTPS?",
+  "a": "HTTPS is HTTP inside of an encrypted TLS connection. Nobody on the way can read or change it, and a certificate shows that the server is the right one. HTTP uses port 80, HTTPS port 443."
+ },
+ {
+  "id": "net-8",
+  "subject": "Networks",
+  "q": "What is the difference between GET and POST?",
+  "a": "GET asks for something. Its values stand in the address, it can be cached and repeated safely. POST sends something in the body, usually to change data. Sending it twice may order twice. Passwords never belong in an address."
+ },
+ {
+  "id": "net-9",
+  "subject": "Networks",
+  "q": "What do the HTTP status codes mean?",
+  "a": "- 2xx: it worked, 200 OK.\n- 3xx: look elsewhere, 301 moved for good.\n- 4xx: your mistake, 401 not logged in, 403 not allowed, 404 not found.\n- 5xx: the server's mistake, 500."
+ },
+ {
+  "id": "net-10",
+  "subject": "Networks",
+  "q": "What is an IP address, and how do IPv4 and IPv6 differ?",
+  "a": "The address of a device in a network. IPv4 has 32 bits, such as 192.168.1.5, about 4.3 billion addresses, and they are used up. IPv6 has 128 bits, such as 2001:db8::1, enough for everything."
+ },
+ {
+  "id": "net-11",
+  "subject": "Networks",
+  "q": "What is the difference between an IP address and a MAC address?",
+  "a": "The MAC address belongs to the network card and is used only inside the local network. The IP address belongs to the place in the network and changes when you move. ARP finds the MAC address for an IP address."
+ },
+ {
+  "id": "net-12",
+  "subject": "Networks",
+  "q": "What is a subnet mask?",
+  "a": "It says which part of an IP address names the network. In 192.168.1.0/24, the first 24 bits are the network, and 8 bits remain: 256 addresses, 254 of them for devices."
+ },
+ {
+  "id": "net-13",
+  "subject": "Networks",
+  "q": "What is the difference between a hub, a switch and a router?",
+  "a": "A hub repeats everything to everyone. A switch knows the MAC addresses and sends only to the right cable. A router connects different networks and uses IP addresses."
+ },
+ {
+  "id": "net-14",
+  "subject": "Networks",
+  "q": "What does DHCP do?",
+  "a": "It gives a device its IP address, subnet mask, gateway and DNS server when it joins a network. The steps are Discover, Offer, Request, Acknowledge."
+ },
+ {
+  "id": "net-15",
+  "subject": "Networks",
+  "q": "What is NAT?",
+  "a": "Your router shows one public address to the internet, and many devices with private addresses share it. It remembers by port which answer belongs to which device."
+ },
+ {
+  "id": "net-16",
+  "subject": "Networks",
+  "q": "What are cookies and sessions?",
+  "a": "HTTP forgets you after each request. A cookie is a small text the browser sends along every time. Usually it holds only a session number, and the server keeps the real data for that number."
+ },
+ {
+  "id": "net-17",
+  "subject": "Networks",
+  "q": "What is a REST API?",
+  "a": "A web interface in which addresses name things and HTTP methods say what to do: `GET /users/7`, `POST /users`, `PUT /users/7`, `DELETE /users/7`. The server remembers nothing between two requests. The data is usually JSON."
+ },
+ {
+  "id": "net-18",
+  "subject": "Networks",
+  "q": "What is the difference between flow control and congestion control?",
+  "a": "Flow control protects the receiver: do not send faster than it can take. Congestion control protects the network: slow down when packets get lost. TCP does both."
+ },
+ {
+  "id": "net-19",
+  "subject": "Networks",
+  "q": "What is the difference between symmetric and asymmetric encryption?",
+  "a": "Symmetric: the same key locks and unlocks. It is fast, but both sides need the key first. Asymmetric: a public key locks, a private key unlocks. It is slow. TLS uses the second kind to agree on a key, and the first kind for the data."
+ },
+ {
+  "id": "net-20",
+  "subject": "Networks",
+  "q": "What is a firewall?",
+  "a": "A filter that decides by rules which connections may pass, for example by address and port. It protects a network, but not against somebody who is already allowed in."
+ },
+ {
+  "id": "py-1",
+  "subject": "Python",
+  "q": "What is the difference between a list and a tuple?",
+  "a": "A list can change, a tuple cannot. So a tuple can be a key of a dictionary or go into a set. Use a list for many things of one kind, a tuple for one thing with fixed parts, such as `(x, y)`."
+ },
+ {
+  "id": "py-2",
+  "subject": "Python",
+  "q": "Which types are mutable, and why does it matter?",
+  "a": "Lists, dictionaries and sets can change. Numbers, texts and tuples cannot. If two names point to the same list, a change through one shows through the other: `b = a` copies nothing."
+ },
+ {
+  "id": "py-3",
+  "subject": "Python",
+  "q": "What is the difference between == and is?",
+  "a": "`==` asks whether the values are equal, `is` whether it is the very same object. Use `is` for `None`: `if x is None`."
+ },
+ {
+  "id": "py-4",
+  "subject": "Python",
+  "q": "Why is a list as a default value dangerous?",
+  "a": "`def add(x, items=[])` makes the list only once, when the function is defined. All calls share it. Write `items=None` and make a new list inside."
+ },
+ {
+  "id": "py-5",
+  "subject": "Python",
+  "q": "What are *args and **kwargs?",
+  "a": "`*args` collects any number of plain arguments in a tuple, `**kwargs` the named ones in a dictionary. In a call, the stars do the opposite and spread a list or a dictionary."
+ },
+ {
+  "id": "py-6",
+  "subject": "Python",
+  "q": "What is a decorator?",
+  "a": "A function that wraps another one and adds something, such as timing or a cache. `@cache` above `def f` means `f = cache(f)`."
+ },
+ {
+  "id": "py-7",
+  "subject": "Python",
+  "q": "What is a generator?",
+  "a": "A function with `yield`. It gives its values one by one and waits in between, so a million values never stand in memory at the same time. A generator can be used only once."
+ },
+ {
+  "id": "py-8",
+  "subject": "Python",
+  "q": "What is the GIL?",
+  "a": "The global interpreter lock: in the usual Python, only one thread runs Python code at a time. Threads still help while waiting for files or the network. For heavy calculation use several processes. Newer versions also exist in a build without it."
+ },
+ {
+  "id": "py-9",
+  "subject": "Python",
+  "q": "How does a dictionary work inside, and what does a lookup cost?",
+  "a": "It works out a hash of the key and jumps to that place in a table. On average a lookup costs O(1). If many keys land in the same place, it gets slower, in the worst case O(n). Keys must be hashable, so a list cannot be a key."
+ },
+ {
+  "id": "py-10",
+  "subject": "Python",
+  "q": "How does Python free memory?",
+  "a": "It counts how many references an object has, from names, lists and other objects, and frees it at zero. A garbage collector also finds groups that only point to each other."
+ },
+ {
+  "id": "py-11",
+  "subject": "Python",
+  "q": "What does the with statement do?",
+  "a": "It opens something and closes it for sure, even after an error: `with open(\"a.txt\") as f:`. Behind it stand the methods `__enter__` and `__exit__`."
+ },
+ {
+  "id": "py-12",
+  "subject": "Python",
+  "q": "What is the difference between append and extend?",
+  "a": "`items.append([1, 2])` adds one thing, a list inside of the list. `items.extend([1, 2])` adds two numbers."
+ },
+ {
+  "id": "py-13",
+  "subject": "Python",
+  "q": "How do you handle errors in Python?",
+  "a": "`try` holds the risky part, `except ValueError` deals with one kind of error, `else` runs if all went well, `finally` runs in any case. Name the error you expect. A bare `except:` also hides mistakes you did not think of."
+ },
+ {
+  "id": "py-14",
+  "subject": "Python",
+  "q": "What does if __name__ == \"__main__\" mean?",
+  "a": "The part below runs only if you start this file yourself, and not if another file imports it."
+ },
+ {
+  "id": "dev-1",
+  "subject": "Software and web basics",
+  "q": "What is Git, and how do commit, push and pull differ?",
+  "a": "Git remembers every version of a project. `commit` saves a version on your computer, `push` sends your commits to the server, `pull` fetches those of the others and merges them."
+ },
+ {
+  "id": "dev-2",
+  "subject": "Software and web basics",
+  "q": "What is the difference between merge and rebase in Git?",
+  "a": "`merge` joins two branches with an extra commit and keeps the history as it was. `rebase` moves your commits to the end of the other branch, so the history is one straight line. Do not rebase commits that others already use."
+ },
+ {
+  "id": "dev-3",
+  "subject": "Software and web basics",
+  "q": "What is a unit test, and what other tests are there?",
+  "a": "A unit test checks one small part alone. An integration test checks that parts work together. An end-to-end test uses the whole program like a user. You want many of the first and few of the last."
+ },
+ {
+  "id": "dev-4",
+  "subject": "Software and web basics",
+  "q": "What is the difference between a compiler and an interpreter?",
+  "a": "A compiler translates the whole program before it runs, as in C. An interpreter runs it step by step. Python does a bit of both: it compiles to bytecode, and a virtual machine runs that."
+ },
+ {
+  "id": "dev-5",
+  "subject": "Software and web basics",
+  "q": "What is the difference between authentication and authorisation?",
+  "a": "Authentication: who are you? Authorisation: what may you do? First the login, then the rights."
+ },
+ {
+  "id": "dev-6",
+  "subject": "Software and web basics",
+  "q": "How should a website store passwords?",
+  "a": "Never as they are. It stores a slow hash with a random salt for each user, for example with bcrypt or Argon2. The salt makes equal passwords look different and ready-made tables useless."
+ },
+ {
+  "id": "dev-7",
+  "subject": "Software and web basics",
+  "q": "What is caching, and what is hard about it?",
+  "a": "Keeping a result close by, so that you need not work it out or fetch it again. The hard part is to notice when it is out of date. Common answers are a time limit, or deleting it when the original changes."
+ },
+ {
+  "id": "dev-8",
+  "subject": "Software and web basics",
+  "q": "What is a load balancer?",
+  "a": "It stands before several servers and gives each request to one of them, for example in turns or to the least busy one. If a server fails, the others take over."
+ },
+ {
+  "id": "dev-9",
+  "subject": "Software and web basics",
+  "q": "What is the difference between a monolith and microservices?",
+  "a": "A monolith is one program with everything in it: easy to build, test and start. Microservices are many small programs that talk over the network: teams can work and grow them apart, but the whole gets more complicated."
+ },
+ {
+  "id": "dev-10",
+  "subject": "Software and web basics",
+  "q": "What is the difference between agile and waterfall?",
+  "a": "Waterfall: plan everything, build it, then test it, one after the other. Agile: small steps of one to four weeks, each with something that works, then listen and adjust."
+ },
+ {
+  "id": "you-1",
+  "subject": "About you",
+  "q": "“Tell me about yourself.” How do you answer?",
+  "a": "In about one minute: what you do now, one or two things you built and are proud of, and why you want this job. No life story, and nothing they can read in your CV line by line. Practise it aloud."
+ },
+ {
+  "id": "you-2",
+  "subject": "About you",
+  "q": "“Tell me about a problem you solved.” How do you tell it?",
+  "a": "With STAR.\n- Situation: where and when.\n- Task: what you had to do.\n- Action: what you yourself did.\n- Result: what came out, with a number if you can.\n\nPrepare three such stories. They fit most questions of this kind."
+ },
+ {
+  "id": "you-3",
+  "subject": "About you",
+  "q": "“What is your greatest weakness?” How do you answer?",
+  "a": "Name a real one that is not central to the job, and what you already do about it. “I used to start coding too early. Now I write down my plan first.” Do not say “I work too hard”."
+ },
+ {
+  "id": "you-4",
+  "subject": "About you",
+  "q": "“Why do you want to work here?” How do you prepare?",
+  "a": "Read what the company makes and pick one thing that really interests you. Connect it with something you did. One honest detail beats ten compliments."
+ },
+ {
+  "id": "you-5",
+  "subject": "About you",
+  "q": "“Do you have any questions for us?” What do you ask?",
+  "a": "Always have two or three. For example: What would my first months look like? How does the team review code? What do you like about working here?"
+ },
+ {
+  "id": "you-6",
+  "subject": "About you",
+  "q": "“Tell me about a conflict in a team.” What do they want to hear?",
+  "a": "That you listen, stay fair and look for a solution. Say what the disagreement was, how you understood the other side, and what you agreed on. Never speak badly about others."
+ }
+]

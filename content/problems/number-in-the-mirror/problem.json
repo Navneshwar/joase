@@ -1,0 +1,42 @@
+{
+ "id": "number-in-the-mirror",
+ "title": "Number in the Mirror",
+ "topic": "others",
+ "method": "simulation",
+ "order": 122,
+ "difficulty": "medium",
+ "statement": "Turn the digits of the whole number `n` round. The sign stays in front, and zeros that end up at the front disappear. If the result is smaller than -2³¹ or larger than 2³¹ - 1, return 0.",
+ "examples": [
+  {"input": [123], "output": 321, "why": ""},
+  {"input": [-120], "output": -21, "why": "-021 is -21."}
+ ],
+ "constraints": ["-2³¹ <= n < 2³¹"],
+ "function": "number_in_the_mirror",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": 0, "visible": false},
+  {"args": [5], "expected": 5, "visible": false},
+  {"args": [-8], "expected": -8, "visible": false},
+  {"args": [123], "expected": 321, "visible": true},
+  {"args": [100], "expected": 1, "visible": false},
+  {"args": [-120], "expected": -21, "visible": true},
+  {"args": [900000], "expected": 9, "visible": false},
+  {"args": [1534236469], "expected": 0, "visible": false},
+  {"args": [2147483647], "expected": 0, "visible": false},
+  {"args": [1463847412], "expected": 2147483641, "visible": false},
+  {"args": [1021396468], "expected": 0, "visible": false},
+  {"args": [-2147483648], "expected": 0, "visible": false},
+  {"args": [-1463847412], "expected": -2147483641, "visible": false}
+ ],
+ "time": "O(number of digits)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_loop"],
+ "hints": [
+  "What are -7 // 10 and -7 % 10 in Python?",
+  "Set the sign aside and work with a positive number.",
+  "Take digits from the end and append them to the result. Put the sign back at the end and check the limits."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_loop"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-integer/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [1534236469], 9646324351, "67c5d2600a0de2b5"]}, "wrong_2.py": {"run": [1, "timeout", [-120], null, null], "submit": [2, "timeout", [-8], null, null]}}
+}

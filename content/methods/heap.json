@@ -1,0 +1,151 @@
+[
+ {
+  "id": "top-k",
+  "title": "Best k with a Heap",
+  "time": "O(n log k)",
+  "space": "O(k)",
+  "idea": "A heap always knows its smallest value. To keep the k largest values, hold k of them in a heap. A new value pushes out the smallest one.",
+  "signs": [
+   "The k largest, nearest or most common",
+   "Again and again you need the current smallest or largest"
+  ],
+  "steps": [
+   "Push each value into the heap",
+   "If it holds more than k, pop the smallest",
+   "What is left are the k largest, and the first one is the k-th largest"
+  ],
+  "traps": [
+   "Python's heap gives the smallest. For the largest, store negative numbers",
+   "Sorting again after every change"
+  ],
+  "demo": {
+   "code": "def kth_largest(values, k):\n    heap = []\n    for value in values:\n        heappush(heap, value)\n        if len(heap) > k:\n            heappop(heap)\n    return heap[0]",
+   "function": "kth_largest",
+   "args": [
+    [
+     5,
+     1,
+     9,
+     3,
+     7,
+     8
+    ],
+    3
+   ]
+  }
+ },
+ {
+  "id": "two-heaps",
+  "title": "Two Heaps",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "idea": "Split the values into a lower and an upper half. One heap shows the largest of the lower half, the other the smallest of the upper half. The median is always at these two tops.",
+  "signs": [
+   "Median of values that keep coming",
+   "You need the border between small and large values"
+  ],
+  "steps": [
+   "Push the new value to the lower half",
+   "Move its largest to the upper half",
+   "If the upper half is bigger, move its smallest back",
+   "Read the median from the tops"
+  ],
+  "traps": [
+   "Forgetting the minus sign in the heap for the lower half",
+   "Letting the sizes differ by more than one"
+  ],
+  "demo": {
+   "code": "def running_median(values):\n    low, high, medians = [], [], []\n    for value in values:\n        heappush(low, -value)\n        heappush(high, -heappop(low))\n        if len(high) > len(low):\n            heappush(low, -heappop(high))\n        if len(low) > len(high):\n            medians.append(-low[0])\n        else:\n            medians.append((high[0] - low[0]) / 2)\n    return medians",
+   "function": "running_median",
+   "args": [
+    [
+     5,
+     2,
+     8,
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "id": "event-sweep",
+  "title": "Sweep Through Events",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "idea": "Turn each stay into two events: someone comes, someone goes. Sort all events by time and keep a counter while you walk through them.",
+  "signs": [
+   "\"How many at the same time?\"",
+   "Rooms, seats or passengers over time"
+  ],
+  "steps": [
+   "Make an event +1 for each start and -1 for each end",
+   "Sort by time",
+   "Walk through and add up",
+   "The highest count is the answer"
+  ],
+  "traps": [
+   "If someone leaves when another arrives, which event comes first? Read the question",
+   "Going through every minute instead of every event"
+  ],
+  "demo": {
+   "code": "def most_at_once(stays):\n    events = []\n    for start, end in stays:\n        events.append((start, 1))\n        events.append((end, -1))\n    here = most = 0\n    for time, change in sorted(events):\n        here += change\n        most = max(most, here)\n    return most",
+   "function": "most_at_once",
+   "args": [
+    [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "k-way-merge",
+  "title": "Merge Many Sorted Rows",
+  "time": "O(n log k)",
+  "space": "O(k)",
+  "idea": "With k sorted rows, the next smallest value is always at the front of one of them. A heap holds these k fronts and tells you which one is smallest.",
+  "signs": [
+   "Several sorted lists",
+   "Rows and columns that are sorted",
+   "The next smallest from many sources"
+  ],
+  "steps": [
+   "Put the first value of each row in the heap, with its row number",
+   "Pop the smallest and add it to the result",
+   "Push the next value from the same row"
+  ],
+  "traps": [
+   "Forgetting to remember which row a value came from",
+   "Pushing everything at once, which loses the advantage"
+  ],
+  "demo": {
+   "code": "def merge_all(rows):\n    heap = [(row[0], i, 0) for i, row in enumerate(rows) if row]\n    heapify(heap)\n    merged = []\n    while heap:\n        value, row, place = heappop(heap)\n        merged.append(value)\n        if place + 1 < len(rows[row]):\n            heappush(heap, (rows[row][place + 1], row, place + 1))\n    return merged",
+   "function": "merge_all",
+   "args": [
+    [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ]
+   ]
+  }
+ }
+]

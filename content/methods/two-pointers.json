@@ -1,0 +1,103 @@
+[
+ {
+  "id": "opposite-ends",
+  "title": "From Both Ends",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "Put one finger on the first place and one on the last. After each comparison one of the two values cannot be part of a better answer, so its finger moves inward.",
+  "signs": [
+   "A sorted list and a pair with some sum",
+   "Compare the outside with the outside: palindromes, reversing",
+   "Two borders, such as walls"
+  ],
+  "steps": [
+   "Set left to 0 and right to the last index",
+   "Compare what they point at",
+   "Decide which side can be ruled out for good and move that finger",
+   "Stop when they meet"
+  ],
+  "traps": [
+   "Using it on a list that is not sorted when the reason needs sorting",
+   "left <= right or left < right: may both fingers use the same place?"
+  ],
+  "demo": {
+   "code": "def pair_in_sorted(prices, target):\n    left, right = 0, len(prices) - 1\n    while left < right:\n        total = prices[left] + prices[right]\n        if total == target:\n            return [left, right]\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return []",
+   "function": "pair_in_sorted",
+   "args": [
+    [
+     1,
+     3,
+     4,
+     6,
+     8,
+     11
+    ],
+    10
+   ]
+  }
+ },
+ {
+  "id": "same-direction",
+  "title": "Two Speeds",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "Both fingers start on the left and walk to the right, but one waits for the right moment. The fast one looks at everything, the slow one marks what is finished.",
+  "signs": [
+   "Match one text inside another in order",
+   "Split a list into parts without extra memory"
+  ],
+  "steps": [
+   "Decide what the slow finger means",
+   "Move the fast finger in every step",
+   "Move the slow finger only when its condition is met"
+  ],
+  "traps": [
+   "Forgetting to check that the slow finger is still inside",
+   "Moving both fingers in every step"
+  ],
+  "demo": {
+   "code": "def is_inside(small, big):\n    i = 0\n    for j in range(len(big)):\n        if i < len(small) and small[i] == big[j]:\n            i += 1\n    return i == len(small)",
+   "function": "is_inside",
+   "args": [
+    "ace",
+    "abcde"
+   ]
+  }
+ },
+ {
+  "id": "merge-sorted",
+  "title": "Merge Two Sorted Rows",
+  "time": "O(n + m)",
+  "space": "O(n + m)",
+  "idea": "Two sorted rows need only their front values compared. Take the smaller front value and move on in that row.",
+  "signs": [
+   "Two inputs that are already sorted",
+   "Combine or compare them in order"
+  ],
+  "steps": [
+   "Put a finger at the start of each row",
+   "Take the smaller of the two values and move that finger",
+   "When one row is used up, take the rest of the other"
+  ],
+  "traps": [
+   "Forgetting the rest of the longer row",
+   "Reading past the end of a row"
+  ],
+  "demo": {
+   "code": "def merge_rows(first, second):\n    i = j = 0\n    merged = []\n    while i < len(first) and j < len(second):\n        if first[i] <= second[j]:\n            merged.append(first[i])\n            i += 1\n        else:\n            merged.append(second[j])\n            j += 1\n    return merged + first[i:] + second[j:]",
+   "function": "merge_rows",
+   "args": [
+    [
+     1,
+     4,
+     8
+    ],
+    [
+     2,
+     3,
+     9
+    ]
+   ]
+  }
+ }
+]

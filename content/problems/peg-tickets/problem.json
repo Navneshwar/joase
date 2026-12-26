@@ -6,187 +6,39 @@
  "difficulty": "easy",
  "statement": "A clerk hangs lettered tickets on one peg. Read the string from left to right. A lowercase English letter adds that ticket on top. A dash removes the top ticket if one exists. Return the letters still on the peg as a string from oldest to newest. The log may be empty.",
  "examples": [
-  {
-   "input": [
-    "-"
-   ],
-   "output": "",
-   "why": "The empty peg stays empty."
-  },
-  {
-   "input": [
-    "oak--p"
-   ],
-   "output": "op",
-   "why": "The dashes lift k and a, leaving o. Then p is added."
-  }
+  {"input": ["-"], "output": "", "why": "The empty peg stays empty."},
+  {"input": ["oak--p"], "output": "op", "why": "The dashes lift k and a, leaving o. Then p is added."}
  ],
  "function": "peg_tickets",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    ""
-   ],
-   "expected": "",
-   "visible": false
-  },
-  {
-   "args": [
-    "-"
-   ],
-   "expected": "",
-   "visible": true
-  },
-  {
-   "args": [
-    "b"
-   ],
-   "expected": "b",
-   "visible": false
-  },
-  {
-   "args": [
-    "b-"
-   ],
-   "expected": "",
-   "visible": false
-  },
-  {
-   "args": [
-    "-ba"
-   ],
-   "expected": "ba",
-   "visible": false
-  },
-  {
-   "args": [
-    "abbb"
-   ],
-   "expected": "abbb",
-   "visible": false
-  },
-  {
-   "args": [
-    "-b-a-"
-   ],
-   "expected": "",
-   "visible": false
-  },
-  {
-   "args": [
-    "oak--p"
-   ],
-   "expected": "op",
-   "visible": true
-  },
-  {
-   "args": [
-    "------"
-   ],
-   "expected": "",
-   "visible": false
-  },
-  {
-   "args": [
-    "ababb--"
-   ],
-   "expected": "aba",
-   "visible": false
-  },
-  {
-   "args": [
-    "bab-a-ba"
-   ],
-   "expected": "baba",
-   "visible": false
-  },
-  {
-   "args": [
-    "b-b-b-b-ab"
-   ],
-   "expected": "ab",
-   "visible": false
-  },
-  {
-   "args": [
-    "b-a----baba-b"
-   ],
-   "expected": "babb",
-   "visible": false
-  },
-  {
-   "args": [
-    "b-ba----ba---bbb-bb"
-   ],
-   "expected": "bbbb",
-   "visible": false
-  },
-  {
-   "args": [
-    "ba--bab--ba-a---a---a-ab-a-a-a--"
-   ],
-   "expected": "",
-   "visible": false
-  }
+  {"args": [""], "expected": "", "visible": false},
+  {"args": ["-"], "expected": "", "visible": true},
+  {"args": ["b"], "expected": "b", "visible": false},
+  {"args": ["b-"], "expected": "", "visible": false},
+  {"args": ["-ba"], "expected": "ba", "visible": false},
+  {"args": ["abbb"], "expected": "abbb", "visible": false},
+  {"args": ["-b-a-"], "expected": "", "visible": false},
+  {"args": ["oak--p"], "expected": "op", "visible": true},
+  {"args": ["------"], "expected": "", "visible": false},
+  {"args": ["ababb--"], "expected": "aba", "visible": false},
+  {"args": ["bab-a-ba"], "expected": "baba", "visible": false},
+  {"args": ["b-b-b-b-ab"], "expected": "ab", "visible": false},
+  {"args": ["b-a----baba-b"], "expected": "babb", "visible": false},
+  {"args": ["b-ba----ba---bbb-bb"], "expected": "bbbb", "visible": false},
+  {"args": ["ba--bab--ba-a---a---a-ab-a-a-a--"], "expected": "", "visible": false}
  ],
- "mistakes": [
-  "wrong_structure",
-  "missed_empty"
- ],
+ "mistakes": ["wrong_structure", "missed_empty"],
  "hints": [
   "Which ticket can a dash reach?",
   "Keep the surviving letters in a pile.",
   "Add each letter to the end of the pile. On a dash remove the last letter if possible. Read the pile from bottom to top."
  ],
- "wrong": {
-  "wrong_1.py": "wrong_structure",
-  "wrong_2.py": "missed_empty"
- },
- "link": {
-  "title": "Similar on LeetCode: 844. Backspace String Compare",
-  "url": "https://leetcode.com/problems/backspace-string-compare/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     "oak--p"
-    ],
-    "kp",
-    "e58cecf7de63fac7"
-   ],
-   "submit": [
-    12,
-    "wrong_answer",
-    [
-     "oak--p"
-    ],
-    "kp",
-    "047e71f3c59ef27c"
-   ]
-  },
-  "wrong_2.py": {
-   "run": [
-    1,
-    "error",
-    [
-     "-"
-    ],
-    null,
-    "3f83d95d43356758"
-   ],
-   "submit": [
-    8,
-    "error",
-    [
-     "-"
-    ],
-    null,
-    "d7228fd7caac3f8c"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode: 844. Backspace String Compare", "url": "https://leetcode.com/problems/backspace-string-compare/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["oak--p"], "kp", "e58cecf7de63fac7"], "submit": [12, "wrong_answer", ["oak--p"], "kp", "047e71f3c59ef27c"]}, "wrong_2.py": {"run": [1, "error", ["-"], null, "3f83d95d43356758"], "submit": [8, "error", ["-"], null, "d7228fd7caac3f8c"]}},
+ "method": "matching-stack",
+ "time": "O(n + m)",
+ "space": "O(n + m)",
+ "constraints": ["0 <= len(log) <= 32"]
 }

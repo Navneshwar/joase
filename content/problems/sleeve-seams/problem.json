@@ -4,188 +4,42 @@
  "topic": "stack",
  "order": 6,
  "difficulty": "medium",
- "statement": "A string records dye sleeves. Letters r and b open a red or blue sleeve. R and B close a sleeve of the corresponding color. Only the most recently opened sleeve still open may close. Return the zero-based index of the first close that breaks this rule, including a close with no open sleeve. If only unfinished sleeves remain, return the length of the log. Return -1 for a completely correct log, including an empty one.",
+ "statement": "A string records dye sleeves. Letters r and b open a red or blue sleeve. R and B close a sleeve of the corresponding color. Only the most recently opened sleeve still open may close. Return the zero-based index of the first close that breaks this rule, including a close with no open sleeve. If only unfinished sleeves remain, return the length of the log. Return -1 for a completely correct log, including an empty one. The log holds only these four letters.",
  "examples": [
-  {
-   "input": [
-    "rbBR"
-   ],
-   "output": -1,
-   "why": "Blue closes inside red and both are finished."
-  },
-  {
-   "input": [
-    "rbRB"
-   ],
-   "output": 2,
-   "why": "At index 2 the red close finds blue on top."
-  }
+  {"input": ["rbBR"], "output": -1, "why": "Blue closes inside red and both are finished."},
+  {"input": ["rbRB"], "output": 2, "why": "At index 2 the red close finds blue on top."}
  ],
  "function": "sleeve_seams",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    ""
-   ],
-   "expected": -1,
-   "visible": false
-  },
-  {
-   "args": [
-    "r"
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    "b"
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    "bR"
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    "rBR"
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    "rbBR"
-   ],
-   "expected": -1,
-   "visible": true
-  },
-  {
-   "args": [
-    "rbRB"
-   ],
-   "expected": 2,
-   "visible": true
-  },
-  {
-   "args": [
-    "RRRR"
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "RrbBR"
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "rbBrrB"
-   ],
-   "expected": 5,
-   "visible": false
-  },
-  {
-   "args": [
-    "RBrrBRR"
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "brBBRRRR"
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    "bBBbRBrBbb"
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    "RrrBrrBRbBrRb"
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "RBBRBRrrbBrrbBBBbBb"
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    "bBRbbrBbbRbRRrRbrRRBBrRrBbrRRBbr"
-   ],
-   "expected": 2,
-   "visible": false
-  }
+  {"args": [""], "expected": -1, "visible": false},
+  {"args": ["r"], "expected": 1, "visible": false},
+  {"args": ["b"], "expected": 1, "visible": false},
+  {"args": ["bR"], "expected": 1, "visible": false},
+  {"args": ["rBR"], "expected": 1, "visible": false},
+  {"args": ["rbBR"], "expected": -1, "visible": true},
+  {"args": ["rbRB"], "expected": 2, "visible": true},
+  {"args": ["RRRR"], "expected": 0, "visible": false},
+  {"args": ["RrbBR"], "expected": 0, "visible": false},
+  {"args": ["rbBrrB"], "expected": 5, "visible": false},
+  {"args": ["RBrrBRR"], "expected": 0, "visible": false},
+  {"args": ["brBBRRRR"], "expected": 2, "visible": false},
+  {"args": ["bBBbRBrBbb"], "expected": 2, "visible": false},
+  {"args": ["RrrBrrBRbBrRb"], "expected": 0, "visible": false},
+  {"args": ["RBBRBRrrbBrrbBBBbBb"], "expected": 0, "visible": false},
+  {"args": ["bBRbbrBbbRbRRrRbrRRBBrRrBbrRRBbr"], "expected": 2, "visible": false}
  ],
- "mistakes": [
-  "wrong_structure",
-  "wrong_return"
- ],
+ "mistakes": ["wrong_structure", "wrong_return"],
  "hints": [
   "If two colors are open, which color can close now?",
   "Track the open colors in nesting order.",
   "Push each opening color. Check each close against the top and return its index on a mismatch. After the scan, check for sleeves left open."
  ],
- "wrong": {
-  "wrong_1.py": "wrong_structure",
-  "wrong_2.py": "wrong_return"
- },
- "link": {
-  "title": "Similar on LeetCode: 20. Valid Parentheses",
-  "url": "https://leetcode.com/problems/valid-parentheses/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    0,
-    "wrong_answer",
-    [
-     "rbBR"
-    ],
-    2,
-    "cf3f9dffc7bd6226"
-   ],
-   "submit": [
-    12,
-    "wrong_answer",
-    [
-     "rbBR"
-    ],
-    2,
-    "791b13bba8cccfd7"
-   ]
-  },
-  "wrong_2.py": {
-   "run": null,
-   "submit": [
-    14,
-    "wrong_answer",
-    [
-     "r"
-    ],
-    -1,
-    "07294804eed78c11"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode: 20. Valid Parentheses", "url": "https://leetcode.com/problems/valid-parentheses/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["rbBR"], 2, "cf3f9dffc7bd6226"], "submit": [12, "wrong_answer", ["rbBR"], 2, "791b13bba8cccfd7"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", ["r"], -1, "07294804eed78c11"]}},
+ "method": "matching-stack",
+ "time": "O(n)",
+ "space": "O(n)",
+ "constraints": ["0 <= len(log) <= 32"]
 }

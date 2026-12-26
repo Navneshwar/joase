@@ -1,0 +1,47 @@
+{
+ "id": "cheque-in-words",
+ "title": "Cheque in Words",
+ "topic": "others",
+ "method": "simulation",
+ "order": 137,
+ "difficulty": "hard",
+ "statement": "A bank prints amounts in words. Return the whole number `amount` in English, each word with a capital letter and single spaces between words. Do not use \"and\" or hyphens. For example 1234 is `One Thousand Two Hundred Thirty Four`, and 0 is `Zero`.",
+ "examples": [
+  {"input": [1234], "output": "One Thousand Two Hundred Thirty Four", "why": ""},
+  {"input": [1000010], "output": "One Million Ten", "why": "One Million Ten"}
+ ],
+ "constraints": ["0 <= amount < 2³¹"],
+ "function": "cheque_in_words",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": "Zero", "visible": false},
+  {"args": [5], "expected": "Five", "visible": false},
+  {"args": [10], "expected": "Ten", "visible": false},
+  {"args": [13], "expected": "Thirteen", "visible": false},
+  {"args": [20], "expected": "Twenty", "visible": false},
+  {"args": [21], "expected": "Twenty One", "visible": false},
+  {"args": [100], "expected": "One Hundred", "visible": false},
+  {"args": [101], "expected": "One Hundred One", "visible": false},
+  {"args": [110], "expected": "One Hundred Ten", "visible": false},
+  {"args": [999], "expected": "Nine Hundred Ninety Nine", "visible": false},
+  {"args": [1234], "expected": "One Thousand Two Hundred Thirty Four", "visible": true},
+  {"args": [1000], "expected": "One Thousand", "visible": false},
+  {"args": [20000], "expected": "Twenty Thousand", "visible": false},
+  {"args": [12345], "expected": "Twelve Thousand Three Hundred Forty Five", "visible": false},
+  {"args": [1000010], "expected": "One Million Ten", "visible": true},
+  {"args": [1234567], "expected": "One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven", "visible": false},
+  {"args": [1000000000], "expected": "One Billion", "visible": false},
+  {"args": [2147483647], "expected": "Two Billion One Hundred Forty Seven Million Four Hundred Eighty Three Thousand Six Hundred Forty Seven", "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty", "off_by_one"],
+ "hints": [
+  "How do you read 123 456? Which part is the same both times?",
+  "Split the number into groups of three digits.",
+  "Write a helper for numbers below 1000: hundreds, then tens, then the rest, with own names below 20. Use it for billions, millions, thousands and the rest, and skip groups that are 0."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/integer-to-english-words/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [16, "error", [20], null, "87a56ab1fb4d2d0d"]}, "wrong_2.py": {"run": null, "submit": [17, "wrong_answer", [0], "", "17e319ee0715128f"]}}
+}

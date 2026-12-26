@@ -1,0 +1,207 @@
+[
+ {
+  "id": "linear-dp",
+  "title": "Build on Earlier Answers",
+  "time": "O(n)",
+  "space": "O(n)",
+  "idea": "Solve the smallest case, then the next one, and so on. Each answer is made from a few earlier ones, which are already written down.",
+  "signs": [
+   "Number of ways, or best value, up to a place",
+   "The last step is one of a few choices"
+  ],
+  "steps": [
+   "Say in one sentence what best[i] means",
+   "Which choices lead to place i? Combine the answers before them",
+   "Write down the first answers by hand",
+   "Fill the list from small to large"
+  ],
+  "traps": [
+   "An unclear meaning of best[i]",
+   "Wrong first values"
+  ],
+  "demo": {
+   "code": "def best_loot(houses):\n    best = [0, 0]\n    for money in houses:\n        best.append(max(best[-1], best[-2] + money))\n    return best[-1]",
+   "function": "best_loot",
+   "args": [
+    [
+     2,
+     7,
+     9,
+     3,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "knapsack",
+  "title": "Fill the Bag",
+  "time": "O(items · size)",
+  "space": "O(size)",
+  "idea": "For every size of the bag, store the best result. For each new item ask: is it better to leave it, or to take it and use the best result for the space that is left?",
+  "signs": [
+   "Reach a sum exactly, or as well as possible",
+   "Coins, weights or budgets",
+   "Each item is used once, or as often as you like"
+  ],
+  "steps": [
+   "Make a list for the sizes 0 to the limit",
+   "Size 0 has a known answer",
+   "Go through the items and update every size",
+   "Each item once: go from large to small. As often as you like: from small to large"
+  ],
+  "traps": [
+   "Going through the sizes in the wrong direction",
+   "Counting the same coins in another order as a new way"
+  ],
+  "demo": {
+   "code": "def fewest_coins(coins, target):\n    fewest = [0] + [99] * target\n    for coin in coins:\n        for total in range(coin, target + 1):\n            fewest[total] = min(fewest[total], fewest[total - coin] + 1)\n    return fewest[target]",
+   "function": "fewest_coins",
+   "args": [
+    [
+     1,
+     3,
+     4
+    ],
+    6
+   ]
+  }
+ },
+ {
+  "id": "grid-dp",
+  "title": "Fill a Grid",
+  "time": "O(rows · columns)",
+  "space": "O(columns)",
+  "idea": "Every cell is reached from above or from the left. If the answers of these two are known, the answer of this cell follows.",
+  "signs": [
+   "Paths through a grid that only go right and down",
+   "Largest square or cheapest way"
+  ],
+  "steps": [
+   "Say what one cell of the table means",
+   "Fill the first row and the first column",
+   "Each other cell combines its neighbours",
+   "The answer is often in the last cell"
+  ],
+  "traps": [
+   "Treating the first row like all others",
+   "Changing the input grid when that is not allowed"
+  ],
+  "demo": {
+   "code": "def cheapest_way(grid):\n    rows, cols = len(grid), len(grid[0])\n    best = [[0] * cols for _ in range(rows)]\n    for r in range(rows):\n        for c in range(cols):\n            before = []\n            if r:\n                before.append(best[r - 1][c])\n            if c:\n                before.append(best[r][c - 1])\n            best[r][c] = grid[r][c] + min(before, default=0)\n    return best[-1][-1]",
+   "function": "cheapest_way",
+   "args": [
+    [
+     [
+      1,
+      3,
+      1
+     ],
+     [
+      1,
+      5,
+      1
+     ],
+     [
+      4,
+      2,
+      1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "two-text-dp",
+  "title": "Compare Two Texts",
+  "time": "O(n · m)",
+  "space": "O(n · m)",
+  "idea": "Make a table with one text along the side and one along the top. A cell holds the answer for the beginnings of both texts. If the letters match, look diagonally. If not, take the best neighbour.",
+  "signs": [
+   "Two texts or lists: common part, difference or matching",
+   "Letters can be left out"
+  ],
+  "steps": [
+   "Row i and column j stand for the first i and the first j letters",
+   "Fill the row and column for the empty text",
+   "Same letters: use the cell diagonally above",
+   "Different: combine the cell above and the cell on the left"
+  ],
+  "traps": [
+   "Mixing up letter i with row i. Row i belongs to letter i - 1",
+   "Forgetting the empty text"
+  ],
+  "demo": {
+   "code": "def common_letters(a, b):\n    table = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                table[i][j] = table[i - 1][j - 1] + 1\n            else:\n                table[i][j] = max(table[i - 1][j], table[i][j - 1])\n    return table[-1][-1]",
+   "function": "common_letters",
+   "args": [
+    "cat",
+    "cut"
+   ]
+  }
+ },
+ {
+  "id": "interval-dp",
+  "title": "From Short to Long Stretches",
+  "time": "O(n²) to O(n³)",
+  "space": "O(n²)",
+  "idea": "The answer for a stretch comes from shorter stretches inside it. So solve all stretches of length 1, then 2, up to the whole.",
+  "signs": [
+   "Take from both ends, cut in the middle or merge neighbours",
+   "Mirror texts"
+  ],
+  "steps": [
+   "best[i][j] is the answer from place i to place j",
+   "Fill in the shortest stretches",
+   "For each longer one try the outer choices or every cut",
+   "The answer is the stretch from the first to the last place"
+  ],
+  "traps": [
+   "Filling long stretches before the short ones are ready",
+   "Forgetting stretches of length 1"
+  ],
+  "demo": {
+   "code": "def longest_mirror(text):\n    n = len(text)\n    best = [[0] * n for _ in range(n)]\n    for i in range(n - 1, -1, -1):\n        best[i][i] = 1\n        for j in range(i + 1, n):\n            if text[i] == text[j]:\n                best[i][j] = best[i + 1][j - 1] + 2\n            else:\n                best[i][j] = max(best[i + 1][j], best[i][j - 1])\n    return best[0][-1]",
+   "function": "longest_mirror",
+   "args": [
+    "abca"
+   ]
+  }
+ },
+ {
+  "id": "state-dp",
+  "title": "Which State Am I In?",
+  "time": "O(n · states)",
+  "space": "O(states)",
+  "idea": "On each day you are in one of a few states, such as holding a share or not. Keep the best result for each state and update all of them every day.",
+  "signs": [
+   "What you may do depends on what you did before",
+   "Buy and sell with extra rules"
+  ],
+  "steps": [
+   "List all states",
+   "Draw which state can follow which, and what it costs",
+   "Start with the states that are possible on day 0",
+   "Update every state from the values of the day before"
+  ],
+  "traps": [
+   "Using a value that was already updated today",
+   "A state that is impossible at the start needs minus infinity"
+  ],
+  "demo": {
+   "code": "def with_fee(prices, fee):\n    free = 0\n    holding = -prices[0]\n    for price in prices[1:]:\n        free_now = max(free, holding + price - fee)\n        holding = max(holding, free - price)\n        free = free_now\n    return free",
+   "function": "with_fee",
+   "args": [
+    [
+     1,
+     3,
+     2,
+     8,
+     4,
+     9
+    ],
+    2
+   ]
+  }
+ }
+]

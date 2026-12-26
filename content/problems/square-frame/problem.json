@@ -6,251 +6,35 @@
  "difficulty": "medium",
  "statement": "You have wooden sticks of the given lengths. Return `True` if you can lay a square with all of them. You may not break a stick, and every stick must be used once.",
  "examples": [
-  {
-   "input": [
-    [
-     1,
-     1,
-     2,
-     2,
-     2
-    ]
-   ],
-   "output": true,
-   "why": "The two sticks of length 1 form one side."
-  },
-  {
-   "input": [
-    [
-     3,
-     3,
-     3,
-     3,
-     4
-    ]
-   ],
-   "output": false,
-   "why": "16 / 4 = 4, but no side with a 3 can be completed."
-  }
+  {"input": [[1, 1, 2, 2, 2]], "output": true, "why": "The two sticks of length 1 form one side."},
+  {"input": [[3, 3, 3, 3, 4]], "output": false, "why": "16 / 4 = 4, but no side with a 3 can be completed."}
  ],
- "constraints": [],
+ "constraints": ["1 <= len(sticks) <= 13", "1 <= sticks[i] <= 12"],
  "function": "square_frame",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    [
-     1
-    ]
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     2,
-     3
-    ]
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     2,
-     2,
-     2
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     1,
-     2,
-     2,
-     2
-    ]
-   ],
-   "expected": true,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     3,
-     3,
-     3,
-     3,
-     4
-    ]
-   ],
-   "expected": false,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     4,
-     4,
-     4,
-     2,
-     2
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     2
-    ]
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     6,
-     5,
-     5,
-     5,
-     5,
-     4,
-     3,
-     3,
-     2,
-     2
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     5,
-     5,
-     5,
-     5,
-     4,
-     4,
-     4,
-     4,
-     3,
-     3,
-     3,
-     3
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     10,
-     6,
-     5,
-     5,
-     5,
-     3,
-     3,
-     3,
-     2,
-     2,
-     2,
-     2
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     12,
-     3,
-     1,
-     7,
-     10,
-     4,
-     1,
-     11,
-     8,
-     8,
-     6,
-     11,
-     8
-    ]
-   ],
-   "expected": false,
-   "visible": false
-  }
+  {"args": [[1]], "expected": false, "visible": false},
+  {"args": [[1, 2, 3]], "expected": false, "visible": false},
+  {"args": [[2, 2, 2, 2]], "expected": true, "visible": false},
+  {"args": [[1, 1, 2, 2, 2]], "expected": true, "visible": true},
+  {"args": [[3, 3, 3, 3, 4]], "expected": false, "visible": true},
+  {"args": [[4, 4, 4, 2, 2]], "expected": true, "visible": false},
+  {"args": [[3, 3, 3, 3, 3, 3, 2]], "expected": false, "visible": false},
+  {"args": [[6, 5, 5, 5, 5, 4, 3, 3, 2, 2]], "expected": true, "visible": false},
+  {"args": [[5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3]], "expected": true, "visible": false},
+  {"args": [[10, 6, 5, 5, 5, 3, 3, 3, 2, 2, 2, 2]], "expected": true, "visible": false},
+  {"args": [[12, 3, 1, 7, 10, 4, 1, 11, 8, 8, 6, 11, 8]], "expected": false, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one"
- ],
+ "mistakes": ["misread", "off_by_one"],
  "hints": [
   "How long is each side of the square?",
   "Give each stick to one of the four sides and see whether all fit.",
   "The side is a quarter of the total. Place the longest sticks first. Try each side with enough room, go on, and take the stick back if it does not work out."
  ],
- "wrong": {
-  "wrong_1.py": "misread"
- },
- "link": {
-  "title": "Similar on LeetCode: 473. Matchsticks to Square",
-  "url": "https://leetcode.com/problems/matchsticks-to-square/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      3,
-      3,
-      3,
-      3,
-      4
-     ]
-    ],
-    true,
-    "f1483dae6407968a"
-   ],
-   "submit": [
-    9,
-    "wrong_answer",
-    [
-     [
-      3,
-      3,
-      3,
-      3,
-      4
-     ]
-    ],
-    true,
-    "6059da8b26fde8ad"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode: 473. Matchsticks to Square", "url": "https://leetcode.com/problems/matchsticks-to-square/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 3, 3, 4]], true, "f1483dae6407968a"], "submit": [9, "wrong_answer", [[3, 3, 3, 3, 4]], true, "6059da8b26fde8ad"]}},
+ "method": "constraint-search",
+ "time": "O(4ⁿ)",
+ "space": "O(n)"
 }

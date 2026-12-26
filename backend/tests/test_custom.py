@@ -1,6 +1,6 @@
 import pytest
 
-from joase_api import custom
+from joase_api import custom, runner
 from test_backend import client  # noqa: F401
 
 SITE = "class Solution:\n    def pairSum(self, nums: List[int], goal: int) -> List[int]:\n        "
@@ -166,3 +166,76 @@ def test_a_method_that_calls_itself_uses_self():
     from joase_api import style
     code, _ = style.solution("def deep(root):\n    if not root:\n        return 0\n    return 1 + max(deep(root.left), deep(root.right))", [dict(args=[[1]], expected=1)], ["tree"])
     assert "max(self.deep(root.left), self.deep(root.right))" in code and code.startswith("# A tree node")
+
+
+MIN_STACK = """155. Min Stack
+Medium
+Topics
+Design a stack that supports push, pop and getting the smallest element.
+
+Implement the MinStack class:
+
+MinStack() initializes the stack object.
+int getMin() gives the smallest element.
+
+Example 1:
+
+Input
+["MinStack","push","push","getMin","pop","getMin"]
+[[],[-2],[-3],[],[],[]]
+
+Output
+[null,null,null,-3,null,-2]
+
+Explanation
+MinStack minStack = new MinStack();
+minStack.getMin(); // return -3
+
+Constraints:
+
+-231 <= val <= 231 - 1"""
+MIN_CODE = """class MinStack:
+
+    def __init__(self):
+
+
+    def push(self, val: int) -> None:
+
+
+    def pop(self) -> None:
+
+
+    def getMin(self) -> int:
+
+
+# Your MinStack object will be instantiated and called as such:
+# obj = MinStack()"""
+MIN_GOOD = """class MinStack:
+    def __init__(self):
+        self.items = []
+    def push(self, val):
+        self.items.append(val)
+    def pop(self):
+        self.items.pop()
+    def getMin(self):
+        return min(self.items)"""
+
+
+def test_design_question_from_leetcode():
+    p = custom.build("", MIN_STACK, MIN_CODE, 'MinStack(["MinStack", "push", "getMin"], [[], [1], []]) == [None, None, 1]', "", False)
+    assert p["title"] == "155. Min Stack" and p["function"] == "MinStack" and len(p["tests"]) == 2 and "-> None" in p["starter"]
+    run = lambda code: runner.execute(code, p["function"], p["tests"], p["compare"], p["kinds"])
+    assert run(MIN_GOOD)["passed"]
+    assert run(MIN_GOOD.replace("min(self.items)", "self.items[0]"))["failure"]["actual"] == [None, None, None, -2, None, -2]
+    assert run("def MinStack(a, b): pass")["failure"]["error"] == "NameError: Define a class named MinStack."
+    assert run(p["starter"])["failure"]["kind"] == "wrong_answer"
+    shown = runner.replay(MIN_GOOD, p["function"], p["examples"][0]["input"], p["kinds"])
+    assert shown["error"] is None and any("self.items" in s["vars"] for s in shown["steps"])
+    again = custom.build(**custom.source(p))
+    assert {k: v for k, v in again.items() if k != "id"} == {k: v for k, v in p.items() if k != "id"}
+
+
+@pytest.mark.parametrize("change", [("[[],[-2],[-3],[],[],[]]", "[[],[-2]]"), ("-3,null,-2]", "-3]"), ('["MinStack",', '["Other",')])
+def test_broken_design_examples_are_explained(change):
+    with pytest.raises(ValueError):
+        custom.build("", MIN_STACK.replace(*change), MIN_CODE, "", "", False)

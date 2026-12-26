@@ -6,133 +6,36 @@
  "difficulty": "medium",
  "statement": "Your task is to calculate the number of trailing zeros in the factorial `n!`.\n\nFor example, `20!=2432902008176640000` and it has `4` trailing zeros.\n\nReturn the number of zeros at the end of n factorial.",
  "examples": [
-  {
-   "input": [
-    20
-   ],
-   "output": 4,
-   "why": ""
-  },
-  {
-   "input": [
-    4
-   ],
-   "output": 0,
-   "why": ""
-  }
+  {"input": [20], "output": 4, "why": ""},
+  {"input": [4], "output": 0, "why": ""}
  ],
- "constraints": [
-  "1"
- ],
+ "constraints": ["1 ≤ n ≤ 10⁹"],
  "function": "trailing_zeros",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    4
-   ],
-   "expected": 0,
-   "visible": true
-  },
-  {
-   "args": [
-    1
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    5
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    20
-   ],
-   "expected": 4,
-   "visible": true
-  },
-  {
-   "args": [
-    10
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    24
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    25
-   ],
-   "expected": 6,
-   "visible": false
-  },
-  {
-   "args": [
-    100
-   ],
-   "expected": 24,
-   "visible": false
-  },
-  {
-   "args": [
-    125
-   ],
-   "expected": 31,
-   "visible": false
-  },
-  {
-   "args": [
-    1000
-   ],
-   "expected": 249,
-   "visible": false
-  },
-  {
-   "args": [
-    1000000000
-   ],
-   "expected": 249999998,
-   "visible": false
-  }
+  {"args": [4], "expected": 0, "visible": true},
+  {"args": [1], "expected": 0, "visible": false},
+  {"args": [5], "expected": 1, "visible": false},
+  {"args": [20], "expected": 4, "visible": true},
+  {"args": [10], "expected": 2, "visible": false},
+  {"args": [24], "expected": 4, "visible": false},
+  {"args": [25], "expected": 6, "visible": false},
+  {"args": [100], "expected": 24, "visible": false},
+  {"args": [125], "expected": 31, "visible": false},
+  {"args": [1000], "expected": 249, "visible": false},
+  {"args": [1000000000], "expected": 249999998, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one"
- ],
+ "mistakes": ["misread", "off_by_one"],
  "hints": [
   "Where does a zero at the end come from?",
   "Each zero needs a 2 and a 5. Fives are rarer.",
   "Count the multiples of 5, then of 25, then of 125 and so on. Add up these counts."
  ],
- "wrong": {
-  "wrong_1.py": "misread"
- },
- "link": {
-  "title": "From CSES, adapted (CC BY-NC-SA 4.0)",
-  "url": "https://cses.fi/problemset/task/1618"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": null,
-   "submit": [
-    6,
-    "wrong_answer",
-    [
-     25
-    ],
-    5,
-    "a5b384cc16d01ab2"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "From CSES, adapted (CC BY-NC-SA 4.0)", "url": "https://cses.fi/problemset/task/1618"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [25], 5, "a5b384cc16d01ab2"]}},
+ "method": "number-theory",
+ "time": "O(log n)",
+ "space": "O(1)",
+ "also": "factorial-trailing-zeroes"
 }

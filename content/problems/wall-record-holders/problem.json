@@ -1,0 +1,38 @@
+{
+ "id": "wall-record-holders",
+ "title": "Wall Record Holders",
+ "topic": "sql-windows",
+ "method": "top-per-group",
+ "order": 117,
+ "difficulty": "easy",
+ "statement": "For each climbing wall with a recorded climb, list every climb that matches that wall's highest points. Include all tied record holders. Return `wall`, `id`, `points` in that column order.",
+ "examples": [
+  {"input": [{"Climb": [[8, 1, 9], [6, 1, 9], [1, 1, 7], [4, 1, 6], [5, 1, 3], [9, 2, 7]]}], "output": [[1, 8, 9], [1, 6, 9], [2, 9, 7]], "why": "Climbs 8 and 6 share wall 1's record. Climb 9 holds wall 2's record."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Climb": []}], "expected": [], "visible": false},
+  {"args": [{"Climb": [[0, 4, -1]]}], "expected": [[4, 0, -1]], "visible": false},
+  {"args": [{"Climb": [[1, 2, -1], [2, 1, -2], [0, 3, 3]]}], "expected": [[1, 2, -2], [2, 1, -1], [3, 0, 3]], "visible": false},
+  {"args": [{"Climb": [[8, 1, 9], [6, 1, 9], [1, 1, 7], [4, 1, 6], [5, 1, 3], [9, 2, 7]]}], "expected": [[1, 8, 9], [1, 6, 9], [2, 9, 7]], "visible": true},
+  {"args": [{"Climb": [[1, 2, 2], [5, 2, 2], [3, 1, 2], [7, 1, 4], [2, 2, 6], [6, 1, 0], [4, 1, 0], [0, 1, 6], [9, 2, 2], [8, 4, 5]]}], "expected": [[1, 0, 6], [2, 2, 6], [4, 8, 5]], "visible": false},
+  {"args": [{"Climb": [[11, 4, 3], [2, 1, -2], [13, 3, 3], [9, 4, -2], [4, 2, 6], [3, 3, 3], [15, 3, 1], [8, 4, -1], [5, 2, 1], [0, 3, 2], [12, 4, -2], [7, 4, -2], [1, 3, -1], [10, 2, 5], [14, 4, 1], [6, 2, 1], [16, 1, 2]]}], "expected": [[1, 16, 2], [2, 4, 6], [3, 13, 3], [3, 3, 3], [4, 11, 3]], "visible": false},
+  {"args": [{"Climb": [[27, 1, 1], [11, 3, 2], [15, 4, 2], [12, 3, 5], [9, 4, -1], [21, 1, 0], [5, 1, 2], [24, 2, -1], [6, 2, 0], [20, 1, 5], [17, 1, 2], [14, 4, 3], [23, 1, 0], [7, 3, 4], [2, 2, -1], [25, 3, -2], [16, 3, 5], [0, 2, -2], [22, 2, 1], [13, 4, -1], [8, 4, 0], [18, 2, -2], [3, 2, 4], [4, 4, 4], [26, 3, -2], [19, 4, 6], [1, 2, 6], [10, 4, 4]]}], "expected": [[1, 20, 5], [2, 1, 6], [3, 12, 5], [3, 16, 5], [4, 19, 6]], "visible": false},
+  {"args": [{"Climb": [[5, 4, 2], [19, 1, -1], [10, 3, 4], [36, 2, 2], [20, 1, 1], [34, 4, 3], [16, 4, 3], [15, 2, 6], [38, 1, 2], [23, 1, 3], [18, 3, 4], [9, 2, 6], [7, 1, 0], [24, 1, -2], [11, 2, 6], [32, 2, 6], [4, 2, 1], [1, 2, 2], [26, 2, -2], [35, 2, -1], [25, 4, 1], [40, 1, 5], [2, 4, -1], [21, 2, 6], [17, 2, 5], [37, 1, 6], [3, 3, 1], [33, 1, -2], [30, 3, 0], [39, 2, -1], [6, 2, 2], [29, 4, 1], [42, 2, 0], [14, 1, -1], [22, 1, 5], [31, 2, -2], [0, 3, -1], [8, 4, -2], [28, 4, -1], [27, 1, -1], [13, 2, 4], [41, 1, 2], [12, 4, 4]]}], "expected": [[1, 37, 6], [2, 15, 6], [2, 9, 6], [2, 11, 6], [2, 32, 6], [2, 21, 6], [3, 10, 4], [3, 18, 4], [4, 12, 4]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "Can a wall have two record holders?",
+  "Rank scores within each wall.",
+  "Give tied scores the same place. Keep every climb at the first place."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/department-highest-salary/"},
+ "tables": [{"name": "Climb", "columns": [["id", "INT"], ["wall", "INT"], ["points", "INT"]], "note": "Unique climb id. Wall and points are non-NULL integers. All columns are non-NULL."}],
+ "columns": ["wall", "id", "points"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Climb": [[8, 1, 9], [6, 1, 9], [1, 1, 7], [4, 1, 6], [5, 1, 3], [9, 2, 7]]}], [[1, 8, 9], [2, 9, 7]], "3cba3dcc875e8b39"], "submit": [4, "wrong_answer", [{"Climb": [[8, 1, 9], [6, 1, 9], [1, 1, 7], [4, 1, 6], [5, 1, 3], [9, 2, 7]]}], [[1, 8, 9], [2, 9, 7]], "6f3d7ab3b4ca3311"]}}
+}

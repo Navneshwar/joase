@@ -1,0 +1,37 @@
+{
+ "id": "menu-of-the-day",
+ "title": "Menu of the Day",
+ "topic": "sql-aggregate",
+ "method": "group-rows",
+ "order": 123,
+ "difficulty": "easy",
+ "statement": "For each `day` return the number of different dishes sold as `amount`, and their names as one text `dishes`: in dictionary order, joined by a comma without spaces. Sort by `day`.",
+ "examples": [
+  {"input": [{"Dish": [["2026-05-30", "soup"], ["2026-06-01", "pie"], ["2026-05-30", "bread"], ["2026-05-30", "soup"]]}], "output": [["2026-05-30", 2, "bread,soup"], ["2026-06-01", 1, "pie"]], "why": ""}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"Dish": []}], "expected": [], "visible": false},
+  {"args": [{"Dish": [["2026-01-02", "pie"], ["2026-01-02", "pie"]]}], "expected": [["2026-01-02", 1, "pie"]], "visible": false},
+  {"args": [{"Dish": [["2026-05-30", "soup"], ["2026-06-01", "pie"], ["2026-05-30", "bread"], ["2026-05-30", "soup"]]}], "expected": [["2026-05-30", 2, "bread,soup"], ["2026-06-01", 1, "pie"]], "visible": true},
+  {"args": [{"Dish": [["2026-01-02", "pie"], ["2026-01-05", "stew"], ["2026-01-01", "soup"], ["2026-01-02", "fish"], ["2026-01-06", "bread"], ["2026-01-04", "rice"], ["2026-01-04", "fish"], ["2026-01-05", "rice"]]}], "expected": [["2026-01-01", 1, "soup"], ["2026-01-02", 2, "fish,pie"], ["2026-01-04", 2, "fish,rice"], ["2026-01-05", 2, "rice,stew"], ["2026-01-06", 1, "bread"]], "visible": false},
+  {"args": [{"Dish": [["2026-01-01", "pie"], ["2026-01-02", "soup"], ["2026-01-05", "pie"], ["2026-01-03", "fish"], ["2026-01-03", "fish"], ["2026-01-02", "rice"], ["2026-01-03", "bread"], ["2026-01-02", "fish"], ["2026-01-05", "rice"], ["2026-01-04", "rice"], ["2026-01-04", "pie"], ["2026-01-06", "pie"], ["2026-01-03", "fish"], ["2026-01-03", "stew"], ["2026-01-02", "bread"], ["2026-01-02", "pie"], ["2026-01-05", "stew"], ["2026-01-04", "bread"], ["2026-01-04", "bread"], ["2026-01-02", "pie"]]}], "expected": [["2026-01-01", 1, "pie"], ["2026-01-02", 5, "bread,fish,pie,rice,soup"], ["2026-01-03", 3, "bread,fish,stew"], ["2026-01-04", 3, "bread,pie,rice"], ["2026-01-05", 3, "pie,rice,stew"], ["2026-01-06", 1, "pie"]], "visible": false},
+  {"args": [{"Dish": [["2026-01-05", "soup"], ["2026-01-01", "soup"], ["2026-01-05", "pie"], ["2026-01-06", "pie"], ["2026-01-06", "stew"], ["2026-01-01", "rice"], ["2026-01-05", "stew"], ["2026-01-04", "soup"], ["2026-01-02", "fish"], ["2026-01-05", "stew"], ["2026-01-01", "rice"], ["2026-01-04", "stew"], ["2026-01-03", "pie"], ["2026-01-03", "rice"], ["2026-01-06", "rice"], ["2026-01-03", "fish"], ["2026-01-03", "bread"], ["2026-01-03", "rice"], ["2026-01-01", "pie"], ["2026-01-04", "soup"], ["2026-01-04", "fish"], ["2026-01-04", "rice"], ["2026-01-02", "fish"], ["2026-01-06", "stew"], ["2026-01-01", "pie"], ["2026-01-04", "rice"], ["2026-01-05", "bread"], ["2026-01-02", "pie"], ["2026-01-01", "fish"], ["2026-01-06", "bread"], ["2026-01-05", "stew"], ["2026-01-05", "bread"], ["2026-01-01", "bread"], ["2026-01-04", "rice"], ["2026-01-03", "rice"], ["2026-01-02", "pie"], ["2026-01-01", "bread"], ["2026-01-03", "pie"], ["2026-01-01", "fish"], ["2026-01-05", "fish"]]}], "expected": [["2026-01-01", 5, "bread,fish,pie,rice,soup"], ["2026-01-02", 2, "fish,pie"], ["2026-01-03", 4, "bread,fish,pie,rice"], ["2026-01-04", 4, "fish,rice,soup,stew"], ["2026-01-05", 5, "bread,fish,pie,soup,stew"], ["2026-01-06", 4, "bread,pie,rice,stew"]], "visible": false},
+  {"args": [{"Dish": [["2026-01-05", "stew"], ["2026-01-02", "fish"], ["2026-01-01", "stew"], ["2026-01-02", "fish"], ["2026-01-03", "fish"], ["2026-01-02", "soup"], ["2026-01-02", "soup"], ["2026-01-06", "pie"], ["2026-01-03", "pie"], ["2026-01-06", "soup"], ["2026-01-05", "bread"], ["2026-01-01", "fish"], ["2026-01-05", "fish"], ["2026-01-02", "fish"], ["2026-01-02", "stew"], ["2026-01-02", "fish"], ["2026-01-06", "stew"], ["2026-01-01", "soup"], ["2026-01-01", "fish"], ["2026-01-02", "bread"], ["2026-01-04", "rice"], ["2026-01-02", "soup"], ["2026-01-06", "soup"], ["2026-01-03", "rice"], ["2026-01-01", "pie"], ["2026-01-05", "rice"], ["2026-01-01", "soup"], ["2026-01-05", "pie"], ["2026-01-01", "soup"], ["2026-01-03", "bread"], ["2026-01-05", "stew"], ["2026-01-02", "soup"], ["2026-01-01", "bread"], ["2026-01-05", "rice"], ["2026-01-02", "bread"], ["2026-01-05", "soup"], ["2026-01-03", "rice"], ["2026-01-06", "rice"], ["2026-01-03", "fish"], ["2026-01-06", "pie"], ["2026-01-02", "stew"], ["2026-01-04", "soup"], ["2026-01-06", "rice"], ["2026-01-01", "pie"], ["2026-01-04", "fish"], ["2026-01-01", "rice"], ["2026-01-03", "pie"], ["2026-01-02", "stew"], ["2026-01-05", "bread"], ["2026-01-05", "soup"], ["2026-01-03", "fish"], ["2026-01-06", "soup"], ["2026-01-03", "stew"], ["2026-01-04", "rice"], ["2026-01-01", "bread"], ["2026-01-06", "fish"], ["2026-01-04", "fish"], ["2026-01-02", "pie"], ["2026-01-03", "pie"], ["2026-01-06", "rice"]]}], "expected": [["2026-01-01", 6, "bread,fish,pie,rice,soup,stew"], ["2026-01-02", 5, "bread,fish,pie,soup,stew"], ["2026-01-03", 5, "bread,fish,pie,rice,stew"], ["2026-01-04", 3, "fish,rice,soup"], ["2026-01-05", 6, "bread,fish,pie,rice,soup,stew"], ["2026-01-06", 5, "fish,pie,rice,soup,stew"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "What should happen if soup was sold twice on one day?",
+  "A group can also be joined into one text.",
+  "Group by day. Count different dishes. `GROUP_CONCAT(DISTINCT dish ORDER BY dish)` joins the different names in order. In PostgreSQL this is `STRING_AGG`."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_duplicates", "wrong_2.sql": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/group-sold-products-by-the-date/"},
+ "tables": [{"name": "Dish", "columns": [["day", "TEXT"], ["dish", "TEXT"]], "note": "Rows can repeat, because a dish can be sold often."}],
+ "columns": ["day", "amount", "dishes"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Dish": [["2026-05-30", "soup"], ["2026-06-01", "pie"], ["2026-05-30", "bread"], ["2026-05-30", "soup"]]}], [["2026-05-30", 2, "bread,soup,soup"], ["2026-06-01", 1, "pie"]], "4853a79e8fd36b08"], "submit": [2, "wrong_answer", [{"Dish": [["2026-01-02", "pie"], ["2026-01-02", "pie"]]}], [["2026-01-02", 1, "pie,pie"]], "d3ccbcfcfc30d633"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Dish": [["2026-05-30", "soup"], ["2026-06-01", "pie"], ["2026-05-30", "bread"], ["2026-05-30", "soup"]]}], [["2026-05-30", 3, "bread,soup"], ["2026-06-01", 1, "pie"]], "f5613231eb0d4e84"], "submit": [2, "wrong_answer", [{"Dish": [["2026-01-02", "pie"], ["2026-01-02", "pie"]]}], [["2026-01-02", 2, "pie"]], "8a35ba87e7ecaecf"]}}
+}

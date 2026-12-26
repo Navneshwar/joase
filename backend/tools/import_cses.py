@@ -112,12 +112,13 @@ LESSONS = {
 "dynamic-programming": ("Dynamic programming", 9, [("Do not solve it twice", "You climb stairs, one or two steps at a time. The ways to reach step 10 come from step 9 and step 8. If you worked those out before, step 10 is one addition."), ("Three questions", "- What do I store? For example, the ways to reach each step.\n- How does a new answer come from older ones?\n- What do I know at the start?"), ("Fill a table", "Make a list for the answers. Write in the ones you know. Then fill the rest in an order where everything you need is already there."), ("When to think of it", "The question asks for the number of ways, the most or the fewest. You make a series of choices, and different choices lead to the same smaller problem. Taking what looks best now can go wrong."), ("Usual traps", "- A wrong start value. There is one way to make 0: do nothing.\n- The wrong order, so a value is read before it is ready.\n- Using something twice that may be used once.")], "def stairs(top):\n    ways = [1, 1]\n    for step in range(2, top + 1):\n        one = ways[step - 1]\n        two = ways[step - 2]\n        ways.append(one + two)\n    return ways[top]", "stairs", [6]),
 }
 
-SIGNS = [(r"\\ldots|\\dots|\\cdots", "..."), (r"\\leq?\b", "<="), (r"\\geq?\b", ">="), (r"\\times", "x"), (r"\\cdot", "*"), (r"\\bmod|\\mod", "mod"), (r"\\neq?\b", "!="), (r"\\(?:text|mathrm|textrm|texttt)\{([^}]*)\}", r"\1"), (r"\^\{([^}]*)\}", r"^\1"), (r"_\{([^}]*)\}", r"_\1"), (r"\\[,;! ]", " "), (r"\\([{}%#&_])", r"\1")]
+SIGNS = [(r"\\rightarrow", "→"), (r"\\sum d_i", "the sum of all d_i"), (r"\\lfloor (.*?)/2 \\rfloor", r"\1 // 2"), (r"\\ldots|\\dots|\\cdots", "..."), (r"\\leq?\b", "<="), (r"\\geq?\b", ">="), (r"\\times", "x"), (r"\\cdot", "*"), (r"\\bmod|\\mod", "mod"), (r"\\neq?\b", "!="), (r"\\(?:text|mathrm|textrm|texttt)\{([^}]*)\}", r"\1"), (r"\^\{([^}]*)\}", r"^\1"), (r"_\{([^}]*)\}", r"_\1"), (r"\\[,;! ]", " "), (r"\\([{}%#&_])", r"\1")]
 def tidy(part):
     def maths(m):
         t = html.unescape(m[1])
         for a, b in SIGNS: t = re.sub(a, b, t)
-        return "`" + " ".join(t.split()) + "`"
+        # Escaped again, or the next step would take "<= n" for a tag and cut it off.
+        return "`" + html.escape(" ".join(t.split()), quote=False) + "`"
     part = re.sub(r'<span class="math[^"]*">(.*?)</span>', maths, part, flags=re.S)
     part = re.sub(r"</?code>", "`", part)
     part = re.sub(r"<li>", "\n- ", part)

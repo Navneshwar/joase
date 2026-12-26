@@ -1,0 +1,75 @@
+[
+ {
+  "id": "binary-search",
+  "title": "Halve the List",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "idea": "Look at the middle. If the values are in order, this tells you which half cannot hold the answer. Drop it. A million values need only 20 looks.",
+  "signs": [
+   "The input is sorted, or sorted in two parts",
+   "Find a value or the first value that ...",
+   "\"Faster than O(n)\""
+  ],
+  "steps": [
+   "Say exactly what lies between left and right: the answer is always in there",
+   "Look at the middle",
+   "Keep the half that can still hold the answer",
+   "Stop when nothing or one place is left"
+  ],
+  "traps": [
+   "left = middle can loop for ever. Use middle + 1",
+   "Not checking lists with one value"
+  ],
+  "demo": {
+   "code": "def find_place(numbers, target):\n    left, right = 0, len(numbers) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if numbers[middle] == target:\n            return middle\n        if numbers[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n    return -1",
+   "function": "find_place",
+   "args": [
+    [
+     2,
+     5,
+     8,
+     12,
+     16,
+     23,
+     38
+    ],
+    23
+   ]
+  }
+ },
+ {
+  "id": "search-the-answer",
+  "title": "Search the Answer",
+  "time": "O(n log(range))",
+  "space": "O(1)",
+  "idea": "Do not search a list, search the answer itself. Guess a value and test whether it is enough. If larger guesses always stay enough, you can halve the range.",
+  "signs": [
+   "\"Smallest speed, size or time so that ...\"",
+   "Testing one guess is easy",
+   "If 10 works, 11 works too"
+  ],
+  "steps": [
+   "Find the smallest and largest possible answer",
+   "Write a test: is this guess enough?",
+   "If it is, look for a smaller one but keep it. If not, go higher",
+   "When low and high meet, that is the answer"
+  ],
+  "traps": [
+   "Starting low too small, for example below the heaviest item",
+   "For \"largest value that works\", round the middle up"
+  ],
+  "demo": {
+   "code": "def smallest_speed(piles, hours):\n    low, high = 1, max(piles)\n    while low < high:\n        speed = (low + high) // 2\n        needed = sum((pile + speed - 1) // speed for pile in piles)\n        if needed <= hours:\n            high = speed\n        else:\n            low = speed + 1\n    return low",
+   "function": "smallest_speed",
+   "args": [
+    [
+     3,
+     6,
+     7,
+     11
+    ],
+    8
+   ]
+  }
+ }
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "fixed-window",
+  "title": "Window of Fixed Size",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "A window of k neighbours slides to the right. Only two values change per step: one enters and one leaves. Update the result with these two instead of counting again.",
+  "signs": [
+   "\"Every k neighbouring values\"",
+   "The size of the run is given"
+  ],
+  "steps": [
+   "Work out the result for the first window",
+   "For each step add the value that enters and remove the one that leaves",
+   "Compare with the best"
+  ],
+  "traps": [
+   "The value that leaves is at i - k, not i - k + 1",
+   "Forgetting to count the first window"
+  ],
+  "demo": {
+   "code": "def best_window(values, k):\n    total = sum(values[:k])\n    best = total\n    for i in range(k, len(values)):\n        total += values[i] - values[i - k]\n        best = max(best, total)\n    return best",
+   "function": "best_window",
+   "args": [
+    [
+     2,
+     1,
+     5,
+     1,
+     3,
+     2
+    ],
+    3
+   ]
+  }
+ },
+ {
+  "id": "stretching-window",
+  "title": "Window That Stretches",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "The right end moves on in every step. When the window breaks the rule, move the left end until it is fine again. No end ever moves back.",
+  "signs": [
+   "Longest or shortest run with some rule",
+   "If a run is fine, so is every shorter run inside it",
+   "\"At most k\" of something"
+  ],
+  "steps": [
+   "Add the value at the right end",
+   "While the rule is broken, remove the value at the left end and move it on",
+   "Now the window is fine: update the answer"
+  ],
+  "traps": [
+   "Using if instead of while when shrinking",
+   "Values can be negative: then a longer window can have a smaller sum, and you need running totals"
+  ],
+  "demo": {
+   "code": "def longest_unique(letters):\n    inside = set()\n    left = best = 0\n    for right in range(len(letters)):\n        while letters[right] in inside:\n            inside.remove(letters[left])\n            left += 1\n        inside.add(letters[right])\n        best = max(best, right - left + 1)\n    return best",
+   "function": "longest_unique",
+   "args": [
+    "abcabd"
+   ]
+  }
+ }
+]

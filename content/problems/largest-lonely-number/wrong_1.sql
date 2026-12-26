@@ -1,0 +1,1 @@
+SELECT ticket FROM Raffle GROUP BY ticket HAVING COUNT(*) = 1 ORDER BY ticket DESC LIMIT 1

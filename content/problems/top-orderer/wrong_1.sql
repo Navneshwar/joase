@@ -1,0 +1,5 @@
+SELECT guest_id
+FROM Meal
+GROUP BY guest_id
+ORDER BY COUNT(*)
+LIMIT 1;

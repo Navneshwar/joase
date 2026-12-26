@@ -1,0 +1,38 @@
+{
+ "id": "radio-reply-share",
+ "title": "Radio Reply Share",
+ "topic": "sql-joins",
+ "method": "left-join",
+ "order": 109,
+ "difficulty": "medium",
+ "statement": "A radio club tracks requests for a signal check. For each listed member, divide their number of replies marked 'ok' by their total requests. Expired requests count in the denominator. Use zero for no requests. Round to two decimal places. Return `id`, `share` in that column order.",
+ "examples": [
+  {"input": [{"Member": [[1], [2]], "Reply": [[1, "expired"], [1, "ok"], [1, "expired"]]}], "output": [[1, 0.33], [2, 0]], "why": "Member 1 gets one success in three requests. Member 2 gets zero for having no requests."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Member": [], "Reply": []}], "expected": [], "visible": false},
+  {"args": [{"Member": [[0]], "Reply": [[0, "ok"]]}], "expected": [[0, 1]], "visible": false},
+  {"args": [{"Member": [[1], [2]], "Reply": [[1, "expired"], [1, "ok"], [1, "expired"]]}], "expected": [[1, 0.33], [2, 0]], "visible": true},
+  {"args": [{"Member": [[0], [2], [1]], "Reply": [[0, "expired"], [0, "ok"], [0, "ok"]]}], "expected": [[0, 0.67], [1, 0], [2, 0]], "visible": false},
+  {"args": [{"Member": [[4], [6], [1], [5], [3], [2], [0], [7], [8], [9]], "Reply": [[9, "expired"], [3, "expired"], [6, "ok"], [2, "expired"], [6, "expired"], [9, "expired"], [9, "expired"], [7, "expired"], [3, "expired"], [1, "expired"]]}], "expected": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0.5], [7, 0], [8, 0], [9, 0]], "visible": false},
+  {"args": [{"Member": [[4], [9], [7], [16], [6], [8], [15], [3], [10], [12], [1], [11], [5], [2], [0], [14], [13]], "Reply": [[12, "expired"], [0, "expired"], [2, "ok"], [8, "expired"], [8, "expired"], [8, "expired"], [5, "expired"], [6, "ok"], [15, "expired"], [15, "expired"], [6, "expired"], [15, "ok"], [15, "ok"], [13, "expired"], [1, "ok"], [9, "ok"], [0, "ok"]]}], "expected": [[0, 0.5], [1, 1], [2, 1], [3, 0], [4, 0], [5, 0], [6, 0.5], [7, 0], [8, 0], [9, 1], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0.5], [16, 0]], "visible": false},
+  {"args": [{"Member": [[2], [24], [27], [4], [19], [14], [3], [26], [15], [10], [20], [22], [0], [1], [9], [8], [11], [23], [25], [7], [6], [12], [5], [18], [17], [21], [13], [16]], "Reply": [[25, "ok"], [18, "ok"], [4, "ok"], [27, "ok"], [6, "expired"], [21, "expired"], [11, "ok"], [10, "ok"], [19, "expired"], [5, "ok"], [20, "expired"], [8, "expired"], [19, "expired"], [20, "expired"], [12, "ok"], [1, "expired"], [14, "ok"], [14, "ok"], [18, "ok"], [2, "expired"], [27, "expired"], [21, "ok"], [3, "ok"], [25, "ok"], [3, "ok"], [23, "ok"], [18, "expired"], [27, "expired"]]}], "expected": [[0, 0], [1, 0], [2, 0], [3, 1], [4, 1], [5, 1], [6, 0], [7, 0], [8, 0], [9, 0], [10, 1], [11, 1], [12, 1], [13, 0], [14, 1], [15, 0], [16, 0], [17, 0], [18, 0.67], [19, 0], [20, 0], [21, 0.5], [22, 0], [23, 1], [24, 0], [25, 1], [26, 0], [27, 0.33]], "visible": false},
+  {"args": [{"Member": [[33], [12], [8], [28], [23], [38], [16], [36], [27], [10], [30], [25], [19], [1], [5], [0], [20], [31], [32], [24], [26], [9], [40], [18], [3], [41], [39], [15], [14], [29], [35], [21], [6], [42], [2], [13], [17], [4], [11], [34], [22], [7], [37]], "Reply": [[26, "ok"], [1, "ok"], [31, "expired"], [35, "expired"], [32, "expired"], [38, "ok"], [10, "ok"], [1, "ok"], [26, "expired"], [29, "ok"], [33, "expired"], [25, "ok"], [37, "expired"], [3, "expired"], [28, "expired"], [40, "expired"], [39, "ok"], [39, "expired"], [10, "ok"], [25, "ok"], [38, "ok"], [8, "expired"], [6, "expired"], [16, "expired"], [15, "expired"], [22, "ok"], [25, "ok"], [1, "expired"], [8, "expired"], [10, "expired"], [1, "expired"], [23, "ok"], [20, "expired"], [33, "ok"], [15, "expired"], [19, "ok"], [7, "ok"], [15, "ok"], [28, "ok"], [40, "ok"], [19, "expired"], [30, "ok"], [38, "expired"]]}], "expected": [[0, 0], [1, 0.5], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 1], [8, 0], [9, 0], [10, 0.67], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0.33], [16, 0], [17, 0], [18, 0], [19, 0.5], [20, 0], [21, 0], [22, 1], [23, 1], [24, 0], [25, 1], [26, 0.5], [27, 0], [28, 0.5], [29, 1], [30, 1], [31, 0], [32, 0], [33, 0.5], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0.67], [39, 0.5], [40, 0.5], [41, 0], [42, 0]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_join"],
+ "hints": [
+  "How should a member without requests appear?",
+  "Average a success flag after a left join.",
+  "Give successes a one and expired requests a zero. The unmatched member row also gets zero."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_join"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/confirmation-rate/"},
+ "tables": [{"name": "Member", "columns": [["id", "INT"]], "note": "Unique member id. All columns are non-NULL."}, {"name": "Reply", "columns": [["member", "INT"], ["status", "TEXT"]], "note": "One row per request by a listed member. Status is ok or expired. All columns are non-NULL."}],
+ "columns": ["id", "share"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Member": [[1], [2]], "Reply": [[1, "expired"], [1, "ok"], [1, "expired"]]}], [[1, 0.33]], "33019cc603b61a64"], "submit": [2, "wrong_answer", [{"Member": [[1], [2]], "Reply": [[1, "expired"], [1, "ok"], [1, "expired"]]}], [[1, 0.33]], "a4a8e62b643e9209"]}}
+}

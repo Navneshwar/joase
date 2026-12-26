@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
-from .content import Catalog
+from .content import Catalog, save
 from .memory import sign
 from .runner import execute
 
@@ -15,17 +15,18 @@ def check_one(root, topics, p, write):
     if p["topic"] not in topics:
         errors.append(f"{pid}: unknown topic")
     wrong = set(p["wrong"])
-    if not wrong or wrong != {f.name for f in folder.glob("wrong_*.py")}:
+    if not wrong or wrong != {f.name for f in folder.glob("wrong_*.*")}:
         errors.append(f"{pid}: wrong solution files do not match the manifest")
-    nodes = p.get("kinds"), p.get("nodes_out",False)
+    nodes = p.get("kinds"), p.get("nodes_out",False), p.get("tables"), p.get("after")
     signs = {}
-    for filename in ["solution.py",*sorted(wrong)]:
+    answer = "solution.sql" if p.get("tables") else "solution.py"
+    for filename in [answer,*sorted(wrong)]:
         code = (folder/filename).read_text(encoding="utf-8-sig")
         r = execute(code,p["function"],p["tests"],p["compare"],*nodes)
-        if filename != "solution.py":
+        if filename != answer:
             visible = [t for t in p["tests"] if t["visible"]]
             signs[filename] = dict(run=sign(execute(code,p["function"],visible,p["compare"],*nodes)),submit=sign(r))
-        if r["passed"] != (filename=="solution.py"):
+        if r["passed"] != (filename==answer):
             errors.append(f"{pid}/{filename}: unexpected test result {str(r['failure'])[:300]}")
     # Learners see the class form, so it must pass as well.
     if not execute(p["solution"],p["function"],p["tests"],p["compare"],*nodes)["passed"]:
@@ -33,7 +34,7 @@ def check_one(root, topics, p, write):
     if write:
         path = folder/"problem.json"
         data = json.loads(path.read_text(encoding="utf-8-sig"))
-        path.write_text(json.dumps(data | dict(signs=signs),ensure_ascii=False,indent=1),encoding="utf8",newline="\n")
+        save(path,data | dict(signs=signs))
     elif p.get("signs") != signs:
         errors.append(f"{pid}: known failure signs are out of date, run with --write")
     return errors
@@ -43,7 +44,7 @@ def check(root, write=False):
     catalog = Catalog(root)
     if not catalog.problems:
         return ["No problems found."]
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(8) as pool:
         found = pool.map(lambda p: check_one(root,catalog.topics,p,write),catalog.problems.values())
         return [e for errors in found for e in errors]
 

@@ -9,3 +9,7 @@ __pycache__/
 *.sqlite3
 *.sqlite3-*
 .env
+# The key that signs the Android app. Whoever has it can publish fake updates.
+*.keystore
+*.password
+*.jks

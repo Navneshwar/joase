@@ -1,0 +1,44 @@
+{
+ "id": "mirror-stamps",
+ "title": "Mirror Stamps",
+ "topic": "dynamic-programming",
+ "method": "interval-dp",
+ "order": 129,
+ "difficulty": "medium",
+ "statement": "A stamp cutter can take any nonempty contiguous section of the letter strip `strip`. Count the sections that read the same backwards. Count different start or end positions separately even when their text is identical. An empty strip gives 0.",
+ "examples": [
+  {"input": ["boob"], "output": 6, "why": "Four single letters, oo and boob give six sections."},
+  {"input": ["aaa"], "output": 6, "why": "Three singles, two pairs and one triple qualify."}
+ ],
+ "constraints": ["0 <= len(strip) <= 1800. Only lowercase English letters occur."],
+ "function": "mirror_stamps",
+ "compare": "return",
+ "tests": [
+  {"args": [""], "expected": 0, "visible": false},
+  {"args": ["a"], "expected": 1, "visible": false},
+  {"args": ["c"], "expected": 1, "visible": false},
+  {"args": ["aaa"], "expected": 6, "visible": true},
+  {"args": ["cba"], "expected": 3, "visible": false},
+  {"args": ["cca"], "expected": 4, "visible": false},
+  {"args": ["boob"], "expected": 6, "visible": true},
+  {"args": ["aaaaa"], "expected": 15, "visible": false},
+  {"args": ["acbbba"], "expected": 9, "visible": false},
+  {"args": ["abababab"], "expected": 20, "visible": false},
+  {"args": ["aacbcaaac"], "expected": 17, "visible": false},
+  {"args": ["acbbcabaccccaa"], "expected": 27, "visible": false},
+  {"args": ["babaaabcccaabaaccbcbc"], "expected": 41, "visible": false},
+  {"args": ["ccacbbcbccacbbbbcbabcaccacbbabbcbabcbcbbacabbcaacaacccccbabcbacbcbbcccbccabcabccbbabcccabbaaabcbbcbbacabcaccccccbccbbcbbcbcbaacbcabbbaacbbaacbcaabbcbbaabcbacabbbabcbbbcbbcabacababbaacacbabbbbabacbbcbccabbcaaccabcccacbbcacbcbbbbbaccabcbabbbbcccbacbbaabbaccaabcccaaabbabbabbcaaccbcbbcaabcabbccbbbacacbacaacacaaaaabccbccbcbbaacaaccccbbaacbacbacccbabcbabcaacabbabaaaacbbcababcbbaccabccaacbbcbbcbabccbccbbbacbbbcaabacaaabbcbcccbbabbcccacababaacbbaababbaaccccabbbcaacaccbcbcaaaccaabbcabaaabbaaabcacbacbbaacbacbcaacabcbbabcbbcaaaccacabaccacabbcbccbbccccbcabcbabbcabbaabaaaabaababbccbacbcbbbcabbbbabcababacbbaabaaccabacbbbabbcaabcbcaccaaabbabaccbbbcaabccbcbaaaaaccabbbcccbcaabccaababaabbacabaaaaccabbbaaabacccacaacbcabaabbaabacaaaaababcbacaabcaaacbaabaabbbaaabcbabbaaccccabbcaacacbbcaabbcccaccbabacabbbcccaaaabaaaacaccbaaaccaccbbcbbbccacaccaaabbbcacaccbccabaccccabbaabbcbaabcaaaccbccccbbcbaaacacbcbcabbbacbbaaccbaabcbcbbacaacababacbaacbccbacbcbabcacbbccacccaccccabbcbbbcacbaabacaacbbcccccccbcaccabaacbaacabbcaabbaacbccaaaababaacbbacbcabcccabccaaabcaaaabacbbcbbccacacbcabccbabbcabbacbbcbabaabaaccbaccaabcacbbbabcbcbabcbbcacbcabaccacabccbaacabbbcabaaaabcaabacaaabaababaccaacbabbbbaccabacababbbbbcacbcaaaabbbbbaaacbabcbacccbbccbaabcabbabcbccacbcbcabcaccbbaccbbcabcacbbbcbcbacabaccaaaacaaababbaabbacacccabaacbcbaacbbbccabbacbbbcbacbcaaacaabbaaaaccbcabbbbaaabcbccaaabcaaaccbaabcaaccbcacacccbaaaacbabbaacccccbbaaaaabaaaaaaaacbbaccbbababbabcabcbcccbbabcabbbbccaccacaabbbbacbcbaabbbbccababbcbcbacccbbcbbabcbacbccbccacabbccbcbacaaaaaaccaaabcacacbabcbacccacbbcbbbaabaabccacaacaabcbabababccbbacabbcbccabbbbbaccaaabcbccccaaabcbbaaccbaabaccababcbcbbcaabcabbbcaacccbabbcccbbaaccabaabcbbbccbbccbcaccccbccbaabbcccacaabccccaaaaabbcccaaaabcaabbacbcbbbbbcbaaacccbccccccabbbabacbaabcaccaaacbbabbccbbaabbcbacbabbcabbbcacbbacaaaab"], "expected": 3582, "visible": false},
+  {"args": ["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"], "expected": 1620900, "visible": false}
+ ],
+ "time": "O(n²)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_loop"],
+ "hints": [
+  "Where is the middle of a mirrored section?",
+  "Expand around odd and even centers.",
+  "Each center can grow while the two outer letters agree. Count each successful expansion once."
+ ],
+ "wrong": {"wrong_1.py": "wrong_loop"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/palindromic-substrings/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aaa"], 4, "6f85e99919051472"], "submit": [5, "wrong_answer", ["aaa"], 4, "041cb4f192308a2b"]}}
+}

@@ -1,0 +1,154 @@
+{
+ "id": "sql-subqueries",
+ "title": "SQL: Queries in Steps",
+ "order": 24,
+ "track": "sql",
+ "lesson": [
+  {
+   "heading": "A query inside a query",
+   "body": "Put a query in brackets and use its result: as one value, as a list after IN, or as a table after FROM."
+  },
+  {
+   "heading": "Name your steps",
+   "body": "`WITH` gives a step a name, so long queries read from top to bottom.\n\n```sql\nWITH Total AS (\n    SELECT guest_id, SUM(price) AS spent\n    FROM Meal\n    GROUP BY guest_id\n)\nSELECT * FROM Total WHERE spent > 50;\n```"
+  },
+  {
+   "heading": "Looking at the outer row",
+   "body": "A subquery may use a column of the row outside. It then runs once for each of these rows. That is easy to read, but can be slow."
+  },
+  {
+   "heading": "NOT IN and NULL",
+   "body": "If the list after NOT IN holds a NULL, the answer is empty. `NOT EXISTS` does not have this problem."
+  },
+  {
+   "heading": "Queries that repeat",
+   "body": "`WITH RECURSIVE` starts with some rows and keeps adding rows that follow from the last ones. It counts, fills in dates and walks from boss to boss."
+  }
+ ],
+ "demo": {
+  "code": "WITH Total AS (\n    SELECT guest_id, SUM(price) AS spent\n    FROM Meal\n    GROUP BY guest_id\n)\nSELECT g.name, t.spent\nFROM Total t\nJOIN Guest g ON g.id = t.guest_id\nWHERE t.spent > (SELECT AVG(spent) FROM Total);",
+  "function": "query",
+  "args": [
+   {
+    "Guest": [
+     [
+      1,
+      "Ann",
+      "Rome",
+      34
+     ],
+     [
+      2,
+      "Bo",
+      "Oslo",
+      17
+     ],
+     [
+      3,
+      "Cy",
+      "Rome",
+      52
+     ],
+     [
+      4,
+      "Dee",
+      "Lima",
+      28
+     ]
+    ],
+    "Meal": [
+     [
+      1,
+      1,
+      "soup",
+      6,
+      "2026-03-01"
+     ],
+     [
+      2,
+      1,
+      "pie",
+      9,
+      "2026-03-02"
+     ],
+     [
+      3,
+      3,
+      "soup",
+      6,
+      "2026-03-02"
+     ],
+     [
+      4,
+      3,
+      "fish",
+      14,
+      "2026-03-04"
+     ],
+     [
+      5,
+      2,
+      "pie",
+      9,
+      "2026-03-04"
+     ],
+     [
+      6,
+      1,
+      "fish",
+      14,
+      "2026-03-05"
+     ]
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "name": "Guest",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "name",
+      "TEXT"
+     ],
+     [
+      "city",
+      "TEXT"
+     ],
+     [
+      "age",
+      "INT"
+     ]
+    ]
+   },
+   {
+    "name": "Meal",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "guest_id",
+      "INT"
+     ],
+     [
+      "dish",
+      "TEXT"
+     ],
+     [
+      "price",
+      "INT"
+     ],
+     [
+      "day",
+      "TEXT"
+     ]
+    ]
+   }
+  ]
+ }
+}

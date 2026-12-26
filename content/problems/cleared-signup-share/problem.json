@@ -1,0 +1,38 @@
+{
+ "id": "cleared-signup-share",
+ "title": "Cleared Signup Share",
+ "topic": "sql-analytics",
+ "method": "funnel-and-share",
+ "order": 155,
+ "difficulty": "easy",
+ "statement": "For a workshop signup drive, a signup clears if any of its checks has result 'pass'. Divide the number of cleared signups by all signups, including those never checked. Return one row rounded to two decimals. Use zero if there are no signups. Return `share`.",
+ "examples": [
+  {"input": [{"Signup": [[1], [2], [3]], "CheckLog": [[1, "retry"], [1, "pass"], [1, "pass"], [2, "retry"]]}], "output": [[0.33]], "why": "Only signup 1 clears. Its repeated pass counts once, giving a share of 0.33."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Signup": [], "CheckLog": []}], "expected": [[0]], "visible": false},
+  {"args": [{"Signup": [[0]], "CheckLog": [[0, "pass"]]}], "expected": [[1]], "visible": false},
+  {"args": [{"Signup": [[0], [1], [2]], "CheckLog": [[2, "pass"], [2, "pass"], [2, "pass"]]}], "expected": [[0.33]], "visible": false},
+  {"args": [{"Signup": [[1], [2], [3]], "CheckLog": [[1, "retry"], [1, "pass"], [1, "pass"], [2, "retry"]]}], "expected": [[0.33]], "visible": true},
+  {"args": [{"Signup": [[5], [4], [7], [6], [3], [1], [0], [8], [9], [2]], "CheckLog": [[5, "pass"], [5, "retry"], [6, "pass"], [3, "pass"], [4, "retry"], [8, "pass"], [9, "retry"], [1, "retry"], [0, "retry"], [7, "pass"]]}], "expected": [[0.5]], "visible": false},
+  {"args": [{"Signup": [[13], [11], [9], [15], [14], [3], [7], [6], [2], [0], [10], [1], [12], [5], [4], [16], [8]], "CheckLog": [[5, "retry"], [16, "pass"], [0, "pass"], [12, "pass"], [11, "retry"], [14, "pass"], [10, "retry"], [1, "pass"], [11, "pass"], [12, "pass"], [4, "retry"], [11, "pass"], [11, "retry"], [16, "pass"], [16, "retry"], [2, "pass"], [9, "retry"]]}], "expected": [[0.41]], "visible": false},
+  {"args": [{"Signup": [[16], [14], [8], [25], [6], [0], [27], [1], [2], [9], [26], [5], [22], [19], [3], [18], [20], [7], [24], [17], [10], [4], [13], [12], [15], [21], [23], [11]], "CheckLog": [[9, "retry"], [9, "pass"], [10, "pass"], [4, "pass"], [11, "retry"], [19, "retry"], [15, "pass"], [14, "retry"], [22, "retry"], [17, "retry"], [1, "pass"], [0, "retry"], [0, "pass"], [17, "pass"], [27, "retry"], [20, "retry"], [26, "retry"], [15, "pass"], [12, "retry"], [4, "pass"], [12, "retry"], [22, "retry"], [6, "pass"], [17, "pass"], [17, "pass"], [6, "retry"], [6, "retry"], [12, "pass"]]}], "expected": [[0.32]], "visible": false},
+  {"args": [{"Signup": [[40], [7], [28], [17], [27], [20], [22], [35], [19], [2], [10], [11], [6], [4], [3], [12], [24], [25], [34], [14], [31], [5], [42], [23], [30], [13], [16], [38], [0], [26], [37], [15], [1], [39], [41], [21], [18], [9], [33], [8], [36], [29], [32]], "CheckLog": [[11, "retry"], [18, "retry"], [7, "retry"], [0, "pass"], [15, "pass"], [19, "pass"], [8, "pass"], [41, "retry"], [16, "retry"], [8, "pass"], [11, "pass"], [23, "pass"], [27, "pass"], [24, "retry"], [28, "retry"], [9, "retry"], [15, "retry"], [13, "pass"], [36, "retry"], [1, "pass"], [29, "retry"], [32, "pass"], [5, "retry"], [6, "retry"], [1, "retry"], [14, "retry"], [40, "pass"], [14, "retry"], [33, "pass"], [41, "retry"], [37, "pass"], [5, "retry"], [5, "pass"], [20, "retry"], [40, "pass"], [38, "pass"], [6, "pass"], [23, "pass"], [27, "retry"], [37, "pass"], [1, "pass"], [7, "pass"], [20, "pass"]]}], "expected": [[0.42]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "Can a second pass clear the same signup twice?",
+  "Reduce successful checks to a set of signup ids.",
+  "Match that set to the full signup list. Divide the number of matches by the list size."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_duplicates"},
+ "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/signup-confirmation-rate"},
+ "tables": [{"name": "Signup", "columns": [["id", "INT"]], "note": "Unique signup id. All columns are non-NULL."}, {"name": "CheckLog", "columns": [["signup", "INT"], ["result", "TEXT"]], "note": "One check per row for a listed signup. Result is pass or retry. All columns are non-NULL."}],
+ "columns": ["share"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Signup": [[1], [2], [3]], "CheckLog": [[1, "retry"], [1, "pass"], [1, "pass"], [2, "retry"]]}], [[0.5]], "f83e8fe502f644fc"], "submit": [3, "wrong_answer", [{"Signup": [[0], [1], [2]], "CheckLog": [[2, "pass"], [2, "pass"], [2, "pass"]]}], [[0.6]], "153b5b1144fa369d"]}}
+}

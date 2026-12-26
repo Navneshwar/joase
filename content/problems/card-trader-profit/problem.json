@@ -1,0 +1,37 @@
+{
+ "id": "card-trader-profit",
+ "title": "Card Trader Profit",
+ "topic": "sql-aggregate",
+ "method": "conditional-counting",
+ "order": 122,
+ "difficulty": "medium",
+ "statement": "A trader buys and sells cards one at a time. Return each `card` with its total `profit`: all sale prices minus all purchase prices. It can be negative.",
+ "examples": [
+  {"input": [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], "output": [["Dragon", 8000], ["Elf", -20]], "why": "Elf lost 20."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Trade": []}], "expected": [], "visible": false},
+  {"args": [{"Trade": [["A", "buy", 1, 5], ["A", "sell", 2, 5]]}], "expected": [["A", 0]], "visible": false},
+  {"args": [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], "expected": [["Dragon", 8000], ["Elf", -20]], "visible": true},
+  {"args": [{"Trade": [["A", "buy", 0, 30], ["A", "sell", 1, 51], ["B", "buy", 0, 56], ["B", "sell", 1, 28], ["C", "buy", 0, 17], ["C", "sell", 1, 28]]}], "expected": [["A", 21], ["B", -28], ["C", 11]], "visible": false},
+  {"args": [{"Trade": [["A", "buy", 0, 29], ["A", "sell", 1, 9], ["A", "buy", 2, 52], ["A", "sell", 3, 11], ["B", "buy", 0, 99], ["B", "sell", 1, 19], ["B", "buy", 2, 74], ["B", "sell", 3, 15], ["C", "buy", 0, 91], ["C", "sell", 1, 79], ["C", "buy", 2, 54], ["C", "sell", 3, 82], ["D", "buy", 0, 38], ["D", "sell", 1, 39], ["D", "buy", 2, 71], ["D", "sell", 3, 60]]}], "expected": [["A", -61], ["B", -139], ["C", 16], ["D", -10]], "visible": false},
+  {"args": [{"Trade": [["A", "buy", 0, 47], ["A", "sell", 1, 53], ["A", "buy", 2, 1], ["A", "sell", 3, 24], ["A", "buy", 4, 56], ["A", "sell", 5, 90], ["A", "buy", 6, 97], ["A", "sell", 7, 72], ["B", "buy", 0, 75], ["B", "sell", 1, 58], ["B", "buy", 2, 60], ["B", "sell", 3, 53], ["B", "buy", 4, 89], ["B", "sell", 5, 23], ["B", "buy", 6, 48], ["B", "sell", 7, 20]]}], "expected": [["A", 38], ["B", -118]], "visible": false},
+  {"args": [{"Trade": [["A", "buy", 0, 95], ["A", "sell", 1, 94], ["A", "buy", 2, 12], ["A", "sell", 3, 6], ["A", "buy", 4, 3], ["A", "sell", 5, 70], ["A", "buy", 6, 23], ["A", "sell", 7, 50], ["A", "buy", 8, 98], ["A", "sell", 9, 45], ["A", "buy", 10, 39], ["A", "sell", 11, 55], ["B", "buy", 0, 77], ["B", "sell", 1, 91], ["B", "buy", 2, 92], ["B", "sell", 3, 98], ["B", "buy", 4, 45], ["B", "sell", 5, 28], ["B", "buy", 6, 57], ["B", "sell", 7, 29], ["B", "buy", 8, 29], ["B", "sell", 9, 72], ["B", "buy", 10, 28], ["B", "sell", 11, 75], ["C", "buy", 0, 26], ["C", "sell", 1, 63], ["C", "buy", 2, 14], ["C", "sell", 3, 61], ["C", "buy", 4, 22], ["C", "sell", 5, 81], ["C", "buy", 6, 97], ["C", "sell", 7, 54], ["C", "buy", 8, 19], ["C", "sell", 9, 64], ["C", "buy", 10, 81], ["C", "sell", 11, 64], ["D", "buy", 0, 56], ["D", "sell", 1, 20], ["D", "buy", 2, 20], ["D", "sell", 3, 77], ["D", "buy", 4, 31], ["D", "sell", 5, 34], ["D", "buy", 6, 76], ["D", "sell", 7, 28], ["D", "buy", 8, 66], ["D", "sell", 9, 41], ["D", "buy", 10, 54], ["D", "sell", 11, 43], ["E", "buy", 0, 18], ["E", "sell", 1, 7], ["E", "buy", 2, 37], ["E", "sell", 3, 41], ["E", "buy", 4, 17], ["E", "sell", 5, 13], ["E", "buy", 6, 58], ["E", "sell", 7, 5], ["E", "buy", 8, 23], ["E", "sell", 9, 22], ["E", "buy", 10, 25], ["E", "sell", 11, 11]]}], "expected": [["A", 50], ["B", 65], ["C", 128], ["D", -60], ["E", -79]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "Which rows should be added and which taken away?",
+  "Give each row a sign before you add up.",
+  "Inside SUM, use CASE: the price for a sale, minus the price for a purchase. Group by card."
+ ],
+ "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/capital-gainloss/"},
+ "tables": [{"name": "Trade", "columns": [["card", "TEXT"], ["action", "TEXT"], ["step", "INT"], ["price", "INT"]], "note": "`card` and `step` together are unique. `action` is 'buy' or 'sell'. Every sale follows a purchase of the same card."}],
+ "columns": ["card", "profit"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], [["Dragon", -8000], ["Elf", 20]], "3c3ebd306a126aa1"], "submit": [2, "wrong_answer", [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], [["Dragon", -8000], ["Elf", 20]], "6752cdc0ea17701f"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], [["Dragon", 9000], ["Elf", 10]], "b361bf5174d642de"], "submit": [1, "wrong_answer", [{"Trade": [["A", "buy", 1, 5], ["A", "sell", 2, 5]]}], [["A", 5]], "b994d1693c216d2f"]}}
+}

@@ -1,0 +1,154 @@
+{
+ "id": "sql-aggregate",
+ "title": "SQL: Group and Count",
+ "order": 22,
+ "track": "sql",
+ "lesson": [
+  {
+   "heading": "From many rows to few",
+   "body": "Sometimes you do not want the rows but a number about them: how many, how much, the largest. `COUNT`, `SUM`, `AVG`, `MIN` and `MAX` turn many rows into one value."
+  },
+  {
+   "heading": "One row per group",
+   "body": "`GROUP BY city` puts rows with the same city together. The answer has one row per city.\n\n```sql\nSELECT city, COUNT(*) AS guests\nFROM Guest\nGROUP BY city;\n```"
+  },
+  {
+   "heading": "WHERE or HAVING",
+   "body": "WHERE removes single rows before grouping. HAVING removes whole groups after it. A condition on a count always belongs in HAVING."
+  },
+  {
+   "heading": "Only two kinds of columns",
+   "body": "In SELECT you may use the columns you grouped by, and functions such as COUNT. SQLite accepts other columns too, but then it picks any row. Other databases refuse."
+  },
+  {
+   "heading": "Counting traps",
+   "body": "`COUNT(*)` counts rows, `COUNT(column)` skips NULL, and `COUNT(DISTINCT column)` counts different values."
+  }
+ ],
+ "demo": {
+  "code": "SELECT dish, COUNT(*) AS sold, SUM(price) AS money\nFROM Meal\nWHERE price < 20\nGROUP BY dish\nHAVING COUNT(*) >= 2\nORDER BY money DESC;",
+  "function": "query",
+  "args": [
+   {
+    "Guest": [
+     [
+      1,
+      "Ann",
+      "Rome",
+      34
+     ],
+     [
+      2,
+      "Bo",
+      "Oslo",
+      17
+     ],
+     [
+      3,
+      "Cy",
+      "Rome",
+      52
+     ],
+     [
+      4,
+      "Dee",
+      "Lima",
+      28
+     ]
+    ],
+    "Meal": [
+     [
+      1,
+      1,
+      "soup",
+      6,
+      "2026-03-01"
+     ],
+     [
+      2,
+      1,
+      "pie",
+      9,
+      "2026-03-02"
+     ],
+     [
+      3,
+      3,
+      "soup",
+      6,
+      "2026-03-02"
+     ],
+     [
+      4,
+      3,
+      "fish",
+      14,
+      "2026-03-04"
+     ],
+     [
+      5,
+      2,
+      "pie",
+      9,
+      "2026-03-04"
+     ],
+     [
+      6,
+      1,
+      "fish",
+      14,
+      "2026-03-05"
+     ]
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "name": "Guest",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "name",
+      "TEXT"
+     ],
+     [
+      "city",
+      "TEXT"
+     ],
+     [
+      "age",
+      "INT"
+     ]
+    ]
+   },
+   {
+    "name": "Meal",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "guest_id",
+      "INT"
+     ],
+     [
+      "dish",
+      "TEXT"
+     ],
+     [
+      "price",
+      "INT"
+     ],
+     [
+      "day",
+      "TEXT"
+     ]
+    ]
+   }
+  ]
+ }
+}

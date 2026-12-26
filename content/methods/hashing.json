@@ -1,0 +1,97 @@
+[
+ {
+  "id": "hash-lookup",
+  "title": "Look It Up",
+  "time": "O(n)",
+  "space": "O(n)",
+  "idea": "A set or dictionary answers \"have I seen this?\" at once, no matter how much is in it. Instead of searching the list again, remember what you passed.",
+  "signs": [
+   "Find a partner, a repeat or a match",
+   "A loop inside a loop only searches for one value",
+   "The order does not matter"
+  ],
+  "steps": [
+   "Decide what you want to look up, and make it the key",
+   "For each value, first look up what you need",
+   "Then store the value for those that come later"
+  ],
+  "traps": [
+   "Storing before looking up, so a value finds itself",
+   "Using a list with `in`, which searches from the start each time"
+  ],
+  "demo": {
+   "code": "def pair_with_sum(prices, target):\n    seen = {}\n    for i, price in enumerate(prices):\n        if target - price in seen:\n            return [seen[target - price], i]\n        seen[price] = i\n    return []",
+   "function": "pair_with_sum",
+   "args": [
+    [
+     4,
+     9,
+     2,
+     7
+    ],
+    11
+   ]
+  }
+ },
+ {
+  "id": "counting",
+  "title": "Count Things",
+  "time": "O(n)",
+  "space": "O(different values)",
+  "idea": "Many questions only care how often each value appears. Count once, then work with the counts.",
+  "signs": [
+   "Letters, votes or colours, and \"how many of each\"",
+   "Two things are equal if they have the same parts in any order",
+   "\"Most common\" or \"exactly once\""
+  ],
+  "steps": [
+   "Go through the values and count each in a dictionary",
+   "Answer the question from the counts",
+   "`Counter(values)` does the first step in one line"
+  ],
+  "traps": [
+   "Using a set, which forgets how often a value came",
+   "Reading a key that is not there. Use .get(key, 0)"
+  ],
+  "demo": {
+   "code": "def first_single(letters):\n    count = {}\n    for letter in letters:\n        count[letter] = count.get(letter, 0) + 1\n    for i, letter in enumerate(letters):\n        if count[letter] == 1:\n            return i\n    return -1",
+   "function": "first_single",
+   "args": [
+    "abacd"
+   ]
+  }
+ },
+ {
+  "id": "group-by-key",
+  "title": "Group by a Key",
+  "time": "O(n)",
+  "space": "O(n)",
+  "idea": "Find something that is the same for all members of a group and different between groups. Use it as the key of a dictionary of lists.",
+  "signs": [
+   "\"Group all that ...\"",
+   "Items belong together although they look different"
+  ],
+  "steps": [
+   "Find the shared feature, such as the sorted letters",
+   "Turn it into a key that cannot change: text, number or tuple",
+   "Append each item to the list under its key"
+  ],
+  "traps": [
+   "A list cannot be a key. Use tuple(...)",
+   "A key that is equal for items that do not belong together"
+  ],
+  "demo": {
+   "code": "def same_letters(words):\n    groups = {}\n    for word in words:\n        key = \"\".join(sorted(word))\n        groups.setdefault(key, []).append(word)\n    return list(groups.values())",
+   "function": "same_letters",
+   "args": [
+    [
+     "tea",
+     "pan",
+     "eat",
+     "nap",
+     "ate"
+    ]
+   ]
+  }
+ }
+]

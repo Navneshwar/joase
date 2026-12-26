@@ -6,155 +6,37 @@
  "difficulty": "easy",
  "statement": "Your task is to count the number of ways to construct sum `n` by throwing a dice one or more times. Each throw produces an outcome between `1` and `6`.\n\nFor example, if `n=3`, there are `4` ways:\n\n- `1+1+1`\n\n- `1+2`\n\n- `2+1`\n\n- `3`\n\nReturn the number of ways, modulo 10^9 + 7.",
  "examples": [
-  {
-   "input": [
-    3
-   ],
-   "output": 4,
-   "why": ""
-  },
-  {
-   "input": [
-    7
-   ],
-   "output": 63,
-   "why": ""
-  }
+  {"input": [3], "output": 4, "why": ""},
+  {"input": [7], "output": 63, "why": ""}
  ],
- "constraints": [
-  "1"
- ],
+ "constraints": ["1 ≤ n ≤ 10⁶"],
  "function": "dice_combinations",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    3
-   ],
-   "expected": 4,
-   "visible": true
-  },
-  {
-   "args": [
-    7
-   ],
-   "expected": 63,
-   "visible": true
-  },
-  {
-   "args": [
-    1
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    2
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    4
-   ],
-   "expected": 8,
-   "visible": false
-  },
-  {
-   "args": [
-    5
-   ],
-   "expected": 16,
-   "visible": false
-  },
-  {
-   "args": [
-    6
-   ],
-   "expected": 32,
-   "visible": false
-  },
-  {
-   "args": [
-    8
-   ],
-   "expected": 125,
-   "visible": false
-  },
-  {
-   "args": [
-    10
-   ],
-   "expected": 492,
-   "visible": false
-  },
-  {
-   "args": [
-    20
-   ],
-   "expected": 463968,
-   "visible": false
-  },
-  {
-   "args": [
-    50
-   ],
-   "expected": 660641036,
-   "visible": false
-  },
-  {
-   "args": [
-    1000
-   ],
-   "expected": 937196411,
-   "visible": false
-  },
-  {
-   "args": [
-    100000
-   ],
-   "expected": 797925478,
-   "visible": false
-  }
+  {"args": [3], "expected": 4, "visible": true},
+  {"args": [7], "expected": 63, "visible": true},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 2, "visible": false},
+  {"args": [4], "expected": 8, "visible": false},
+  {"args": [5], "expected": 16, "visible": false},
+  {"args": [6], "expected": 32, "visible": false},
+  {"args": [8], "expected": 125, "visible": false},
+  {"args": [10], "expected": 492, "visible": false},
+  {"args": [20], "expected": 463968, "visible": false},
+  {"args": [50], "expected": 660641036, "visible": false},
+  {"args": [1000], "expected": 937196411, "visible": false},
+  {"args": [100000], "expected": 797925478, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one"
- ],
+ "mistakes": ["misread", "off_by_one"],
  "hints": [
   "What could the last throw have been?",
   "The ways to make 10 come from the ways to make 9, 8, 7, 6, 5 and 4.",
   "Start with one way to make 0. For each total, add the ways of the six totals before it."
  ],
- "wrong": {
-  "wrong_1.py": "off_by_one"
- },
- "link": {
-  "title": "From CSES, adapted (CC BY-NC-SA 4.0)",
-  "url": "https://cses.fi/problemset/task/1633"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     7
-    ],
-    61,
-    "faa704e00685134c"
-   ],
-   "submit": [
-    5,
-    "wrong_answer",
-    [
-     7
-    ],
-    61,
-    "b7fac142de381675"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "From CSES, adapted (CC BY-NC-SA 4.0)", "url": "https://cses.fi/problemset/task/1633"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [7], 61, "faa704e00685134c"], "submit": [5, "wrong_answer", [7], 61, "b7fac142de381675"]}},
+ "method": "linear-dp",
+ "time": "O(n)",
+ "space": "O(n)"
 }

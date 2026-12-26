@@ -1,0 +1,93 @@
+[
+ {
+  "id": "choose-or-skip",
+  "title": "Take It or Leave It",
+  "time": "O(2ⁿ)",
+  "space": "O(n)",
+  "idea": "For every item there are two worlds: with it and without it. Try one, undo it, try the other. This visits every possible selection once.",
+  "signs": [
+   "\"All subsets\" or \"all combinations\"",
+   "n is small, up to about 20"
+  ],
+  "steps": [
+   "If no item is left, store a copy of the selection",
+   "Put the item in and go on with the rest",
+   "Take it out again",
+   "Go on with the rest without it"
+  ],
+  "traps": [
+   "Storing the list itself instead of a copy",
+   "Forgetting to undo the choice"
+  ],
+  "demo": {
+   "code": "def selections(items):\n    found, chosen = [], []\n    def visit(i):\n        if i == len(items):\n            found.append(chosen[:])\n            return\n        chosen.append(items[i])\n        visit(i + 1)\n        chosen.pop()\n        visit(i + 1)\n    visit(0)\n    return found",
+   "function": "selections",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "arrangements",
+  "title": "Try Every Order",
+  "time": "O(n · n!)",
+  "space": "O(n)",
+  "idea": "Fill the places one after another. For each place try everything that is not used yet, go on, and then take it back.",
+  "signs": [
+   "\"All orders\" or \"all ways to arrange\"",
+   "Every item is used, and the order matters"
+  ],
+  "steps": [
+   "If all places are filled, store a copy",
+   "Try each unused item for the next place",
+   "Mark it, go on, unmark it"
+  ],
+  "traps": [
+   "Equal items give the same order twice. Sort first and skip repeats",
+   "Forgetting to unmark"
+  ],
+  "demo": {
+   "code": "def orders(items):\n    found, row = [], []\n    def fill():\n        if len(row) == len(items):\n            found.append(row[:])\n            return\n        for item in items:\n            if item not in row:\n                row.append(item)\n                fill()\n                row.pop()\n    fill()\n    return found",
+   "function": "orders",
+   "args": [
+    [
+     1,
+     2,
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "constraint-search",
+  "title": "Stop Early",
+  "time": "much less than all",
+  "space": "O(depth)",
+  "idea": "Build a solution step by step and check the rules after every step. As soon as a rule is broken, go back. This cuts off whole branches of useless tries.",
+  "signs": [
+   "Puzzles with rules: queens, sudoku, brackets",
+   "You can see early that a try will fail"
+  ],
+  "steps": [
+   "Choose the next free place",
+   "For each possible value check the rules first",
+   "Go on only if the rules hold",
+   "Undo the value before you try the next one"
+  ],
+  "traps": [
+   "Checking the rules only at the very end",
+   "Forgetting to undo part of the marks"
+  ],
+  "demo": {
+   "code": "def brackets(pairs):\n    found = []\n    def build(text, opened, closed):\n        if closed == pairs:\n            found.append(text)\n            return\n        if opened < pairs:\n            build(text + \"(\", opened + 1, closed)\n        if closed < opened:\n            build(text + \")\", opened, closed + 1)\n    build(\"\", 0, 0)\n    return found",
+   "function": "brackets",
+   "args": [
+    3
+   ]
+  }
+ }
+]

@@ -1,0 +1,233 @@
+[
+ {
+  "id": "one-pass",
+  "title": "One Pass",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "Walk through the list once and carry a few facts with you, such as the smallest value so far. At each step the new value and these facts are enough to update the answer.",
+  "signs": [
+   "The question asks for a best, a count or a yes or no over the whole list",
+   "Comparing every pair works but is too slow",
+   "You only need something about the values before the current one"
+  ],
+  "steps": [
+   "Ask what you must know about the past when you stand at one value",
+   "Give each fact a variable with a correct starting value",
+   "At each value, first use the facts for the answer, then update them",
+   "Return the answer after the loop"
+  ],
+  "traps": [
+   "Starting with 0 when all values can be negative. Start with the first value",
+   "Updating a fact before you have used it"
+  ],
+  "demo": {
+   "code": "def best_sale(prices):\n    lowest = prices[0]\n    best = 0\n    for price in prices:\n        best = max(best, price - lowest)\n        lowest = min(lowest, price)\n    return best",
+   "function": "best_sale",
+   "args": [
+    [
+     7,
+     2,
+     5,
+     1,
+     6
+    ]
+   ]
+  }
+ },
+ {
+  "id": "prefix-sum",
+  "title": "Running Totals",
+  "time": "O(n + questions)",
+  "space": "O(n)",
+  "idea": "Write down the total of everything before each place. The sum of any stretch is then one subtraction: the total at its end minus the total at its start.",
+  "signs": [
+   "Many questions about sums of stretches",
+   "The words \"sum of a run\" together with a target, and values can be negative",
+   "The same numbers are added again and again"
+  ],
+  "steps": [
+   "Make a list of totals that starts with 0",
+   "Each next total is the last one plus the next value",
+   "The sum from left to right is totals[right + 1] - totals[left]",
+   "To count runs with a given sum, keep earlier totals in a dictionary"
+  ],
+  "traps": [
+   "Forgetting the 0 at the start, which stands for the empty beginning",
+   "Mixing up right and right + 1"
+  ],
+  "demo": {
+   "code": "def stretch_sum(values, left, right):\n    totals = [0]\n    for value in values:\n        totals.append(totals[-1] + value)\n    return totals[right + 1] - totals[left]",
+   "function": "stretch_sum",
+   "args": [
+    [
+     3,
+     1,
+     4,
+     1,
+     5
+    ],
+    1,
+    3
+   ]
+  }
+ },
+ {
+  "id": "kadane",
+  "title": "Best Run (Kadane)",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "Track the best run that ends exactly here. It is either the current value alone, or the best run that ended one step earlier plus this value. The answer is the best of all these.",
+  "signs": [
+   "Largest sum of neighbouring values",
+   "Values can be negative",
+   "\"Contiguous\" or \"in a row\""
+  ],
+  "steps": [
+   "Start both numbers with the first value",
+   "For each next value choose: start fresh, or extend",
+   "Compare the result with the best so far"
+  ],
+  "traps": [
+   "Starting the best with 0, which fails when every value is negative",
+   "Returning the last run instead of the best one"
+  ],
+  "demo": {
+   "code": "def best_run(values):\n    here = best = values[0]\n    for value in values[1:]:\n        here = max(value, here + value)\n        best = max(best, here)\n    return best",
+   "function": "best_run",
+   "args": [
+    [
+     2,
+     -5,
+     4,
+     -1,
+     3,
+     -6,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "rewrite-in-place",
+  "title": "Rewrite in Place",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "Use the list itself as the result. One position reads every value, another marks where the next value to keep is written. The writer is never ahead of the reader, so nothing is lost.",
+  "signs": [
+   "\"Change the list itself\" or \"without a second list\"",
+   "Remove, move or squeeze values",
+   "The order of the rest must stay"
+  ],
+  "steps": [
+   "Set write to 0",
+   "Read every value from left to right",
+   "If it should stay, store it at write and move write on",
+   "Fill or cut off what is left at the end"
+  ],
+  "traps": [
+   "Removing items from a list while looping over it",
+   "Creating a new list with the same name, which leaves the original unchanged"
+  ],
+  "demo": {
+   "code": "def zeros_last(values):\n    write = 0\n    for read in range(len(values)):\n        if values[read] != 0:\n            values[write], values[read] = values[read], values[write]\n            write += 1\n    return values",
+   "function": "zeros_last",
+   "args": [
+    [
+     0,
+     3,
+     0,
+     5,
+     7
+    ]
+   ]
+  }
+ },
+ {
+  "id": "matrix-walk",
+  "title": "Walk a Grid",
+  "time": "O(rows · columns)",
+  "space": "O(1)",
+  "idea": "A grid is a list of rows. Most grid questions are about the right order of row and column. Find the rule that links them, then loop.",
+  "signs": [
+   "The input is a list of lists",
+   "Words like spiral, diagonal, rotate or neighbours"
+  ],
+  "steps": [
+   "Write down row and column for the first few cells",
+   "Find what changes and what stays the same, such as row + column on a diagonal",
+   "Keep borders or a direction, and stop at the edge"
+  ],
+  "traps": [
+   "Building a grid with [[0] * n] * n, where all rows are the same list",
+   "Swapping rows and columns when the grid is not square"
+  ],
+  "demo": {
+   "code": "def turn_right(grid):\n    size = len(grid)\n    for row in range(size):\n        for col in range(row + 1, size):\n            grid[row][col], grid[col][row] = grid[col][row], grid[row][col]\n    for row in range(size):\n        grid[row] = grid[row][::-1]\n    return grid",
+   "function": "turn_right",
+   "args": [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "intervals",
+  "title": "Intervals",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "idea": "Sort the intervals by their start. Then each one can only touch the one just before it, so a single walk is enough.",
+  "signs": [
+   "Pairs of start and end: meetings, bookings, trips",
+   "Merge, insert, overlap or free time"
+  ],
+  "steps": [
+   "Sort by start",
+   "Compare each interval with the last one in the result",
+   "If it starts before the last one ends, make the last one longer",
+   "Otherwise add it as a new one"
+  ],
+  "traps": [
+   "Taking the later end without max: a long interval can swallow a short one",
+   "Not checking whether touching ends count as overlap"
+  ],
+  "demo": {
+   "code": "def join_bookings(bookings):\n    bookings = sorted(bookings)\n    joined = [bookings[0]]\n    for booking in bookings[1:]:\n        if booking[0] <= joined[-1][1]:\n            joined[-1][1] = max(joined[-1][1], booking[1])\n        else:\n            joined.append(booking)\n    return joined",
+   "function": "join_bookings",
+   "args": [
+    [
+     [
+      1,
+      4
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   ]
+  }
+ }
+]

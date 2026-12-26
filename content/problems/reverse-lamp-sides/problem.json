@@ -1,0 +1,39 @@
+{
+ "id": "reverse-lamp-sides",
+ "title": "Reverse Lamp Sides",
+ "topic": "sql-analytics",
+ "method": "change-rows",
+ "order": 152,
+ "difficulty": "easy",
+ "statement": "A stage crew reverses its lamp plan. Update `Lamp` so that every 'L' becomes 'R' and every 'R' becomes 'L'. A NULL side stays NULL. Keep every lamp id. The result is the updated table. The checker reads `id`, `side` in that column order.",
+ "examples": [
+  {"input": [{"Lamp": [[8, "L"], [2, "R"], [4, null]]}], "output": [[8, "R"], [2, "L"], [4, null]], "why": "Lamp 8 switches to R, lamp 2 to L, and lamp 4 still has no side."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Lamp": []}], "expected": [], "visible": false},
+  {"args": [{"Lamp": [[0, "R"]]}], "expected": [[0, "L"]], "visible": false},
+  {"args": [{"Lamp": [[8, "L"], [2, "R"], [4, null]]}], "expected": [[8, "R"], [2, "L"], [4, null]], "visible": true},
+  {"args": [{"Lamp": [[1, null], [0, "L"], [2, "L"]]}], "expected": [[1, null], [0, "R"], [2, "R"]], "visible": false},
+  {"args": [{"Lamp": [[6, "L"], [3, null], [4, null], [1, null], [7, null], [0, null], [5, "R"], [8, null], [9, "R"], [2, "L"]]}], "expected": [[6, "R"], [3, null], [4, null], [1, null], [7, null], [0, null], [5, "L"], [8, null], [9, "L"], [2, "R"]], "visible": false},
+  {"args": [{"Lamp": [[2, "R"], [10, "R"], [14, null], [15, "L"], [1, null], [8, null], [9, "L"], [12, "L"], [16, "L"], [4, "R"], [11, "L"], [6, "R"], [3, "R"], [0, null], [5, "R"], [13, "R"], [7, "R"]]}], "expected": [[2, "L"], [10, "L"], [14, null], [15, "R"], [1, null], [8, null], [9, "R"], [12, "R"], [16, "R"], [4, "L"], [11, "R"], [6, "L"], [3, "L"], [0, null], [5, "L"], [13, "L"], [7, "L"]], "visible": false},
+  {"args": [{"Lamp": [[18, "L"], [20, "L"], [6, null], [2, "L"], [8, "R"], [25, null], [16, "L"], [10, "R"], [26, null], [27, "R"], [5, null], [13, "R"], [9, null], [17, null], [1, null], [24, "R"], [19, null], [0, "R"], [15, "R"], [22, null], [7, "R"], [11, "L"], [12, "R"], [21, "L"], [23, "R"], [3, "R"], [14, "L"], [4, null]]}], "expected": [[18, "R"], [20, "R"], [6, null], [2, "R"], [8, "L"], [25, null], [16, "R"], [10, "L"], [26, null], [27, "L"], [5, null], [13, "L"], [9, null], [17, null], [1, null], [24, "L"], [19, null], [0, "L"], [15, "L"], [22, null], [7, "L"], [11, "R"], [12, "L"], [21, "R"], [23, "L"], [3, "L"], [14, "R"], [4, null]], "visible": false},
+  {"args": [{"Lamp": [[24, "R"], [20, "R"], [30, null], [25, null], [23, null], [13, "L"], [12, null], [34, null], [29, null], [26, null], [0, "L"], [39, "L"], [16, "R"], [11, "L"], [22, "L"], [33, "R"], [8, "R"], [4, null], [17, "L"], [21, null], [1, "R"], [5, "R"], [40, "L"], [38, "R"], [37, null], [28, "R"], [18, "L"], [9, null], [7, null], [35, "L"], [10, "L"], [32, "R"], [27, "R"], [41, "R"], [15, "L"], [6, null], [31, "R"], [19, null], [2, "L"], [14, "R"], [3, null], [36, "R"], [42, "L"]]}], "expected": [[24, "L"], [20, "L"], [30, null], [25, null], [23, null], [13, "R"], [12, null], [34, null], [29, null], [26, null], [0, "R"], [39, "R"], [16, "L"], [11, "R"], [22, "R"], [33, "L"], [8, "L"], [4, null], [17, "R"], [21, null], [1, "L"], [5, "L"], [40, "R"], [38, "L"], [37, null], [28, "L"], [18, "R"], [9, null], [7, null], [35, "R"], [10, "R"], [32, "L"], [27, "L"], [41, "L"], [15, "R"], [6, null], [31, "L"], [19, null], [2, "R"], [14, "L"], [3, null], [36, "L"], [42, "R"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null"],
+ "hints": [
+  "Which original value determines the new side?",
+  "Map both sides in one update.",
+  "Assign the opposite side for each known letter. Preserve the unknown side."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/swap-sex-of-employees/"},
+ "tables": [{"name": "Lamp", "columns": [["id", "INT"], ["side", "TEXT"]], "note": "Unique id. Side is L, R or NULL. All other columns are non-NULL."}],
+ "after": "SELECT id,side FROM Lamp",
+ "columns": ["id", "side"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Lamp": [[8, "L"], [2, "R"], [4, null]]}], [[8, "R"], [2, "L"], [4, "L"]], "582251b441d944ed"], "submit": [2, "wrong_answer", [{"Lamp": [[8, "L"], [2, "R"], [4, null]]}], [[8, "R"], [2, "L"], [4, "L"]], "5d88652110859d4d"]}}
+}

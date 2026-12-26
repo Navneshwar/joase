@@ -6,187 +6,39 @@
  "difficulty": "easy",
  "statement": "Feed lowercase English letter seals into a tray in string order. If the incoming seal matches the last seal still in the tray, remove that last seal and discard the incoming one. Otherwise add the new seal at the end. Return the surviving letters in tray order. The feed may be empty.",
  "examples": [
-  {
-   "input": [
-    "mnnm"
-   ],
-   "output": "",
-   "why": "The n pair disappears, then the m pair disappears."
-  },
-  {
-   "input": [
-    "fggk"
-   ],
-   "output": "fk",
-   "why": "Both g seals disappear between f and k."
-  }
+  {"input": ["mnnm"], "output": "", "why": "The n pair disappears, then the m pair disappears."},
+  {"input": ["fggk"], "output": "fk", "why": "Both g seals disappear between f and k."}
  ],
  "function": "wax_twins",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    ""
-   ],
-   "expected": "",
-   "visible": false
-  },
-  {
-   "args": [
-    "c"
-   ],
-   "expected": "c",
-   "visible": false
-  },
-  {
-   "args": [
-    "ac"
-   ],
-   "expected": "ac",
-   "visible": false
-  },
-  {
-   "args": [
-    "bac"
-   ],
-   "expected": "bac",
-   "visible": false
-  },
-  {
-   "args": [
-    "mnnm"
-   ],
-   "expected": "",
-   "visible": true
-  },
-  {
-   "args": [
-    "fggk"
-   ],
-   "expected": "fk",
-   "visible": true
-  },
-  {
-   "args": [
-    "acaa"
-   ],
-   "expected": "ac",
-   "visible": false
-  },
-  {
-   "args": [
-    "aaacb"
-   ],
-   "expected": "acb",
-   "visible": false
-  },
-  {
-   "args": [
-    "cbbaac"
-   ],
-   "expected": "",
-   "visible": false
-  },
-  {
-   "args": [
-    "babccca"
-   ],
-   "expected": "babca",
-   "visible": false
-  },
-  {
-   "args": [
-    "cabccbba"
-   ],
-   "expected": "caba",
-   "visible": false
-  },
-  {
-   "args": [
-    "bbaaacccaa"
-   ],
-   "expected": "ac",
-   "visible": false
-  },
-  {
-   "args": [
-    "cababbccbacac"
-   ],
-   "expected": "cababacac",
-   "visible": false
-  },
-  {
-   "args": [
-    "abaccacbbbcaaccbbca"
-   ],
-   "expected": "abcba",
-   "visible": false
-  },
-  {
-   "args": [
-    "cbcacaacbabcbacabaaaacacacaaabab"
-   ],
-   "expected": "cbcababcbacabcacacabab",
-   "visible": false
-  }
+  {"args": [""], "expected": "", "visible": false},
+  {"args": ["c"], "expected": "c", "visible": false},
+  {"args": ["ac"], "expected": "ac", "visible": false},
+  {"args": ["bac"], "expected": "bac", "visible": false},
+  {"args": ["mnnm"], "expected": "", "visible": true},
+  {"args": ["fggk"], "expected": "fk", "visible": true},
+  {"args": ["acaa"], "expected": "ac", "visible": false},
+  {"args": ["aaacb"], "expected": "acb", "visible": false},
+  {"args": ["cbbaac"], "expected": "", "visible": false},
+  {"args": ["babccca"], "expected": "babca", "visible": false},
+  {"args": ["cabccbba"], "expected": "caba", "visible": false},
+  {"args": ["bbaaacccaa"], "expected": "ac", "visible": false},
+  {"args": ["cababbccbacac"], "expected": "cababacac", "visible": false},
+  {"args": ["abaccacbbbcaaccbbca"], "expected": "abcba", "visible": false},
+  {"args": ["cbcacaacbabcbacabaaaacacacaaabab"], "expected": "cbcababcbacabcacacabab", "visible": false}
  ],
- "mistakes": [
-  "wrong_structure",
-  "wrong_return"
- ],
+ "mistakes": ["wrong_structure", "wrong_return"],
  "hints": [
   "After a pair disappears, which earlier seal is exposed?",
   "Compare the incoming letter with the top survivor.",
   "Remove the last survivor on a match. Otherwise keep the incoming letter as the new last survivor. Read what remains in arrival order."
  ],
- "wrong": {
-  "wrong_1.py": "wrong_structure",
-  "wrong_2.py": "wrong_return"
- },
- "link": {
-  "title": "Similar on LeetCode: 1047. Remove All Adjacent Duplicates In String",
-  "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    0,
-    "wrong_answer",
-    [
-     "mnnm"
-    ],
-    "mn",
-    "8edcde6f036336c8"
-   ],
-   "submit": [
-    6,
-    "wrong_answer",
-    [
-     "mnnm"
-    ],
-    "mn",
-    "f230a3acb4304a1d"
-   ]
-  },
-  "wrong_2.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     "fggk"
-    ],
-    "kf",
-    "f7bb4b7d4c3087f8"
-   ],
-   "submit": [
-    5,
-    "wrong_answer",
-    [
-     "ac"
-    ],
-    "ca",
-    "c02412b657686a63"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode: 1047. Remove All Adjacent Duplicates In String", "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["mnnm"], "mn", "8edcde6f036336c8"], "submit": [6, "wrong_answer", ["mnnm"], "mn", "f230a3acb4304a1d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["fggk"], "kf", "f7bb4b7d4c3087f8"], "submit": [5, "wrong_answer", ["ac"], "ca", "c02412b657686a63"]}},
+ "method": "matching-stack",
+ "time": "O(n)",
+ "space": "O(n)",
+ "constraints": ["0 <= len(marks) <= 32"]
 }

@@ -1,0 +1,43 @@
+{
+ "id": "square-patio",
+ "title": "Square Patio",
+ "topic": "binary-search",
+ "method": "binary-search",
+ "order": 109,
+ "difficulty": "easy",
+ "statement": "You have `tiles` square tiles. Return True if you can lay a full square patio with all of them, none left over. Do not use a square root.",
+ "examples": [
+  {"input": [16], "output": true, "why": "4 by 4."},
+  {"input": [14], "output": false, "why": ""}
+ ],
+ "constraints": ["1 <= tiles <= 2³¹ - 1"],
+ "function": "square_patio",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": true, "visible": false},
+  {"args": [2], "expected": false, "visible": false},
+  {"args": [3], "expected": false, "visible": false},
+  {"args": [4], "expected": true, "visible": false},
+  {"args": [9], "expected": true, "visible": false},
+  {"args": [16], "expected": true, "visible": true},
+  {"args": [14], "expected": false, "visible": true},
+  {"args": [15], "expected": false, "visible": false},
+  {"args": [25], "expected": true, "visible": false},
+  {"args": [99], "expected": false, "visible": false},
+  {"args": [100], "expected": true, "visible": false},
+  {"args": [808201], "expected": true, "visible": false},
+  {"args": [2147395600], "expected": true, "visible": false},
+  {"args": [2147483647], "expected": false, "visible": false}
+ ],
+ "time": "O(log n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty", "wrong_loop"],
+ "hints": [
+  "If a side of 10 uses too many tiles, do you have to try 11?",
+  "Guess the side by halving.",
+  "Search the side between 1 and the number of tiles. Multiply the middle by itself, and go lower or higher until you hit the number or run out of sides."
+ ],
+ "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/valid-perfect-square/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [1], false, "d3366b0ea021f93f"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [1], false, "29d15d2c417ea887"]}}
+}

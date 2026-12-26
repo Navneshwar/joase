@@ -1,0 +1,154 @@
+{
+ "id": "sql-select",
+ "title": "SQL: Pick Rows",
+ "order": 21,
+ "track": "sql",
+ "lesson": [
+  {
+   "heading": "A table is a list of rows",
+   "body": "Each row is one thing, for example one guest. Each column is one fact about it. A query describes the rows you want. You never write a loop."
+  },
+  {
+   "heading": "The three basic parts",
+   "body": "`SELECT` names the columns, `FROM` names the table and `WHERE` keeps some of the rows.\n\n```sql\nSELECT name\nFROM Guest\nWHERE age >= 18;\n```"
+  },
+  {
+   "heading": "The order of work",
+   "body": "You write SELECT first, but the database works in another order: FROM, WHERE, SELECT, ORDER BY, LIMIT. That is why WHERE cannot use a name you make up in SELECT. Press Play the example to see each stage."
+  },
+  {
+   "heading": "NULL means unknown",
+   "body": "`NULL = 5` and `NULL <> 5` are both unknown, so WHERE drops the row either way. Ask with `IS NULL` or `IS NOT NULL`."
+  },
+  {
+   "heading": "Before you run it",
+   "body": "Check the columns the question asks for and their order. Then check the limits: is it \"more than\" or \"at least\"?"
+  }
+ ],
+ "demo": {
+  "code": "SELECT name, age\nFROM Guest\nWHERE age >= 18 AND city <> 'Lima'\nORDER BY age DESC;",
+  "function": "query",
+  "args": [
+   {
+    "Guest": [
+     [
+      1,
+      "Ann",
+      "Rome",
+      34
+     ],
+     [
+      2,
+      "Bo",
+      "Oslo",
+      17
+     ],
+     [
+      3,
+      "Cy",
+      "Rome",
+      52
+     ],
+     [
+      4,
+      "Dee",
+      "Lima",
+      28
+     ]
+    ],
+    "Meal": [
+     [
+      1,
+      1,
+      "soup",
+      6,
+      "2026-03-01"
+     ],
+     [
+      2,
+      1,
+      "pie",
+      9,
+      "2026-03-02"
+     ],
+     [
+      3,
+      3,
+      "soup",
+      6,
+      "2026-03-02"
+     ],
+     [
+      4,
+      3,
+      "fish",
+      14,
+      "2026-03-04"
+     ],
+     [
+      5,
+      2,
+      "pie",
+      9,
+      "2026-03-04"
+     ],
+     [
+      6,
+      1,
+      "fish",
+      14,
+      "2026-03-05"
+     ]
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "name": "Guest",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "name",
+      "TEXT"
+     ],
+     [
+      "city",
+      "TEXT"
+     ],
+     [
+      "age",
+      "INT"
+     ]
+    ]
+   },
+   {
+    "name": "Meal",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "guest_id",
+      "INT"
+     ],
+     [
+      "dish",
+      "TEXT"
+     ],
+     [
+      "price",
+      "INT"
+     ],
+     [
+      "day",
+      "TEXT"
+     ]
+    ]
+   }
+  ]
+ }
+}

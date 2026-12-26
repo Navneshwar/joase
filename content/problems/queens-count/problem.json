@@ -1,0 +1,39 @@
+{
+ "id": "queens-count",
+ "title": "Peaceful Queens",
+ "topic": "backtracking",
+ "method": "constraint-search",
+ "order": 129,
+ "difficulty": "hard",
+ "statement": "On an `n` by `n` board you want to place n queens so that no two share a row, a column or a diagonal. Return the number of different ways. Mirrored and turned boards count separately.",
+ "examples": [
+  {"input": [4], "output": 2, "why": ""},
+  {"input": [1], "output": 1, "why": ""}
+ ],
+ "constraints": ["0 <= n <= 9"],
+ "function": "peaceful_queens",
+ "compare": "return",
+ "tests": [
+  {"args": [4], "expected": 2, "visible": true},
+  {"args": [1], "expected": 1, "visible": true},
+  {"args": [2], "expected": 0, "visible": false},
+  {"args": [3], "expected": 0, "visible": false},
+  {"args": [5], "expected": 10, "visible": false},
+  {"args": [6], "expected": 4, "visible": false},
+  {"args": [7], "expected": 40, "visible": false},
+  {"args": [8], "expected": 92, "visible": false},
+  {"args": [0], "expected": 1, "visible": false},
+  {"args": [9], "expected": 352, "visible": false}
+ ],
+ "time": "O(n!)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How many queens stand in each row?",
+  "Go row by row and try every column that is still free.",
+  "Keep three sets: used columns and used diagonals of both kinds. A cell is free if its column, row - col and row + col are all new. Add them, go to the next row, and take them out again afterwards."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/n-queens-ii/"},
+ "signs": {"wrong_1.py": {"run": [1, "error", [4], null, "3f83d95d43356758"], "submit": [2, "error", [4], null, "8f62399d6727214b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [4], 0, "32fdbaeb1dd712a6"], "submit": [4, "wrong_answer", [4], 0, "63ddfee87c17015a"]}}
+}

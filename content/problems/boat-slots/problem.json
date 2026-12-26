@@ -6,305 +6,38 @@
  "difficulty": "medium",
  "statement": "Each parcel has a positive integer weight at most limit. Each boat holds at most two parcels and at most limit weight in total. Parcels may be rearranged. Return the fewest boats needed for all parcels. An empty list needs 0 boats. The limit is a positive integer.",
  "examples": [
-  {
-   "input": [
-    [
-     4
-    ],
-    6
-   ],
-   "output": 1,
-   "why": "The parcel needs a boat of its own."
-  },
-  {
-   "input": [
-    [
-     5,
-     2,
-     1,
-     4
-    ],
-    6
-   ],
-   "output": 2,
-   "why": "Pair 5 with 1 and 4 with 2. Two boats carry everything."
-  }
+  {"input": [[4], 6], "output": 1, "why": "The parcel needs a boat of its own."},
+  {"input": [[5, 2, 1, 4], 6], "output": 2, "why": "Pair 5 with 1 and 4 with 2. Two boats carry everything."}
  ],
  "function": "boat_slots",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    [],
-    7
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     4
-    ],
-    6
-   ],
-   "expected": 1,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     6
-    ],
-    7
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     3,
-     5
-    ],
-    7
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     7,
-     4,
-     1
-    ],
-    7
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     5,
-     2,
-     1,
-     4
-    ],
-    6
-   ],
-   "expected": 2,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     1,
-     7,
-     7,
-     6
-    ],
-    7
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     5,
-     6,
-     6,
-     1,
-     3
-    ],
-    7
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     3,
-     7,
-     1,
-     5,
-     3,
-     6
-    ],
-    7
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     3,
-     1,
-     4,
-     3,
-     2,
-     6
-    ],
-    7
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     6,
-     3,
-     2,
-     6,
-     7,
-     1,
-     2,
-     5
-    ],
-    7
-   ],
-   "expected": 5,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     6,
-     4,
-     6,
-     5,
-     1,
-     5,
-     1,
-     1
-    ],
-    7
-   ],
-   "expected": 5,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     7,
-     5,
-     4,
-     6,
-     4,
-     7,
-     2,
-     2,
-     5,
-     3
-    ],
-    7
-   ],
-   "expected": 7,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     1,
-     6,
-     6,
-     5,
-     2,
-     4,
-     4,
-     5,
-     5,
-     7
-    ],
-    7
-   ],
-   "expected": 8,
-   "visible": false
-  }
+  {"args": [[], 7], "expected": 0, "visible": false},
+  {"args": [[4], 6], "expected": 1, "visible": true},
+  {"args": [[6], 7], "expected": 1, "visible": false},
+  {"args": [[3, 5], 7], "expected": 2, "visible": false},
+  {"args": [[7, 4, 1], 7], "expected": 2, "visible": false},
+  {"args": [[5, 2, 1, 4], 6], "expected": 2, "visible": true},
+  {"args": [[1, 7, 7, 6], 7], "expected": 3, "visible": false},
+  {"args": [[5, 6, 6, 1, 3], 7], "expected": 4, "visible": false},
+  {"args": [[3, 7, 1, 5, 3, 6], 7], "expected": 4, "visible": false},
+  {"args": [[2, 3, 1, 4, 3, 2, 6], 7], "expected": 4, "visible": false},
+  {"args": [[6, 3, 2, 6, 7, 1, 2, 5], 7], "expected": 5, "visible": false},
+  {"args": [[2, 6, 4, 6, 5, 1, 5, 1, 1], 7], "expected": 5, "visible": false},
+  {"args": [[7, 5, 4, 6, 4, 7, 2, 2, 5, 3], 7], "expected": 7, "visible": false},
+  {"args": [[1, 1, 6, 6, 5, 2, 4, 4, 5, 5, 7], 7], "expected": 8, "visible": false}
  ],
- "mistakes": [
-  "off_by_one",
-  "wrong_loop"
- ],
+ "mistakes": ["off_by_one", "wrong_loop"],
  "hints": [
   "Who is the easiest partner for the heaviest parcel to share with?",
   "Consider the lightest and heaviest remaining parcels together.",
   "Sort by weight. Give the heaviest a boat. If the lightest also fits, place it aboard. Repeat until every parcel has a boat."
  ],
- "wrong": {
-  "wrong_1.py": "off_by_one",
-  "wrong_2.py": "wrong_loop"
- },
- "link": {
-  "title": "Similar on LeetCode: 881. Boats to Save People",
-  "url": "https://leetcode.com/problems/boats-to-save-people/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      5,
-      2,
-      1,
-      4
-     ],
-     6
-    ],
-    3,
-    "468e3586580d700f"
-   ],
-   "submit": [
-    9,
-    "wrong_answer",
-    [
-     [
-      5,
-      2,
-      1,
-      4
-     ],
-     6
-    ],
-    3,
-    "52f546fc56f6faa7"
-   ]
-  },
-  "wrong_2.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      4
-     ],
-     6
-    ],
-    0,
-    "32fdbaeb1dd712a6"
-   ],
-   "submit": [
-    6,
-    "wrong_answer",
-    [
-     [
-      4
-     ],
-     6
-    ],
-    0,
-    "ab5447407fe15588"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_loop"},
+ "link": {"title": "Similar on LeetCode: 881. Boats to Save People", "url": "https://leetcode.com/problems/boats-to-save-people/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 2, 1, 4], 6], 3, "468e3586580d700f"], "submit": [9, "wrong_answer", [[5, 2, 1, 4], 6], 3, "52f546fc56f6faa7"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4], 6], 0, "32fdbaeb1dd712a6"], "submit": [6, "wrong_answer", [[4], 6], 0, "ab5447407fe15588"]}},
+ "method": "opposite-ends",
+ "time": "O(n log n)",
+ "space": "O(n)",
+ "constraints": ["0 <= len(loads) <= 11", "1 <= loads[i] <= 7", "6 <= limit <= 7"]
 }

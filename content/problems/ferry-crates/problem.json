@@ -6,340 +6,39 @@
  "difficulty": "medium",
  "statement": "Crates with nonnegative integer weights sit in a line. Split the line into two nonempty groups with one cut. Return the number of crates on the left that makes the weight totals as close as possible. On a tie use the smaller left group. Return 0 for fewer than two crates.",
  "examples": [
-  {
-   "input": [
-    [
-     3,
-     3,
-     3
-    ]
-   ],
-   "output": 1,
-   "why": "Both cuts give a gap of 3. Choose one crate."
-  },
-  {
-   "input": [
-    [
-     2,
-     4,
-     6
-    ]
-   ],
-   "output": 2,
-   "why": "Two crates on the left weigh 6, just like the right."
-  }
+  {"input": [[3, 3, 3]], "output": 1, "why": "Both cuts give a gap of 3. Choose one crate."},
+  {"input": [[2, 4, 6]], "output": 2, "why": "Two crates on the left weigh 6, just like the right."}
  ],
  "function": "ferry_crates",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    []
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     6
-    ]
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     7,
-     4
-    ]
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     3,
-     3,
-     3
-    ]
-   ],
-   "expected": 1,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     2,
-     4,
-     6
-    ]
-   ],
-   "expected": 2,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     3,
-     8,
-     8
-    ]
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     0,
-     3,
-     1
-    ]
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     3,
-     7,
-     0,
-     0,
-     7
-    ]
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     8,
-     3,
-     8,
-     6,
-     0,
-     7
-    ]
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     7,
-     8,
-     5,
-     2,
-     4,
-     7,
-     3
-    ]
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     4,
-     7,
-     2,
-     5,
-     6,
-     6,
-     5,
-     2
-    ]
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     5,
-     4,
-     3,
-     4,
-     3,
-     5,
-     3,
-     4,
-     3,
-     8
-    ]
-   ],
-   "expected": 5,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     4,
-     6,
-     6,
-     8,
-     3,
-     5,
-     8,
-     7,
-     6,
-     4,
-     8,
-     8,
-     6
-    ]
-   ],
-   "expected": 7,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     4,
-     4,
-     6,
-     2,
-     5,
-     3,
-     6,
-     6,
-     8,
-     4,
-     7,
-     2,
-     2,
-     6,
-     7,
-     7,
-     5,
-     6,
-     5
-    ]
-   ],
-   "expected": 10,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     8,
-     7,
-     5,
-     8,
-     6,
-     6,
-     2,
-     4,
-     1,
-     5,
-     1,
-     8,
-     5,
-     3,
-     8,
-     4,
-     8,
-     3,
-     5,
-     5,
-     8,
-     6,
-     7,
-     2,
-     1,
-     5,
-     5,
-     7,
-     5,
-     7,
-     4
-    ]
-   ],
-   "expected": 16,
-   "visible": false
-  }
+  {"args": [[]], "expected": 0, "visible": false},
+  {"args": [[6]], "expected": 0, "visible": false},
+  {"args": [[7, 4]], "expected": 1, "visible": false},
+  {"args": [[3, 3, 3]], "expected": 1, "visible": true},
+  {"args": [[2, 4, 6]], "expected": 2, "visible": true},
+  {"args": [[3, 8, 8]], "expected": 2, "visible": false},
+  {"args": [[1, 0, 3, 1]], "expected": 1, "visible": false},
+  {"args": [[3, 7, 0, 0, 7]], "expected": 2, "visible": false},
+  {"args": [[8, 3, 8, 6, 0, 7]], "expected": 3, "visible": false},
+  {"args": [[7, 8, 5, 2, 4, 7, 3]], "expected": 3, "visible": false},
+  {"args": [[4, 7, 2, 5, 6, 6, 5, 2]], "expected": 4, "visible": false},
+  {"args": [[5, 4, 3, 4, 3, 5, 3, 4, 3, 8]], "expected": 5, "visible": false},
+  {"args": [[4, 6, 6, 8, 3, 5, 8, 7, 6, 4, 8, 8, 6]], "expected": 7, "visible": false},
+  {"args": [[4, 4, 6, 2, 5, 3, 6, 6, 8, 4, 7, 2, 2, 6, 7, 7, 5, 6, 5]], "expected": 10, "visible": false},
+  {"args": [[2, 8, 7, 5, 8, 6, 6, 2, 4, 1, 5, 1, 8, 5, 3, 8, 4, 8, 3, 5, 5, 8, 6, 7, 2, 1, 5, 5, 7, 5, 7, 4]], "expected": 16, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one"
- ],
+ "mistakes": ["misread", "off_by_one"],
  "hints": [
   "If one crate moves left, how do the two totals change?",
   "The total load stays fixed as the cut moves.",
   "Try each cut after a crate except the last. Compare the left and right totals. Save a cut only when its gap is smaller."
  ],
- "wrong": {
-  "wrong_1.py": "misread",
-  "wrong_2.py": "off_by_one"
- },
- "link": {
-  "title": "Similar on LeetCode: 724. Find Pivot Index",
-  "url": "https://leetcode.com/problems/find-pivot-index/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      3,
-      3,
-      3
-     ]
-    ],
-    2,
-    "fbb7966e34a14d7e"
-   ],
-   "submit": [
-    12,
-    "wrong_answer",
-    [
-     [
-      3,
-      3,
-      3
-     ]
-    ],
-    2,
-    "84e7626f42d2ca50"
-   ]
-  },
-  "wrong_2.py": {
-   "run": [
-    0,
-    "wrong_answer",
-    [
-     [
-      3,
-      3,
-      3
-     ]
-    ],
-    0,
-    "1d7360296916c433"
-   ],
-   "submit": [
-    2,
-    "wrong_answer",
-    [
-     [
-      7,
-      4
-     ]
-    ],
-    0,
-    "becad4b38d7660f5"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode: 724. Find Pivot Index", "url": "https://leetcode.com/problems/find-pivot-index/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 3]], 2, "fbb7966e34a14d7e"], "submit": [12, "wrong_answer", [[3, 3, 3]], 2, "84e7626f42d2ca50"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 3, 3]], 0, "1d7360296916c433"], "submit": [2, "wrong_answer", [[7, 4]], 0, "becad4b38d7660f5"]}},
+ "method": "prefix-sum",
+ "time": "O(n)",
+ "space": "O(1)",
+ "constraints": ["0 <= len(weights) <= 32", "0 <= weights[i] <= 8"]
 }

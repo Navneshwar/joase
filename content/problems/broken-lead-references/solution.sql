@@ -1,0 +1,2 @@
+SELECT id FROM Roster w WHERE pay<40 AND lead IS NOT NULL
+AND NOT EXISTS (SELECT 1 FROM Roster WHERE id=w.lead);

@@ -1,0 +1,38 @@
+{
+ "id": "orchard-growth-book",
+ "title": "Orchard Growth Book",
+ "topic": "sql-windows",
+ "method": "neighbour-rows",
+ "order": 128,
+ "difficulty": "medium",
+ "statement": "For each grove and harvest year in the log, compare that year's total kilos with the same grove's total in the immediately preceding calendar year. Report the percentage change relative to the preceding total, rounded to two decimals. Use NULL when that year is missing. Return `grove`, `yr`, `growth_pct` in that column order.",
+ "examples": [
+  {"input": [{"Harvest": [[1, 2022, 4], [1, 2022, 2], [1, 2023, 5], [1, 2025, 7]]}], "output": [[1, 2022, null], [1, 2023, -16.67], [1, 2025, null]], "why": "The change from 6 to 5 kilos is -16.67 percent. The missing 2024 harvest leaves 2025 without a comparison."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Harvest": []}], "expected": [], "visible": false},
+  {"args": [{"Harvest": [[2, 2025, 3]]}], "expected": [[2, 2025, null]], "visible": false},
+  {"args": [{"Harvest": [[1, 2022, 2], [2, 2025, 7], [2, 2020, 6]]}], "expected": [[1, 2022, null], [2, 2020, null], [2, 2025, null]], "visible": false},
+  {"args": [{"Harvest": [[1, 2022, 4], [1, 2022, 2], [1, 2023, 5], [1, 2025, 7]]}], "expected": [[1, 2022, null], [1, 2023, -16.67], [1, 2025, null]], "visible": true},
+  {"args": [{"Harvest": [[2, 2022, 7], [3, 2026, 4], [3, 2025, 7], [2, 2021, 4], [1, 2021, 2], [1, 2022, 6], [1, 2022, 1], [1, 2023, 5], [1, 2020, 6], [3, 2023, 2]]}], "expected": [[1, 2020, null], [1, 2021, -66.67], [1, 2022, 250], [1, 2023, -28.57], [2, 2021, null], [2, 2022, 75], [3, 2023, null], [3, 2025, null], [3, 2026, -42.86]], "visible": false},
+  {"args": [{"Harvest": [[2, 2020, 3], [1, 2025, 6], [2, 2021, 8], [2, 2024, 4], [1, 2024, 6], [2, 2023, 7], [3, 2022, 7], [2, 2022, 1], [3, 2023, 3], [2, 2020, 1], [2, 2022, 5], [2, 2026, 6], [2, 2020, 1], [3, 2021, 3], [1, 2021, 7], [3, 2026, 8], [3, 2023, 5]]}], "expected": [[1, 2021, null], [1, 2024, null], [1, 2025, 0], [2, 2020, null], [2, 2021, 60], [2, 2022, -25], [2, 2023, 16.67], [2, 2024, -42.86], [2, 2026, null], [3, 2021, null], [3, 2022, 133.33], [3, 2023, 14.29], [3, 2026, null]], "visible": false},
+  {"args": [{"Harvest": [[3, 2020, 4], [1, 2026, 8], [3, 2025, 5], [1, 2026, 4], [1, 2025, 3], [2, 2025, 4], [3, 2025, 3], [2, 2020, 2], [3, 2021, 6], [1, 2025, 4], [2, 2026, 2], [1, 2026, 4], [1, 2025, 6], [2, 2021, 4], [3, 2022, 3], [1, 2024, 7], [3, 2026, 8], [3, 2020, 1], [1, 2021, 8], [1, 2025, 3], [2, 2023, 3], [3, 2026, 2], [2, 2026, 5], [2, 2025, 6], [1, 2025, 5], [3, 2021, 7], [3, 2023, 1], [3, 2022, 8]]}], "expected": [[1, 2021, null], [1, 2024, null], [1, 2025, 200], [1, 2026, -23.81], [2, 2020, null], [2, 2021, 100], [2, 2023, null], [2, 2025, null], [2, 2026, -30], [3, 2020, null], [3, 2021, 160], [3, 2022, -15.38], [3, 2023, -90.91], [3, 2025, null], [3, 2026, 25]], "visible": false},
+  {"args": [{"Harvest": [[2, 2024, 4], [1, 2022, 7], [1, 2024, 3], [1, 2021, 5], [2, 2025, 3], [3, 2020, 3], [2, 2020, 7], [2, 2020, 5], [2, 2026, 6], [3, 2021, 5], [3, 2025, 5], [3, 2023, 8], [1, 2024, 3], [3, 2025, 6], [3, 2026, 7], [1, 2020, 7], [3, 2023, 1], [1, 2025, 3], [3, 2023, 4], [1, 2021, 7], [3, 2026, 8], [3, 2025, 2], [1, 2025, 5], [3, 2026, 8], [2, 2023, 4], [1, 2023, 2], [3, 2022, 2], [3, 2024, 6], [2, 2025, 3], [2, 2021, 1], [3, 2026, 3], [1, 2023, 5], [1, 2021, 2], [1, 2024, 8], [1, 2022, 7], [3, 2026, 5], [3, 2020, 8], [3, 2026, 8], [1, 2020, 4], [2, 2023, 7], [3, 2022, 6], [2, 2025, 8], [1, 2023, 6]]}], "expected": [[1, 2020, null], [1, 2021, 27.27], [1, 2022, 0], [1, 2023, -7.14], [1, 2024, 7.69], [1, 2025, -42.86], [2, 2020, null], [2, 2021, -91.67], [2, 2023, null], [2, 2024, -63.64], [2, 2025, 250], [2, 2026, -57.14], [3, 2020, null], [3, 2021, -54.55], [3, 2022, 60], [3, 2023, 62.5], [3, 2024, -53.85], [3, 2025, 116.67], [3, 2026, 200]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "Is the previous recorded year always last year?",
+  "Inspect the previous year and its total with lag.",
+  "Aggregate harvests before comparing them. Use the earlier total only if the years are adjacent."
+ ],
+ "wrong": {"wrong_1.sql": "misread"},
+ "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/yoy-growth-rate"},
+ "tables": [{"name": "Harvest", "columns": [["grove", "INT"], ["yr", "INT"], ["kilos", "INT"]], "note": "Each row records a positive weight. A grove may have several rows per year. All columns are non-NULL."}],
+ "columns": ["grove", "yr", "growth_pct"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Harvest": [[1, 2022, 4], [1, 2022, 2], [1, 2023, 5], [1, 2025, 7]]}], [[1, 2022, null], [1, 2023, -16.67], [1, 2025, 40]], "3c486631e6dba4c2"], "submit": [2, "wrong_answer", [{"Harvest": [[1, 2022, 2], [2, 2025, 7], [2, 2020, 6]]}], [[1, 2022, null], [2, 2020, null], [2, 2025, 16.67]], "b843643fd024aff5"]}}
+}

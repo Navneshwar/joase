@@ -31,7 +31,7 @@ fn start(app: &AppHandle) -> Result<(Child, Address), String> {
 
     let mut command = Command::new(python);
     command.args(["-m", "joase_api", "--port", "0", "--data"]).arg(data).arg("--content").arg(content)
-        .current_dir(code).env("JOASE_TOKEN", &token).env("PYTHONUTF8", "1")
+        .current_dir(code).env("JOASE_TOKEN", &token).env("PYTHONUTF8", "1").env("PYTHONDONTWRITEBYTECODE", "1")
         .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     #[cfg(windows)]
     {

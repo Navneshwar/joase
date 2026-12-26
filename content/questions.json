@@ -1,0 +1,2983 @@
+{
+"01-matrix": {
+"name": "01 Matrix",
+"site": "LeetCode 542",
+"level": "medium"
+},
+"132-pattern": {
+"name": "132 Pattern",
+"site": "LeetCode 456",
+"level": "medium"
+},
+"3sum": {
+"name": "3Sum",
+"site": "LeetCode 15",
+"level": "medium"
+},
+"3sum-closest": {
+"name": "3Sum Closest",
+"site": "LeetCode 16",
+"level": "medium"
+},
+"4sum": {
+"name": "4Sum",
+"site": "LeetCode 18",
+"level": "medium"
+},
+"4sum-ii": {
+"name": "4Sum II",
+"site": "LeetCode 454",
+"level": "medium"
+},
+"accounts-merge": {
+"name": "Accounts Merge",
+"site": "LeetCode 721",
+"level": "medium"
+},
+"active-users": {
+"name": "Active Users",
+"site": "LeetCode 1454",
+"level": "medium"
+},
+"add-binary": {
+"name": "Add Binary",
+"site": "LeetCode 67",
+"level": "medium"
+},
+"add-two-numbers": {
+"name": "Add Two Numbers",
+"site": "LeetCode 2",
+"level": "medium"
+},
+"alien-dictionary": {
+"name": "Alien Dictionary",
+"site": "LeetCode 269",
+"level": "hard"
+},
+"all-nodes-distance-k-in-binary-tree": {
+"name": "All Nodes Distance K in Binary Tree",
+"site": "LeetCode 863",
+"level": "medium"
+},
+"all-paths-from-source-to-target": {
+"name": "All Paths From Source to Target",
+"site": "LeetCode 797",
+"level": "medium"
+},
+"all-people-report-to-the-given-manager": {
+"name": "All People Report to the Given Manager",
+"site": "LeetCode 1270",
+"level": "medium"
+},
+"article-views-i": {
+"name": "Article Views I",
+"site": "LeetCode 1148",
+"level": "easy"
+},
+"assign-cookies": {
+"name": "Assign Cookies",
+"site": "LeetCode 455",
+"level": "easy"
+},
+"asteroid-collision": {
+"name": "Asteroid Collision",
+"site": "LeetCode 735",
+"level": "medium"
+},
+"average-of-levels-in-binary-tree": {
+"name": "Average of Levels in Binary Tree",
+"site": "LeetCode 637",
+"level": "easy"
+},
+"average-salary-departments-vs-company": {
+"name": "Average Salary: Departments VS Company",
+"site": "LeetCode 615",
+"level": "hard"
+},
+"average-selling-price": {
+"name": "Average Selling Price",
+"site": "LeetCode 1251",
+"level": "easy"
+},
+"average-time-of-process-per-machine": {
+"name": "Average Time of Process per Machine",
+"site": "LeetCode 1661",
+"level": "easy"
+},
+"backspace-string-compare": {
+"name": "Backspace String Compare",
+"site": "LeetCode 844",
+"level": "easy"
+},
+"bag-of-tokens": {
+"name": "Bag of Tokens",
+"site": "LeetCode 948",
+"level": "medium"
+},
+"balanced-binary-tree": {
+"name": "Balanced Binary Tree",
+"site": "LeetCode 110",
+"level": "easy"
+},
+"bank-account-summary-ii": {
+"name": "Bank Account Summary II",
+"site": "LeetCode 1587",
+"level": "easy"
+},
+"basic-calculator": {
+"name": "Basic Calculator",
+"site": "LeetCode 224",
+"level": "hard"
+},
+"basic-calculator-ii": {
+"name": "Basic Calculator II",
+"site": "LeetCode 227",
+"level": "medium"
+},
+"beautiful-arrangement": {
+"name": "Beautiful Arrangement",
+"site": "LeetCode 526",
+"level": "medium"
+},
+"best-time-to-buy-and-sell-stock": {
+"name": "Best Time to Buy and Sell Stock",
+"site": "LeetCode 121",
+"level": "easy"
+},
+"best-time-to-buy-and-sell-stock-ii": {
+"name": "Best Time to Buy and Sell Stock II",
+"site": "LeetCode 122",
+"level": "medium"
+},
+"best-time-to-buy-and-sell-stock-iii": {
+"name": "Best Time to Buy and Sell Stock III",
+"site": "LeetCode 123",
+"level": "hard"
+},
+"best-time-to-buy-and-sell-stock-iv": {
+"name": "Best Time to Buy and Sell Stock IV",
+"site": "LeetCode 188",
+"level": "hard"
+},
+"best-time-to-buy-and-sell-stock-with-cooldown": {
+"name": "Best Time to Buy and Sell Stock with Cooldown",
+"site": "LeetCode 309",
+"level": "medium"
+},
+"best-time-to-buy-and-sell-stock-with-transaction-fee": {
+"name": "Best Time to Buy and Sell Stock with Transaction Fee",
+"site": "LeetCode 714",
+"level": "medium"
+},
+"big-countries": {
+"name": "Big Countries",
+"site": "LeetCode 595",
+"level": "easy"
+},
+"biggest-single-number": {
+"name": "Biggest Single Number",
+"site": "LeetCode 619",
+"level": "easy"
+},
+"bikes-last-time-used": {
+"name": "Bikes Last Time Used",
+"site": "LeetCode 2687",
+"level": "easy"
+},
+"binary-search": {
+"name": "Binary Search",
+"site": "LeetCode 704",
+"level": "easy"
+},
+"binary-search-tree-iterator": {
+"name": "Binary Search Tree Iterator",
+"site": "LeetCode 173",
+"level": "medium"
+},
+"binary-tree-cameras": {
+"name": "Binary Tree Cameras",
+"site": "LeetCode 968",
+"level": "hard"
+},
+"binary-tree-level-order-traversal": {
+"name": "Binary Tree Level Order Traversal",
+"site": "LeetCode 102",
+"level": "medium"
+},
+"binary-tree-maximum-path-sum": {
+"name": "Binary Tree Maximum Path Sum",
+"site": "LeetCode 124",
+"level": "hard"
+},
+"binary-tree-paths": {
+"name": "Binary Tree Paths",
+"site": "LeetCode 257",
+"level": "easy"
+},
+"binary-tree-right-side-view": {
+"name": "Binary Tree Right Side View",
+"site": "LeetCode 199",
+"level": "medium"
+},
+"binary-tree-zigzag-level-order-traversal": {
+"name": "Binary Tree Zigzag Level Order Traversal",
+"site": "LeetCode 103",
+"level": "medium"
+},
+"bitwise-and-of-numbers-range": {
+"name": "Bitwise AND of Numbers Range",
+"site": "LeetCode 201",
+"level": "medium"
+},
+"boats-to-save-people": {
+"name": "Boats to Save People",
+"site": "LeetCode 881",
+"level": "medium"
+},
+"brick-wall": {
+"name": "Brick Wall",
+"site": "LeetCode 554",
+"level": "medium"
+},
+"bulls-and-cows": {
+"name": "Bulls and Cows",
+"site": "LeetCode 299",
+"level": "medium"
+},
+"burst-balloons": {
+"name": "Burst Balloons",
+"site": "LeetCode 312",
+"level": "hard"
+},
+"bus-routes": {
+"name": "Bus Routes",
+"site": "LeetCode 815",
+"level": "hard"
+},
+"calculate-special-bonus": {
+"name": "Calculate Special Bonus",
+"site": "LeetCode 1873",
+"level": "easy"
+},
+"can-place-flowers": {
+"name": "Can Place Flowers",
+"site": "LeetCode 605",
+"level": "easy"
+},
+"candy": {
+"name": "Candy",
+"site": "LeetCode 135",
+"level": "hard"
+},
+"capacity-to-ship-packages-within-d-days": {
+"name": "Capacity To Ship Packages Within D Days",
+"site": "LeetCode 1011",
+"level": "medium"
+},
+"capital-gainloss": {
+"name": "Capital Gain/Loss",
+"site": "LeetCode 1393",
+"level": "medium"
+},
+"car-fleet": {
+"name": "Car Fleet",
+"site": "LeetCode 853",
+"level": "medium"
+},
+"car-pooling": {
+"name": "Car Pooling",
+"site": "LeetCode 1094",
+"level": "medium"
+},
+"card-launch-success": {
+"name": "Card Launch Success",
+"site": "DataLemur, asked at JPMorgan"
+},
+"cheapest-flights-within-k-stops": {
+"name": "Cheapest Flights Within K Stops",
+"site": "LeetCode 787",
+"level": "medium"
+},
+"classes-more-than-5-students": {
+"name": "Classes With at Least 5 Students",
+"site": "LeetCode 596",
+"level": "easy"
+},
+"climbing-stairs": {
+"name": "Climbing Stairs",
+"site": "LeetCode 70",
+"level": "easy"
+},
+"clone-graph": {
+"name": "Clone Graph",
+"site": "LeetCode 133",
+"level": "medium"
+},
+"coin-change": {
+"name": "Coin Change",
+"site": "LeetCode 322",
+"level": "medium"
+},
+"coin-change-ii": {
+"name": "Coin Change II",
+"site": "LeetCode 518",
+"level": "medium"
+},
+"combination-sum": {
+"name": "Combination Sum",
+"site": "LeetCode 39",
+"level": "medium"
+},
+"combination-sum-ii": {
+"name": "Combination Sum II",
+"site": "LeetCode 40",
+"level": "medium"
+},
+"combination-sum-iii": {
+"name": "Combination Sum III",
+"site": "LeetCode 216",
+"level": "medium"
+},
+"combination-sum-iv": {
+"name": "Combination Sum IV",
+"site": "LeetCode 377",
+"level": "medium"
+},
+"combinations": {
+"name": "Combinations",
+"site": "LeetCode 77",
+"level": "medium"
+},
+"combine-two-tables": {
+"name": "Combine Two Tables",
+"site": "LeetCode 175",
+"level": "easy"
+},
+"compare-version-numbers": {
+"name": "Compare Version Numbers",
+"site": "LeetCode 165",
+"level": "medium"
+},
+"confirmation-rate": {
+"name": "Confirmation Rate",
+"site": "LeetCode 1934",
+"level": "medium"
+},
+"consecutive-available-seats": {
+"name": "Consecutive Available Seats",
+"site": "LeetCode 603",
+"level": "easy"
+},
+"consecutive-numbers": {
+"name": "Consecutive Numbers",
+"site": "LeetCode 180",
+"level": "medium"
+},
+"construct-binary-tree-from-inorder-and-postorder-traversal": {
+"name": "Construct Binary Tree from Inorder and Postorder Traversal",
+"site": "LeetCode 106",
+"level": "medium"
+},
+"construct-binary-tree-from-preorder-and-inorder-traversal": {
+"name": "Construct Binary Tree from Preorder and Inorder Traversal",
+"site": "LeetCode 105",
+"level": "medium"
+},
+"construct-quad-tree": {
+"name": "Construct Quad Tree",
+"site": "LeetCode 427",
+"level": "medium"
+},
+"container-with-most-water": {
+"name": "Container With Most Water",
+"site": "LeetCode 11",
+"level": "medium"
+},
+"contains-duplicate": {
+"name": "Contains Duplicate",
+"site": "LeetCode 217",
+"level": "easy"
+},
+"contains-duplicate-ii": {
+"name": "Contains Duplicate II",
+"site": "LeetCode 219",
+"level": "easy"
+},
+"contiguous-array": {
+"name": "Contiguous Array",
+"site": "LeetCode 525",
+"level": "medium"
+},
+"continuous-subarray-sum": {
+"name": "Continuous Subarray Sum",
+"site": "LeetCode 523",
+"level": "medium"
+},
+"convert-binary-number-in-a-linked-list-to-integer": {
+"name": "Convert Binary Number in a Linked List to Integer",
+"site": "LeetCode 1290",
+"level": "easy"
+},
+"convert-bst-to-greater-tree": {
+"name": "Convert BST to Greater Tree",
+"site": "LeetCode 538",
+"level": "medium"
+},
+"convert-sorted-array-to-binary-search-tree": {
+"name": "Convert Sorted Array to Binary Search Tree",
+"site": "LeetCode 108",
+"level": "easy"
+},
+"copy-list-with-random-pointer": {
+"name": "Copy List with Random Pointer",
+"site": "LeetCode 138",
+"level": "medium"
+},
+"corporate-flight-bookings": {
+"name": "Corporate Flight Bookings",
+"site": "LeetCode 1109",
+"level": "medium"
+},
+"count-and-say": {
+"name": "Count and Say",
+"site": "LeetCode 38",
+"level": "medium"
+},
+"count-complete-tree-nodes": {
+"name": "Count Complete Tree Nodes",
+"site": "LeetCode 222",
+"level": "medium"
+},
+"count-good-nodes-in-binary-tree": {
+"name": "Count Good Nodes in Binary Tree",
+"site": "LeetCode 1448",
+"level": "medium"
+},
+"count-number-of-nice-subarrays": {
+"name": "Count Number of Nice Subarrays",
+"site": "LeetCode 1248",
+"level": "medium"
+},
+"count-primes": {
+"name": "Count Primes",
+"site": "LeetCode 204",
+"level": "medium"
+},
+"count-salary-categories": {
+"name": "Count Salary Categories",
+"site": "LeetCode 1907",
+"level": "medium"
+},
+"count-student-number-in-departments": {
+"name": "Count Student Number in Departments",
+"site": "LeetCode 580",
+"level": "medium"
+},
+"counting-bits": {
+"name": "Counting Bits",
+"site": "LeetCode 338",
+"level": "easy"
+},
+"course-schedule": {
+"name": "Course Schedule",
+"site": "LeetCode 207",
+"level": "medium"
+},
+"course-schedule-ii": {
+"name": "Course Schedule II",
+"site": "LeetCode 210",
+"level": "medium"
+},
+"critical-connections-in-a-network": {
+"name": "Critical Connections in a Network",
+"site": "LeetCode 1192",
+"level": "hard"
+},
+"customer-placing-the-largest-number-of-orders": {
+"name": "Customer Placing the Largest Number of Orders",
+"site": "LeetCode 586",
+"level": "easy"
+},
+"customer-who-visited-but-did-not-make-any-transactions": {
+"name": "Customer Who Visited but Did Not Make Any Transactions",
+"site": "LeetCode 1581",
+"level": "easy"
+},
+"customers-who-bought-all-products": {
+"name": "Customers Who Bought All Products",
+"site": "LeetCode 1045",
+"level": "medium"
+},
+"customers-who-bought-products-a-and-b-but-not-c": {
+"name": "Customers Who Bought Products A and B but Not C",
+"site": "LeetCode 1398",
+"level": "medium"
+},
+"customers-who-never-order": {
+"name": "Customers Who Never Order",
+"site": "LeetCode 183",
+"level": "easy"
+},
+"customers-with-strictly-increasing-purchases": {
+"name": "Customers With Strictly Increasing Purchases",
+"site": "LeetCode 2474",
+"level": "hard"
+},
+"daily-leads-and-partners": {
+"name": "Daily Leads and Partners",
+"site": "LeetCode 1693",
+"level": "easy"
+},
+"daily-temperatures": {
+"name": "Daily Temperatures",
+"site": "LeetCode 739",
+"level": "medium"
+},
+"decode-string": {
+"name": "Decode String",
+"site": "LeetCode 394",
+"level": "medium"
+},
+"decode-ways": {
+"name": "Decode Ways",
+"site": "LeetCode 91",
+"level": "medium"
+},
+"delete-and-earn": {
+"name": "Delete and Earn",
+"site": "LeetCode 740",
+"level": "medium"
+},
+"delete-duplicate-emails": {
+"name": "Delete Duplicate Emails",
+"site": "LeetCode 196",
+"level": "easy"
+},
+"delete-node-in-a-bst": {
+"name": "Delete Node in a BST",
+"site": "LeetCode 450",
+"level": "medium"
+},
+"delete-the-middle-node-of-a-linked-list": {
+"name": "Delete the Middle Node of a Linked List",
+"site": "LeetCode 2095",
+"level": "medium"
+},
+"department-highest-salary": {
+"name": "Department Highest Salary",
+"site": "LeetCode 184",
+"level": "medium"
+},
+"department-top-three-salaries": {
+"name": "Department Top Three Salaries",
+"site": "LeetCode 185",
+"level": "hard"
+},
+"design-add-and-search-words-data-structure": {
+"name": "Design Add and Search Words Data Structure",
+"site": "LeetCode 211",
+"level": "medium"
+},
+"design-twitter": {
+"name": "Design Twitter",
+"site": "LeetCode 355",
+"level": "medium"
+},
+"detect-squares": {
+"name": "Detect Squares",
+"site": "LeetCode 2013",
+"level": "medium"
+},
+"determine-if-two-strings-are-close": {
+"name": "Determine if Two Strings Are Close",
+"site": "LeetCode 1657",
+"level": "medium"
+},
+"detonate-the-maximum-bombs": {
+"name": "Detonate the Maximum Bombs",
+"site": "LeetCode 2101",
+"level": "medium"
+},
+"diagonal-traverse": {
+"name": "Diagonal Traverse",
+"site": "LeetCode 498",
+"level": "medium"
+},
+"diameter-of-binary-tree": {
+"name": "Diameter of Binary Tree",
+"site": "LeetCode 543",
+"level": "easy"
+},
+"distinct-subsequences": {
+"name": "Distinct Subsequences",
+"site": "LeetCode 115",
+"level": "hard"
+},
+"distribute-coins-in-binary-tree": {
+"name": "Distribute Coins in Binary Tree",
+"site": "LeetCode 979",
+"level": "medium"
+},
+"domino-and-tromino-tiling": {
+"name": "Domino and Tromino Tiling",
+"site": "LeetCode 790",
+"level": "medium"
+},
+"dota2-senate": {
+"name": "Dota2 Senate",
+"site": "LeetCode 649",
+"level": "medium"
+},
+"double-a-number-represented-as-a-linked-list": {
+"name": "Double a Number Represented as a Linked List",
+"site": "LeetCode 2816",
+"level": "medium"
+},
+"dungeon-game": {
+"name": "Dungeon Game",
+"site": "LeetCode 174",
+"level": "hard"
+},
+"duplicate-emails": {
+"name": "Duplicate Emails",
+"site": "LeetCode 182",
+"level": "easy"
+},
+"edit-distance": {
+"name": "Edit Distance",
+"site": "LeetCode 72",
+"level": "medium"
+},
+"employee-bonus": {
+"name": "Employee Bonus",
+"site": "LeetCode 577",
+"level": "easy"
+},
+"employees-earning-more-than-their-managers": {
+"name": "Employees Earning More Than Their Managers",
+"site": "LeetCode 181",
+"level": "easy"
+},
+"employees-whose-manager-left-the-company": {
+"name": "Employees Whose Manager Left the Company",
+"site": "LeetCode 1978",
+"level": "easy"
+},
+"employees-with-missing-information": {
+"name": "Employees With Missing Information",
+"site": "LeetCode 1965",
+"level": "easy"
+},
+"encode-and-decode-strings": {
+"name": "Encode and Decode Strings",
+"site": "LeetCode 271",
+"level": "medium"
+},
+"equal-row-and-column-pairs": {
+"name": "Equal Row and Column Pairs",
+"site": "LeetCode 2352",
+"level": "medium"
+},
+"evaluate-boolean-expression": {
+"name": "Evaluate Boolean Expression",
+"site": "LeetCode 1440",
+"level": "medium"
+},
+"evaluate-division": {
+"name": "Evaluate Division",
+"site": "LeetCode 399",
+"level": "medium"
+},
+"evaluate-reverse-polish-notation": {
+"name": "Evaluate Reverse Polish Notation",
+"site": "LeetCode 150",
+"level": "medium"
+},
+"excel-sheet-column-number": {
+"name": "Excel Sheet Column Number",
+"site": "LeetCode 171",
+"level": "easy"
+},
+"excel-sheet-column-title": {
+"name": "Excel Sheet Column Title",
+"site": "LeetCode 168",
+"level": "easy"
+},
+"exchange-seats": {
+"name": "Exchange Seats",
+"site": "LeetCode 626",
+"level": "medium"
+},
+"expression-add-operators": {
+"name": "Expression Add Operators",
+"site": "LeetCode 282",
+"level": "hard"
+},
+"factorial-trailing-zeroes": {
+"name": "Factorial Trailing Zeroes",
+"site": "LeetCode 172",
+"level": "medium"
+},
+"final-prices-with-a-special-discount-in-a-shop": {
+"name": "Final Prices With a Special Discount in a Shop",
+"site": "LeetCode 1475",
+"level": "easy"
+},
+"find-all-anagrams-in-a-string": {
+"name": "Find All Anagrams in a String",
+"site": "LeetCode 438",
+"level": "medium"
+},
+"find-all-numbers-disappeared-in-an-array": {
+"name": "Find All Numbers Disappeared in an Array",
+"site": "LeetCode 448",
+"level": "easy"
+},
+"find-cumulative-salary-of-an-employee": {
+"name": "Find Cumulative Salary of an Employee",
+"site": "LeetCode 579",
+"level": "hard"
+},
+"find-customer-referee": {
+"name": "Find Customer Referee",
+"site": "LeetCode 584",
+"level": "easy"
+},
+"find-eventual-safe-states": {
+"name": "Find Eventual Safe States",
+"site": "LeetCode 802",
+"level": "medium"
+},
+"find-first-and-last-position-of-element-in-sorted-array": {
+"name": "Find First and Last Position of Element in Sorted Array",
+"site": "LeetCode 34",
+"level": "medium"
+},
+"find-followers-count": {
+"name": "Find Followers Count",
+"site": "LeetCode 1729",
+"level": "easy"
+},
+"find-k-closest-elements": {
+"name": "Find K Closest Elements",
+"site": "LeetCode 658",
+"level": "medium"
+},
+"find-k-pairs-with-smallest-sums": {
+"name": "Find K Pairs with Smallest Sums",
+"site": "LeetCode 373",
+"level": "medium"
+},
+"find-median-from-data-stream": {
+"name": "Find Median from Data Stream",
+"site": "LeetCode 295",
+"level": "hard"
+},
+"find-median-given-frequency-of-numbers": {
+"name": "Find Median Given Frequency of Numbers",
+"site": "LeetCode 571",
+"level": "hard"
+},
+"find-minimum-in-rotated-sorted-array": {
+"name": "Find Minimum in Rotated Sorted Array",
+"site": "LeetCode 153",
+"level": "medium"
+},
+"find-peak-element": {
+"name": "Find Peak Element",
+"site": "LeetCode 162",
+"level": "medium"
+},
+"find-pivot-index": {
+"name": "Find Pivot Index",
+"site": "LeetCode 724",
+"level": "easy"
+},
+"find-smallest-letter-greater-than-target": {
+"name": "Find Smallest Letter Greater Than Target",
+"site": "LeetCode 744",
+"level": "easy"
+},
+"find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance": {
+"name": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+"site": "LeetCode 1334",
+"level": "medium"
+},
+"find-the-difference-of-two-arrays": {
+"name": "Find the Difference of Two Arrays",
+"site": "LeetCode 2215",
+"level": "easy"
+},
+"find-the-duplicate-number": {
+"name": "Find the Duplicate Number",
+"site": "LeetCode 287",
+"level": "medium"
+},
+"find-the-highest-altitude": {
+"name": "Find the Highest Altitude",
+"site": "LeetCode 1732",
+"level": "easy"
+},
+"find-the-index-of-the-first-occurrence-in-a-string": {
+"name": "Find the Index of the First Occurrence in a String",
+"site": "LeetCode 28",
+"level": "easy"
+},
+"find-the-missing-ids": {
+"name": "Find the Missing IDs",
+"site": "LeetCode 1613",
+"level": "medium"
+},
+"find-the-quiet-students-in-all-exams": {
+"name": "Find the Quiet Students in All Exams",
+"site": "LeetCode 1412",
+"level": "hard"
+},
+"find-the-start-and-end-number-of-continuous-ranges": {
+"name": "Find the Start and End Number of Continuous Ranges",
+"site": "LeetCode 1285",
+"level": "medium"
+},
+"find-the-subtasks-that-did-not-execute": {
+"name": "Find the Subtasks That Did Not Execute",
+"site": "LeetCode 1767",
+"level": "hard"
+},
+"find-the-town-judge": {
+"name": "Find the Town Judge",
+"site": "LeetCode 997",
+"level": "easy"
+},
+"find-total-time-spent-by-each-employee": {
+"name": "Find Total Time Spent by Each Employee",
+"site": "LeetCode 1741",
+"level": "easy"
+},
+"find-users-with-valid-e-mails": {
+"name": "Find Users With Valid E-Mails",
+"site": "LeetCode 1517",
+"level": "easy"
+},
+"first-and-last-call-on-the-same-day": {
+"name": "First and Last Call On the Same Day",
+"site": "LeetCode 1972",
+"level": "hard"
+},
+"first-bad-version": {
+"name": "First Bad Version",
+"site": "LeetCode 278",
+"level": "easy"
+},
+"first-missing-positive": {
+"name": "First Missing Positive",
+"site": "LeetCode 41",
+"level": "hard"
+},
+"first-unique-character-in-a-string": {
+"name": "First Unique Character in a String",
+"site": "LeetCode 387",
+"level": "easy"
+},
+"fix-names-in-a-table": {
+"name": "Fix Names in a Table",
+"site": "LeetCode 1667",
+"level": "easy"
+},
+"fizz-buzz": {
+"name": "Fizz Buzz",
+"site": "LeetCode 412",
+"level": "easy"
+},
+"flatten-binary-tree-to-linked-list": {
+"name": "Flatten Binary Tree to Linked List",
+"site": "LeetCode 114",
+"level": "medium"
+},
+"flood-fill": {
+"name": "Flood Fill",
+"site": "LeetCode 733",
+"level": "easy"
+},
+"frequency-of-the-most-frequent-element": {
+"name": "Frequency of the Most Frequent Element",
+"site": "LeetCode 1838",
+"level": "medium"
+},
+"friend-requests-ii-who-has-the-most-friends": {
+"name": "Friend Requests II: Who Has the Most Friends",
+"site": "LeetCode 602",
+"level": "medium"
+},
+"fruit-into-baskets": {
+"name": "Fruit Into Baskets",
+"site": "LeetCode 904",
+"level": "medium"
+},
+"furthest-building-you-can-reach": {
+"name": "Furthest Building You Can Reach",
+"site": "LeetCode 1642",
+"level": "medium"
+},
+"game-of-life": {
+"name": "Game of Life",
+"site": "LeetCode 289",
+"level": "medium"
+},
+"game-play-analysis-i": {
+"name": "Game Play Analysis I",
+"site": "LeetCode 511",
+"level": "easy"
+},
+"game-play-analysis-iii": {
+"name": "Game Play Analysis III",
+"site": "LeetCode 534",
+"level": "medium"
+},
+"game-play-analysis-iv": {
+"name": "Game Play Analysis IV",
+"site": "LeetCode 550",
+"level": "medium"
+},
+"game-play-analysis-v": {
+"name": "Game Play Analysis V",
+"site": "LeetCode 1097",
+"level": "hard"
+},
+"gas-station": {
+"name": "Gas Station",
+"site": "LeetCode 134",
+"level": "medium"
+},
+"generate-parentheses": {
+"name": "Generate Parentheses",
+"site": "LeetCode 22",
+"level": "medium"
+},
+"generate-the-invoice": {
+"name": "Generate the Invoice",
+"site": "LeetCode 2362",
+"level": "hard"
+},
+"get-the-second-most-recent-activity": {
+"name": "Get the Second Most Recent Activity",
+"site": "LeetCode 1369",
+"level": "hard"
+},
+"graph-valid-tree": {
+"name": "Graph Valid Tree",
+"site": "LeetCode 261",
+"level": "medium"
+},
+"gray-code": {
+"name": "Gray Code",
+"site": "LeetCode 89",
+"level": "medium"
+},
+"greatest-common-divisor-of-strings": {
+"name": "Greatest Common Divisor of Strings",
+"site": "LeetCode 1071",
+"level": "easy"
+},
+"group-anagrams": {
+"name": "Group Anagrams",
+"site": "LeetCode 49",
+"level": "medium"
+},
+"group-shifted-strings": {
+"name": "Group Shifted Strings",
+"site": "LeetCode 249",
+"level": "medium"
+},
+"group-sold-products-by-the-date": {
+"name": "Group Sold Products By The Date",
+"site": "LeetCode 1484",
+"level": "easy"
+},
+"grumpy-bookstore-owner": {
+"name": "Grumpy Bookstore Owner",
+"site": "LeetCode 1052",
+"level": "medium"
+},
+"guess-number-higher-or-lower": {
+"name": "Guess Number Higher or Lower",
+"site": "LeetCode 374",
+"level": "easy"
+},
+"h-index": {
+"name": "H-Index",
+"site": "LeetCode 274",
+"level": "medium"
+},
+"hamming-distance": {
+"name": "Hamming Distance",
+"site": "LeetCode 461",
+"level": "easy"
+},
+"hand-of-straights": {
+"name": "Hand of Straights",
+"site": "LeetCode 846",
+"level": "medium"
+},
+"happy-number": {
+"name": "Happy Number",
+"site": "LeetCode 202",
+"level": "easy"
+},
+"hopper-company-queries-i": {
+"name": "Hopper Company Queries I",
+"site": "LeetCode 1635",
+"level": "hard"
+},
+"hopper-company-queries-iii": {
+"name": "Hopper Company Queries III",
+"site": "LeetCode 1651",
+"level": "hard"
+},
+"house-robber": {
+"name": "House Robber",
+"site": "LeetCode 198",
+"level": "medium"
+},
+"house-robber-ii": {
+"name": "House Robber II",
+"site": "LeetCode 213",
+"level": "medium"
+},
+"house-robber-iii": {
+"name": "House Robber III",
+"site": "LeetCode 337",
+"level": "medium"
+},
+"human-traffic-of-stadium": {
+"name": "Human Traffic of Stadium",
+"site": "LeetCode 601",
+"level": "hard"
+},
+"immediate-food-delivery-ii": {
+"name": "Immediate Food Delivery II",
+"site": "LeetCode 1174",
+"level": "medium"
+},
+"implement-queue-using-stacks": {
+"name": "Implement Queue using Stacks",
+"site": "LeetCode 232",
+"level": "easy"
+},
+"implement-trie-prefix-tree": {
+"name": "Implement Trie (Prefix Tree)",
+"site": "LeetCode 208",
+"level": "medium"
+},
+"increasing-triplet-subsequence": {
+"name": "Increasing Triplet Subsequence",
+"site": "LeetCode 334",
+"level": "medium"
+},
+"insert-delete-getrandom-o1": {
+"name": "Insert Delete GetRandom O(1)",
+"site": "LeetCode 380",
+"level": "medium"
+},
+"insert-interval": {
+"name": "Insert Interval",
+"site": "LeetCode 57",
+"level": "medium"
+},
+"insert-into-a-binary-search-tree": {
+"name": "Insert into a Binary Search Tree",
+"site": "LeetCode 701",
+"level": "medium"
+},
+"integer-to-english-words": {
+"name": "Integer to English Words",
+"site": "LeetCode 273",
+"level": "hard"
+},
+"integer-to-roman": {
+"name": "Integer to Roman",
+"site": "LeetCode 12",
+"level": "medium"
+},
+"interleaving-string": {
+"name": "Interleaving String",
+"site": "LeetCode 97",
+"level": "medium"
+},
+"intersection-of-two-arrays": {
+"name": "Intersection of Two Arrays",
+"site": "LeetCode 349",
+"level": "easy"
+},
+"intersection-of-two-arrays-ii": {
+"name": "Intersection of Two Arrays II",
+"site": "LeetCode 350",
+"level": "easy"
+},
+"interval-list-intersections": {
+"name": "Interval List Intersections",
+"site": "LeetCode 986",
+"level": "medium"
+},
+"invalid-tweets": {
+"name": "Invalid Tweets",
+"site": "LeetCode 1683",
+"level": "easy"
+},
+"invert-binary-tree": {
+"name": "Invert Binary Tree",
+"site": "LeetCode 226",
+"level": "easy"
+},
+"investments-in-2016": {
+"name": "Investments in 2016",
+"site": "LeetCode 585",
+"level": "medium"
+},
+"ipo": {
+"name": "IPO",
+"site": "LeetCode 502",
+"level": "hard"
+},
+"is-graph-bipartite": {
+"name": "Is Graph Bipartite?",
+"site": "LeetCode 785",
+"level": "medium"
+},
+"is-subsequence": {
+"name": "Is Subsequence",
+"site": "LeetCode 392",
+"level": "easy"
+},
+"island-perimeter": {
+"name": "Island Perimeter",
+"site": "LeetCode 463",
+"level": "easy"
+},
+"isomorphic-strings": {
+"name": "Isomorphic Strings",
+"site": "LeetCode 205",
+"level": "easy"
+},
+"jump-game": {
+"name": "Jump Game",
+"site": "LeetCode 55",
+"level": "medium"
+},
+"jump-game-ii": {
+"name": "Jump Game II",
+"site": "LeetCode 45",
+"level": "medium"
+},
+"k-closest-points-to-origin": {
+"name": "K Closest Points to Origin",
+"site": "LeetCode 973",
+"level": "medium"
+},
+"keys-and-rooms": {
+"name": "Keys and Rooms",
+"site": "LeetCode 841",
+"level": "medium"
+},
+"kids-with-the-greatest-number-of-candies": {
+"name": "Kids With the Greatest Number of Candies",
+"site": "LeetCode 1431",
+"level": "easy"
+},
+"koko-eating-bananas": {
+"name": "Koko Eating Bananas",
+"site": "LeetCode 875",
+"level": "medium"
+},
+"kth-largest-element-in-a-stream": {
+"name": "Kth Largest Element in a Stream",
+"site": "LeetCode 703",
+"level": "easy"
+},
+"kth-largest-element-in-an-array": {
+"name": "Kth Largest Element in an Array",
+"site": "LeetCode 215",
+"level": "medium"
+},
+"kth-missing-positive-number": {
+"name": "Kth Missing Positive Number",
+"site": "LeetCode 1539",
+"level": "easy"
+},
+"kth-smallest-element-in-a-bst": {
+"name": "Kth Smallest Element in a BST",
+"site": "LeetCode 230",
+"level": "medium"
+},
+"kth-smallest-element-in-a-sorted-matrix": {
+"name": "Kth Smallest Element in a Sorted Matrix",
+"site": "LeetCode 378",
+"level": "medium"
+},
+"largest-number": {
+"name": "Largest Number",
+"site": "LeetCode 179",
+"level": "medium"
+},
+"largest-rectangle-in-histogram": {
+"name": "Largest Rectangle in Histogram",
+"site": "LeetCode 84",
+"level": "hard"
+},
+"last-person-to-fit-in-the-bus": {
+"name": "Last Person to Fit in the Bus",
+"site": "LeetCode 1204",
+"level": "medium"
+},
+"last-stone-weight": {
+"name": "Last Stone Weight",
+"site": "LeetCode 1046",
+"level": "easy"
+},
+"last-stone-weight-ii": {
+"name": "Last Stone Weight II",
+"site": "LeetCode 1049",
+"level": "medium"
+},
+"leaf-similar-trees": {
+"name": "Leaf-Similar Trees",
+"site": "LeetCode 872",
+"level": "easy"
+},
+"leetcodify-friends-recommendations": {
+"name": "Leetcodify Friends Recommendations",
+"site": "LeetCode 1917",
+"level": "hard"
+},
+"lemonade-change": {
+"name": "Lemonade Change",
+"site": "LeetCode 860",
+"level": "easy"
+},
+"length-of-last-word": {
+"name": "Length of Last Word",
+"site": "LeetCode 58",
+"level": "easy"
+},
+"letter-case-permutation": {
+"name": "Letter Case Permutation",
+"site": "LeetCode 784",
+"level": "medium"
+},
+"letter-combinations-of-a-phone-number": {
+"name": "Letter Combinations of a Phone Number",
+"site": "LeetCode 17",
+"level": "medium"
+},
+"linked-list-cycle": {
+"name": "Linked List Cycle",
+"site": "LeetCode 141",
+"level": "easy"
+},
+"list-the-products-ordered-in-a-period": {
+"name": "List the Products Ordered in a Period",
+"site": "LeetCode 1327",
+"level": "easy"
+},
+"long-pressed-name": {
+"name": "Long Pressed Name",
+"site": "LeetCode 925",
+"level": "easy"
+},
+"longest-arithmetic-subsequence": {
+"name": "Longest Arithmetic Subsequence",
+"site": "LeetCode 1027",
+"level": "medium"
+},
+"longest-common-prefix": {
+"name": "Longest Common Prefix",
+"site": "LeetCode 14",
+"level": "easy"
+},
+"longest-common-subsequence": {
+"name": "Longest Common Subsequence",
+"site": "LeetCode 1143",
+"level": "medium"
+},
+"longest-consecutive-sequence": {
+"name": "Longest Consecutive Sequence",
+"site": "LeetCode 128",
+"level": "medium"
+},
+"longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit": {
+"name": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+"site": "LeetCode 1438",
+"level": "medium"
+},
+"longest-happy-prefix": {
+"name": "Longest Happy Prefix",
+"site": "LeetCode 1392",
+"level": "hard"
+},
+"longest-increasing-path-in-a-matrix": {
+"name": "Longest Increasing Path in a Matrix",
+"site": "LeetCode 329",
+"level": "hard"
+},
+"longest-increasing-subsequence": {
+"name": "Longest Increasing Subsequence",
+"site": "LeetCode 300",
+"level": "medium"
+},
+"longest-mountain-in-array": {
+"name": "Longest Mountain in Array",
+"site": "LeetCode 845",
+"level": "medium"
+},
+"longest-palindrome": {
+"name": "Longest Palindrome",
+"site": "LeetCode 409",
+"level": "easy"
+},
+"longest-palindromic-subsequence": {
+"name": "Longest Palindromic Subsequence",
+"site": "LeetCode 516",
+"level": "medium"
+},
+"longest-palindromic-substring": {
+"name": "Longest Palindromic Substring",
+"site": "LeetCode 5",
+"level": "medium"
+},
+"longest-repeating-character-replacement": {
+"name": "Longest Repeating Character Replacement",
+"site": "LeetCode 424",
+"level": "medium"
+},
+"longest-string-chain": {
+"name": "Longest String Chain",
+"site": "LeetCode 1048",
+"level": "medium"
+},
+"longest-subarray-of-1s-after-deleting-one-element": {
+"name": "Longest Subarray of 1's After Deleting One Element",
+"site": "LeetCode 1493",
+"level": "medium"
+},
+"longest-substring-without-repeating-characters": {
+"name": "Longest Substring Without Repeating Characters",
+"site": "LeetCode 3",
+"level": "medium"
+},
+"longest-valid-parentheses": {
+"name": "Longest Valid Parentheses",
+"site": "LeetCode 32",
+"level": "hard"
+},
+"longest-winning-streak": {
+"name": "Longest Winning Streak",
+"site": "LeetCode 2173",
+"level": "hard"
+},
+"longest-word-in-dictionary": {
+"name": "Longest Word in Dictionary",
+"site": "LeetCode 720",
+"level": "medium"
+},
+"longest-zigzag-path-in-a-binary-tree": {
+"name": "Longest ZigZag Path in a Binary Tree",
+"site": "LeetCode 1372",
+"level": "medium"
+},
+"low-quality-problems": {
+"name": "Low-Quality Problems",
+"site": "LeetCode 2026",
+"level": "easy"
+},
+"lowest-common-ancestor-of-a-binary-search-tree": {
+"name": "Lowest Common Ancestor of a Binary Search Tree",
+"site": "LeetCode 235",
+"level": "medium"
+},
+"lowest-common-ancestor-of-a-binary-tree": {
+"name": "Lowest Common Ancestor of a Binary Tree",
+"site": "LeetCode 236",
+"level": "medium"
+},
+"lru-cache": {
+"name": "LRU Cache",
+"site": "LeetCode 146",
+"level": "medium"
+},
+"magnetic-force-between-two-balls": {
+"name": "Magnetic Force Between Two Balls",
+"site": "LeetCode 1552",
+"level": "medium"
+},
+"majority-element": {
+"name": "Majority Element",
+"site": "LeetCode 169",
+"level": "easy"
+},
+"managers-with-at-least-5-direct-reports": {
+"name": "Managers with at Least 5 Direct Reports",
+"site": "LeetCode 570",
+"level": "medium"
+},
+"market-analysis-i": {
+"name": "Market Analysis I",
+"site": "LeetCode 1158",
+"level": "medium"
+},
+"market-analysis-ii": {
+"name": "Market Analysis II",
+"site": "LeetCode 1159",
+"level": "hard"
+},
+"matchsticks-to-square": {
+"name": "Matchsticks to Square",
+"site": "LeetCode 473",
+"level": "medium"
+},
+"max-area-of-island": {
+"name": "Max Area of Island",
+"site": "LeetCode 695",
+"level": "medium"
+},
+"max-consecutive-ones": {
+"name": "Max Consecutive Ones",
+"site": "LeetCode 485",
+"level": "easy"
+},
+"max-consecutive-ones-iii": {
+"name": "Max Consecutive Ones III",
+"site": "LeetCode 1004",
+"level": "medium"
+},
+"max-number-of-k-sum-pairs": {
+"name": "Max Number of K-Sum Pairs",
+"site": "LeetCode 1679",
+"level": "medium"
+},
+"max-points-on-a-line": {
+"name": "Max Points on a Line",
+"site": "LeetCode 149",
+"level": "hard"
+},
+"maximal-rectangle": {
+"name": "Maximal Rectangle",
+"site": "LeetCode 85",
+"level": "hard"
+},
+"maximal-square": {
+"name": "Maximal Square",
+"site": "LeetCode 221",
+"level": "medium"
+},
+"maximum-average-subarray-i": {
+"name": "Maximum Average Subarray I",
+"site": "LeetCode 643",
+"level": "easy"
+},
+"maximum-depth-of-binary-tree": {
+"name": "Maximum Depth of Binary Tree",
+"site": "LeetCode 104",
+"level": "easy"
+},
+"maximum-difference-between-node-and-ancestor": {
+"name": "Maximum Difference Between Node and Ancestor",
+"site": "LeetCode 1026",
+"level": "medium"
+},
+"maximum-length-of-pair-chain": {
+"name": "Maximum Length of Pair Chain",
+"site": "LeetCode 646",
+"level": "medium"
+},
+"maximum-length-of-repeated-subarray": {
+"name": "Maximum Length of Repeated Subarray",
+"site": "LeetCode 718",
+"level": "medium"
+},
+"maximum-level-sum-of-a-binary-tree": {
+"name": "Maximum Level Sum of a Binary Tree",
+"site": "LeetCode 1161",
+"level": "medium"
+},
+"maximum-nesting-depth-of-the-parentheses": {
+"name": "Maximum Nesting Depth of the Parentheses",
+"site": "LeetCode 1614",
+"level": "easy"
+},
+"maximum-number-of-vowels-in-a-substring-of-given-length": {
+"name": "Maximum Number of Vowels in a Substring of Given Length",
+"site": "LeetCode 1456",
+"level": "medium"
+},
+"maximum-performance-of-a-team": {
+"name": "Maximum Performance of a Team",
+"site": "LeetCode 1383",
+"level": "hard"
+},
+"maximum-points-you-can-obtain-from-cards": {
+"name": "Maximum Points You Can Obtain from Cards",
+"site": "LeetCode 1423",
+"level": "medium"
+},
+"maximum-product-subarray": {
+"name": "Maximum Product Subarray",
+"site": "LeetCode 152",
+"level": "medium"
+},
+"maximum-profit-in-job-scheduling": {
+"name": "Maximum Profit in Job Scheduling",
+"site": "LeetCode 1235",
+"level": "hard"
+},
+"maximum-subarray": {
+"name": "Maximum Subarray",
+"site": "LeetCode 53",
+"level": "medium"
+},
+"maximum-subsequence-score": {
+"name": "Maximum Subsequence Score",
+"site": "LeetCode 2542",
+"level": "medium"
+},
+"maximum-sum-circular-subarray": {
+"name": "Maximum Sum Circular Subarray",
+"site": "LeetCode 918",
+"level": "medium"
+},
+"maximum-twin-sum-of-a-linked-list": {
+"name": "Maximum Twin Sum of a Linked List",
+"site": "LeetCode 2130",
+"level": "medium"
+},
+"maximum-units-on-a-truck": {
+"name": "Maximum Units on a Truck",
+"site": "LeetCode 1710",
+"level": "easy"
+},
+"maximum-width-of-binary-tree": {
+"name": "Maximum Width of Binary Tree",
+"site": "LeetCode 662",
+"level": "medium"
+},
+"maximum-xor-of-two-numbers-in-an-array": {
+"name": "Maximum XOR of Two Numbers in an Array",
+"site": "LeetCode 421",
+"level": "medium"
+},
+"median-employee-salary": {
+"name": "Median Employee Salary",
+"site": "LeetCode 569",
+"level": "hard"
+},
+"median-of-two-sorted-arrays": {
+"name": "Median of Two Sorted Arrays",
+"site": "LeetCode 4",
+"level": "hard"
+},
+"meeting-rooms": {
+"name": "Meeting Rooms",
+"site": "LeetCode 252",
+"level": "easy"
+},
+"meeting-rooms-ii": {
+"name": "Meeting Rooms II",
+"site": "LeetCode 253",
+"level": "medium"
+},
+"merge-intervals": {
+"name": "Merge Intervals",
+"site": "LeetCode 56",
+"level": "medium"
+},
+"merge-k-sorted-lists": {
+"name": "Merge k Sorted Lists",
+"site": "LeetCode 23",
+"level": "hard"
+},
+"merge-sorted-array": {
+"name": "Merge Sorted Array",
+"site": "LeetCode 88",
+"level": "easy"
+},
+"merge-strings-alternately": {
+"name": "Merge Strings Alternately",
+"site": "LeetCode 1768",
+"level": "easy"
+},
+"merge-triplets-to-form-target-triplet": {
+"name": "Merge Triplets to Form Target Triplet",
+"site": "LeetCode 1899",
+"level": "medium"
+},
+"merge-two-binary-trees": {
+"name": "Merge Two Binary Trees",
+"site": "LeetCode 617",
+"level": "easy"
+},
+"merge-two-sorted-lists": {
+"name": "Merge Two Sorted Lists",
+"site": "LeetCode 21",
+"level": "easy"
+},
+"middle-of-the-linked-list": {
+"name": "Middle of the Linked List",
+"site": "LeetCode 876",
+"level": "easy"
+},
+"min-cost-climbing-stairs": {
+"name": "Min Cost Climbing Stairs",
+"site": "LeetCode 746",
+"level": "easy"
+},
+"min-cost-to-connect-all-points": {
+"name": "Min Cost to Connect All Points",
+"site": "LeetCode 1584",
+"level": "medium"
+},
+"min-stack": {
+"name": "Min Stack",
+"site": "LeetCode 155",
+"level": "medium"
+},
+"minimized-maximum-of-products-distributed-to-any-store": {
+"name": "Minimized Maximum of Products Distributed to Any Store",
+"site": "LeetCode 2064",
+"level": "medium"
+},
+"minimum-absolute-difference-in-bst": {
+"name": "Minimum Absolute Difference in BST",
+"site": "LeetCode 530",
+"level": "easy"
+},
+"minimum-add-to-make-parentheses-valid": {
+"name": "Minimum Add to Make Parentheses Valid",
+"site": "LeetCode 921",
+"level": "medium"
+},
+"minimum-cost-for-tickets": {
+"name": "Minimum Cost For Tickets",
+"site": "LeetCode 983",
+"level": "medium"
+},
+"minimum-cost-to-connect-sticks": {
+"name": "Minimum Cost to Connect Sticks",
+"site": "LeetCode 1167",
+"level": "medium"
+},
+"minimum-deletions-to-make-character-frequencies-unique": {
+"name": "Minimum Deletions to Make Character Frequencies Unique",
+"site": "LeetCode 1647",
+"level": "medium"
+},
+"minimum-depth-of-binary-tree": {
+"name": "Minimum Depth of Binary Tree",
+"site": "LeetCode 111",
+"level": "easy"
+},
+"minimum-falling-path-sum": {
+"name": "Minimum Falling Path Sum",
+"site": "LeetCode 931",
+"level": "medium"
+},
+"minimum-flips-to-make-a-or-b-equal-to-c": {
+"name": "Minimum Flips to Make a OR b Equal to c",
+"site": "LeetCode 1318",
+"level": "medium"
+},
+"minimum-genetic-mutation": {
+"name": "Minimum Genetic Mutation",
+"site": "LeetCode 433",
+"level": "medium"
+},
+"minimum-height-trees": {
+"name": "Minimum Height Trees",
+"site": "LeetCode 310",
+"level": "medium"
+},
+"minimum-interval-to-include-each-query": {
+"name": "Minimum Interval to Include Each Query",
+"site": "LeetCode 1851",
+"level": "hard"
+},
+"minimum-moves-to-equal-array-elements-ii": {
+"name": "Minimum Moves to Equal Array Elements II",
+"site": "LeetCode 462",
+"level": "medium"
+},
+"minimum-number-of-arrows-to-burst-balloons": {
+"name": "Minimum Number of Arrows to Burst Balloons",
+"site": "LeetCode 452",
+"level": "medium"
+},
+"minimum-number-of-days-to-make-m-bouquets": {
+"name": "Minimum Number of Days to Make m Bouquets",
+"site": "LeetCode 1482",
+"level": "medium"
+},
+"minimum-number-of-refueling-stops": {
+"name": "Minimum Number of Refueling Stops",
+"site": "LeetCode 871",
+"level": "hard"
+},
+"minimum-path-sum": {
+"name": "Minimum Path Sum",
+"site": "LeetCode 64",
+"level": "medium"
+},
+"minimum-size-subarray-sum": {
+"name": "Minimum Size Subarray Sum",
+"site": "LeetCode 209",
+"level": "medium"
+},
+"minimum-swaps-to-group-all-1s-together-ii": {
+"name": "Minimum Swaps to Group All 1's Together II",
+"site": "LeetCode 2134",
+"level": "medium"
+},
+"minimum-time-to-complete-trips": {
+"name": "Minimum Time to Complete Trips",
+"site": "LeetCode 2187",
+"level": "medium"
+},
+"minimum-window-substring": {
+"name": "Minimum Window Substring",
+"site": "LeetCode 76",
+"level": "hard"
+},
+"missing-number": {
+"name": "Missing Number",
+"site": "LeetCode 268",
+"level": "easy"
+},
+"monthly-transactions-i": {
+"name": "Monthly Transactions I",
+"site": "LeetCode 1193",
+"level": "medium"
+},
+"move-zeroes": {
+"name": "Move Zeroes",
+"site": "LeetCode 283",
+"level": "easy"
+},
+"movie-rating": {
+"name": "Movie Rating",
+"site": "LeetCode 1341",
+"level": "medium"
+},
+"multiply-strings": {
+"name": "Multiply Strings",
+"site": "LeetCode 43",
+"level": "medium"
+},
+"n-queens": {
+"name": "N-Queens",
+"site": "LeetCode 51",
+"level": "hard"
+},
+"n-queens-ii": {
+"name": "N-Queens II",
+"site": "LeetCode 52",
+"level": "hard"
+},
+"n-th-tribonacci-number": {
+"name": "N-th Tribonacci Number",
+"site": "LeetCode 1137",
+"level": "easy"
+},
+"nearest-exit-from-entrance-in-maze": {
+"name": "Nearest Exit from Entrance in Maze",
+"site": "LeetCode 1926",
+"level": "medium"
+},
+"network-delay-time": {
+"name": "Network Delay Time",
+"site": "LeetCode 743",
+"level": "medium"
+},
+"next-greater-element-i": {
+"name": "Next Greater Element I",
+"site": "LeetCode 496",
+"level": "easy"
+},
+"next-greater-element-ii": {
+"name": "Next Greater Element II",
+"site": "LeetCode 503",
+"level": "medium"
+},
+"next-permutation": {
+"name": "Next Permutation",
+"site": "LeetCode 31",
+"level": "medium"
+},
+"non-overlapping-intervals": {
+"name": "Non-overlapping Intervals",
+"site": "LeetCode 435",
+"level": "medium"
+},
+"not-boring-movies": {
+"name": "Not Boring Movies",
+"site": "LeetCode 620",
+"level": "easy"
+},
+"nth-digit": {
+"name": "Nth Digit",
+"site": "LeetCode 400",
+"level": "medium"
+},
+"nth-highest-salary": {
+"name": "Nth Highest Salary",
+"site": "LeetCode 177",
+"level": "medium"
+},
+"number-of-1-bits": {
+"name": "Number of 1 Bits",
+"site": "LeetCode 191",
+"level": "easy"
+},
+"number-of-calls-between-two-persons": {
+"name": "Number of Calls Between Two Persons",
+"site": "LeetCode 1699",
+"level": "medium"
+},
+"number-of-connected-components-in-an-undirected-graph": {
+"name": "Number of Connected Components in an Undirected Graph",
+"site": "LeetCode 323",
+"level": "medium"
+},
+"number-of-islands": {
+"name": "Number of Islands",
+"site": "LeetCode 200",
+"level": "medium"
+},
+"number-of-operations-to-make-network-connected": {
+"name": "Number of Operations to Make Network Connected",
+"site": "LeetCode 1319",
+"level": "medium"
+},
+"number-of-provinces": {
+"name": "Number of Provinces",
+"site": "LeetCode 547",
+"level": "medium"
+},
+"number-of-recent-calls": {
+"name": "Number of Recent Calls",
+"site": "LeetCode 933",
+"level": "easy"
+},
+"number-of-transactions-per-visit": {
+"name": "Number of Transactions per Visit",
+"site": "LeetCode 1336",
+"level": "hard"
+},
+"number-of-unique-subjects-taught-by-each-teacher": {
+"name": "Number of Unique Subjects Taught by Each Teacher",
+"site": "LeetCode 2356",
+"level": "easy"
+},
+"odd-even-linked-list": {
+"name": "Odd Even Linked List",
+"site": "LeetCode 328",
+"level": "medium"
+},
+"odd-even-measurements": {
+"name": "Odd and Even Measurements",
+"site": "DataLemur, asked at Google"
+},
+"ones-and-zeroes": {
+"name": "Ones and Zeroes",
+"site": "LeetCode 474",
+"level": "medium"
+},
+"online-stock-span": {
+"name": "Online Stock Span",
+"site": "LeetCode 901",
+"level": "medium"
+},
+"open-the-lock": {
+"name": "Open the Lock",
+"site": "LeetCode 752",
+"level": "medium"
+},
+"optimal-partition-of-string": {
+"name": "Optimal Partition of String",
+"site": "LeetCode 2405",
+"level": "medium"
+},
+"orders-with-maximum-quantity-above-average": {
+"name": "Orders With Maximum Quantity Above Average",
+"site": "LeetCode 1867",
+"level": "medium"
+},
+"pacific-atlantic-water-flow": {
+"name": "Pacific Atlantic Water Flow",
+"site": "LeetCode 417",
+"level": "medium"
+},
+"page-recommendations-ii": {
+"name": "Page Recommendations II",
+"site": "LeetCode 1892",
+"level": "hard"
+},
+"palindrome-linked-list": {
+"name": "Palindrome Linked List",
+"site": "LeetCode 234",
+"level": "easy"
+},
+"palindrome-number": {
+"name": "Palindrome Number",
+"site": "LeetCode 9",
+"level": "easy"
+},
+"palindrome-partitioning": {
+"name": "Palindrome Partitioning",
+"site": "LeetCode 131",
+"level": "medium"
+},
+"palindrome-partitioning-ii": {
+"name": "Palindrome Partitioning II",
+"site": "LeetCode 132",
+"level": "hard"
+},
+"palindromic-substrings": {
+"name": "Palindromic Substrings",
+"site": "LeetCode 647",
+"level": "medium"
+},
+"parallel-courses-iii": {
+"name": "Parallel Courses III",
+"site": "LeetCode 2050",
+"level": "hard"
+},
+"partition-equal-subset-sum": {
+"name": "Partition Equal Subset Sum",
+"site": "LeetCode 416",
+"level": "medium"
+},
+"partition-labels": {
+"name": "Partition Labels",
+"site": "LeetCode 763",
+"level": "medium"
+},
+"partition-list": {
+"name": "Partition List",
+"site": "LeetCode 86",
+"level": "medium"
+},
+"pascals-triangle": {
+"name": "Pascal's Triangle",
+"site": "LeetCode 118",
+"level": "easy"
+},
+"path-sum": {
+"name": "Path Sum",
+"site": "LeetCode 112",
+"level": "easy"
+},
+"path-sum-ii": {
+"name": "Path Sum II",
+"site": "LeetCode 113",
+"level": "medium"
+},
+"path-sum-iii": {
+"name": "Path Sum III",
+"site": "LeetCode 437",
+"level": "medium"
+},
+"path-with-maximum-gold": {
+"name": "Path with Maximum Gold",
+"site": "LeetCode 1219",
+"level": "medium"
+},
+"path-with-maximum-probability": {
+"name": "Path with Maximum Probability",
+"site": "LeetCode 1514",
+"level": "medium"
+},
+"path-with-minimum-effort": {
+"name": "Path With Minimum Effort",
+"site": "LeetCode 1631",
+"level": "medium"
+},
+"patients-with-a-condition": {
+"name": "Patients With a Condition",
+"site": "LeetCode 1527",
+"level": "easy"
+},
+"peak-index-in-a-mountain-array": {
+"name": "Peak Index in a Mountain Array",
+"site": "LeetCode 852",
+"level": "medium"
+},
+"percentage-of-users-attended-a-contest": {
+"name": "Percentage of Users Attended a Contest",
+"site": "LeetCode 1633",
+"level": "easy"
+},
+"perfect-squares": {
+"name": "Perfect Squares",
+"site": "LeetCode 279",
+"level": "medium"
+},
+"permutation-in-string": {
+"name": "Permutation in String",
+"site": "LeetCode 567",
+"level": "medium"
+},
+"permutations": {
+"name": "Permutations",
+"site": "LeetCode 46",
+"level": "medium"
+},
+"permutations-ii": {
+"name": "Permutations II",
+"site": "LeetCode 47",
+"level": "medium"
+},
+"plus-one": {
+"name": "Plus One",
+"site": "LeetCode 66",
+"level": "easy"
+},
+"popularity-percentage": {
+"name": "Popularity Percentage",
+"site": "LeetCode 2720",
+"level": "hard"
+},
+"populating-next-right-pointers-in-each-node-ii": {
+"name": "Populating Next Right Pointers in Each Node II",
+"site": "LeetCode 117",
+"level": "medium"
+},
+"power-of-two": {
+"name": "Power of Two",
+"site": "LeetCode 231",
+"level": "easy"
+},
+"powx-n": {
+"name": "Pow(x, n)",
+"site": "LeetCode 50",
+"level": "medium"
+},
+"predict-the-winner": {
+"name": "Predict the Winner",
+"site": "LeetCode 486",
+"level": "medium"
+},
+"primary-department-for-each-employee": {
+"name": "Primary Department for Each Employee",
+"site": "LeetCode 1789",
+"level": "easy"
+},
+"product-of-array-except-self": {
+"name": "Product of Array Except Self",
+"site": "LeetCode 238",
+"level": "medium"
+},
+"product-price-at-a-given-date": {
+"name": "Product Price at a Given Date",
+"site": "LeetCode 1164",
+"level": "medium"
+},
+"product-sales-analysis-i": {
+"name": "Product Sales Analysis I",
+"site": "LeetCode 1068",
+"level": "easy"
+},
+"product-sales-analysis-iii": {
+"name": "Product Sales Analysis III",
+"site": "LeetCode 1070",
+"level": "medium"
+},
+"project-employees-i": {
+"name": "Project Employees I",
+"site": "LeetCode 1075",
+"level": "easy"
+},
+"project-employees-ii": {
+"name": "Project Employees II",
+"site": "LeetCode 1076",
+"level": "easy"
+},
+"queries-quality-and-percentage": {
+"name": "Queries Quality and Percentage",
+"site": "LeetCode 1211",
+"level": "easy"
+},
+"queue-reconstruction-by-height": {
+"name": "Queue Reconstruction by Height",
+"site": "LeetCode 406",
+"level": "medium"
+},
+"range-sum-of-bst": {
+"name": "Range Sum of BST",
+"site": "LeetCode 938",
+"level": "easy"
+},
+"range-sum-query-2d-immutable": {
+"name": "Range Sum Query 2D - Immutable",
+"site": "LeetCode 304",
+"level": "medium"
+},
+"range-sum-query-immutable": {
+"name": "Range Sum Query - Immutable",
+"site": "LeetCode 303",
+"level": "easy"
+},
+"rank-scores": {
+"name": "Rank Scores",
+"site": "LeetCode 178",
+"level": "medium"
+},
+"ransom-note": {
+"name": "Ransom Note",
+"site": "LeetCode 383",
+"level": "easy"
+},
+"rearrange-products-table": {
+"name": "Rearrange Products Table",
+"site": "LeetCode 1795",
+"level": "easy"
+},
+"reconstruct-itinerary": {
+"name": "Reconstruct Itinerary",
+"site": "LeetCode 332",
+"level": "hard"
+},
+"recyclable-and-low-fat-products": {
+"name": "Recyclable and Low Fat Products",
+"site": "LeetCode 1757",
+"level": "easy"
+},
+"redundant-connection": {
+"name": "Redundant Connection",
+"site": "LeetCode 684",
+"level": "medium"
+},
+"reformat-department-table": {
+"name": "Reformat Department Table",
+"site": "LeetCode 1179",
+"level": "easy"
+},
+"regular-expression-matching": {
+"name": "Regular Expression Matching",
+"site": "LeetCode 10",
+"level": "hard"
+},
+"remove-all-adjacent-duplicates-in-string": {
+"name": "Remove All Adjacent Duplicates In String",
+"site": "LeetCode 1047",
+"level": "easy"
+},
+"remove-all-adjacent-duplicates-in-string-ii": {
+"name": "Remove All Adjacent Duplicates in String II",
+"site": "LeetCode 1209",
+"level": "medium"
+},
+"remove-duplicate-letters": {
+"name": "Remove Duplicate Letters",
+"site": "LeetCode 316",
+"level": "medium"
+},
+"remove-duplicates-from-sorted-array": {
+"name": "Remove Duplicates from Sorted Array",
+"site": "LeetCode 26",
+"level": "easy"
+},
+"remove-duplicates-from-sorted-array-ii": {
+"name": "Remove Duplicates from Sorted Array II",
+"site": "LeetCode 80",
+"level": "medium"
+},
+"remove-duplicates-from-sorted-list": {
+"name": "Remove Duplicates from Sorted List",
+"site": "LeetCode 83",
+"level": "easy"
+},
+"remove-duplicates-from-sorted-list-ii": {
+"name": "Remove Duplicates from Sorted List II",
+"site": "LeetCode 82",
+"level": "medium"
+},
+"remove-element": {
+"name": "Remove Element",
+"site": "LeetCode 27",
+"level": "easy"
+},
+"remove-k-digits": {
+"name": "Remove K Digits",
+"site": "LeetCode 402",
+"level": "medium"
+},
+"remove-linked-list-elements": {
+"name": "Remove Linked List Elements",
+"site": "LeetCode 203",
+"level": "easy"
+},
+"remove-nodes-from-linked-list": {
+"name": "Remove Nodes From Linked List",
+"site": "LeetCode 2487",
+"level": "medium"
+},
+"remove-nth-node-from-end-of-list": {
+"name": "Remove Nth Node From End of List",
+"site": "LeetCode 19",
+"level": "medium"
+},
+"remove-outermost-parentheses": {
+"name": "Remove Outermost Parentheses",
+"site": "LeetCode 1021",
+"level": "easy"
+},
+"remove-zero-sum-consecutive-nodes-from-linked-list": {
+"name": "Remove Zero Sum Consecutive Nodes from Linked List",
+"site": "LeetCode 1171",
+"level": "medium"
+},
+"removing-stars-from-a-string": {
+"name": "Removing Stars From a String",
+"site": "LeetCode 2390",
+"level": "medium"
+},
+"reorder-list": {
+"name": "Reorder List",
+"site": "LeetCode 143",
+"level": "medium"
+},
+"reorder-routes-to-make-all-paths-lead-to-the-city-zero": {
+"name": "Reorder Routes to Make All Paths Lead to the City Zero",
+"site": "LeetCode 1466",
+"level": "medium"
+},
+"repeated-substring-pattern": {
+"name": "Repeated Substring Pattern",
+"site": "LeetCode 459",
+"level": "easy"
+},
+"replace-employee-id-with-the-unique-identifier": {
+"name": "Replace Employee ID With The Unique Identifier",
+"site": "LeetCode 1378",
+"level": "easy"
+},
+"replace-words": {
+"name": "Replace Words",
+"site": "LeetCode 648",
+"level": "medium"
+},
+"report-contiguous-dates": {
+"name": "Report Contiguous Dates",
+"site": "LeetCode 1225",
+"level": "hard"
+},
+"restaurant-growth": {
+"name": "Restaurant Growth",
+"site": "LeetCode 1321",
+"level": "medium"
+},
+"restore-ip-addresses": {
+"name": "Restore IP Addresses",
+"site": "LeetCode 93",
+"level": "medium"
+},
+"reverse-bits": {
+"name": "Reverse Bits",
+"site": "LeetCode 190",
+"level": "easy"
+},
+"reverse-integer": {
+"name": "Reverse Integer",
+"site": "LeetCode 7",
+"level": "medium"
+},
+"reverse-linked-list": {
+"name": "Reverse Linked List",
+"site": "LeetCode 206",
+"level": "easy"
+},
+"reverse-linked-list-ii": {
+"name": "Reverse Linked List II",
+"site": "LeetCode 92",
+"level": "medium"
+},
+"reverse-nodes-in-k-group": {
+"name": "Reverse Nodes in k-Group",
+"site": "LeetCode 25",
+"level": "hard"
+},
+"reverse-string": {
+"name": "Reverse String",
+"site": "LeetCode 344",
+"level": "easy"
+},
+"reverse-vowels-of-a-string": {
+"name": "Reverse Vowels of a String",
+"site": "LeetCode 345",
+"level": "easy"
+},
+"reverse-words-in-a-string": {
+"name": "Reverse Words in a String",
+"site": "LeetCode 151",
+"level": "medium"
+},
+"rising-temperature": {
+"name": "Rising Temperature",
+"site": "LeetCode 197",
+"level": "easy"
+},
+"robot-bounded-in-circle": {
+"name": "Robot Bounded In Circle",
+"site": "LeetCode 1041",
+"level": "medium"
+},
+"rolling-average-tweets": {
+"name": "Tweets' Rolling Averages",
+"site": "DataLemur, asked at Twitter"
+},
+"roman-to-integer": {
+"name": "Roman to Integer",
+"site": "LeetCode 13",
+"level": "easy"
+},
+"rotate-array": {
+"name": "Rotate Array",
+"site": "LeetCode 189",
+"level": "medium"
+},
+"rotate-image": {
+"name": "Rotate Image",
+"site": "LeetCode 48",
+"level": "medium"
+},
+"rotate-list": {
+"name": "Rotate List",
+"site": "LeetCode 61",
+"level": "medium"
+},
+"rotting-oranges": {
+"name": "Rotting Oranges",
+"site": "LeetCode 994",
+"level": "medium"
+},
+"running-sum-of-1d-array": {
+"name": "Running Sum of 1d Array",
+"site": "LeetCode 1480",
+"level": "easy"
+},
+"running-total-for-different-genders": {
+"name": "Running Total for Different Genders",
+"site": "LeetCode 1308",
+"level": "medium"
+},
+"russian-doll-envelopes": {
+"name": "Russian Doll Envelopes",
+"site": "LeetCode 354",
+"level": "hard"
+},
+"sales-analysis-iii": {
+"name": "Sales Analysis III",
+"site": "LeetCode 1084",
+"level": "easy"
+},
+"sales-by-day-of-the-week": {
+"name": "Sales by Day of the Week",
+"site": "LeetCode 1479",
+"level": "hard"
+},
+"sales-person": {
+"name": "Sales Person",
+"site": "LeetCode 607",
+"level": "easy"
+},
+"same-tree": {
+"name": "Same Tree",
+"site": "LeetCode 100",
+"level": "easy"
+},
+"score-of-parentheses": {
+"name": "Score of Parentheses",
+"site": "LeetCode 856",
+"level": "medium"
+},
+"search-a-2d-matrix": {
+"name": "Search a 2D Matrix",
+"site": "LeetCode 74",
+"level": "medium"
+},
+"search-a-2d-matrix-ii": {
+"name": "Search a 2D Matrix II",
+"site": "LeetCode 240",
+"level": "medium"
+},
+"search-in-a-binary-search-tree": {
+"name": "Search in a Binary Search Tree",
+"site": "LeetCode 700",
+"level": "easy"
+},
+"search-in-rotated-sorted-array": {
+"name": "Search in Rotated Sorted Array",
+"site": "LeetCode 33",
+"level": "medium"
+},
+"search-in-rotated-sorted-array-ii": {
+"name": "Search in Rotated Sorted Array II",
+"site": "LeetCode 81",
+"level": "medium"
+},
+"search-insert-position": {
+"name": "Search Insert Position",
+"site": "LeetCode 35",
+"level": "easy"
+},
+"search-suggestions-system": {
+"name": "Search Suggestions System",
+"site": "LeetCode 1268",
+"level": "medium"
+},
+"second-highest-salary": {
+"name": "Second Highest Salary",
+"site": "LeetCode 176",
+"level": "medium"
+},
+"serialize-and-deserialize-binary-tree": {
+"name": "Serialize and Deserialize Binary Tree",
+"site": "LeetCode 297",
+"level": "hard"
+},
+"set-matrix-zeroes": {
+"name": "Set Matrix Zeroes",
+"site": "LeetCode 73",
+"level": "medium"
+},
+"shortest-bridge": {
+"name": "Shortest Bridge",
+"site": "LeetCode 934",
+"level": "medium"
+},
+"shortest-path-in-binary-matrix": {
+"name": "Shortest Path in Binary Matrix",
+"site": "LeetCode 1091",
+"level": "medium"
+},
+"shortest-unsorted-continuous-subarray": {
+"name": "Shortest Unsorted Continuous Subarray",
+"site": "LeetCode 581",
+"level": "medium"
+},
+"signup-confirmation-rate": {
+"name": "Signup Activation Rate",
+"site": "DataLemur, asked at TikTok"
+},
+"simplify-path": {
+"name": "Simplify Path",
+"site": "LeetCode 71",
+"level": "medium"
+},
+"single-element-in-a-sorted-array": {
+"name": "Single Element in a Sorted Array",
+"site": "LeetCode 540",
+"level": "medium"
+},
+"single-number": {
+"name": "Single Number",
+"site": "LeetCode 136",
+"level": "easy"
+},
+"single-number-ii": {
+"name": "Single Number II",
+"site": "LeetCode 137",
+"level": "medium"
+},
+"single-number-iii": {
+"name": "Single Number III",
+"site": "LeetCode 260",
+"level": "medium"
+},
+"single-threaded-cpu": {
+"name": "Single-Threaded CPU",
+"site": "LeetCode 1834",
+"level": "medium"
+},
+"sliding-window-maximum": {
+"name": "Sliding Window Maximum",
+"site": "LeetCode 239",
+"level": "hard"
+},
+"sliding-window-median": {
+"name": "Sliding Window Median",
+"site": "LeetCode 480",
+"level": "hard"
+},
+"smallest-number-in-infinite-set": {
+"name": "Smallest Number in Infinite Set",
+"site": "LeetCode 2336",
+"level": "medium"
+},
+"smallest-range-covering-elements-from-k-lists": {
+"name": "Smallest Range Covering Elements from K Lists",
+"site": "LeetCode 632",
+"level": "hard"
+},
+"snakes-and-ladders": {
+"name": "Snakes and Ladders",
+"site": "LeetCode 909",
+"level": "medium"
+},
+"sort-colors": {
+"name": "Sort Colors",
+"site": "LeetCode 75",
+"level": "medium"
+},
+"sort-list": {
+"name": "Sort List",
+"site": "LeetCode 148",
+"level": "medium"
+},
+"spiral-matrix": {
+"name": "Spiral Matrix",
+"site": "LeetCode 54",
+"level": "medium"
+},
+"spiral-matrix-ii": {
+"name": "Spiral Matrix II",
+"site": "LeetCode 59",
+"level": "medium"
+},
+"split-array-largest-sum": {
+"name": "Split Array Largest Sum",
+"site": "LeetCode 410",
+"level": "hard"
+},
+"sql-histogram-tweets": {
+"name": "Histogram of Tweets",
+"site": "DataLemur, asked at Twitter"
+},
+"sql-third-transaction": {
+"name": "User's Third Transaction",
+"site": "DataLemur, asked at Uber"
+},
+"sqrtx": {
+"name": "Sqrt(x)",
+"site": "LeetCode 69",
+"level": "easy"
+},
+"squares-of-a-sorted-array": {
+"name": "Squares of a Sorted Array",
+"site": "LeetCode 977",
+"level": "easy"
+},
+"string-compression": {
+"name": "String Compression",
+"site": "LeetCode 443",
+"level": "medium"
+},
+"string-to-integer-atoi": {
+"name": "String to Integer (atoi)",
+"site": "LeetCode 8",
+"level": "medium"
+},
+"students-and-examinations": {
+"name": "Students and Examinations",
+"site": "LeetCode 1280",
+"level": "easy"
+},
+"students-report-by-geography": {
+"name": "Students Report By Geography",
+"site": "LeetCode 618",
+"level": "hard"
+},
+"subarray-product-less-than-k": {
+"name": "Subarray Product Less Than K",
+"site": "LeetCode 713",
+"level": "medium"
+},
+"subarray-sum-equals-k": {
+"name": "Subarray Sum Equals K",
+"site": "LeetCode 560",
+"level": "medium"
+},
+"subarray-sums-divisible-by-k": {
+"name": "Subarray Sums Divisible by K",
+"site": "LeetCode 974",
+"level": "medium"
+},
+"subarrays-with-k-different-integers": {
+"name": "Subarrays with K Different Integers",
+"site": "LeetCode 992",
+"level": "hard"
+},
+"subsets": {
+"name": "Subsets",
+"site": "LeetCode 78",
+"level": "medium"
+},
+"subsets-ii": {
+"name": "Subsets II",
+"site": "LeetCode 90",
+"level": "medium"
+},
+"substring-with-concatenation-of-all-words": {
+"name": "Substring with Concatenation of All Words",
+"site": "LeetCode 30",
+"level": "hard"
+},
+"subtree-of-another-tree": {
+"name": "Subtree of Another Tree",
+"site": "LeetCode 572",
+"level": "easy"
+},
+"successful-pairs-of-spells-and-potions": {
+"name": "Successful Pairs of Spells and Potions",
+"site": "LeetCode 2300",
+"level": "medium"
+},
+"sudoku-solver": {
+"name": "Sudoku Solver",
+"site": "LeetCode 37",
+"level": "hard"
+},
+"sum-of-distances-in-tree": {
+"name": "Sum of Distances in Tree",
+"site": "LeetCode 834",
+"level": "hard"
+},
+"sum-of-left-leaves": {
+"name": "Sum of Left Leaves",
+"site": "LeetCode 404",
+"level": "easy"
+},
+"sum-of-subarray-minimums": {
+"name": "Sum of Subarray Minimums",
+"site": "LeetCode 907",
+"level": "medium"
+},
+"sum-of-two-integers": {
+"name": "Sum of Two Integers",
+"site": "LeetCode 371",
+"level": "medium"
+},
+"sum-root-to-leaf-numbers": {
+"name": "Sum Root to Leaf Numbers",
+"site": "LeetCode 129",
+"level": "medium"
+},
+"summary-ranges": {
+"name": "Summary Ranges",
+"site": "LeetCode 228",
+"level": "easy"
+},
+"supercloud-customer": {
+"name": "Supercloud Customer",
+"site": "DataLemur, asked at Microsoft"
+},
+"surrounded-regions": {
+"name": "Surrounded Regions",
+"site": "LeetCode 130",
+"level": "medium"
+},
+"swap-nodes-in-pairs": {
+"name": "Swap Nodes in Pairs",
+"site": "LeetCode 24",
+"level": "medium"
+},
+"swap-sex-of-employees": {
+"name": "Swap Sex of Employees",
+"site": "LeetCode 627",
+"level": "easy"
+},
+"swapping-nodes-in-a-linked-list": {
+"name": "Swapping Nodes in a Linked List",
+"site": "LeetCode 1721",
+"level": "medium"
+},
+"swim-in-rising-water": {
+"name": "Swim in Rising Water",
+"site": "LeetCode 778",
+"level": "hard"
+},
+"symmetric-tree": {
+"name": "Symmetric Tree",
+"site": "LeetCode 101",
+"level": "easy"
+},
+"target-sum": {
+"name": "Target Sum",
+"site": "LeetCode 494",
+"level": "medium"
+},
+"task-scheduler": {
+"name": "Task Scheduler",
+"site": "LeetCode 621",
+"level": "medium"
+},
+"text-justification": {
+"name": "Text Justification",
+"site": "LeetCode 68",
+"level": "hard"
+},
+"the-latest-login-in-2020": {
+"name": "The Latest Login in 2020",
+"site": "LeetCode 1890",
+"level": "easy"
+},
+"the-most-recent-three-orders": {
+"name": "The Most Recent Three Orders",
+"site": "LeetCode 1532",
+"level": "medium"
+},
+"the-number-of-employees-which-report-to-each-employee": {
+"name": "The Number of Employees Which Report to Each Employee",
+"site": "LeetCode 1731",
+"level": "easy"
+},
+"the-number-of-seniors-and-juniors-to-join-the-company": {
+"name": "The Number of Seniors and Juniors to Join the Company",
+"site": "LeetCode 2004",
+"level": "hard"
+},
+"time-based-key-value-store": {
+"name": "Time Based Key-Value Store",
+"site": "LeetCode 981",
+"level": "medium"
+},
+"top-fans-rank": {
+"name": "Top 5 Artists",
+"site": "DataLemur, asked at Spotify"
+},
+"top-k-frequent-elements": {
+"name": "Top K Frequent Elements",
+"site": "LeetCode 347",
+"level": "medium"
+},
+"top-k-frequent-words": {
+"name": "Top K Frequent Words",
+"site": "LeetCode 692",
+"level": "medium"
+},
+"top-travellers": {
+"name": "Top Travellers",
+"site": "LeetCode 1407",
+"level": "easy"
+},
+"total-cost-to-hire-k-workers": {
+"name": "Total Cost to Hire K Workers",
+"site": "LeetCode 2462",
+"level": "medium"
+},
+"total-sales-amount-by-year": {
+"name": "Total Sales Amount by Year",
+"site": "LeetCode 1384",
+"level": "hard"
+},
+"tournament-winners": {
+"name": "Tournament Winners",
+"site": "LeetCode 1194",
+"level": "hard"
+},
+"trapping-rain-water": {
+"name": "Trapping Rain Water",
+"site": "LeetCode 42",
+"level": "hard"
+},
+"tree-diameter": {
+"name": "Tree Diameter",
+"site": "LeetCode 1245",
+"level": "medium"
+},
+"tree-node": {
+"name": "Tree Node",
+"site": "LeetCode 608",
+"level": "medium"
+},
+"triangle": {
+"name": "Triangle",
+"site": "LeetCode 120",
+"level": "medium"
+},
+"triangle-judgement": {
+"name": "Triangle Judgement",
+"site": "LeetCode 610",
+"level": "easy"
+},
+"trim-a-binary-search-tree": {
+"name": "Trim a Binary Search Tree",
+"site": "LeetCode 669",
+"level": "medium"
+},
+"trips-and-users": {
+"name": "Trips and Users",
+"site": "LeetCode 262",
+"level": "hard"
+},
+"two-city-scheduling": {
+"name": "Two City Scheduling",
+"site": "LeetCode 1029",
+"level": "medium"
+},
+"two-sum": {
+"name": "Two Sum",
+"site": "LeetCode 1",
+"level": "easy"
+},
+"two-sum-ii-input-array-is-sorted": {
+"name": "Two Sum II - Input Array Is Sorted",
+"site": "LeetCode 167",
+"level": "medium"
+},
+"ugly-number": {
+"name": "Ugly Number",
+"site": "LeetCode 263",
+"level": "easy"
+},
+"unique-binary-search-trees": {
+"name": "Unique Binary Search Trees",
+"site": "LeetCode 96",
+"level": "medium"
+},
+"unique-number-of-occurrences": {
+"name": "Unique Number of Occurrences",
+"site": "LeetCode 1207",
+"level": "easy"
+},
+"unique-orders-and-customers-per-month": {
+"name": "Unique Orders and Customers Per Month",
+"site": "LeetCode 1565",
+"level": "easy"
+},
+"unique-paths": {
+"name": "Unique Paths",
+"site": "LeetCode 62",
+"level": "medium"
+},
+"unique-paths-ii": {
+"name": "Unique Paths II",
+"site": "LeetCode 63",
+"level": "medium"
+},
+"user-activity-for-the-past-30-days-i": {
+"name": "User Activity for the Past 30 Days I",
+"site": "LeetCode 1141",
+"level": "easy"
+},
+"user-purchase-platform": {
+"name": "User Purchase Platform",
+"site": "LeetCode 1127",
+"level": "hard"
+},
+"user-retention": {
+"name": "Active User Retention",
+"site": "DataLemur, asked at Facebook",
+"level": "hard"
+},
+"valid-anagram": {
+"name": "Valid Anagram",
+"site": "LeetCode 242",
+"level": "easy"
+},
+"valid-palindrome": {
+"name": "Valid Palindrome",
+"site": "LeetCode 125",
+"level": "easy"
+},
+"valid-palindrome-ii": {
+"name": "Valid Palindrome II",
+"site": "LeetCode 680",
+"level": "easy"
+},
+"valid-parentheses": {
+"name": "Valid Parentheses",
+"site": "LeetCode 20",
+"level": "easy"
+},
+"valid-parenthesis-string": {
+"name": "Valid Parenthesis String",
+"site": "LeetCode 678",
+"level": "medium"
+},
+"valid-perfect-square": {
+"name": "Valid Perfect Square",
+"site": "LeetCode 367",
+"level": "easy"
+},
+"valid-sudoku": {
+"name": "Valid Sudoku",
+"site": "LeetCode 36",
+"level": "medium"
+},
+"valid-triangle-number": {
+"name": "Valid Triangle Number",
+"site": "LeetCode 611",
+"level": "medium"
+},
+"validate-binary-search-tree": {
+"name": "Validate Binary Search Tree",
+"site": "LeetCode 98",
+"level": "medium"
+},
+"validate-stack-sequences": {
+"name": "Validate Stack Sequences",
+"site": "LeetCode 946",
+"level": "medium"
+},
+"vertical-order-traversal-of-a-binary-tree": {
+"name": "Vertical Order Traversal of a Binary Tree",
+"site": "LeetCode 987",
+"level": "hard"
+},
+"walls-and-gates": {
+"name": "Walls and Gates",
+"site": "LeetCode 286",
+"level": "medium"
+},
+"warehouse-manager": {
+"name": "Warehouse Manager",
+"site": "LeetCode 1571",
+"level": "easy"
+},
+"weather-type-in-each-country": {
+"name": "Weather Type in Each Country",
+"site": "LeetCode 1294",
+"level": "easy"
+},
+"wiggle-subsequence": {
+"name": "Wiggle Subsequence",
+"site": "LeetCode 376",
+"level": "medium"
+},
+"wildcard-matching": {
+"name": "Wildcard Matching",
+"site": "LeetCode 44",
+"level": "hard"
+},
+"word-break": {
+"name": "Word Break",
+"site": "LeetCode 139",
+"level": "medium"
+},
+"word-ladder": {
+"name": "Word Ladder",
+"site": "LeetCode 127",
+"level": "hard"
+},
+"word-pattern": {
+"name": "Word Pattern",
+"site": "LeetCode 290",
+"level": "easy"
+},
+"word-search": {
+"name": "Word Search",
+"site": "LeetCode 79",
+"level": "medium"
+},
+"word-search-ii": {
+"name": "Word Search II",
+"site": "LeetCode 212",
+"level": "hard"
+},
+"yoy-growth-rate": {
+"name": "Y-on-Y Growth Rate",
+"site": "DataLemur, asked at Wayfair"
+},
+"zigzag-conversion": {
+"name": "Zigzag Conversion",
+"site": "LeetCode 6",
+"level": "medium"
+}
+}

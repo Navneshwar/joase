@@ -1,0 +1,66 @@
+[
+ {
+  "id": "matching-stack",
+  "title": "Last In, First Out",
+  "time": "O(n)",
+  "space": "O(n)",
+  "idea": "A stack gives back the newest thing first. That fits everything that is nested: the bracket opened last must be closed first.",
+  "signs": [
+   "Brackets, folders or nested texts",
+   "\"Undo the last one\"",
+   "The newest open thing matters"
+  ],
+  "steps": [
+   "Put each opening thing on the stack",
+   "At a closing thing, look at the top",
+   "If it fits, take it off. If not, it is an error",
+   "At the end the stack must be empty"
+  ],
+  "traps": [
+   "Taking from an empty stack",
+   "Forgetting to check that nothing is left at the end"
+  ],
+  "demo": {
+   "code": "def balanced(text):\n    partner = {\")\": \"(\", \"]\": \"[\"}\n    opened = []\n    for c in text:\n        if c in \"([\":\n            opened.append(c)\n        elif not opened or opened.pop() != partner[c]:\n            return False\n    return not opened",
+   "function": "balanced",
+   "args": [
+    "([])()"
+   ]
+  }
+ },
+ {
+  "id": "monotonic-stack",
+  "title": "Stack in Order",
+  "time": "O(n)",
+  "space": "O(n)",
+  "idea": "Keep items that still wait for an answer on a stack, always in falling (or rising) order. A new value answers for everyone it beats, and they leave. Each item enters and leaves once.",
+  "signs": [
+   "Next larger or next smaller value",
+   "How far can something reach before it is blocked?",
+   "Rectangles under a skyline"
+  ],
+  "steps": [
+   "Decide what waits on the stack: usually indexes",
+   "While the new value beats the top, take it off. The new value is its answer",
+   "Put the new one on the stack",
+   "Those left at the end have no answer"
+  ],
+  "traps": [
+   "Storing values when you need distances. Store indexes",
+   "Equal values: does \"larger\" include them?"
+  ],
+  "demo": {
+   "code": "def days_until_warmer(heat):\n    wait = [0] * len(heat)\n    cold = []\n    for day in range(len(heat)):\n        while cold and heat[cold[-1]] < heat[day]:\n            earlier = cold.pop()\n            wait[earlier] = day - earlier\n        cold.append(day)\n    return wait",
+   "function": "days_until_warmer",
+   "args": [
+    [
+     20,
+     18,
+     17,
+     19,
+     22
+    ]
+   ]
+  }
+ }
+]

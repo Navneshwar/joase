@@ -1,0 +1,41 @@
+{
+ "id": "gallery-strides",
+ "title": "Gallery Strides",
+ "topic": "dynamic-programming",
+ "method": "linear-dp",
+ "order": 123,
+ "difficulty": "easy",
+ "statement": "A gallery staircase has `height` steps. From the floor, each stride climbs exactly one or two steps. Return the number of ordered stride sequences that land exactly at the top. At height 0, the empty sequence counts once.",
+ "examples": [
+  {"input": [4], "output": 5, "why": "The sequences are 1111, 112, 121, 211 and 22."},
+  {"input": [0], "output": 1, "why": ""}
+ ],
+ "constraints": ["0 <= height <= 45"],
+ "function": "gallery_strides",
+ "compare": "return",
+ "tests": [
+  {"args": [4], "expected": 5, "visible": true},
+  {"args": [0], "expected": 1, "visible": true},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 2, "visible": false},
+  {"args": [3], "expected": 3, "visible": false},
+  {"args": [5], "expected": 8, "visible": false},
+  {"args": [7], "expected": 21, "visible": false},
+  {"args": [8], "expected": 34, "visible": false},
+  {"args": [12], "expected": 233, "visible": false},
+  {"args": [21], "expected": 17711, "visible": false},
+  {"args": [33], "expected": 5702887, "visible": false},
+  {"args": [45], "expected": 1836311903, "visible": false}
+ ],
+ "time": "O(height)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_start"],
+ "hints": [
+  "How long could the last stride be?",
+  "Add the counts from the two preceding steps.",
+  "Start with one way to stand on the floor. Carry just the most recent two counts as you climb."
+ ],
+ "wrong": {"wrong_1.py": "wrong_start"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/climbing-stairs/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4], 8, "6181e632c9e5ec62"], "submit": [1, "wrong_answer", [4], 8, "44b07a7942bdb6c7"]}}
+}

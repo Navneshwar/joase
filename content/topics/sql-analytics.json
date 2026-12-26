@@ -1,0 +1,154 @@
+{
+ "id": "sql-analytics",
+ "title": "SQL: Interview Cases",
+ "order": 27,
+ "track": "sql",
+ "lesson": [
+  {
+   "heading": "Questions from real work",
+   "body": "Companies ask about users who come back, streaks, shares and tables that must be turned round. Each has a known pattern."
+  },
+  {
+   "heading": "Define one row first",
+   "body": "Say it aloud: one row per user, per day, or per user and day? Most mistakes start with an unclear answer to this."
+  },
+  {
+   "heading": "Streaks",
+   "body": "Number the days of a user in order. Date minus number stays the same as long as no day is missing. Group by it to get each streak."
+  },
+  {
+   "heading": "Shares",
+   "body": "A share is the average of 1s and 0s: `AVG(CASE WHEN done THEN 1.0 ELSE 0 END)`. Decide who belongs in the total before you divide."
+  },
+  {
+   "heading": "Turning a table round",
+   "body": "One `SUM(CASE WHEN month = 1 THEN ...)` per new column turns rows into columns. UNION ALL turns columns into rows."
+  }
+ ],
+ "demo": {
+  "code": "SELECT day,\n       SUM(CASE WHEN dish = 'soup' THEN price ELSE 0 END) AS soup,\n       SUM(CASE WHEN dish = 'pie' THEN price ELSE 0 END) AS pie,\n       SUM(CASE WHEN dish = 'fish' THEN price ELSE 0 END) AS fish\nFROM Meal\nGROUP BY day\nORDER BY day;",
+  "function": "query",
+  "args": [
+   {
+    "Guest": [
+     [
+      1,
+      "Ann",
+      "Rome",
+      34
+     ],
+     [
+      2,
+      "Bo",
+      "Oslo",
+      17
+     ],
+     [
+      3,
+      "Cy",
+      "Rome",
+      52
+     ],
+     [
+      4,
+      "Dee",
+      "Lima",
+      28
+     ]
+    ],
+    "Meal": [
+     [
+      1,
+      1,
+      "soup",
+      6,
+      "2026-03-01"
+     ],
+     [
+      2,
+      1,
+      "pie",
+      9,
+      "2026-03-02"
+     ],
+     [
+      3,
+      3,
+      "soup",
+      6,
+      "2026-03-02"
+     ],
+     [
+      4,
+      3,
+      "fish",
+      14,
+      "2026-03-04"
+     ],
+     [
+      5,
+      2,
+      "pie",
+      9,
+      "2026-03-04"
+     ],
+     [
+      6,
+      1,
+      "fish",
+      14,
+      "2026-03-05"
+     ]
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "name": "Guest",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "name",
+      "TEXT"
+     ],
+     [
+      "city",
+      "TEXT"
+     ],
+     [
+      "age",
+      "INT"
+     ]
+    ]
+   },
+   {
+    "name": "Meal",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "guest_id",
+      "INT"
+     ],
+     [
+      "dish",
+      "TEXT"
+     ],
+     [
+      "price",
+      "INT"
+     ],
+     [
+      "day",
+      "TEXT"
+     ]
+    ]
+   }
+  ]
+ }
+}

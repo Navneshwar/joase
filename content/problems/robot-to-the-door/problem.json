@@ -1,0 +1,41 @@
+{
+ "id": "robot-to-the-door",
+ "title": "Robot to the Door",
+ "topic": "dynamic-programming",
+ "method": "grid-dp",
+ "order": 107,
+ "difficulty": "medium",
+ "statement": "A robot stands on the top left tile of a hall with `rows` rows and `columns` columns. The door is at the bottom right tile. The robot can only move one tile to the right or one tile down. Return the number of different ways to the door.",
+ "examples": [
+  {"input": [3, 7], "output": 28, "why": ""},
+  {"input": [3, 2], "output": 3, "why": "Right down down, down right down, down down right."}
+ ],
+ "constraints": ["1 <= rows, columns <= 100"],
+ "function": "robot_to_the_door",
+ "compare": "return",
+ "tests": [
+  {"args": [3, 7], "expected": 28, "visible": true},
+  {"args": [3, 2], "expected": 3, "visible": true},
+  {"args": [1, 1], "expected": 1, "visible": false},
+  {"args": [1, 9], "expected": 1, "visible": false},
+  {"args": [9, 1], "expected": 1, "visible": false},
+  {"args": [2, 2], "expected": 2, "visible": false},
+  {"args": [3, 3], "expected": 6, "visible": false},
+  {"args": [7, 3], "expected": 28, "visible": false},
+  {"args": [51, 9], "expected": 1916797311, "visible": false},
+  {"args": [10, 10], "expected": 48620, "visible": false},
+  {"args": [23, 12], "expected": 193536720, "visible": false},
+  {"args": [100, 100], "expected": 22750883079422934966181954039568885395604168260154104734000, "visible": false}
+ ],
+ "time": "O(rows · columns)",
+ "space": "O(columns)",
+ "mistakes": ["misread", "off_by_one", "wrong_start"],
+ "hints": [
+  "From which tiles can the robot step onto a given tile?",
+  "The number of ways to a tile is the number for the tile above plus the number for the tile on the left.",
+  "All tiles in the first row and first column have exactly one way. Fill the others row by row. One row is enough: before you change an entry, it still holds the value from above."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_start"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/unique-paths/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [3, 7], 84, "ef3734b55b58b8c7"], "submit": [2, "wrong_answer", [3, 7], 84, "fde88413990b6bdd"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 7], 0, "026f44eb2e9ba3f2"], "submit": [0, "wrong_answer", [3, 7], 0, "dab968d6961aa64d"]}}
+}

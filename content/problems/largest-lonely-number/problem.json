@@ -1,0 +1,39 @@
+{
+ "id": "largest-lonely-number",
+ "title": "Largest Lonely Number",
+ "topic": "sql-aggregate",
+ "method": "filter-groups",
+ "order": 117,
+ "difficulty": "easy",
+ "statement": "In a raffle, only numbers that appear exactly once can win, and the largest of them does. Return it as `ticket`. If every number appears more than once, or there are none, return one row with NULL.",
+ "examples": [
+  {"input": [{"Raffle": [[8], [8], [3], [1], [4], [5], [6], [6]]}], "output": [[5]], "why": "Lonely are 3, 1, 4 and 5."},
+  {"input": [{"Raffle": [[8], [8]]}], "output": [[null]], "why": "There is no lonely number."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Raffle": []}], "expected": [[null]], "visible": false},
+  {"args": [{"Raffle": [[7]]}], "expected": [[7]], "visible": false},
+  {"args": [{"Raffle": [[8], [8]]}], "expected": [[null]], "visible": true},
+  {"args": [{"Raffle": [[-1], [2], [2]]}], "expected": [[-1]], "visible": false},
+  {"args": [{"Raffle": [[4], [4], [3], [3], [5], [3]]}], "expected": [[5]], "visible": false},
+  {"args": [{"Raffle": [[8], [8], [3], [1], [4], [5], [6], [6]]}], "expected": [[5]], "visible": true},
+  {"args": [{"Raffle": [[3], [9], [20], [2], [5], [4], [7], [14], [4], [6], [19], [3], [8], [6], [8], [3], [2], [7], [9], [3]]}], "expected": [[20]], "visible": false},
+  {"args": [{"Raffle": [[18], [46], [41], [47], [15], [3], [20], [37], [26], [12], [51], [37], [11], [1], [57], [13], [43], [42], [2], [27], [29], [21], [37], [32], [44], [4], [52], [43], [5], [50], [29], [51], [34], [41], [26], [57], [44], [40], [30], [18], [42], [28], [8], [55], [20], [36], [60], [52], [60], [41], [52], [36], [25], [9], [60], [47], [56], [2], [27], [47]]}], "expected": [[56]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null"],
+ "hints": [
+  "How would you list all numbers that appear once?",
+  "Do it in two steps: first the lonely numbers, then the largest.",
+  "Group and keep groups with one row. Put this query in brackets after FROM and take MAX of it. MAX of nothing gives one row with NULL, just as asked."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/biggest-single-number/"},
+ "tables": [{"name": "Raffle", "columns": [["ticket", "INT"]], "note": "Tickets can repeat."}],
+ "columns": ["ticket"],
+ "signs": {"wrong_1.sql": {"run": [1, "wrong_answer", [{"Raffle": [[8], [8]]}], [], "e44db17941061375"], "submit": [6, "wrong_answer", [{"Raffle": []}], [], "441e40d8f2d3f0e4"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Raffle": [[8], [8]]}], [[8]], "75703c64c111c773"], "submit": [4, "wrong_answer", [{"Raffle": [[8], [8]]}], [[8]], "032f5986587d57e9"]}}
+}

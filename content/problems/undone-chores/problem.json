@@ -1,0 +1,37 @@
+{
+ "id": "undone-chores",
+ "title": "Undone Chores",
+ "topic": "sql-subqueries",
+ "method": "recursive-query",
+ "order": 146,
+ "difficulty": "hard",
+ "statement": "Return every part that was not done, as `chore_id` and `part`.",
+ "examples": [
+  {"input": [{"Chore": [[1, 3], [2, 2], [3, 4]], "Done": [[1, 2], [3, 1], [3, 2], [3, 3], [3, 4]]}], "output": [[1, 3], [2, 2], [2, 1], [1, 1]], "why": "Chore 3 is finished, nothing of chore 2 is."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Chore": [], "Done": []}], "expected": [], "visible": false},
+  {"args": [{"Chore": [[1, 1]], "Done": []}], "expected": [[1, 1]], "visible": false},
+  {"args": [{"Chore": [[1, 1]], "Done": [[1, 1]]}], "expected": [], "visible": false},
+  {"args": [{"Chore": [[1, 3], [2, 2], [3, 4]], "Done": [[1, 2], [3, 1], [3, 2], [3, 3], [3, 4]]}], "expected": [[1, 3], [2, 2], [2, 1], [1, 1]], "visible": true},
+  {"args": [{"Chore": [[1, 2], [2, 8], [3, 2]], "Done": [[1, 1], [2, 1], [2, 4], [2, 5], [2, 7], [3, 2]]}], "expected": [[1, 2], [2, 8], [3, 1], [2, 6], [2, 3], [2, 2]], "visible": false},
+  {"args": [{"Chore": [[1, 3], [2, 3], [3, 5], [4, 6], [5, 1], [6, 2]], "Done": [[1, 1], [2, 2], [2, 3], [3, 1], [3, 3], [3, 4], [4, 2], [4, 3], [4, 4], [4, 5], [5, 1]]}], "expected": [[1, 3], [3, 5], [4, 6], [6, 2], [1, 2], [6, 1], [2, 1], [3, 2], [4, 1]], "visible": false},
+  {"args": [{"Chore": [[1, 7], [2, 2], [3, 7], [4, 8], [5, 6], [6, 4], [7, 3], [8, 7], [9, 6], [10, 4], [11, 3]], "Done": [[1, 2], [1, 3], [1, 5], [1, 7], [2, 1], [2, 2], [3, 1], [3, 4], [3, 7], [4, 2], [4, 4], [4, 8], [5, 1], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [6, 1], [6, 2], [7, 1], [7, 2], [8, 2], [8, 3], [8, 4], [8, 6], [8, 7], [9, 1], [9, 5], [10, 1], [11, 2]]}], "expected": [[6, 4], [7, 3], [9, 6], [10, 4], [11, 3], [1, 6], [3, 6], [4, 7], [6, 3], [10, 3], [3, 5], [4, 6], [8, 5], [9, 4], [10, 2], [11, 1], [1, 4], [4, 5], [9, 3], [3, 3], [9, 2], [3, 2], [4, 3], [1, 1], [8, 1], [4, 1]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "off_by_one", "wrong_join"],
+ "hints": [
+  "First you need a list of all parts. Which table has it?",
+  "None has it. Build it with a recursive query that counts down.",
+  "Start each chore with its number of parts, then count down to 1. That gives every part. Join the done ones with LEFT JOIN and keep the rows without a partner."
+ ],
+ "wrong": {"wrong_1.sql": "off_by_one", "wrong_2.sql": "wrong_join"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-subtasks-that-did-not-execute/"},
+ "tables": [{"name": "Chore", "columns": [["id", "INT"], ["parts", "INT"]], "note": "`id` is unique. A chore has parts numbered 1 to `parts`, between 1 and 20."}, {"name": "Done", "columns": [["chore_id", "INT"], ["part", "INT"]], "note": "Both columns together are unique. Every row is a real part of a real chore."}],
+ "columns": ["chore_id", "part"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Chore": [[1, 3], [2, 2], [3, 4]], "Done": [[1, 2], [3, 1], [3, 2], [3, 3], [3, 4]]}], [[1, 3], [2, 2]], "446816031f743998"], "submit": [3, "wrong_answer", [{"Chore": [[1, 3], [2, 2], [3, 4]], "Done": [[1, 2], [3, 1], [3, 2], [3, 3], [3, 4]]}], [[1, 3], [2, 2]], "8f672e54a75d4774"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Chore": [[1, 3], [2, 2], [3, 4]], "Done": [[1, 2], [3, 1], [3, 2], [3, 3], [3, 4]]}], [], "e44db17941061375"], "submit": [3, "wrong_answer", [{"Chore": [[1, 3], [2, 2], [3, 4]], "Done": [[1, 2], [3, 1], [3, 2], [3, 3], [3, 4]]}], [], "5074f4dc33c12277"]}}
+}

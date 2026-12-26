@@ -1,0 +1,37 @@
+{
+ "id": "too-long-postcards",
+ "title": "Too Long for a Postcard",
+ "topic": "sql-dates-text",
+ "method": "text-work",
+ "order": 134,
+ "difficulty": "easy",
+ "statement": "A postcard has room for 15 characters. Return the `id` of every postcard whose `words` have more than 15 characters, spaces included.",
+ "examples": [
+  {"input": [{"Postcard": [[1, "Wish you were here"], [2, "Hello from Rome"]]}], "output": [[1]], "why": "The second one has exactly 15."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Postcard": []}], "expected": [], "visible": false},
+  {"args": [{"Postcard": [[1, ""], [2, "xxxxxxxxxxxxxxxx"]]}], "expected": [[2]], "visible": false},
+  {"args": [{"Postcard": [[1, "Wish you were here"], [2, "Hello from Rome"]]}], "expected": [[1]], "visible": true},
+  {"args": [{"Postcard": [[0, "ab cab cab cab ca"], [1, "ab cab cab cab"], [2, "ab cab cab "], [3, "ab cab cab"], [4, "ab cab cab"]]}], "expected": [[0]], "visible": false},
+  {"args": [{"Postcard": [[0, "ab cab cab cab cab"], [1, "ab cab cab cab cab c"], [2, "ab cab cab cab cab c"], [3, "ab cab cab cab cab "], [4, "ab cab cab cab ca"], [5, "ab cab cab ca"], [6, "ab cab cab cab"], [7, "ab cab cab cab cab c"], [8, "ab cab cab cab "], [9, "ab cab cab ca"], [10, "ab cab cab cab cab c"], [11, "ab cab cab "]]}], "expected": [[0], [1], [2], [3], [4], [7], [10]], "visible": false},
+  {"args": [{"Postcard": [[0, "ab cab cab cab "], [1, "ab cab cab ca"], [2, "ab cab cab cab cab "], [3, "ab cab cab cab cab"], [4, "ab cab cab ca"], [5, "ab cab cab c"], [6, "ab cab cab cab c"], [7, "ab cab cab cab "], [8, "ab cab cab ca"], [9, "ab cab cab cab "], [10, "ab cab cab c"], [11, "ab cab cab cab ca"], [12, "ab cab cab ca"], [13, "ab cab cab ca"], [14, "ab cab cab cab cab "], [15, "ab cab cab cab ca"], [16, "ab cab cab cab"], [17, "ab cab cab"], [18, "ab cab cab cab "], [19, "ab cab cab cab cab"], [20, "ab cab cab cab cab c"], [21, "ab cab cab cab "], [22, "ab cab cab ca"], [23, "ab cab cab cab "], [24, "ab cab cab c"], [25, "ab cab cab cab cab"], [26, "ab cab cab "], [27, "ab cab cab cab cab "], [28, "ab cab cab cab c"], [29, "ab cab cab cab cab"]]}], "expected": [[2], [3], [6], [11], [14], [15], [19], [20], [25], [27], [28], [29]], "visible": false},
+  {"args": [{"Postcard": [[0, "ab cab cab c"], [1, "ab cab cab cab"], [2, "ab cab cab cab cab"], [3, "ab cab cab cab cab "], [4, "ab cab cab cab c"], [5, "ab cab cab cab "], [6, "ab cab cab "], [7, "ab cab cab cab cab "], [8, "ab cab cab cab ca"], [9, "ab cab cab cab ca"], [10, "ab cab cab cab cab "], [11, "ab cab cab cab cab c"], [12, "ab cab cab cab ca"], [13, "ab cab cab"], [14, "ab cab cab cab cab c"], [15, "ab cab cab cab"], [16, "ab cab cab cab"], [17, "ab cab cab "], [18, "ab cab cab cab cab c"], [19, "ab cab cab"], [20, "ab cab cab cab cab"], [21, "ab cab cab"], [22, "ab cab cab cab cab"], [23, "ab cab cab"], [24, "ab cab cab cab ca"], [25, "ab cab cab ca"], [26, "ab cab cab cab cab c"], [27, "ab cab cab cab cab"], [28, "ab cab cab cab"], [29, "ab cab cab "], [30, "ab cab cab cab"], [31, "ab cab cab cab cab c"], [32, "ab cab cab "], [33, "ab cab cab cab "], [34, "ab cab cab"], [35, "ab cab cab "], [36, "ab cab cab ca"], [37, "ab cab cab cab"], [38, "ab cab cab "], [39, "ab cab cab cab cab"], [40, "ab cab cab"], [41, "ab cab cab c"], [42, "ab cab cab c"], [43, "ab cab cab cab "], [44, "ab cab cab"], [45, "ab cab cab cab cab "], [46, "ab cab cab cab cab"], [47, "ab cab cab cab"], [48, "ab cab cab cab cab"], [49, "ab cab cab cab cab "], [50, "ab cab cab cab ca"], [51, "ab cab cab cab "], [52, "ab cab cab "], [53, "ab cab cab cab cab "], [54, "ab cab cab cab c"], [55, "ab cab cab cab"], [56, "ab cab cab"], [57, "ab cab cab cab cab"], [58, "ab cab cab cab c"], [59, "ab cab cab cab cab c"]]}], "expected": [[2], [3], [4], [7], [8], [9], [10], [11], [12], [14], [18], [20], [22], [24], [26], [27], [31], [39], [45], [46], [48], [49], [50], [53], [54], [57], [58], [59]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Which function counts the characters of a text?",
+  "Compare the length with 15.",
+  "`LENGTH(words)` gives the number of characters. Use it in WHERE. Exactly 15 still fits."
+ ],
+ "wrong": {"wrong_1.sql": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/invalid-tweets/"},
+ "tables": [{"name": "Postcard", "columns": [["id", "INT"], ["words", "TEXT"]], "note": "`id` is unique."}],
+ "columns": ["id"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Postcard": [[1, "Wish you were here"], [2, "Hello from Rome"]]}], [[1], [2]], "4549c2c66bbd3225"], "submit": [3, "wrong_answer", [{"Postcard": [[1, "Wish you were here"], [2, "Hello from Rome"]]}], [[1], [2]], "5668b5d6e3e2192b"]}}
+}

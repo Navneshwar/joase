@@ -1,0 +1,44 @@
+{
+ "id": "mirror-strip-cuts",
+ "title": "Mirror Strip Cuts",
+ "topic": "dynamic-programming",
+ "method": "interval-dp",
+ "order": 143,
+ "difficulty": "hard",
+ "statement": "Cut the letter strip `strip` between letters so every piece reads the same forwards and backwards. Use the entire strip in order. Return the fewest cuts, counting cuts between pieces. An empty strip or a strip already mirrored needs 0 cuts.",
+ "examples": [
+  {"input": ["moonn"], "output": 2, "why": "Cut m | oo | nn, using two cuts."},
+  {"input": ["level"], "output": 0, "why": ""}
+ ],
+ "constraints": ["At most 1100 lowercase English letters."],
+ "function": "mirror_strip_cuts",
+ "compare": "return",
+ "tests": [
+  {"args": [""], "expected": 0, "visible": false},
+  {"args": ["a"], "expected": 0, "visible": false},
+  {"args": ["d"], "expected": 0, "visible": false},
+  {"args": ["ddb"], "expected": 1, "visible": false},
+  {"args": ["dcba"], "expected": 3, "visible": false},
+  {"args": ["moonn"], "expected": 2, "visible": true},
+  {"args": ["level"], "expected": 0, "visible": true},
+  {"args": ["aaaaa"], "expected": 0, "visible": false},
+  {"args": ["aadaca"], "expected": 2, "visible": false},
+  {"args": ["abababab"], "expected": 1, "visible": false},
+  {"args": ["cdbdcbabc"], "expected": 2, "visible": false},
+  {"args": ["cdaacaabdbdadc"], "expected": 5, "visible": false},
+  {"args": ["daaddcbbcdaaadabdbbab"], "expected": 5, "visible": false},
+  {"args": ["cbcdccccdbcadcbdaacdcbdcdcdaabcbaccbdacababaabdacbbbdbcbbcbdacdacddbacbbbdbbbcbddcacdcdbdabcdabadaadcdbbdcabadacbccdaccbadbcbaddaccddcbddacabcbbddbcccbcdbbaabcbdadccbcaddccacdccdddbccdccbdabcacdccacbcbacdbddaadcdbcbcaccacaabcadcadddabdcdbcaccacadcaabacbbbadbbdbbdaadadbdacdabdabdbacdaaaabdcbcccacdcaabcabcddcddcadccacaabbcabcbdcacbbcadadbccaadabacbccbdbadcabaccaaaadadcaabbbadabadcaaccadaabacdadbbcbbaddaabbadacbdabbaadbdddabddcaaddbdbdddaabdcaabdaaacaabcdaaabdbdbbabcbbaddbccbdaaabacbcaabbbabcbadbadbccabdddbdadbabbaaabbcadaadaccdbacbabadbdbadcdacacaaccccbcdcdbaaccaabbaabddccabaaabdccabddabcbcadcbbaacbacdbbdaccaccdbbbdaadbbacadacbbdbccdaaacbcacbdddcacdcadaababcdcabacbdbdbbccdbdacddcddbdddbadddcacadacbddbbbbabbddbbddbccdccddbcdbccdcaaccaacaaacccccdaddbbddaabbcbbcbbbbbcadbddcdaabdadaadcdcabbdadaaacbabdcdbccdbacabcaaadabacbbdadadbdaccadaabbcdccabdcddcdadaaacddbcdadbbaddbddbacdcadacaaddaaddccdacacddbaccdabbadcdaaddcabbacbabcabbbaadbddbabadbaacaadaadbacccdaaabcbabaabbaddbaacabbdcabbdcddaaadacddabdaadabdbcabcccbccadadcddddaacbbbacdcaaacbbbbbbbbaabbaccbaabddccadcdbadcacbadbdabcbabcaddadbddbaaaac"], "expected": 462, "visible": false},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": 0, "visible": false}
+ ],
+ "time": "O(n²)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "If the last piece is mirrored, what remains to solve?",
+  "Combine prefix costs with palindrome centers.",
+  "Expand each odd and even center outward. A mirrored piece can extend the best partition of the prefix just before it."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/palindrome-partitioning-ii/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["moonn"], 3, "8d1e09902a348e55"], "submit": [1, "wrong_answer", ["a"], 1, "8e5bd896dfe48ed8"]}}
+}

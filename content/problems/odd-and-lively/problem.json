@@ -1,0 +1,37 @@
+{
+ "id": "odd-and-lively",
+ "title": "Odd and Lively",
+ "topic": "sql-select",
+ "method": "sort-and-limit",
+ "order": 104,
+ "difficulty": "easy",
+ "statement": "A theatre wants plays with an odd `id` whose `review` is not exactly `boring`. Return all four columns, highest `score` first.",
+ "examples": [
+  {"input": [{"Play": [[1, "Storm", "great", 8.9], [2, "Fog", "fine", 8.5], [3, "Dust", "boring", 6.2], [5, "Rain", "warm", 9.1]]}], "output": [[5, "Rain", "warm", 9.1], [1, "Storm", "great", 8.9]], "why": "2 is even and 3 is boring."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"Play": []}], "expected": [], "visible": false},
+  {"args": [{"Play": [[4, "X", "boring", 1.5]]}], "expected": [], "visible": false},
+  {"args": [{"Play": [[7, "X", "not boring", 1.5]]}], "expected": [[7, "X", "not boring", 1.5]], "visible": false},
+  {"args": [{"Play": [[1, "Storm", "great", 8.9], [2, "Fog", "fine", 8.5], [3, "Dust", "boring", 6.2], [5, "Rain", "warm", 9.1]]}], "expected": [[5, "Rain", "warm", 9.1], [1, "Storm", "great", 8.9]], "visible": true},
+  {"args": [{"Play": [[1, "Bo", "boring", 6.1], [2, "Cy", "odd", 5.8], [3, "Dee", "great", 8.4], [4, "Eli", "great", 6.7], [5, "Fay", "great", 2.6]]}], "expected": [[3, "Dee", "great", 8.4], [5, "Fay", "great", 2.6]], "visible": false},
+  {"args": [{"Play": [[1, "Bo", "odd", 2.4], [2, "Cy", "boring", 7.5], [3, "Dee", "great", 3.7], [4, "Eli", "odd", 7.2], [5, "Fay", "boring", 3.1], [6, "Gus", "boring", 3.3], [7, "Hal", "great", 6.8], [8, "Ivy", "great", 6.1], [9, "Jo", "odd", 2.1], [10, "Kim", "odd", 8.9], [11, "Leo", "odd", 6.7], [12, "Mia", "boring", 2.7], [13, "Ned", "great", 8.2], [14, "Oz", "great", 8.7], [15, "Pia", "great", 9.9], [16, "Quin", "great", 2.9], [17, "Ray", "odd", 6.4], [18, "Sue", "boring", 1.6], [19, "Tom", "great", 9.6]]}], "expected": [[15, "Pia", "great", 9.9], [19, "Tom", "great", 9.6], [13, "Ned", "great", 8.2], [7, "Hal", "great", 6.8], [11, "Leo", "odd", 6.7], [17, "Ray", "odd", 6.4], [3, "Dee", "great", 3.7], [1, "Bo", "odd", 2.4], [9, "Jo", "odd", 2.1]], "visible": false},
+  {"args": [{"Play": [[1, "Bo", "great", 3.2], [2, "Cy", "great", 6.7], [3, "Dee", "odd", 4.9], [4, "Eli", "odd", 0.5], [5, "Fay", "great", 9.2], [6, "Gus", "great", 1.8], [7, "Hal", "great", 3.5], [8, "Ivy", "odd", 2.4], [9, "Jo", "odd", 8.6], [10, "Kim", "boring", 7.1], [11, "Leo", "great", 4.7], [12, "Mia", "boring", 6.3], [13, "Ned", "great", 0.2], [14, "Oz", "great", 0.7], [15, "Pia", "odd", 4.1], [16, "Quin", "boring", 7.4], [17, "Ray", "odd", 0.8], [18, "Sue", "great", 6.4], [19, "Tom", "great", 2.8], [20, "Uma", "great", 9.3], [21, "Vic", "great", 1.2], [22, "Wes", "great", 7.6], [23, "Xia", "great", 7.7], [24, "Yan", "odd", 1.1], [25, "Zed", "odd", 3.3], [26, "Ann1", "boring", 8.9], [27, "Bo1", "boring", 5.2], [28, "Cy1", "great", 5.1], [29, "Dee1", "boring", 1.4], [30, "Eli1", "great", 3.8], [31, "Fay1", "boring", 2.1], [32, "Gus1", "odd", 4.4], [33, "Hal1", "odd", 6.5], [34, "Ivy1", "boring", 6.1], [35, "Jo1", "odd", 8.1], [36, "Kim1", "boring", 9.0], [37, "Leo1", "great", 3.9], [38, "Mia1", "boring", 7.2], [39, "Ned1", "odd", 3.7], [40, "Oz1", "odd", 2.7], [41, "Pia1", "odd", 6.2], [42, "Quin1", "boring", 7.8], [43, "Ray1", "great", 5.3], [44, "Sue1", "boring", 2.0], [45, "Tom1", "boring", 1.7], [46, "Uma1", "great", 2.2], [47, "Vic1", "great", 9.1], [48, "Wes1", "boring", 8.3], [49, "Xia1", "odd", 3.6], [50, "Yan1", "odd", 0.9], [51, "Zed1", "odd", 6.9], [52, "Ann2", "odd", 0.4], [53, "Bo2", "odd", 4.6], [54, "Cy2", "great", 4.0], [55, "Dee2", "odd", 7.9], [56, "Eli2", "odd", 2.6], [57, "Fay2", "great", 3.0], [58, "Gus2", "odd", 0.6], [59, "Hal2", "odd", 5.9]]}], "expected": [[5, "Fay", "great", 9.2], [47, "Vic1", "great", 9.1], [9, "Jo", "odd", 8.6], [35, "Jo1", "odd", 8.1], [55, "Dee2", "odd", 7.9], [23, "Xia", "great", 7.7], [51, "Zed1", "odd", 6.9], [33, "Hal1", "odd", 6.5], [41, "Pia1", "odd", 6.2], [59, "Hal2", "odd", 5.9], [43, "Ray1", "great", 5.3], [3, "Dee", "odd", 4.9], [11, "Leo", "great", 4.7], [53, "Bo2", "odd", 4.6], [15, "Pia", "odd", 4.1], [37, "Leo1", "great", 3.9], [39, "Ned1", "odd", 3.7], [49, "Xia1", "odd", 3.6], [7, "Hal", "great", 3.5], [25, "Zed", "odd", 3.3], [1, "Bo", "great", 3.2], [57, "Fay2", "great", 3], [19, "Tom", "great", 2.8], [21, "Vic", "great", 1.2], [17, "Ray", "odd", 0.8], [13, "Ned", "great", 0.2]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "How do you test whether a number is odd?",
+  "Use the remainder of a division by 2.",
+  "`id % 2 = 1` keeps odd numbers. Add the condition on the review with AND and sort by score from high to low."
+ ],
+ "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "wrong_order"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/not-boring-movies/"},
+ "tables": [{"name": "Play", "columns": [["id", "INT"], ["title", "TEXT"], ["review", "TEXT"], ["score", "FLOAT"]], "note": "`id` is unique. `score` goes from 0 to 10 and differs for each play."}],
+ "columns": ["id", "title", "review", "score"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Play": [[1, "Storm", "great", 8.9], [2, "Fog", "fine", 8.5], [3, "Dust", "boring", 6.2], [5, "Rain", "warm", 9.1]]}], [[2, "Fog", "fine", 8.5]], "d82a667251edda9c"], "submit": [2, "wrong_answer", [{"Play": [[7, "X", "not boring", 1.5]]}], [], "4b46ee88dad97ee6"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Play": [[1, "Storm", "great", 8.9], [2, "Fog", "fine", 8.5], [3, "Dust", "boring", 6.2], [5, "Rain", "warm", 9.1]]}], [[1, "Storm", "great", 8.9], [5, "Rain", "warm", 9.1]], "d6cc8b1ddaa93b3b"], "submit": [3, "wrong_answer", [{"Play": [[1, "Storm", "great", 8.9], [2, "Fog", "fine", 8.5], [3, "Dust", "boring", 6.2], [5, "Rain", "warm", 9.1]]}], [[1, "Storm", "great", 8.9], [5, "Rain", "warm", 9.1]], "f151e97c2337ae93"]}}
+}

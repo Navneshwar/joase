@@ -1,0 +1,38 @@
+{
+ "id": "paired-counter-stools",
+ "title": "Paired Counter Stools",
+ "topic": "sql-windows",
+ "method": "neighbour-rows",
+ "order": 122,
+ "difficulty": "medium",
+ "statement": "At a lunch counter, swap guests between seats 1 and 2, then 3 and 4, and so on. A final unpaired guest stays put. Show the guest now assigned to each seat. Return `seat`, `guest` in that column order.",
+ "examples": [
+  {"input": [{"Stool": [[1, "Reed"], [2, "Lark"], [3, "Moss"]]}], "output": [[1, "Lark"], [2, "Reed"], [3, "Moss"]], "why": "Lark moves to seat 1 and Reed to seat 2. Moss stays at seat 3."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Stool": []}], "expected": [], "visible": false},
+  {"args": [{"Stool": [[1, "Moss"]]}], "expected": [[1, "Moss"]], "visible": false},
+  {"args": [{"Stool": [[1, "Reed"], [2, "Lark"], [3, "Moss"]]}], "expected": [[1, "Lark"], [2, "Reed"], [3, "Moss"]], "visible": true},
+  {"args": [{"Stool": [[1, "Lark"], [3, "Reed"], [2, "Reed"]]}], "expected": [[1, "Reed"], [2, "Lark"], [3, "Reed"]], "visible": false},
+  {"args": [{"Stool": [[4, "Moss"], [2, "Reed"], [3, "Moss"], [8, "Reed"], [5, "Reed"], [1, "Reed"], [7, "Moss"], [10, "Moss"], [6, "Moss"], [9, "Moss"]]}], "expected": [[1, "Reed"], [2, "Reed"], [3, "Moss"], [4, "Moss"], [5, "Moss"], [6, "Reed"], [7, "Reed"], [8, "Moss"], [9, "Moss"], [10, "Moss"]], "visible": false},
+  {"args": [{"Stool": [[12, "Moss"], [9, "Reed"], [2, "Reed"], [4, "Lark"], [17, "Moss"], [3, "Reed"], [13, "Lark"], [10, "Reed"], [7, "Moss"], [6, "Lark"], [1, "Lark"], [14, "Moss"], [16, "Lark"], [11, "Reed"], [8, "Moss"], [5, "Moss"], [15, "Lark"]]}], "expected": [[1, "Reed"], [2, "Lark"], [3, "Lark"], [4, "Reed"], [5, "Lark"], [6, "Moss"], [7, "Moss"], [8, "Moss"], [9, "Reed"], [10, "Reed"], [11, "Moss"], [12, "Reed"], [13, "Moss"], [14, "Lark"], [15, "Lark"], [16, "Lark"], [17, "Moss"]], "visible": false},
+  {"args": [{"Stool": [[16, "Lark"], [1, "Moss"], [6, "Lark"], [27, "Reed"], [2, "Reed"], [8, "Reed"], [19, "Moss"], [7, "Moss"], [5, "Reed"], [18, "Lark"], [13, "Moss"], [26, "Moss"], [23, "Reed"], [4, "Moss"], [10, "Lark"], [9, "Lark"], [20, "Lark"], [12, "Moss"], [11, "Reed"], [25, "Lark"], [21, "Moss"], [3, "Moss"], [15, "Moss"], [14, "Lark"], [28, "Lark"], [17, "Lark"], [22, "Lark"], [24, "Moss"]]}], "expected": [[1, "Reed"], [2, "Moss"], [3, "Moss"], [4, "Moss"], [5, "Lark"], [6, "Reed"], [7, "Reed"], [8, "Moss"], [9, "Lark"], [10, "Lark"], [11, "Moss"], [12, "Reed"], [13, "Lark"], [14, "Moss"], [15, "Lark"], [16, "Moss"], [17, "Lark"], [18, "Lark"], [19, "Lark"], [20, "Moss"], [21, "Lark"], [22, "Moss"], [23, "Moss"], [24, "Reed"], [25, "Moss"], [26, "Lark"], [27, "Lark"], [28, "Reed"]], "visible": false},
+  {"args": [{"Stool": [[3, "Reed"], [27, "Moss"], [23, "Reed"], [13, "Reed"], [1, "Lark"], [26, "Lark"], [35, "Moss"], [20, "Reed"], [11, "Lark"], [16, "Reed"], [8, "Lark"], [14, "Moss"], [25, "Reed"], [12, "Reed"], [39, "Lark"], [40, "Reed"], [28, "Reed"], [19, "Moss"], [7, "Reed"], [33, "Reed"], [41, "Lark"], [17, "Lark"], [42, "Reed"], [22, "Moss"], [37, "Lark"], [38, "Lark"], [4, "Reed"], [34, "Moss"], [5, "Reed"], [18, "Moss"], [31, "Lark"], [29, "Reed"], [21, "Lark"], [32, "Moss"], [15, "Lark"], [24, "Lark"], [9, "Moss"], [30, "Reed"], [43, "Lark"], [36, "Lark"], [6, "Reed"], [2, "Moss"], [10, "Reed"]]}], "expected": [[1, "Moss"], [2, "Lark"], [3, "Reed"], [4, "Reed"], [5, "Reed"], [6, "Reed"], [7, "Lark"], [8, "Reed"], [9, "Reed"], [10, "Moss"], [11, "Reed"], [12, "Lark"], [13, "Moss"], [14, "Reed"], [15, "Reed"], [16, "Lark"], [17, "Moss"], [18, "Lark"], [19, "Reed"], [20, "Moss"], [21, "Moss"], [22, "Lark"], [23, "Lark"], [24, "Reed"], [25, "Lark"], [26, "Reed"], [27, "Reed"], [28, "Moss"], [29, "Reed"], [30, "Reed"], [31, "Moss"], [32, "Lark"], [33, "Moss"], [34, "Reed"], [35, "Lark"], [36, "Moss"], [37, "Lark"], [38, "Lark"], [39, "Reed"], [40, "Lark"], [41, "Reed"], [42, "Lark"], [43, "Lark"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null"],
+ "hints": [
+  "Where does the last odd seat get its guest?",
+  "Read the neighboring guest with a window.",
+  "Even seats look backward and odd seats look forward. Supply the current guest when there is no next row."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/exchange-seats/"},
+ "tables": [{"name": "Stool", "columns": [["seat", "INT"], ["guest", "TEXT"]], "note": "Seats are numbered from 1 through the number of guests with no gaps. All columns are non-NULL."}],
+ "columns": ["seat", "guest"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Stool": [[1, "Reed"], [2, "Lark"], [3, "Moss"]]}], [[1, "Lark"], [2, "Reed"], [3, null]], "6924b28c4cbc04f7"], "submit": [3, "wrong_answer", [{"Stool": [[1, "Moss"]]}], [[1, null]], "3d9de1946ada738c"]}}
+}

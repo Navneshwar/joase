@@ -1,0 +1,39 @@
+{
+ "id": "prune-mailing-cards",
+ "title": "Prune Mailing Cards",
+ "topic": "sql-analytics",
+ "method": "change-rows",
+ "order": 151,
+ "difficulty": "easy",
+ "statement": "Delete duplicate mailing cards from `Contact`. Among rows with exactly the same address, keep only the smallest id. Compare the entire text case-sensitively. The result is the remaining table, with one row per address. The checker reads `id`, `address` in that column order.",
+ "examples": [
+  {"input": [{"Contact": [[9, "bay@pier"], [3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]]}], "output": [[3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]], "why": "Card 3 survives instead of card 9. Card 1 has a capital B, so it also stays."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Contact": []}], "expected": [], "visible": false},
+  {"args": [{"Contact": [[0, "bay@pier"]]}], "expected": [[0, "bay@pier"]], "visible": false},
+  {"args": [{"Contact": [[2, "elm@pier"], [1, "Bay@pier"], [0, "bay@pier"]]}], "expected": [[2, "elm@pier"], [1, "Bay@pier"], [0, "bay@pier"]], "visible": false},
+  {"args": [{"Contact": [[9, "bay@pier"], [3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]]}], "expected": [[3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]], "visible": true},
+  {"args": [{"Contact": [[4, "Bay@pier"], [2, "elm@pier"], [6, "Bay@pier"], [7, "Bay@pier"], [8, "bay@pier"], [1, "fir@pier"], [5, "fir@pier"], [9, "bay@pier"], [0, "bay@pier"], [3, "fir@pier"]]}], "expected": [[4, "Bay@pier"], [2, "elm@pier"], [1, "fir@pier"], [0, "bay@pier"]], "visible": false},
+  {"args": [{"Contact": [[3, "elm@pier"], [1, "fir@pier"], [11, "fir@pier"], [10, "bay@pier"], [14, "elm@pier"], [4, "Bay@pier"], [5, "bay@pier"], [2, "fir@pier"], [12, "Bay@pier"], [0, "Bay@pier"], [7, "bay@pier"], [8, "fir@pier"], [9, "bay@pier"], [15, "bay@pier"], [6, "bay@pier"], [13, "bay@pier"], [16, "elm@pier"]]}], "expected": [[3, "elm@pier"], [1, "fir@pier"], [5, "bay@pier"], [0, "Bay@pier"]], "visible": false},
+  {"args": [{"Contact": [[18, "bay@pier"], [14, "bay@pier"], [0, "fir@pier"], [24, "Bay@pier"], [23, "bay@pier"], [11, "bay@pier"], [1, "Bay@pier"], [16, "fir@pier"], [26, "fir@pier"], [25, "Bay@pier"], [13, "fir@pier"], [6, "fir@pier"], [3, "fir@pier"], [21, "bay@pier"], [10, "bay@pier"], [7, "fir@pier"], [2, "Bay@pier"], [9, "elm@pier"], [19, "bay@pier"], [22, "bay@pier"], [17, "bay@pier"], [12, "elm@pier"], [15, "elm@pier"], [5, "bay@pier"], [20, "fir@pier"], [4, "Bay@pier"], [27, "fir@pier"], [8, "elm@pier"]]}], "expected": [[0, "fir@pier"], [1, "Bay@pier"], [5, "bay@pier"], [8, "elm@pier"]], "visible": false},
+  {"args": [{"Contact": [[35, "elm@pier"], [21, "elm@pier"], [28, "fir@pier"], [25, "fir@pier"], [2, "bay@pier"], [39, "elm@pier"], [4, "elm@pier"], [8, "fir@pier"], [10, "fir@pier"], [40, "elm@pier"], [13, "elm@pier"], [19, "fir@pier"], [38, "fir@pier"], [7, "Bay@pier"], [18, "fir@pier"], [22, "Bay@pier"], [20, "bay@pier"], [5, "elm@pier"], [14, "elm@pier"], [23, "fir@pier"], [12, "bay@pier"], [17, "elm@pier"], [0, "Bay@pier"], [26, "elm@pier"], [33, "fir@pier"], [6, "bay@pier"], [27, "Bay@pier"], [42, "elm@pier"], [15, "bay@pier"], [34, "bay@pier"], [30, "Bay@pier"], [36, "elm@pier"], [41, "elm@pier"], [9, "bay@pier"], [16, "fir@pier"], [37, "Bay@pier"], [29, "elm@pier"], [32, "bay@pier"], [3, "bay@pier"], [24, "fir@pier"], [1, "Bay@pier"], [11, "bay@pier"], [31, "elm@pier"]]}], "expected": [[2, "bay@pier"], [4, "elm@pier"], [8, "fir@pier"], [0, "Bay@pier"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "Which other card proves a card can go?",
+  "Delete rows with a smaller-id match.",
+  "Compare both the address and the id. A card without an earlier match survives."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_order"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/delete-duplicate-emails/"},
+ "tables": [{"name": "Contact", "columns": [["id", "INT"], ["address", "TEXT"]], "note": "Unique id. Address is non-NULL text with case-sensitive equality. All columns are non-NULL."}],
+ "after": "SELECT id,address FROM Contact",
+ "columns": ["id", "address"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Contact": [[9, "bay@pier"], [3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]]}], [[9, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]], "fb3aa1ecf6edb2e5"], "submit": [3, "wrong_answer", [{"Contact": [[9, "bay@pier"], [3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]]}], [[9, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]], "fb3745c10f1cd6b6"]}}
+}

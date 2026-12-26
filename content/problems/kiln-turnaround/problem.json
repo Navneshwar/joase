@@ -1,0 +1,38 @@
+{
+ "id": "kiln-turnaround",
+ "title": "Kiln Turnaround",
+ "topic": "sql-joins",
+ "method": "self-join",
+ "order": 105,
+ "difficulty": "easy",
+ "statement": "A pottery studio opens and closes each kiln load once. Its duration is the close tick minus the open tick for that load in that kiln. For each kiln with loads, report its mean duration rounded to two decimal places. Return `kiln`, `mean_ticks` in that column order.",
+ "examples": [
+  {"input": [{"Pulse": [[2, 1, "open", 3], [2, 1, "close", 9], [2, 2, "open", 11], [2, 2, "close", 16], [4, 1, "open", 0], [4, 1, "close", 2]]}], "output": [[2, 5.5], [4, 2]], "why": "Kiln 2 averages durations of 6 and 5 ticks. Kiln 4 takes 2 ticks."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Pulse": []}], "expected": [], "visible": false},
+  {"args": [{"Pulse": [[0, 0, "open", 0], [0, 0, "close", 2]]}], "expected": [[0, 2]], "visible": false},
+  {"args": [{"Pulse": [[2, 1, "open", 3], [2, 1, "close", 9], [2, 2, "open", 11], [2, 2, "close", 16], [4, 1, "open", 0], [4, 1, "close", 2]]}], "expected": [[2, 5.5], [4, 2]], "visible": true},
+  {"args": [{"Pulse": [[2, 0, "close", 25], [0, 0, "open", 0], [1, 0, "open", 10], [1, 0, "close", 13], [2, 0, "open", 20], [0, 0, "close", 8]]}], "expected": [[0, 8], [1, 3], [2, 5]], "visible": false},
+  {"args": [{"Pulse": [[2, 1, "close", 57], [2, 2, "close", 89], [2, 0, "close", 29], [0, 1, "open", 30], [1, 1, "open", 40], [0, 2, "close", 67], [2, 2, "open", 80], [1, 2, "close", 76], [0, 0, "open", 0], [0, 0, "close", 7], [0, 3, "open", 90], [0, 1, "close", 35], [0, 2, "open", 60], [2, 1, "open", 50], [2, 0, "open", 20], [0, 3, "close", 91], [1, 0, "open", 10], [1, 2, "open", 70], [1, 0, "close", 18], [1, 1, "close", 46]]}], "expected": [[0, 5], [1, 6.67], [2, 8.33]], "visible": false},
+  {"args": [{"Pulse": [[0, 2, "close", 64], [1, 1, "close", 41], [0, 5, "close", 151], [1, 2, "open", 70], [2, 0, "open", 20], [2, 0, "close", 22], [0, 4, "close", 127], [1, 1, "open", 40], [1, 0, "close", 16], [1, 4, "close", 136], [1, 0, "open", 10], [2, 1, "open", 50], [0, 0, "close", 8], [0, 3, "close", 92], [1, 5, "open", 160], [0, 3, "open", 90], [0, 4, "open", 120], [0, 1, "open", 30], [2, 4, "open", 140], [1, 3, "open", 100], [1, 4, "open", 130], [0, 1, "close", 32], [2, 4, "close", 149], [1, 5, "close", 163], [0, 0, "open", 0], [0, 2, "open", 60], [1, 3, "close", 107], [2, 2, "close", 82], [2, 3, "close", 113], [0, 5, "open", 150], [2, 2, "open", 80], [2, 3, "open", 110], [2, 1, "close", 53], [1, 2, "close", 79]]}], "expected": [[0, 4], [1, 5.33], [2, 3.8]], "visible": false},
+  {"args": [{"Pulse": [[0, 1, "close", 35], [2, 2, "close", 87], [2, 5, "open", 170], [1, 3, "open", 100], [0, 7, "open", 210], [0, 0, "close", 1], [1, 0, "close", 18], [0, 4, "open", 120], [1, 3, "close", 103], [0, 6, "close", 185], [1, 0, "open", 10], [2, 0, "close", 29], [1, 2, "open", 70], [2, 3, "close", 115], [2, 4, "close", 143], [0, 6, "open", 180], [1, 2, "close", 76], [2, 4, "open", 140], [1, 4, "close", 131], [2, 8, "open", 260], [0, 2, "open", 60], [0, 9, "open", 270], [2, 8, "close", 268], [1, 6, "close", 197], [0, 9, "close", 276], [1, 8, "open", 250], [1, 4, "open", 130], [0, 5, "open", 150], [0, 1, "open", 30], [1, 5, "open", 160], [2, 2, "open", 80], [1, 1, "close", 49], [2, 7, "open", 230], [0, 2, "close", 65], [1, 7, "close", 226], [1, 1, "open", 40], [2, 6, "open", 200], [1, 7, "open", 220], [0, 5, "close", 154], [0, 3, "close", 94], [0, 0, "open", 0], [2, 1, "close", 58], [0, 3, "open", 90], [2, 5, "close", 173], [2, 6, "close", 204], [0, 7, "close", 211], [2, 7, "close", 236], [2, 3, "open", 110], [1, 5, "close", 165], [2, 0, "open", 20], [0, 8, "close", 243], [1, 6, "open", 190], [0, 4, "close", 124], [1, 8, "close", 257], [0, 8, "open", 240], [2, 1, "open", 50]]}], "expected": [[0, 3.8], [1, 5.78], [2, 5.89]], "visible": false},
+  {"args": [{"Pulse": [[0, 5, "close", 155], [0, 4, "open", 120], [0, 13, "open", 390], [2, 7, "close", 231], [1, 4, "close", 139], [1, 2, "open", 70], [0, 12, "close", 368], [0, 9, "open", 270], [0, 4, "close", 124], [2, 6, "close", 209], [2, 9, "close", 296], [1, 2, "close", 79], [2, 3, "close", 113], [2, 13, "close", 413], [2, 4, "open", 140], [1, 7, "close", 222], [0, 3, "open", 90], [2, 11, "open", 350], [1, 3, "close", 107], [1, 1, "open", 40], [0, 7, "close", 211], [2, 11, "close", 359], [1, 10, "close", 318], [2, 5, "close", 172], [0, 8, "close", 247], [1, 0, "open", 10], [2, 2, "close", 85], [0, 0, "open", 0], [1, 5, "open", 160], [2, 13, "open", 410], [1, 6, "open", 190], [1, 12, "close", 375], [0, 14, "open", 420], [1, 9, "close", 287], [2, 0, "open", 20], [0, 11, "open", 330], [1, 7, "open", 220], [2, 1, "open", 50], [0, 13, "close", 393], [2, 4, "close", 144], [1, 12, "open", 370], [0, 10, "open", 300], [0, 2, "open", 60], [1, 8, "close", 258], [1, 11, "close", 344], [0, 14, "close", 423], [0, 1, "close", 38], [1, 5, "close", 162], [2, 8, "open", 260], [1, 13, "close", 403], [0, 11, "close", 336], [2, 10, "close", 323], [2, 9, "open", 290], [2, 2, "open", 80], [0, 6, "open", 180], [0, 3, "close", 99], [1, 11, "open", 340], [2, 7, "open", 230], [2, 12, "open", 380], [0, 6, "close", 184], [2, 12, "close", 388], [1, 0, "close", 14], [1, 8, "open", 250], [1, 13, "open", 400], [1, 6, "close", 195], [0, 1, "open", 30], [1, 10, "open", 310], [2, 10, "open", 320], [2, 0, "close", 24], [0, 8, "open", 240], [1, 9, "open", 280], [2, 8, "close", 263], [1, 1, "close", 41], [1, 3, "open", 100], [0, 10, "close", 309], [2, 5, "open", 170], [2, 3, "open", 110], [0, 5, "open", 150], [0, 9, "close", 275], [2, 6, "open", 200], [1, 4, "open", 130], [0, 7, "open", 210], [0, 12, "open", 360], [0, 2, "close", 69], [0, 0, "close", 8], [2, 1, "close", 51]]}], "expected": [[0, 5.93], [1, 5.29], [2, 4.36]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_join"],
+ "hints": [
+  "Can two kilns reuse a load number?",
+  "Pair the two phases with a self join.",
+  "Identify a load by both kiln and load number. Average the tick differences within each kiln."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_join"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/average-time-of-process-per-machine/"},
+ "tables": [{"name": "Pulse", "columns": [["kiln", "INT"], ["load", "INT"], ["phase", "TEXT"], ["tick", "INT"]], "note": "Each (kiln, load) has one open and one close pulse. Ticks are integers. All columns are non-NULL."}],
+ "columns": ["kiln", "mean_ticks"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Pulse": [[2, 1, "open", 3], [2, 1, "close", 9], [2, 2, "open", 11], [2, 2, "close", 16], [4, 1, "open", 0], [4, 1, "close", 2]]}], [[2, 3.33], [4, 5.5]], "222890d57d1118a7"], "submit": [2, "wrong_answer", [{"Pulse": [[2, 1, "open", 3], [2, 1, "close", 9], [2, 2, "open", 11], [2, 2, "close", 16], [4, 1, "open", 0], [4, 1, "close", 2]]}], [[2, 3.33], [4, 5.5]], "6772a1f25cb63cb2"]}}
+}

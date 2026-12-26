@@ -1,0 +1,41 @@
+{
+ "id": "doubling-chain",
+ "title": "Doubling Chain",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 128,
+ "difficulty": "easy",
+ "statement": "You start with 1 and keep doubling. Return True if you reach exactly `n`, otherwise False. Try it without a loop.",
+ "examples": [
+  {"input": [16], "output": true, "why": ""},
+  {"input": [12], "output": false, "why": ""}
+ ],
+ "constraints": ["-2³¹ <= n < 2³¹"],
+ "function": "doubling_chain",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": true, "visible": false},
+  {"args": [2], "expected": true, "visible": false},
+  {"args": [0], "expected": false, "visible": false},
+  {"args": [3], "expected": false, "visible": false},
+  {"args": [6], "expected": false, "visible": false},
+  {"args": [16], "expected": true, "visible": true},
+  {"args": [12], "expected": false, "visible": true},
+  {"args": [-8], "expected": false, "visible": false},
+  {"args": [64], "expected": true, "visible": false},
+  {"args": [218], "expected": false, "visible": false},
+  {"args": [1073741824], "expected": true, "visible": false},
+  {"args": [1073741823], "expected": false, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "How do 8 and 7 look in binary?",
+  "A number in this chain has exactly one 1.",
+  "`n & (n - 1)` removes the lowest 1. If nothing is left, there was only one. Rule out 0 and negative numbers."
+ ],
+ "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/power-of-two/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [0], true, "a224a16a436a0559"]}, "wrong_2.py": {"run": [1, "wrong_answer", [12], true, "f1483dae6407968a"], "submit": [6, "wrong_answer", [1], false, "8281d0d89c7bf1b6"]}}
+}

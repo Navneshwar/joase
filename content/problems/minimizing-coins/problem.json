@@ -6,205 +6,35 @@
  "difficulty": "medium",
  "statement": "Consider a money system consisting of `n` coins. Each coin has a positive integer value. Your task is to produce a sum of money `x` using the available coins in such a way that the number of coins is minimal.\n\nFor example, if the coins are `{1,5,7}` and the desired sum is `11`, an optimal solution is `5+5+1` which requires `3` coins.\n\nReturn the smallest number of coins, or -1 if the sum cannot be made.",
  "examples": [
-  {
-   "input": [
-    [
-     1,
-     5,
-     7
-    ],
-    11
-   ],
-   "output": 3,
-   "why": ""
-  },
-  {
-   "input": [
-    [
-     2
-    ],
-    3
-   ],
-   "output": -1,
-   "why": ""
-  }
+  {"input": [[1, 5, 7], 11], "output": 3, "why": ""},
+  {"input": [[2], 3], "output": -1, "why": ""}
  ],
- "constraints": [
-  "1",
-  "1",
-  "1"
- ],
+ "constraints": ["1 ≤ n ≤ 100", "1 ≤ x ≤ 10⁶", "1 ≤ c_i ≤ 10⁶"],
  "function": "minimizing_coins",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    [
-     2
-    ],
-    3
-   ],
-   "expected": -1,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     1
-    ],
-    4
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     4,
-     5
-    ],
-    9
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     8,
-     7
-    ],
-    13
-   ],
-   "expected": -1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     5,
-     7
-    ],
-    11
-   ],
-   "expected": 3,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     1,
-     6,
-     4
-    ],
-    17
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     6,
-     18,
-     17
-    ],
-    40
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     9,
-     2,
-     3,
-     1
-    ],
-    99
-   ],
-   "expected": 11,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     16,
-     56,
-     41,
-     35,
-     1
-    ],
-    500
-   ],
-   "expected": 10,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     53,
-     76,
-     24,
-     31,
-     3,
-     55,
-     57,
-     60
-    ],
-    5000
-   ],
-   "expected": 66,
-   "visible": false
-  }
+  {"args": [[2], 3], "expected": -1, "visible": true},
+  {"args": [[1], 4], "expected": 4, "visible": false},
+  {"args": [[4, 5], 9], "expected": 2, "visible": false},
+  {"args": [[8, 7], 13], "expected": -1, "visible": false},
+  {"args": [[1, 5, 7], 11], "expected": 3, "visible": true},
+  {"args": [[1, 6, 4], 17], "expected": 4, "visible": false},
+  {"args": [[6, 18, 17], 40], "expected": 3, "visible": false},
+  {"args": [[9, 2, 3, 1], 99], "expected": 11, "visible": false},
+  {"args": [[16, 56, 41, 35, 1], 500], "expected": 10, "visible": false},
+  {"args": [[53, 76, 24, 31, 3, 55, 57, 60], 5000], "expected": 66, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one",
-  "wrong_loop"
- ],
+ "mistakes": ["misread", "off_by_one", "wrong_loop"],
  "hints": [
   "Always taking the largest coin fails for coins 1, 3, 4 and sum 6. Why?",
   "Suppose you know the answer for every smaller sum.",
   "For each sum from 1 up, try every coin as the last one. The answer is one more than the best for the rest. Mark sums that cannot be made."
  ],
- "wrong": {
-  "wrong_1.py": "wrong_loop"
- },
- "link": {
-  "title": "From CSES, adapted (CC BY-NC-SA 4.0)",
-  "url": "https://cses.fi/problemset/task/1634"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      1,
-      5,
-      7
-     ],
-     11
-    ],
-    -1,
-    "48a167ed1a06b808"
-   ],
-   "submit": [
-    2,
-    "wrong_answer",
-    [
-     [
-      1
-     ],
-     4
-    ],
-    -1,
-    "489b10ac797a75e1"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "wrong_loop"},
+ "link": {"title": "From CSES, adapted (CC BY-NC-SA 4.0)", "url": "https://cses.fi/problemset/task/1634"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 5, 7], 11], -1, "48a167ed1a06b808"], "submit": [2, "wrong_answer", [[1], 4], -1, "489b10ac797a75e1"]}},
+ "method": "knapsack",
+ "time": "O(n · target)",
+ "space": "O(target)",
+ "also": "coin-change"
 }

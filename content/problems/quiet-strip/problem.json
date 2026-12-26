@@ -6,338 +6,39 @@
  "difficulty": "easy",
  "statement": "A paper strip records nonnegative beat counts. A zero marks a quiet square. Return the length of the longest unbroken row of quiet squares. Return 0 if there are none, including on an empty strip.",
  "examples": [
-  {
-   "input": [
-    [
-     2,
-     3
-    ]
-   ],
-   "output": 0,
-   "why": "Both squares have beats."
-  },
-  {
-   "input": [
-    [
-     0,
-     0,
-     3,
-     0
-    ]
-   ],
-   "output": 2,
-   "why": "The first two squares form the longest quiet row."
-  }
+  {"input": [[2, 3]], "output": 0, "why": "Both squares have beats."},
+  {"input": [[0, 0, 3, 0]], "output": 2, "why": "The first two squares form the longest quiet row."}
  ],
  "function": "quiet_strip",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    []
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1
-    ]
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     3
-    ]
-   ],
-   "expected": 0,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     1,
-     0
-    ]
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     2,
-     0
-    ]
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     0,
-     0,
-     3,
-     0
-    ]
-   ],
-   "expected": 2,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     1,
-     2,
-     0,
-     2
-    ]
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     0,
-     2,
-     2,
-     1,
-     2
-    ]
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     2,
-     1,
-     1,
-     0,
-     1
-    ]
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     0,
-     1,
-     0,
-     0,
-     1,
-     0
-    ]
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     2,
-     0,
-     0,
-     0,
-     2,
-     0,
-     0
-    ]
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     0,
-     2,
-     1,
-     2,
-     0,
-     0,
-     2,
-     2,
-     0
-    ]
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     0,
-     2,
-     2,
-     1,
-     2,
-     1,
-     0,
-     1,
-     2,
-     0,
-     0,
-     1,
-     1
-    ]
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     1,
-     0,
-     0,
-     0,
-     1,
-     1,
-     0,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0,
-     2,
-     2,
-     2,
-     1,
-     1,
-     1
-    ]
-   ],
-   "expected": 5,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     2,
-     2,
-     0,
-     0,
-     0,
-     2,
-     1,
-     2,
-     1,
-     1,
-     1,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     1,
-     0,
-     0,
-     2,
-     0,
-     1,
-     2,
-     1,
-     0,
-     1,
-     0,
-     0,
-     0,
-     1
-    ]
-   ],
-   "expected": 3,
-   "visible": false
-  }
+  {"args": [[]], "expected": 0, "visible": false},
+  {"args": [[1]], "expected": 0, "visible": false},
+  {"args": [[2, 3]], "expected": 0, "visible": true},
+  {"args": [[1, 0]], "expected": 1, "visible": false},
+  {"args": [[1, 2, 0]], "expected": 1, "visible": false},
+  {"args": [[0, 0, 3, 0]], "expected": 2, "visible": true},
+  {"args": [[1, 2, 0, 2]], "expected": 1, "visible": false},
+  {"args": [[0, 2, 2, 1, 2]], "expected": 1, "visible": false},
+  {"args": [[1, 2, 1, 1, 0, 1]], "expected": 1, "visible": false},
+  {"args": [[1, 0, 1, 0, 0, 1, 0]], "expected": 2, "visible": false},
+  {"args": [[2, 2, 0, 0, 0, 2, 0, 0]], "expected": 3, "visible": false},
+  {"args": [[2, 0, 2, 1, 2, 0, 0, 2, 2, 0]], "expected": 2, "visible": false},
+  {"args": [[0, 2, 2, 1, 2, 1, 0, 1, 2, 0, 0, 1, 1]], "expected": 2, "visible": false},
+  {"args": [[1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 2, 2, 2, 1, 1, 1]], "expected": 5, "visible": false},
+  {"args": [[2, 2, 2, 0, 0, 0, 2, 1, 2, 1, 1, 1, 2, 1, 2, 2, 2, 1, 1, 0, 0, 2, 0, 1, 2, 1, 0, 1, 0, 0, 0, 1]], "expected": 3, "visible": false}
  ],
- "mistakes": [
-  "wrong_start",
-  "wrong_return"
- ],
+ "mistakes": ["wrong_start", "wrong_return"],
  "hints": [
   "What happens to a quiet stretch when a beat arrives?",
   "Track the current stretch and the longest one seen.",
   "Extend the current stretch on zero. Clear it on a beat. Keep the largest length reached anywhere."
  ],
- "wrong": {
-  "wrong_1.py": "wrong_start",
-  "wrong_2.py": "wrong_return"
- },
- "link": {
-  "title": "Similar on LeetCode: 485. Max Consecutive Ones",
-  "url": "https://leetcode.com/problems/max-consecutive-ones/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      2,
-      3
-     ]
-    ],
-    1,
-    "b49b8574f3ed26bd"
-   ],
-   "submit": [
-    12,
-    "wrong_answer",
-    [
-     []
-    ],
-    1,
-    "27fadada2f9141d5"
-   ]
-  },
-  "wrong_2.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      0,
-      0,
-      3,
-      0
-     ]
-    ],
-    1,
-    "1dc9faa8827ee02c"
-   ],
-   "submit": [
-    5,
-    "wrong_answer",
-    [
-     [
-      0,
-      0,
-      3,
-      0
-     ]
-    ],
-    1,
-    "541b066286877052"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode: 485. Max Consecutive Ones", "url": "https://leetcode.com/problems/max-consecutive-ones/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 3]], 1, "b49b8574f3ed26bd"], "submit": [12, "wrong_answer", [[]], 1, "27fadada2f9141d5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[0, 0, 3, 0]], 1, "1dc9faa8827ee02c"], "submit": [5, "wrong_answer", [[0, 0, 3, 0]], 1, "541b066286877052"]}},
+ "method": "one-pass",
+ "time": "O(n)",
+ "space": "O(1)",
+ "constraints": ["0 <= len(beats) <= 32", "0 <= beats[i] <= 3"]
 }

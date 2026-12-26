@@ -1,0 +1,41 @@
+{
+ "id": "two-row-tiles",
+ "title": "Two Row Tiles",
+ "topic": "dynamic-programming",
+ "method": "linear-dp",
+ "order": 114,
+ "difficulty": "medium",
+ "statement": "A path is 2 fields wide and `n` fields long. You cover it completely with two kinds of tiles: a straight one of 2 fields, and an L-shaped one of 3 fields. Both can be turned, and tiles may not overlap or stick out. Return the number of different ways, modulo 1000000007.",
+ "examples": [
+  {"input": [3], "output": 5, "why": "Three ways with straight tiles, two with two L tiles."},
+  {"input": [1], "output": 1, "why": ""}
+ ],
+ "constraints": ["0 <= n <= 9000"],
+ "function": "two_row_tiles",
+ "compare": "return",
+ "tests": [
+  {"args": [3], "expected": 5, "visible": true},
+  {"args": [1], "expected": 1, "visible": true},
+  {"args": [0], "expected": 1, "visible": false},
+  {"args": [2], "expected": 2, "visible": false},
+  {"args": [4], "expected": 11, "visible": false},
+  {"args": [5], "expected": 24, "visible": false},
+  {"args": [6], "expected": 53, "visible": false},
+  {"args": [7], "expected": 117, "visible": false},
+  {"args": [10], "expected": 1255, "visible": false},
+  {"args": [30], "expected": 312342182, "visible": false},
+  {"args": [100], "expected": 190242381, "visible": false},
+  {"args": [9000], "expected": 346039961, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Why is it not enough to know the number of ways for shorter, even paths?",
+  "An L tile leaves an uneven end. Count the paths with an uneven end as well.",
+  "Go column by column with two numbers: ways where both rows are equally long, and ways where one row sticks out by one. An even end comes from a standing tile, from two lying ones, or from an L tile that closes an uneven end."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/domino-and-tromino-tiling/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3], 3, "17986914b3b458f6"], "submit": [3, "wrong_answer", [3], 3, "2571ee42c3b8e8be"]}, "wrong_2.py": {"run": [1, "wrong_answer", [3], 4, "5bd8ecd0c20f4ce2"], "submit": [3, "wrong_answer", [3], 4, "442e2fc5f27120a7"]}}
+}

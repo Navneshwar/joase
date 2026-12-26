@@ -1,0 +1,39 @@
+{
+ "id": "hiring-on-a-budget",
+ "title": "Hiring on a Budget",
+ "topic": "sql-windows",
+ "method": "running-totals",
+ "order": 118,
+ "difficulty": "hard",
+ "statement": "A workshop has 70000 to spend on monthly pay. First it hires as many seniors as it can, the cheapest first. With the money left it hires as many juniors as it can, again the cheapest first. Return two rows with `level` (`senior`, `junior`) and the number `hired`.",
+ "examples": [
+  {"input": [{"Applicant": [[1, "senior", 40000], [2, "senior", 20000], [3, "senior", 30000], [4, "junior", 15000], [5, "junior", 10000]]}], "output": [["senior", 2], ["junior", 1]], "why": "Seniors 2 and 3 cost 50000, and a third does not fit. With 20000 left, only junior 5 fits."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Applicant": []}], "expected": [["senior", 0], ["junior", 0]], "visible": false},
+  {"args": [{"Applicant": [[1, "senior", 10000]]}], "expected": [["senior", 1], ["junior", 0]], "visible": false},
+  {"args": [{"Applicant": [[1, "junior", 20000]]}], "expected": [["senior", 0], ["junior", 1]], "visible": false},
+  {"args": [{"Applicant": [[1, "senior", 5000], [2, "senior", 40000], [3, "junior", 45000]]}], "expected": [["senior", 2], ["junior", 0]], "visible": false},
+  {"args": [{"Applicant": [[1, "senior", 40000], [2, "senior", 20000], [3, "senior", 30000], [4, "junior", 15000], [5, "junior", 10000]]}], "expected": [["senior", 2], ["junior", 1]], "visible": true},
+  {"args": [{"Applicant": [[1, "senior", 35000], [2, "senior", 70000], [3, "senior", 60000], [4, "senior", 20000], [5, "senior", 30000], [6, "senior", 50000], [7, "senior", 25000]]}], "expected": [["senior", 2], ["junior", 0]], "visible": false},
+  {"args": [{"Applicant": [[1, "senior", 75000], [2, "senior", 85000], [3, "senior", 55000], [4, "junior", 40000], [5, "junior", 25000], [6, "junior", 50000], [7, "junior", 20000], [8, "junior", 5000], [9, "junior", 10000], [10, "junior", 45000]]}], "expected": [["senior", 1], ["junior", 2]], "visible": false},
+  {"args": [{"Applicant": [[1, "senior", 45000], [2, "senior", 30000], [3, "senior", 25000], [4, "senior", 75000], [5, "senior", 70000], [6, "senior", 15000], [7, "senior", 50000], [8, "senior", 85000], [9, "senior", 35000], [10, "junior", 35000], [11, "junior", 25000], [12, "junior", 5000], [13, "junior", 10000], [14, "junior", 30000], [15, "junior", 45000], [16, "junior", 55000], [17, "junior", 50000], [18, "junior", 15000], [19, "junior", 40000], [20, "junior", 20000]]}], "expected": [["senior", 3], ["junior", 0]], "visible": false},
+  {"args": [{"Applicant": [[1, "senior", 5000], [2, "senior", 50000], [3, "senior", 20000], [4, "senior", 25000], [5, "senior", 35000], [6, "senior", 40000], [7, "senior", 70000], [8, "senior", 60000], [9, "senior", 10000], [10, "senior", 65000], [11, "senior", 45000], [12, "senior", 85000], [13, "senior", 30000], [14, "senior", 80000], [15, "senior", 15000], [16, "senior", 75000], [17, "senior", 55000], [18, "junior", 50000], [19, "junior", 25000], [20, "junior", 10000], [21, "junior", 15000], [22, "junior", 30000], [23, "junior", 45000], [24, "junior", 55000], [25, "junior", 20000], [26, "junior", 40000], [27, "junior", 5000], [28, "junior", 35000]]}], "expected": [["senior", 4], ["junior", 2]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null"],
+ "hints": [
+  "How much money is left when no senior can be hired?",
+  "Add up the pay from the cheapest applicant on, for each level.",
+  "The running total says what it costs to hire everybody up to this one. Count the seniors within the budget and note the largest total. The juniors must fit into the rest."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/the-number-of-seniors-and-juniors-to-join-the-company/"},
+ "tables": [{"name": "Applicant", "columns": [["id", "INT"], ["level", "TEXT"], ["pay", "INT"]], "note": "`id` is unique, `level` is `senior` or `junior`, and no two applicants of one level ask for the same `pay`."}],
+ "columns": ["level", "hired"],
+ "signs": {"wrong_1.sql": {"run": null, "submit": [8, "wrong_answer", [{"Applicant": [[1, "junior", 20000]]}], [["senior", 0], ["junior", 0]], "3646d731cb1196cc"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Applicant": [[1, "senior", 40000], [2, "senior", 20000], [3, "senior", 30000], [4, "junior", 15000], [5, "junior", 10000]]}], [["senior", 2], ["junior", 2]], "a88341f97d868ed0"], "submit": [4, "wrong_answer", [{"Applicant": [[1, "senior", 5000], [2, "senior", 40000], [3, "junior", 45000]]}], [["senior", 2], ["junior", 1]], "7f725c94a6d41367"]}}
+}

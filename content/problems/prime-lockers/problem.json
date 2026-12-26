@@ -1,0 +1,43 @@
+{
+ "id": "prime-lockers",
+ "title": "Prime Lockers",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 119,
+ "difficulty": "medium",
+ "statement": "Lockers are numbered from 1. A locker is special if its number is prime: larger than 1 and divisible only by 1 and itself. Return how many special lockers have a number smaller than `n`.",
+ "examples": [
+  {"input": [10], "output": 4, "why": "2, 3, 5 and 7."},
+  {"input": [2], "output": 0, "why": ""}
+ ],
+ "constraints": ["0 <= n <= 400000"],
+ "function": "prime_lockers",
+ "compare": "return",
+ "tests": [
+  {"args": [2], "expected": 0, "visible": true},
+  {"args": [0], "expected": 0, "visible": false},
+  {"args": [1], "expected": 0, "visible": false},
+  {"args": [3], "expected": 1, "visible": false},
+  {"args": [4], "expected": 2, "visible": false},
+  {"args": [5], "expected": 2, "visible": false},
+  {"args": [6], "expected": 3, "visible": false},
+  {"args": [10], "expected": 4, "visible": true},
+  {"args": [12], "expected": 5, "visible": false},
+  {"args": [30], "expected": 10, "visible": false},
+  {"args": [100], "expected": 25, "visible": false},
+  {"args": [101], "expected": 25, "visible": false},
+  {"args": [1500], "expected": 239, "visible": false},
+  {"args": [400000], "expected": 33860, "visible": false}
+ ],
+ "time": "O(n log log n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "missed_empty", "off_by_one"],
+ "hints": [
+  "If 2 is prime, which numbers can you cross out at once?",
+  "Cross out multiples instead of testing each number.",
+  "Make a list of yes for all numbers below n. For each number that is still yes, starting with 2, set its multiples to no, beginning with its square. Count what remains. This is the sieve of Eratosthenes."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one", "wrong_3.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-primes/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [10], 2, "4668d0b70e7b0bf4"], "submit": [4, "wrong_answer", [4], 1, "97e762757d3f1811"]}, "wrong_2.py": {"run": [1, "wrong_answer", [10], 5, "b640b2a698579644"], "submit": [3, "wrong_answer", [3], 2, "5e0c6d77717818e0"]}, "wrong_3.py": {"run": null, "submit": [12, "error", [0], null, "9ae272b92730164b"]}}
+}

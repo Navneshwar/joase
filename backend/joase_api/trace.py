@@ -1,5 +1,6 @@
 import ast
-from collections import defaultdict
+from collections import defaultdict, deque
+import inspect
 import reprlib
 import sys
 
@@ -8,17 +9,116 @@ import nodes
 
 def short(value):
     if type(value) in (str, int, float, bool, list, dict, tuple, type(None)):
-        return reprlib.repr(value)[:120]
+        try:
+            return reprlib.repr(value)[:120]
+        except ValueError:  # Python refuses to write out numbers with thousands of digits
+            return "<huge number>"
     return f"<{type(value).__name__}>"
 
 
+def link(v):
+    """list or tree for a linked node, also for a class of the learner's own such as Node(data, next)."""
+    if isinstance(v, nodes.ListNode):
+        return "list"
+    if isinstance(v, nodes.TreeNode):
+        return "tree"
+    fields = getattr(v, "__dict__", None)
+    if type(fields) is dict and not isinstance(v, type):
+        return "tree" if "left" in fields and "right" in fields else "list" if "next" in fields else None
+    return None
+
+
+def label(v):
+    """What stands in the circle of a node."""
+    fields = getattr(v, "__dict__", {})
+    return short(next((fields[k] for k in ("val", "data", "value", "key", "info", "item") if k in fields), "?"))
+
+
+def cell(v):
+    return type(v) in (str, int, float, bool, type(None))
+
+
+def picture(obj):
+    """What a drawing needs beyond the plain text: a grid, pairs of key and value, or a loose collection."""
+    if type(obj) is list and 0 < len(obj) <= 14 and all(type(row) is list and len(row) <= 16 and all(map(cell, row)) for row in obj) and any(obj):
+        return dict(grid=[[short(v) for v in row] for row in obj])
+    if isinstance(obj, dict) and len(obj) <= 24:
+        return dict(pairs=[[short(k), short(v)] for k, v in obj.items()])
+    if isinstance(obj, (set, frozenset, deque)) and len(obj) <= 24:
+        return dict(bag=[short(v) for v in (obj if isinstance(obj, deque) else sorted(obj, key=repr))], ordered=isinstance(obj, deque))
+    return {}
+
+
 def value(obj, stack=False, indexed=False):
+    return basic(obj, stack, indexed) | picture(obj)
+
+
+class Shapes:
+    """The linked nodes the code can reach, as numbered boxes with links. Equal drawings are stored once."""
+    def __init__(self, args):
+        self.args, self.ids, self.shapes = args, {}, []
+
+    def number(self, node):
+        # Keeping the node itself stops Python from giving its address to another one.
+        return self.ids.setdefault(id(node), (len(self.ids), node))[0]
+
+    def draw(self, frame):
+        todo, seen, boxes, marks = deque(), set(), [], defaultdict(list)
+
+        known = set()  # a list can hold itself
+
+        def look(v):
+            if link(v):
+                todo.append(v)
+            elif type(v) in (list, tuple, deque) and len(v) <= 40 and id(v) not in known:
+                known.add(id(v))
+                for x in v:
+                    look(x) if type(x) in (tuple, list) or link(x) else None
+        for v in self.args:
+            look(v)
+        for name, v in list(frame.f_locals.items()):
+            look(v)
+            if link(v):
+                marks[self.number(v)].append(name)
+        while todo and len(boxes) < 40:
+            node = todo.popleft()
+            if id(node) in seen:
+                continue
+            seen.add(id(node))
+            links = [getattr(node, k, None) for k in (("next",) if link(node) == "list" else ("left", "right"))]
+            links = [n if isinstance(n, type(node)) else None for n in links]
+            boxes.append([self.number(node), label(node), *(None if n is None else self.number(n) for n in links)])
+            todo.extend(n for n in links if n is not None)
+        if not boxes:
+            return None
+        shape = dict(boxes=sorted(boxes), marks=dict(marks))
+        if not self.shapes or self.shapes[-1] != shape:
+            self.shapes.append(shape)
+        return len(self.shapes) - 1
+
+
+def calls(frame, filename):
+    """The open calls from the first to the current one, like height(9)."""
+    out = []
+    while frame and len(out) < 30:
+        code = frame.f_code
+        if code.co_filename == filename and code.co_name.isidentifier():
+            given = [frame.f_locals.get(n) for n in code.co_varnames[:code.co_argcount] if n != "self"][:3]
+            text = ", ".join(label(v) if link(v) else short(v)[:24] for v in given)
+            out.append(f"{code.co_name}({text})")
+        frame = frame.f_back
+    return out[::-1]
+
+
+def basic(obj, stack=False, indexed=False):
     if isinstance(obj, nodes.ListNode):
         return dict(t="list", v=[short(v) for v in nodes.flat(obj)[:64]])
     if isinstance(obj, nodes.TreeNode):
         return dict(t="other", v=short(nodes.flat(obj)))
     if type(obj) is list or (indexed and type(obj) is str):
-        return dict(t="stack" if stack else "list", v=[v if type(obj) is str else short(v) for v in obj[:64]])
+        return dict(t="stack" if stack else "list", v=[v if type(obj) is str else short(v) for v in obj[:100]], **(dict(size=len(obj)) if len(obj) > 100 else {}))
+    if link(obj):
+        return dict(t="other", v=f"{type(obj).__name__}({label(obj)})")
     scalar = type(obj) in (str, int, float, bool, type(None))
     return dict(t="scalar" if scalar else "other", v=short(obj))
 
@@ -62,6 +162,7 @@ def capture(fn, args, tree, filename):
     observed = defaultdict(set)
     result = error = None
     truncated = False
+    shapes = Shapes(args)
 
     def hook(frame, event, arg):
         if frame.f_code.co_filename != filename:
@@ -85,9 +186,13 @@ def capture(fn, args, tree, filename):
                 if type(variables.get(seq)) in (list, str):
                     pointers.append(dict(name=idx, list=seq, index=variables[idx]))
         scopes.append(frame.f_code)
-        steps.append(dict(line=frame.f_lineno, pointers=pointers,
-                          vars={k:value(v, k in stacks, k in indexed) for k,v in list(variables.items())[:32]
-                                if not k.startswith("__") and k != "self"}))
+        me = variables.get("self")
+        whole = frame.f_code.co_name == "<module>"  # there, functions and imports are no interesting values
+        # In a class of the learner's own, the interesting values belong to the object.
+        inside = {f"self.{k}": value(v) for k, v in list(vars(me).items())[:8]} if hasattr(me, "__dict__") else {}
+        steps.append(dict(line=frame.f_lineno, pointers=pointers, shape=shapes.draw(frame), calls=calls(frame, filename),
+                          vars={k:value(v, k in stacks, k in indexed) for k,v in list(variables.items())[:60 if whole else 32]
+                                if not k.startswith("__") and k != "self" and not (whole and (callable(v) or inspect.ismodule(v)))} | inside))
         return hook
 
     sys.settrace(hook)
@@ -101,5 +206,31 @@ def capture(fn, args, tree, filename):
         sys.settrace(None)
     for scope, step in zip(scopes, steps):
         step["pointers"] = [p for p in step["pointers"] if len(observed[scope, p["name"]]) == 1]
-    return dict(steps=steps,result=result,error=error,truncated=truncated)
+    return dict(steps=steps,shapes=shapes.shapes,result=result,error=error,truncated=truncated)
 
+
+MOST = 400_000
+
+
+def tally(fn, args, filename):
+    """How many lines of the learner's code run for this input. None if it fails or needs too many."""
+    n = 0
+
+    def hook(frame, event, arg):
+        nonlocal n
+        if frame.f_code.co_filename != filename:
+            return None
+        if event == "line":
+            n += 1
+            if n > MOST:
+                raise StepLimit()
+        return hook
+
+    sys.settrace(hook)
+    try:
+        fn(*args)
+    except BaseException:
+        return None
+    finally:
+        sys.settrace(None)
+    return n if n <= MOST else None

@@ -1,0 +1,105 @@
+[
+ {
+  "id": "err-indexerror",
+  "title": "IndexError: list index out of range",
+  "group": "Python errors",
+  "words": [
+   "index",
+   "range",
+   "outside"
+  ],
+  "body": "Your code reads a place that does not exist. A list with 5 values has the places 0 to 4.\n\n- `range(len(a) + 1)` or `a[len(a)]` goes one too far.\n- `a[i + 1]` fails at the last value. Loop to `len(a) - 1`.\n- `a[0]` fails for an empty list. Check `if not a` first.\n- pop from empty list: check `if stack` before `stack.pop()`."
+ },
+ {
+  "id": "err-typeerror",
+  "title": "TypeError: unsupported or 'NoneType'",
+  "group": "Python errors",
+  "words": [
+   "none",
+   "type",
+   "operand",
+   "subscriptable",
+   "callable"
+  ],
+  "body": "Two things do not fit together.\n\n- 'NoneType' appears: something is None. Often a function has no `return`, or you wrote `a = a.sort()`. `sort()` returns None.\n- 'int' object is not iterable: you loop over a number. Use `range(n)`.\n- unhashable type: 'list': a list cannot be a key. Use `tuple(a)`.\n- missing 1 required positional argument: in a class, call the method with `self.`"
+ },
+ {
+  "id": "err-keyerror",
+  "title": "KeyError",
+  "group": "Python errors",
+  "words": [
+   "dictionary",
+   "key",
+   "missing"
+  ],
+  "body": "The dictionary does not have this key. Check `if key in d` first, or use `d.get(key, 0)`. With `defaultdict(int)` new keys start at 0."
+ },
+ {
+  "id": "err-nameerror",
+  "title": "NameError and UnboundLocalError",
+  "group": "Python errors",
+  "words": [
+   "name",
+   "defined",
+   "local",
+   "variable",
+   "referenced"
+  ],
+  "body": "NameError: Python does not know the name. Look for a typo, or a variable that is only set inside an `if`.\n\nUnboundLocalError: a function changes a variable of the outer function. Add `nonlocal name` in the first line of the inner function."
+ },
+ {
+  "id": "err-syntax",
+  "title": "SyntaxError and IndentationError",
+  "group": "Python errors",
+  "words": [
+   "colon",
+   "bracket",
+   "indent",
+   "expected",
+   "invalid"
+  ],
+  "body": "Python cannot read the line, or the one before it.\n\n- A `:` is missing after `if`, `for`, `while` or `def`.\n- A bracket or quote is not closed. Then the error is shown one line too late.\n- `=` stores, `==` compares.\n- Use four spaces per level, and do not mix them with tabs."
+ },
+ {
+  "id": "err-attribute",
+  "title": "AttributeError: 'NoneType' has no attribute 'next'",
+  "group": "Python errors",
+  "words": [
+   "attribute",
+   "next",
+   "val",
+   "left",
+   "right",
+   "node",
+   "linked"
+  ],
+  "body": "You read `.next`, `.val`, `.left` or `.right` of nothing. The list or tree ended before your code expected it.\n\nCheck first: `while node and node.next:`. Test with an empty list and with a single node."
+ },
+ {
+  "id": "err-recursion",
+  "title": "RecursionError",
+  "group": "Python errors",
+  "words": [
+   "maximum",
+   "recursion",
+   "depth",
+   "exceeded"
+  ],
+  "body": "The function calls itself too often. Either the case that ends it is missing or never reached, or the input is too deep. Python allows about 1000 open calls. For long lists or large grids use a loop with your own stack."
+ },
+ {
+  "id": "err-timeout",
+  "title": "Not finished in time",
+  "group": "Python errors",
+  "words": [
+   "timeout",
+   "slow",
+   "endless",
+   "infinite",
+   "loop",
+   "time",
+   "limit"
+  ],
+  "body": "Two possible reasons:\n\n- The loop never ends. In a `while`, check that something changes in every round. In a binary search, check `left = middle + 1`.\n- The method is too slow. Look at the size of the failing input. With 20 000 values, two loops inside each other make 400 million steps.\n\nSee the page How fast is fast enough?"
+ }
+]

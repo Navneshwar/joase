@@ -1,0 +1,182 @@
+[
+ {
+  "id": "bit-tricks",
+  "title": "Work with Bits",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "A number is a row of 0s and 1s. Xor (`^`) of two equal numbers is 0, so pairs vanish. `n & (n - 1)` removes the lowest 1.",
+  "signs": [
+   "Everything appears twice except one",
+   "\"Without extra memory\"",
+   "Powers of two, or sets of up to 20 things"
+  ],
+  "steps": [
+   "Write small numbers in binary below each other",
+   "Find an operation that makes the unwanted part disappear",
+   "Test it on two or three values"
+  ],
+  "traps": [
+   "^ is not a power in Python. Use ** for that",
+   "Negative numbers have endless 1s in front"
+  ],
+  "demo": {
+   "code": "def single(numbers):\n    left = 0\n    for number in numbers:\n        left ^= number\n    return left",
+   "function": "single",
+   "args": [
+    [
+     4,
+     1,
+     2,
+     1,
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "id": "number-theory",
+  "title": "Divide and Remainder",
+  "time": "depends",
+  "space": "O(1)",
+  "idea": "Digits, divisors and primes all come from dividing. `n % 10` is the last digit, and a divisor above the square root always has a partner below it.",
+  "signs": [
+   "Digits, prime numbers, common divisors",
+   "Numbers that are far too large to count up to"
+  ],
+  "steps": [
+   "Look for a rule on small numbers",
+   "For divisors only go up to the square root",
+   "gcd: replace (a, b) by (b, a % b) until b is 0"
+  ],
+  "traps": [
+   "Testing every number up to n",
+   "Forgetting 0 and 1"
+  ],
+  "demo": {
+   "code": "def common_divisor(a, b):\n    while b:\n        a, b = b, a % b\n    return a",
+   "function": "common_divisor",
+   "args": [
+    48,
+    18
+   ]
+  }
+ },
+ {
+  "id": "fast-power",
+  "title": "Square and Halve",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "idea": "To get x to the 16th power, square four times. Halve the exponent in every step, and keep one factor whenever it is odd.",
+  "signs": [
+   "Huge exponents",
+   "\"Modulo 1 000 000 007\""
+  ],
+  "steps": [
+   "Start the result with 1",
+   "If the exponent is odd, multiply the result by the base",
+   "Square the base and halve the exponent",
+   "Take the remainder after each multiplication"
+  ],
+  "traps": [
+   "Multiplying n times",
+   "Forgetting the remainder, so numbers get huge"
+  ],
+  "demo": {
+   "code": "def power(base, exponent, mod):\n    result = 1\n    while exponent:\n        if exponent % 2:\n            result = result * base % mod\n        base = base * base % mod\n        exponent //= 2\n    return result",
+   "function": "power",
+   "args": [
+    3,
+    13,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "text-matching",
+  "title": "Find Text in Text",
+  "time": "O(n + m)",
+  "space": "O(m)",
+  "idea": "When a match breaks off, you already know the letters before it. A small table says how much of the pattern can still be used, so the text is never read twice.",
+  "signs": [
+   "Find a pattern in a long text",
+   "The beginning of a text comes again at its end"
+  ],
+  "steps": [
+   "For each beginning of the pattern store the longest border: a part that is both its start and its end",
+   "Read the text once",
+   "After a mismatch, go on with the border instead of starting again"
+  ],
+  "traps": [
+   "Starting again at the next letter, which can be slow",
+   "Overlapping matches"
+  ],
+  "demo": {
+   "code": "def borders(pattern):\n    longest = [0] * len(pattern)\n    size = 0\n    for i in range(1, len(pattern)):\n        while size and pattern[i] != pattern[size]:\n            size = longest[size - 1]\n        if pattern[i] == pattern[size]:\n            size += 1\n        longest[i] = size\n    return longest",
+   "function": "borders",
+   "args": [
+    "ababac"
+   ]
+  }
+ },
+ {
+  "id": "prefix-tree",
+  "title": "Tree of Beginnings",
+  "time": "O(length of the word)",
+  "space": "O(all letters)",
+  "idea": "Store words letter by letter in a tree. Words with the same beginning share the same path. Looking up a word takes as many steps as it has letters, no matter how many words there are.",
+  "signs": [
+   "Many words and many questions about beginnings",
+   "Suggestions while typing"
+  ],
+  "steps": [
+   "Each node is a dictionary from a letter to the next node",
+   "To add a word, follow or create one node per letter",
+   "Mark the node where a word ends",
+   "To search, follow the letters until one is missing"
+  ],
+  "traps": [
+   "Forgetting the end mark: \"car\" is not a word just because \"cart\" is"
+  ],
+  "demo": {
+   "code": "def has_beginning(words, start):\n    tree = {}\n    for word in words:\n        node = tree\n        for letter in word:\n            node = node.setdefault(letter, {})\n        node[\"end\"] = True\n    node = tree\n    for letter in start:\n        if letter not in node:\n            return False\n        node = node[letter]\n    return True",
+   "function": "has_beginning",
+   "args": [
+    [
+     "car",
+     "cat",
+     "dog"
+    ],
+    "ca"
+   ]
+  }
+ },
+ {
+  "id": "simulation",
+  "title": "Just Play It Through",
+  "time": "O(steps)",
+  "space": "O(1)",
+  "idea": "Some questions need no trick. Do exactly what the text says, with clear names and small steps. The art is to forget no rule.",
+  "signs": [
+   "The text describes a process step by step",
+   "The input is small enough to do every step"
+  ],
+  "steps": [
+   "Underline every rule in the text",
+   "Choose variables for the current situation",
+   "Do one step per loop",
+   "Test the edge cases from the text by hand"
+  ],
+  "traps": [
+   "Doing things in another order than the text says",
+   "Not stopping when the situation repeats"
+  ],
+  "demo": {
+   "code": "def add_binary(a, b):\n    i, j, carry, digits = len(a) - 1, len(b) - 1, 0, []\n    while i >= 0 or j >= 0 or carry:\n        if i >= 0:\n            carry += int(a[i])\n        if j >= 0:\n            carry += int(b[j])\n        digits.append(carry % 2)\n        carry //= 2\n        i -= 1\n        j -= 1\n    return digits[::-1]",
+   "function": "add_binary",
+   "args": [
+    "1011",
+    "110"
+   ]
+  }
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "id": "busy-courses",
+ "title": "Busy Courses",
+ "topic": "sql-aggregate",
+ "method": "filter-groups",
+ "order": 113,
+ "difficulty": "easy",
+ "statement": "Return every `course` with at least five students.",
+ "examples": [
+  {"input": [{"Signup": [["A", "chess"], ["B", "chess"], ["C", "chess"], ["D", "chess"], ["E", "chess"], ["A", "yoga"], ["B", "yoga"]]}], "output": [["chess"]], "why": "Chess has exactly five."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Signup": []}], "expected": [], "visible": false},
+  {"args": [{"Signup": [["A", "art"], ["B", "art"], ["C", "art"], ["D", "art"]]}], "expected": [], "visible": false},
+  {"args": [{"Signup": [["A", "art"], ["B", "art"], ["C", "art"], ["D", "art"], ["E", "art"], ["F", "art"]]}], "expected": [["art"]], "visible": false},
+  {"args": [{"Signup": [["A", "chess"], ["B", "chess"], ["C", "chess"], ["D", "chess"], ["E", "chess"], ["A", "yoga"], ["B", "yoga"]]}], "expected": [["chess"]], "visible": true},
+  {"args": [{"Signup": [["Bo", "piano"], ["Leo", "judo"], ["Bo", "art"], ["Hal", "chess"], ["Ivy", "chess"], ["Ann", "yoga"], ["Kim", "art"], ["Ann", "chess"], ["Cy", "piano"], ["Dee", "art"], ["Ann", "art"], ["Jo", "chess"], ["Gus", "yoga"], ["Dee", "chess"], ["Kim", "piano"], ["Fay", "piano"], ["Eli", "art"], ["Jo", "art"], ["Leo", "piano"], ["Cy", "chess"], ["Cy", "art"], ["Dee", "judo"], ["Mia", "chess"]]}], "expected": [["art"], ["chess"], ["piano"]], "visible": false},
+  {"args": [{"Signup": [["Gus", "chess"], ["Dee", "yoga"], ["Fay", "yoga"], ["Kim", "yoga"], ["Ann", "piano"], ["Ann", "chess"], ["Bo", "art"], ["Ann", "art"], ["Leo", "art"], ["Hal", "piano"], ["Bo", "piano"], ["Jo", "judo"], ["Cy", "judo"], ["Ivy", "yoga"], ["Kim", "chess"], ["Eli", "chess"], ["Ann", "yoga"], ["Kim", "art"], ["Mia", "yoga"], ["Cy", "yoga"], ["Kim", "piano"], ["Dee", "piano"], ["Cy", "piano"], ["Leo", "yoga"], ["Cy", "art"], ["Dee", "judo"], ["Ivy", "art"], ["Mia", "chess"], ["Hal", "yoga"], ["Gus", "judo"]]}], "expected": [["art"], ["chess"], ["piano"], ["yoga"]], "visible": false},
+  {"args": [{"Signup": [["Mia", "judo"], ["Eli", "yoga"], ["Jo", "chess"], ["Fay", "piano"], ["Gus", "piano"], ["Kim", "piano"], ["Jo", "judo"], ["Fay", "art"], ["Bo", "piano"], ["Eli", "piano"], ["Cy", "yoga"], ["Dee", "judo"], ["Hal", "piano"], ["Dee", "art"], ["Ivy", "art"], ["Bo", "judo"], ["Leo", "art"], ["Kim", "judo"], ["Kim", "art"], ["Ivy", "judo"], ["Hal", "judo"], ["Ann", "yoga"], ["Ivy", "yoga"], ["Gus", "judo"], ["Ann", "chess"], ["Jo", "yoga"], ["Mia", "piano"], ["Fay", "judo"], ["Gus", "art"], ["Jo", "piano"], ["Cy", "judo"], ["Leo", "piano"], ["Dee", "chess"]]}], "expected": [["art"], ["judo"], ["piano"], ["yoga"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Can WHERE see how many rows a group has?",
+  "First group, then filter the groups.",
+  "WHERE works on single rows before grouping. HAVING works on groups after it. Group by course and keep groups with a count of at least 5."
+ ],
+ "wrong": {"wrong_1.sql": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/classes-more-than-5-students/"},
+ "tables": [{"name": "Signup", "columns": [["student", "TEXT"], ["course", "TEXT"]], "note": "Both columns together are unique."}],
+ "columns": ["course"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Signup": [["A", "chess"], ["B", "chess"], ["C", "chess"], ["D", "chess"], ["E", "chess"], ["A", "yoga"], ["B", "yoga"]]}], [], "e44db17941061375"], "submit": [3, "wrong_answer", [{"Signup": [["A", "chess"], ["B", "chess"], ["C", "chess"], ["D", "chess"], ["E", "chess"], ["A", "yoga"], ["B", "yoga"]]}], [], "e8e5472ca9e056ca"]}}
+}

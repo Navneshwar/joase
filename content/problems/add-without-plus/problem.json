@@ -1,0 +1,42 @@
+{
+ "id": "add-without-plus",
+ "title": "Add Without Plus",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 109,
+ "difficulty": "medium",
+ "statement": "The plus and minus keys of your keyboard are broken. Return the sum of `a` and `b` without using `+` or `-`. JOASE does not check which signs you use, so be honest. Both numbers and the sum lie between -2³¹ and 2³¹ - 1.",
+ "examples": [
+  {"input": [5, 3], "output": 8, "why": ""},
+  {"input": [-2, 3], "output": 1, "why": ""}
+ ],
+ "constraints": ["-2³¹ <= a, b, a + b < 2³¹"],
+ "function": "add_without_plus",
+ "compare": "return",
+ "tests": [
+  {"args": [5, 3], "expected": 8, "visible": true},
+  {"args": [0, 0], "expected": 0, "visible": false},
+  {"args": [1, 1], "expected": 2, "visible": false},
+  {"args": [-2, 3], "expected": 1, "visible": true},
+  {"args": [0, -7], "expected": -7, "visible": false},
+  {"args": [-1, 1], "expected": 0, "visible": false},
+  {"args": [-5, -9], "expected": -14, "visible": false},
+  {"args": [255, 1], "expected": 256, "visible": false},
+  {"args": [-100, 37], "expected": -63, "visible": false},
+  {"args": [123456, 654321], "expected": 777777, "visible": false},
+  {"args": [-2147483648, 0], "expected": -2147483648, "visible": false},
+  {"args": [2147483647, -1], "expected": 2147483646, "visible": false},
+  {"args": [1073741823, 1073741824], "expected": 2147483647, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "What are 5 + 3 in binary, if you first ignore all carries?",
+  "`a ^ b` is the sum without carries, and `(a & b) << 1` are the carries.",
+  "Repeat: work out the sum without carries and the carries, then add these two the same way, until no carry is left. Python's numbers have no fixed length, so cut everything to 32 binary digits. If the highest digit is 1, the result is negative."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-two-integers/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [0, -7], 4294967289, "2ff08bb33b0c720a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [5, 3], 7, "d87ef52a1448e926"], "submit": [4, "wrong_answer", [5, 3], 7, "7dc130140312ebf8"]}}
+}

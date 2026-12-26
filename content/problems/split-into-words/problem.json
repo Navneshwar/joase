@@ -4,196 +4,37 @@
  "topic": "dynamic-programming",
  "order": 16,
  "difficulty": "medium",
- "statement": "Someone forgot the spaces. Return `True` if the text can be split completely into words from the list. A word may be used several times.",
+ "statement": "Someone forgot the spaces. Return `True` if the text can be split completely into words from the list. A word may be used several times. An empty text needs no words, so it gives `True`.",
  "examples": [
-  {
-   "input": [
-    "seasunset",
-    [
-     "sea",
-     "sun",
-     "set",
-     "seas"
-    ]
-   ],
-   "output": true,
-   "why": "sea sun set."
-  },
-  {
-   "input": [
-    "seasons",
-    [
-     "sea",
-     "son"
-    ]
-   ],
-   "output": false,
-   "why": "The last s is left over."
-  }
+  {"input": ["seasunset", ["sea", "sun", "set", "seas"]], "output": true, "why": "sea sun set."},
+  {"input": ["seasons", ["sea", "son"]], "output": false, "why": "The last s is left over."}
  ],
- "constraints": [],
+ "constraints": ["0 <= len(text) <= 800", "0 <= len(words) <= 5"],
  "function": "split_into_words",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    "x",
-    []
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    "",
-    [
-     "x"
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "a",
-    [
-     "a"
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "ab",
-    [
-     "a"
-    ]
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    "seasons",
-    [
-     "sea",
-     "son"
-    ]
-   ],
-   "expected": false,
-   "visible": true
-  },
-  {
-   "args": [
-    "abcabcab",
-    [
-     "abc",
-     "ab"
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "aaaaaaa",
-    [
-     "aaa",
-     "aaaa"
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  },
-  {
-   "args": [
-    "seasunset",
-    [
-     "sea",
-     "sun",
-     "set",
-     "seas"
-    ]
-   ],
-   "expected": true,
-   "visible": true
-  },
-  {
-   "args": [
-    "catsandog",
-    [
-     "cats",
-     "dog",
-     "sand",
-     "and",
-     "cat"
-    ]
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
-    [
-     "a",
-     "aa",
-     "aaa",
-     "aaaa"
-    ]
-   ],
-   "expected": false,
-   "visible": false
-  },
-  {
-   "args": [
-    "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
-    [
-     "ab",
-     "ba",
-     "aba"
-    ]
-   ],
-   "expected": true,
-   "visible": false
-  }
+  {"args": ["x", []], "expected": false, "visible": false},
+  {"args": ["", ["x"]], "expected": true, "visible": false},
+  {"args": ["a", ["a"]], "expected": true, "visible": false},
+  {"args": ["ab", ["a"]], "expected": false, "visible": false},
+  {"args": ["seasons", ["sea", "son"]], "expected": false, "visible": true},
+  {"args": ["abcabcab", ["abc", "ab"]], "expected": true, "visible": false},
+  {"args": ["aaaaaaa", ["aaa", "aaaa"]], "expected": true, "visible": false},
+  {"args": ["seasunset", ["sea", "sun", "set", "seas"]], "expected": true, "visible": true},
+  {"args": ["catsandog", ["cats", "dog", "sand", "and", "cat"]], "expected": false, "visible": false},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", ["a", "aa", "aaa", "aaaa"]], "expected": false, "visible": false},
+  {"args": ["abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab", ["ab", "ba", "aba"]], "expected": true, "visible": false}
  ],
- "mistakes": [
-  "misread",
-  "off_by_one"
- ],
+ "mistakes": ["misread", "off_by_one"],
  "hints": [
   "Which word could be the last one?",
   "If the text without its last word can be split, the whole text can.",
   "For each beginning of the text, check whether it ends with a known word and whether the part before that can be split. The empty text can."
  ],
- "wrong": {
-  "wrong_1.py": "misread"
- },
- "link": {
-  "title": "Similar on LeetCode: 139. Word Break",
-  "url": "https://leetcode.com/problems/word-break/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": null,
-   "submit": [
-    10,
-    "wrong_answer",
-    [
-     "catsandog",
-     [
-      "cats",
-      "dog",
-      "sand",
-      "and",
-      "cat"
-     ]
-    ],
-    true,
-    "8ddcbc782b97b5cf"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode: 139. Word Break", "url": "https://leetcode.com/problems/word-break/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", ["catsandog", ["cats", "dog", "sand", "and", "cat"]], true, "8ddcbc782b97b5cf"]}},
+ "method": "linear-dp",
+ "time": "O(n · longest word)",
+ "space": "O(n)"
 }

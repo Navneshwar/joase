@@ -19,7 +19,9 @@ def build(value, kind):
     if kind == "list":
         head = None
         for v in reversed(value):
-            head = ListNode(v, head)
+            node = ListNode(v)
+            node.next = head
+            head = node
         return head
     nodes = [None if v is None else TreeNode(v) for v in value]
     children = iter(nodes[1:])
@@ -36,7 +38,7 @@ def flat(value):
         out, seen = [], set()
         while isinstance(value, ListNode) and id(value) not in seen:
             seen.add(id(value))
-            out.append(value.val)
+            out.append(getattr(value, "val", None))
             value = value.next
         return out + (["loop"] if value else [])
     if isinstance(value, TreeNode):
@@ -47,7 +49,7 @@ def flat(value):
                 out.append(None if node is None else "loop")
                 continue
             seen.add(id(node))
-            out.append(node.val)
+            out.append(getattr(node, "val", None))
             row += [node.left, node.right]
         while out and out[-1] is None:
             out.pop()

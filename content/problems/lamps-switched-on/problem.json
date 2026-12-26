@@ -1,0 +1,41 @@
+{
+ "id": "lamps-switched-on",
+ "title": "Lamps Switched On",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 113,
+ "difficulty": "easy",
+ "statement": "A control panel stores its lamps as one whole number `panel`: each 1 in its binary form is a lamp that is on. Return how many lamps are on.",
+ "examples": [
+  {"input": [13], "output": 3, "why": "13 is 1101."},
+  {"input": [0], "output": 0, "why": ""}
+ ],
+ "constraints": ["0 <= panel < 2³²"],
+ "function": "lamps_switched_on",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": 0, "visible": true},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 1, "visible": false},
+  {"args": [3], "expected": 2, "visible": false},
+  {"args": [7], "expected": 3, "visible": false},
+  {"args": [8], "expected": 1, "visible": false},
+  {"args": [13], "expected": 3, "visible": true},
+  {"args": [128], "expected": 1, "visible": false},
+  {"args": [255], "expected": 8, "visible": false},
+  {"args": [1023], "expected": 10, "visible": false},
+  {"args": [4294967293], "expected": 31, "visible": false},
+  {"args": [2147483648], "expected": 1, "visible": false}
+ ],
+ "time": "O(number of ones)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_loop"],
+ "hints": [
+  "What is 13 in binary?",
+  "Look at the last binary digit, then drop it.",
+  "`panel % 2` is the last binary digit and `panel // 2` removes it. Faster: `panel & (panel - 1)` clears the lowest 1, so you loop once per lamp."
+ ],
+ "wrong": {"wrong_1.py": "wrong_loop"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-1-bits/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [13], 2, "4668d0b70e7b0bf4"], "submit": [1, "wrong_answer", [1], 0, "360fb2300226c540"]}}
+}

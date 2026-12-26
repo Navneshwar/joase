@@ -1,0 +1,37 @@
+{
+ "id": "cold-washable-labels",
+ "title": "Cold and Washable",
+ "topic": "sql-select",
+ "method": "filter-rows",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "Find the garments that are both suited for cold days and washable. Return `id`.",
+ "examples": [
+  {"input": [{"Garment": [[1, "Y", "N"], [2, "Y", "Y"], [3, "N", "Y"], [4, "Y", "Y"]]}], "output": [[2], [4]], "why": "Only 2 and 4 have Y twice."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Garment": []}], "expected": [], "visible": false},
+  {"args": [{"Garment": [[1, "N", "N"]]}], "expected": [], "visible": false},
+  {"args": [{"Garment": [[5, "Y", "Y"]]}], "expected": [[5]], "visible": false},
+  {"args": [{"Garment": [[1, "Y", "N"], [2, "Y", "Y"], [3, "N", "Y"], [4, "Y", "Y"]]}], "expected": [[2], [4]], "visible": true},
+  {"args": [{"Garment": [[1, "Y", "Y"], [2, "Y", "N"], [3, "N", "Y"], [4, "N", "N"], [5, "Y", "N"]]}], "expected": [[1]], "visible": false},
+  {"args": [{"Garment": [[1, "Y", "N"], [2, "Y", "N"], [3, "Y", "Y"], [4, "N", "N"], [5, "Y", "N"], [6, "N", "Y"], [7, "N", "Y"], [8, "Y", "Y"], [9, "Y", "Y"], [10, "Y", "Y"], [11, "N", "Y"], [12, "N", "N"], [13, "Y", "Y"], [14, "Y", "N"]]}], "expected": [[3], [8], [9], [10], [13]], "visible": false},
+  {"args": [{"Garment": [[1, "Y", "Y"], [2, "Y", "Y"], [3, "Y", "Y"], [4, "Y", "N"], [5, "Y", "Y"], [6, "N", "Y"], [7, "Y", "N"], [8, "Y", "Y"], [9, "Y", "N"], [10, "Y", "N"], [11, "Y", "Y"], [12, "Y", "Y"], [13, "N", "N"], [14, "Y", "Y"], [15, "Y", "N"], [16, "Y", "N"], [17, "Y", "N"], [18, "N", "Y"], [19, "Y", "Y"], [20, "N", "N"], [21, "Y", "Y"], [22, "N", "N"], [23, "Y", "Y"], [24, "N", "N"], [25, "N", "N"], [26, "N", "N"], [27, "N", "N"], [28, "Y", "N"], [29, "Y", "N"], [30, "N", "N"], [31, "N", "N"], [32, "Y", "N"], [33, "N", "N"], [34, "N", "Y"], [35, "Y", "N"], [36, "N", "N"], [37, "Y", "Y"], [38, "N", "N"], [39, "N", "N"], [40, "N", "Y"], [41, "Y", "N"], [42, "Y", "N"], [43, "Y", "N"], [44, "Y", "N"], [45, "N", "N"], [46, "Y", "N"], [47, "N", "N"], [48, "N", "N"], [49, "Y", "Y"], [50, "N", "N"], [51, "Y", "Y"], [52, "N", "Y"], [53, "Y", "N"], [54, "Y", "Y"], [55, "N", "Y"], [56, "N", "N"], [57, "N", "Y"], [58, "Y", "N"], [59, "N", "Y"]]}], "expected": [[1], [2], [3], [5], [8], [11], [12], [14], [19], [21], [23], [37], [49], [51], [54]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "Must one condition hold, or both?",
+  "Two conditions in `WHERE` can be joined.",
+  "Write one comparison for each column and join them with AND. A row stays only if both are true."
+ ],
+ "wrong": {"wrong_1.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/recyclable-and-low-fat-products/"},
+ "tables": [{"name": "Garment", "columns": [["id", "INT"], ["cold", "TEXT"], ["washable", "TEXT"]], "note": "`id` is unique. `cold` and `washable` are 'Y' or 'N'."}],
+ "columns": ["id"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Garment": [[1, "Y", "N"], [2, "Y", "Y"], [3, "N", "Y"], [4, "Y", "Y"]]}], [[1], [2], [3], [4]], "dd784b1e062c58f4"], "submit": [3, "wrong_answer", [{"Garment": [[1, "Y", "N"], [2, "Y", "Y"], [3, "N", "Y"], [4, "Y", "Y"]]}], [[1], [2], [3], [4]], "12afed62a008935e"]}}
+}

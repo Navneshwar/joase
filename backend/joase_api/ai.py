@@ -8,8 +8,8 @@ BUDGET = 8
 KEEP = "30m"  # loading from a USB drive takes over a minute, so keep the model ready
 
 
-async def request(path, body=None):
-    async with httpx.AsyncClient(base_url=BASE,trust_env=False,timeout=httpx.Timeout(BUDGET,connect=.4),
+async def request(path, body=None, budget=BUDGET):
+    async with httpx.AsyncClient(base_url=BASE,trust_env=False,timeout=httpx.Timeout(budget,connect=.4),
                                  follow_redirects=False) as client:
         r = await (client.get(path) if body is None else client.post(path,json=body))
         r.raise_for_status()
@@ -30,11 +30,13 @@ async def status(cfg):
     return dict(status=state,**names)
 
 
-async def chat(model, prompt, schema=None):
-    body = dict(model=model,stream=False,think=False,keep_alive=KEEP,messages=[dict(role="user",content=prompt)],options=dict(num_predict=250))
+async def chat(model, prompt, schema=None, length=250, budget=BUDGET, heat=None):
+    body = dict(model=model,stream=False,think=False,keep_alive=KEEP,messages=[dict(role="user",content=prompt)],options=dict(num_predict=length))
+    if heat is not None:
+        body["options"]["temperature"] = heat
     if schema:
         body["format"] = schema
-    return (await request("/api/chat",body))["message"]["content"]
+    return (await request("/api/chat",body,budget))["message"]["content"]
 
 
 def schema(fields):

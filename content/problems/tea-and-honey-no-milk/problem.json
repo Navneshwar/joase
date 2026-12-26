@@ -1,0 +1,37 @@
+{
+ "id": "tea-and-honey-no-milk",
+ "title": "Tea and Honey, No Milk",
+ "topic": "sql-select",
+ "method": "set-operations",
+ "order": 109,
+ "difficulty": "medium",
+ "statement": "A shop wants to offer milk to buyers who bought both `tea` and `honey` but never `milk`. Return their `id` and `name`, sorted by `id`.",
+ "examples": [
+  {"input": [{"Buyer": [[1, "Ann"], [2, "Bo"], [3, "Cy"]], "Sale": [[1, 1, "tea"], [2, 1, "honey"], [3, 2, "tea"], [4, 2, "honey"], [5, 2, "milk"], [6, 3, "tea"]]}], "output": [[1, "Ann"]], "why": "Bo already bought milk and Cy never bought honey."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"Buyer": [], "Sale": []}], "expected": [], "visible": false},
+  {"args": [{"Buyer": [[1, "A"]], "Sale": []}], "expected": [], "visible": false},
+  {"args": [{"Buyer": [[1, "A"]], "Sale": [[1, 1, "tea"], [2, 1, "tea"]]}], "expected": [], "visible": false},
+  {"args": [{"Buyer": [[1, "Ann"], [2, "Bo"], [3, "Cy"]], "Sale": [[1, 1, "tea"], [2, 1, "honey"], [3, 2, "tea"], [4, 2, "honey"], [5, 2, "milk"], [6, 3, "tea"]]}], "expected": [[1, "Ann"]], "visible": true},
+  {"args": [{"Buyer": [[1, "Bo"], [2, "Cy"], [3, "Dee"], [4, "Eli"]], "Sale": [[0, 4, "jam"], [1, 1, "honey"], [2, 1, "tea"], [3, 2, "honey"], [4, 2, "tea"], [5, 1, "honey"], [6, 2, "tea"], [7, 3, "honey"], [8, 4, "tea"], [9, 2, "honey"], [10, 1, "honey"], [11, 3, "milk"], [12, 2, "tea"], [13, 2, "jam"], [14, 4, "tea"]]}], "expected": [[1, "Bo"], [2, "Cy"]], "visible": false},
+  {"args": [{"Buyer": [[1, "Bo"], [2, "Cy"], [3, "Dee"], [4, "Eli"], [5, "Fay"], [6, "Gus"], [7, "Hal"], [8, "Ivy"], [9, "Jo"], [10, "Kim"], [11, "Leo"]], "Sale": [[0, 9, "milk"], [1, 10, "jam"], [2, 10, "honey"], [3, 2, "tea"], [4, 11, "honey"], [5, 8, "jam"], [6, 4, "honey"], [7, 11, "tea"], [8, 9, "tea"], [9, 9, "honey"], [10, 10, "jam"], [11, 10, "tea"], [12, 3, "tea"], [13, 9, "tea"], [14, 3, "tea"], [15, 8, "tea"], [16, 5, "honey"], [17, 1, "tea"], [18, 2, "tea"], [19, 8, "tea"], [20, 1, "tea"], [21, 3, "tea"], [22, 6, "honey"], [23, 8, "jam"], [24, 11, "tea"], [25, 7, "honey"], [26, 4, "jam"], [27, 2, "jam"], [28, 4, "milk"], [29, 1, "tea"], [30, 2, "honey"], [31, 9, "tea"], [32, 8, "honey"], [33, 1, "honey"], [34, 6, "honey"], [35, 5, "tea"]]}], "expected": [[1, "Bo"], [2, "Cy"], [5, "Fay"], [8, "Ivy"], [10, "Kim"], [11, "Leo"]], "visible": false},
+  {"args": [{"Buyer": [[1, "Bo"], [2, "Cy"], [3, "Dee"], [4, "Eli"], [5, "Fay"], [6, "Gus"], [7, "Hal"], [8, "Ivy"], [9, "Jo"], [10, "Kim"], [11, "Leo"], [12, "Mia"], [13, "Ned"], [14, "Oz"], [15, "Pia"], [16, "Quin"], [17, "Ray"], [18, "Sue"], [19, "Tom"], [20, "Uma"], [21, "Vic"], [22, "Wes"], [23, "Xia"], [24, "Yan"], [25, "Zed"], [26, "Ann1"], [27, "Bo1"], [28, "Cy1"], [29, "Dee1"]], "Sale": [[0, 23, "honey"], [1, 8, "milk"], [2, 28, "honey"], [3, 14, "milk"], [4, 25, "honey"], [5, 29, "tea"], [6, 15, "honey"], [7, 25, "jam"], [8, 9, "jam"], [9, 5, "jam"], [10, 8, "milk"], [11, 1, "milk"], [12, 29, "honey"], [13, 15, "honey"], [14, 19, "honey"], [15, 3, "milk"], [16, 17, "tea"], [17, 10, "tea"], [18, 21, "honey"], [19, 24, "tea"], [20, 29, "honey"], [21, 2, "jam"], [22, 7, "milk"], [23, 28, "jam"], [24, 24, "tea"], [25, 21, "honey"], [26, 15, "tea"], [27, 28, "jam"], [28, 27, "jam"], [29, 20, "honey"], [30, 18, "milk"], [31, 8, "honey"], [32, 29, "honey"], [33, 19, "tea"], [34, 24, "honey"], [35, 11, "milk"], [36, 13, "tea"], [37, 9, "honey"], [38, 6, "honey"], [39, 25, "jam"], [40, 10, "honey"], [41, 8, "honey"], [42, 11, "honey"], [43, 25, "honey"], [44, 24, "jam"], [45, 1, "honey"], [46, 14, "honey"], [47, 18, "honey"], [48, 18, "tea"], [49, 22, "tea"], [50, 6, "tea"], [51, 28, "honey"], [52, 19, "honey"], [53, 4, "honey"], [54, 22, "jam"], [55, 29, "tea"], [56, 9, "tea"], [57, 7, "tea"], [58, 16, "jam"], [59, 12, "milk"], [60, 2, "honey"], [61, 5, "honey"], [62, 1, "honey"], [63, 19, "honey"], [64, 8, "milk"], [65, 11, "honey"], [66, 2, "tea"], [67, 2, "honey"], [68, 16, "tea"], [69, 16, "tea"], [70, 21, "tea"], [71, 20, "tea"], [72, 3, "tea"], [73, 21, "honey"], [74, 9, "jam"], [75, 9, "milk"], [76, 19, "milk"], [77, 8, "honey"], [78, 28, "honey"], [79, 1, "honey"], [80, 16, "jam"], [81, 7, "tea"], [82, 17, "honey"], [83, 14, "tea"], [84, 24, "milk"], [85, 21, "honey"], [86, 21, "tea"], [87, 16, "honey"], [88, 11, "tea"], [89, 6, "honey"]]}], "expected": [[2, "Cy"], [6, "Gus"], [10, "Kim"], [15, "Pia"], [16, "Quin"], [17, "Ray"], [20, "Uma"], [21, "Vic"], [29, "Dee1"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "Can a single row of `Sale` be tea and honey at once?",
+  "Ask three separate questions about each buyer.",
+  "Check with IN whether the buyer is among those who bought tea, and again for honey. Use NOT IN for milk. Or group the sales by buyer and count each item."
+ ],
+ "wrong": {"wrong_1.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/customers-who-bought-products-a-and-b-but-not-c/"},
+ "tables": [{"name": "Buyer", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique."}, {"name": "Sale", "columns": [["id", "INT"], ["buyer_id", "INT"], ["item", "TEXT"]], "note": "`id` is unique. A buyer can buy the same item often."}],
+ "columns": ["id", "name"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Buyer": [[1, "Ann"], [2, "Bo"], [3, "Cy"]], "Sale": [[1, 1, "tea"], [2, 1, "honey"], [3, 2, "tea"], [4, 2, "honey"], [5, 2, "milk"], [6, 3, "tea"]]}], [[1, "Ann"], [2, "Bo"], [3, "Cy"]], "d1e31b27c51f8dc2"], "submit": [2, "wrong_answer", [{"Buyer": [[1, "A"]], "Sale": [[1, 1, "tea"], [2, 1, "tea"]]}], [[1, "A"]], "2c14fcee72d81afd"]}}
+}

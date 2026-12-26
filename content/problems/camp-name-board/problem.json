@@ -1,0 +1,40 @@
+{
+ "id": "camp-name-board",
+ "title": "Camp Name Board",
+ "topic": "sql-analytics",
+ "method": "pivot",
+ "order": 102,
+ "difficulty": "hard",
+ "statement": "Write the guests on a board with three columns `east`, `north` and `west`. Each column lists the names of its camp in alphabetical order from the top. The first row holds the first name of each camp, the second row the second names, and so on. Fill short columns with NULL.",
+ "examples": [
+  {"input": [{"Guest": [["Mia", "East"], ["Bo", "West"], ["Ann", "East"], ["Zed", "North"]]}], "output": [["Ann", "Zed", "Bo"], ["Mia", null, null]], "why": "Ann and Mia fill the column `east`. The other columns have one name each."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Guest": []}], "expected": [], "visible": false},
+  {"args": [{"Guest": [["Ann", "North"]]}], "expected": [[null, "Ann", null]], "visible": false},
+  {"args": [{"Guest": [["Ed", "North"], ["Gus", "North"]]}], "expected": [[null, "Ed", null], [null, "Gus", null]], "visible": false},
+  {"args": [{"Guest": [["Lu", "West"], ["Ida", "East"], ["Jo", "East"]]}], "expected": [["Ida", null, "Lu"], ["Jo", null, null]], "visible": false},
+  {"args": [{"Guest": [["Mia", "East"], ["Bo", "West"], ["Ann", "East"], ["Zed", "North"]]}], "expected": [["Ann", "Zed", "Bo"], ["Mia", null, null]], "visible": true},
+  {"args": [{"Guest": [["Cy", "East"], ["Mo", "East"], ["Lu", "East"], ["Hal", "North"], ["Gus", "West"]]}], "expected": [["Cy", "Hal", "Gus"], ["Lu", null, null], ["Mo", null, null]], "visible": false},
+  {"args": [{"Guest": [["Cy", "East"], ["Cy", "West"], ["Flo", "East"], ["Kim", "East"], ["Jo", "West"], ["Ann", "East"], ["Cy", "North"], ["Hal", "East"]]}], "expected": [["Ann", "Cy", "Cy"], ["Cy", null, "Jo"], ["Flo", null, null], ["Hal", null, null], ["Kim", null, null]], "visible": false},
+  {"args": [{"Guest": [["Bo", "West"], ["Jo", "North"], ["Gus", "West"], ["Ida", "West"], ["Hal", "West"], ["Hal", "East"], ["Flo", "East"], ["Ann", "West"], ["Bo", "North"], ["Lu", "East"], ["Kim", "West"], ["Ed", "West"], ["Mo", "East"], ["Cy", "North"]]}], "expected": [["Flo", "Bo", "Ann"], ["Hal", "Cy", "Bo"], ["Lu", "Jo", "Ed"], ["Mo", null, "Gus"], [null, null, "Hal"], [null, null, "Ida"], [null, null, "Kim"]], "visible": false},
+  {"args": [{"Guest": [["Bo", "North"], ["Gus", "West"], ["Ann", "North"], ["Ann", "East"], ["Ed", "North"], ["Ned", "West"], ["Flo", "East"], ["Jo", "East"], ["Ida", "North"], ["Gus", "East"], ["Jo", "North"], ["Ed", "East"], ["Mo", "East"], ["Ida", "East"], ["Mo", "West"], ["Di", "East"], ["Lu", "West"], ["Gus", "North"], ["Flo", "West"], ["Di", "West"], ["Kim", "East"], ["Ned", "North"], ["Lu", "North"], ["Cy", "North"], ["Bo", "East"]]}], "expected": [["Ann", "Ann", "Di"], ["Bo", "Bo", "Flo"], ["Di", "Cy", "Gus"], ["Ed", "Ed", "Lu"], ["Flo", "Gus", "Mo"], ["Gus", "Ida", "Ned"], ["Ida", "Jo", null], ["Jo", "Lu", null], ["Kim", "Ned", null], ["Mo", null, null]], "visible": false},
+  {"args": [{"Guest": [["Lu", "North"], ["Di", "East"], ["Flo", "North"], ["Cy", "East"], ["Ann", "East"], ["Jo", "West"], ["Ned", "East"], ["Hal", "West"], ["Lu", "East"], ["Ann", "North"], ["Ida", "East"], ["Jo", "North"], ["Kim", "West"], ["Gus", "West"], ["Gus", "East"], ["Ned", "West"], ["Kim", "East"], ["Ida", "North"], ["Di", "North"], ["Bo", "North"], ["Mo", "West"], ["Cy", "West"], ["Mo", "North"], ["Ned", "North"], ["Flo", "West"], ["Bo", "West"], ["Hal", "North"], ["Ed", "East"], ["Cy", "North"], ["Di", "West"], ["Bo", "East"], ["Kim", "North"], ["Ed", "West"], ["Gus", "North"], ["Flo", "East"], ["Mo", "East"], ["Hal", "East"], ["Ida", "West"], ["Jo", "East"], ["Ann", "West"]]}], "expected": [["Ann", "Ann", "Ann"], ["Bo", "Bo", "Bo"], ["Cy", "Cy", "Cy"], ["Di", "Di", "Di"], ["Ed", "Flo", "Ed"], ["Flo", "Gus", "Flo"], ["Gus", "Hal", "Gus"], ["Hal", "Ida", "Hal"], ["Ida", "Jo", "Ida"], ["Jo", "Kim", "Jo"], ["Kim", "Lu", "Kim"], ["Lu", "Mo", "Mo"], ["Mo", "Ned", "Ned"], ["Ned", null, null]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_group"],
+ "hints": [
+  "What do the names in one row of the board have in common?",
+  "Give every guest a place inside of the own camp.",
+  "Number the names of each camp alphabetically. Group by that number, and pick the name of each camp with a `CASE` inside of `MAX`."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_group"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/students-report-by-geography/"},
+ "tables": [{"name": "Guest", "columns": [["name", "TEXT"], ["camp", "TEXT"]], "note": "`camp` is `East`, `North` or `West`. No name appears twice in the same camp."}],
+ "columns": ["east", "north", "west"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [["Mia", "East"], ["Bo", "West"], ["Ann", "East"], ["Zed", "North"]]}], [["Ann", null, null], [null, null, "Bo"], ["Mia", null, null], [null, "Zed", null]], "196c5bb19708f79f"], "submit": [3, "wrong_answer", [{"Guest": [["Lu", "West"], ["Ida", "East"], ["Jo", "East"]]}], [["Ida", null, null], ["Jo", null, null], [null, null, "Lu"]], "e763b0e6a9596172"]}}
+}

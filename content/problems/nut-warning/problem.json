@@ -1,0 +1,37 @@
+{
+ "id": "nut-warning",
+ "title": "Nut Warning",
+ "topic": "sql-dates-text",
+ "method": "text-work",
+ "order": 136,
+ "difficulty": "easy",
+ "statement": "Codes that begin with `NUT1` stand for a strong nut allergy, for example `NUT1` or `NUT107`. Return all columns of the guests who have at least one such code. A code like `DONUT1` does not count.",
+ "examples": [
+  {"input": [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], "output": [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"]], "why": "Eli's code only contains NUT1 in the middle."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Guest": []}], "expected": [], "visible": false},
+  {"args": [{"Guest": [[1, "A", "NUT2 NUT1"], [2, "B", "NUT21"]]}], "expected": [[1, "A", "NUT2 NUT1"]], "visible": false},
+  {"args": [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], "expected": [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"]], "visible": true},
+  {"args": [{"Guest": [[0, "Ann", "NUT12"], [1, "Bo", "XNUT1 XNUT1"], [2, "Cy", ""], [3, "Dee", ""], [4, "Eli", "XNUT1"], [5, "Fay", "NUT12 MILK5 EGG"]]}], "expected": [[0, "Ann", "NUT12"], [5, "Fay", "NUT12 MILK5 EGG"]], "visible": false},
+  {"args": [{"Guest": [[0, "Ann", "XNUT1"], [1, "Bo", "EGG EGG XNUT1"], [2, "Cy", ""], [3, "Dee", ""], [4, "Eli", "NUT12 NUT2 DONUT1"], [5, "Fay", "NUT12 NUT12"], [6, "Gus", ""], [7, "Hal", "DONUT1 DONUT1 EGG"], [8, "Ivy", ""], [9, "Jo", "MILK5 NUT1"], [10, "Kim", "MILK5 NUT1"], [11, "Leo", ""], [12, "Mia", "DONUT1"], [13, "Ned", "MILK5"], [14, "Oz", ""], [15, "Pia", ""], [16, "Quin", "NUT2 NUT12 NUT12"], [17, "Ray", "NUT1 NUT1 XNUT1"], [18, "Sue", "MILK5 MILK5"], [19, "Tom", ""]]}], "expected": [[4, "Eli", "NUT12 NUT2 DONUT1"], [5, "Fay", "NUT12 NUT12"], [9, "Jo", "MILK5 NUT1"], [10, "Kim", "MILK5 NUT1"], [16, "Quin", "NUT2 NUT12 NUT12"], [17, "Ray", "NUT1 NUT1 XNUT1"]], "visible": false},
+  {"args": [{"Guest": [[0, "Ann", ""], [1, "Bo", "NUT1"], [2, "Cy", "NUT1 XNUT1 NUT12"], [3, "Dee", "MILK5"], [4, "Eli", "MILK5 XNUT1 EGG"], [5, "Fay", ""], [6, "Gus", "EGG"], [7, "Hal", "DONUT1"], [8, "Ivy", "NUT2 XNUT1"], [9, "Jo", ""], [10, "Kim", "DONUT1 XNUT1 MILK5"], [11, "Leo", "DONUT1"], [12, "Mia", "DONUT1 NUT12"], [13, "Ned", "XNUT1 NUT2"], [14, "Oz", "NUT12 EGG XNUT1"], [15, "Pia", "XNUT1"], [16, "Quin", ""], [17, "Ray", "MILK5 DONUT1"], [18, "Sue", "EGG NUT2 EGG"], [19, "Tom", "NUT1 EGG EGG"], [20, "Uma", ""], [21, "Vic", "XNUT1 NUT1 XNUT1"], [22, "Wes", ""], [23, "Xia", "DONUT1"], [24, "Yan", "DONUT1 MILK5 EGG"], [25, "Zed", "NUT2 NUT1 DONUT1"], [26, "Ann1", "NUT12 NUT2 NUT12"], [27, "Bo1", "MILK5"], [28, "Cy1", "NUT2 MILK5"], [29, "Dee1", ""], [30, "Eli1", "NUT2"], [31, "Fay1", "NUT2"], [32, "Gus1", "NUT2 NUT2 MILK5"], [33, "Hal1", "NUT1"], [34, "Ivy1", ""], [35, "Jo1", ""], [36, "Kim1", "NUT2 NUT2 EGG"], [37, "Leo1", "EGG XNUT1"], [38, "Mia1", "NUT1 EGG EGG"], [39, "Ned1", "MILK5 DONUT1 NUT1"]]}], "expected": [[1, "Bo", "NUT1"], [2, "Cy", "NUT1 XNUT1 NUT12"], [12, "Mia", "DONUT1 NUT12"], [14, "Oz", "NUT12 EGG XNUT1"], [19, "Tom", "NUT1 EGG EGG"], [21, "Vic", "XNUT1 NUT1 XNUT1"], [25, "Zed", "NUT2 NUT1 DONUT1"], [26, "Ann1", "NUT12 NUT2 NUT12"], [33, "Hal1", "NUT1"], [38, "Mia1", "NUT1 EGG EGG"], [39, "Ned1", "MILK5 DONUT1 NUT1"]], "visible": false},
+  {"args": [{"Guest": [[0, "Ann", ""], [1, "Bo", ""], [2, "Cy", ""], [3, "Dee", "NUT1 XNUT1"], [4, "Eli", "NUT2"], [5, "Fay", "XNUT1"], [6, "Gus", "XNUT1 NUT12 XNUT1"], [7, "Hal", "NUT12 NUT2"], [8, "Ivy", "NUT2 XNUT1"], [9, "Jo", "MILK5 XNUT1 XNUT1"], [10, "Kim", ""], [11, "Leo", "XNUT1 NUT2 EGG"], [12, "Mia", "MILK5 EGG NUT12"], [13, "Ned", "EGG"], [14, "Oz", "XNUT1 XNUT1"], [15, "Pia", "NUT1 NUT12"], [16, "Quin", "NUT12 MILK5 XNUT1"], [17, "Ray", "DONUT1"], [18, "Sue", "EGG"], [19, "Tom", ""], [20, "Uma", "NUT2 NUT2 DONUT1"], [21, "Vic", ""], [22, "Wes", ""], [23, "Xia", "DONUT1 NUT12"], [24, "Yan", "NUT1 NUT12"], [25, "Zed", "NUT2 XNUT1 MILK5"], [26, "Ann1", ""], [27, "Bo1", "NUT12 DONUT1 NUT2"], [28, "Cy1", "NUT12 DONUT1"], [29, "Dee1", ""], [30, "Eli1", "NUT2 NUT1"], [31, "Fay1", "NUT12 NUT1 NUT2"], [32, "Gus1", "EGG NUT1"], [33, "Hal1", "NUT12 DONUT1 MILK5"], [34, "Ivy1", "NUT2"], [35, "Jo1", "EGG NUT12"], [36, "Kim1", "NUT1 NUT1"], [37, "Leo1", "NUT12"], [38, "Mia1", "NUT1 EGG NUT2"], [39, "Ned1", "NUT12 XNUT1 NUT12"], [40, "Oz1", "EGG EGG NUT1"], [41, "Pia1", "NUT2 EGG"], [42, "Quin1", "NUT12 NUT2 EGG"], [43, "Ray1", "EGG NUT1"], [44, "Sue1", ""], [45, "Tom1", "DONUT1 DONUT1"], [46, "Uma1", ""], [47, "Vic1", "NUT1 XNUT1"], [48, "Wes1", "DONUT1 NUT12 XNUT1"], [49, "Xia1", "EGG"], [50, "Yan1", "MILK5 NUT2 NUT12"], [51, "Zed1", "DONUT1"], [52, "Ann2", ""], [53, "Bo2", "MILK5 XNUT1 NUT1"], [54, "Cy2", ""], [55, "Dee2", ""], [56, "Eli2", "DONUT1"], [57, "Fay2", ""], [58, "Gus2", "NUT2"], [59, "Hal2", "MILK5 NUT2 MILK5"]]}], "expected": [[3, "Dee", "NUT1 XNUT1"], [6, "Gus", "XNUT1 NUT12 XNUT1"], [7, "Hal", "NUT12 NUT2"], [12, "Mia", "MILK5 EGG NUT12"], [15, "Pia", "NUT1 NUT12"], [16, "Quin", "NUT12 MILK5 XNUT1"], [23, "Xia", "DONUT1 NUT12"], [24, "Yan", "NUT1 NUT12"], [27, "Bo1", "NUT12 DONUT1 NUT2"], [28, "Cy1", "NUT12 DONUT1"], [30, "Eli1", "NUT2 NUT1"], [31, "Fay1", "NUT12 NUT1 NUT2"], [32, "Gus1", "EGG NUT1"], [33, "Hal1", "NUT12 DONUT1 MILK5"], [35, "Jo1", "EGG NUT12"], [36, "Kim1", "NUT1 NUT1"], [37, "Leo1", "NUT12"], [38, "Mia1", "NUT1 EGG NUT2"], [39, "Ned1", "NUT12 XNUT1 NUT12"], [40, "Oz1", "EGG EGG NUT1"], [42, "Quin1", "NUT12 NUT2 EGG"], [43, "Ray1", "EGG NUT1"], [47, "Vic1", "NUT1 XNUT1"], [48, "Wes1", "DONUT1 NUT12 XNUT1"], [50, "Yan1", "MILK5 NUT2 NUT12"], [53, "Bo2", "MILK5 XNUT1 NUT1"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "At which places in the text can a code begin?",
+  "A code begins at the start of the text or after a space.",
+  "Use LIKE twice: once for a text that starts with the code, once for a space followed by the code. `%` stands for anything."
+ ],
+ "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/patients-with-a-condition/"},
+ "tables": [{"name": "Guest", "columns": [["id", "INT"], ["name", "TEXT"], ["notes", "TEXT"]], "note": "`id` is unique. `notes` holds codes separated by single spaces, and can be empty."}],
+ "columns": ["id", "name", "notes"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]], "13d9ed96ad2e6d3f"], "submit": [2, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]], "3b553eafdbae8930"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"]], "a9bda404e037a357"], "submit": [2, "wrong_answer", [{"Guest": [[1, "A", "NUT2 NUT1"], [2, "B", "NUT21"]]}], [], "37783ee6179d8f80"]}}
+}

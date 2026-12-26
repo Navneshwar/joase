@@ -1,0 +1,154 @@
+{
+ "id": "sql-joins",
+ "title": "SQL: Join Tables",
+ "order": 23,
+ "track": "sql",
+ "lesson": [
+  {
+   "heading": "Facts live in different tables",
+   "body": "One table knows the name of a guest, another one the orders. A join puts rows side by side that belong together."
+  },
+  {
+   "heading": "The rule comes after ON",
+   "body": "```sql\nSELECT g.name, o.dish\nFROM Guest g\nJOIN Meal o ON o.guest_id = g.id;\n```\n\nThe database pairs every guest with every order and keeps the pairs that fit the rule."
+  },
+  {
+   "heading": "Rows without a partner",
+   "body": "`JOIN` drops them. `LEFT JOIN` keeps every row of the first table and fills the gaps with NULL. Use it when the question says \"also those without\"."
+  },
+  {
+   "heading": "Rows can multiply",
+   "body": "A guest with three orders appears three times. If a sum looks too large, check whether a join repeated your rows."
+  },
+  {
+   "heading": "A table can join itself",
+   "body": "Give the table two short names, for example for workers and their bosses. Both names read the same rows."
+  }
+ ],
+ "demo": {
+  "code": "SELECT g.name, COUNT(m.id) AS meals\nFROM Guest g\nLEFT JOIN Meal m ON m.guest_id = g.id\nGROUP BY g.id, g.name\nORDER BY meals DESC;",
+  "function": "query",
+  "args": [
+   {
+    "Guest": [
+     [
+      1,
+      "Ann",
+      "Rome",
+      34
+     ],
+     [
+      2,
+      "Bo",
+      "Oslo",
+      17
+     ],
+     [
+      3,
+      "Cy",
+      "Rome",
+      52
+     ],
+     [
+      4,
+      "Dee",
+      "Lima",
+      28
+     ]
+    ],
+    "Meal": [
+     [
+      1,
+      1,
+      "soup",
+      6,
+      "2026-03-01"
+     ],
+     [
+      2,
+      1,
+      "pie",
+      9,
+      "2026-03-02"
+     ],
+     [
+      3,
+      3,
+      "soup",
+      6,
+      "2026-03-02"
+     ],
+     [
+      4,
+      3,
+      "fish",
+      14,
+      "2026-03-04"
+     ],
+     [
+      5,
+      2,
+      "pie",
+      9,
+      "2026-03-04"
+     ],
+     [
+      6,
+      1,
+      "fish",
+      14,
+      "2026-03-05"
+     ]
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "name": "Guest",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "name",
+      "TEXT"
+     ],
+     [
+      "city",
+      "TEXT"
+     ],
+     [
+      "age",
+      "INT"
+     ]
+    ]
+   },
+   {
+    "name": "Meal",
+    "columns": [
+     [
+      "id",
+      "INT"
+     ],
+     [
+      "guest_id",
+      "INT"
+     ],
+     [
+      "dish",
+      "TEXT"
+     ],
+     [
+      "price",
+      "INT"
+     ],
+     [
+      "day",
+      "TEXT"
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,11 +1,51 @@
 # JOASE
 
-A desktop app for learning data structures and algorithms in Python, with a knight who remembers your mistakes. Everything stays on this PC.
+An app for practising coding interviews in Python and SQL, with a knight who remembers your mistakes. It runs on Windows, on Android and in a browser, and everything stays on your device.
 
-## Open it
-Double-click `app/src-tauri/target/debug/joase.exe`. Until the installer exists, keep this folder where it is: the program uses the Python and lessons inside it.
+![The roadmap of JOASE on a PC: a mountain with one camp per topic](docs/pictures/pc.webp)
 
-Rebuild it after changing the code: `cd app; npx tauri build --debug --no-bundle`
+![Roadmap, question, code and replay on a phone](docs/pictures/phone.webp)
+
+- **Questions**: 598 known interview questions (467 Python, 131 SQL) with their real names, plus 45 classics from CSES. These lists are complete: Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50.
+- **Learn**: 81 method pages with moving pictures, and a quiz: which method fits?
+- **Replay**: watch your own code or query work, step by step.
+- **Today**: a short plan for the day from your interview date, your study list, the reviews and flashcards.
+- **After solving**: another way to solve it (355 questions), similar questions, and a race against the model solution.
+- **Scratchpad**: run any Python or SQL from class, watch it step by step, and let the AI explain it.
+- **Tests**: papers of one easy, one medium and one hard question, with a clock and no hints. Together they hold every interview question. A free interview is there too.
+- **Core subjects**: 136 theory questions about data structures, databases, OOP, operating systems, networks and more, to read or as flashcards.
+- **Pro tools**: 33 lessons on what professionals write, such as `lambda`, `Counter` and window functions, each with a checked rewrite. JOASE also finds places for them in your own code.
+- **Train**: break buggy code, rebuild a solution from loose lines, be the computer, guess the cost. After solving, race the model solution.
+- **Your data**: a printable notebook of what you solved, and a copy that can be loaded again.
+- **My report**: your level, what the next one needs, and what to improve first.
+- **Hang out**: talk with the knight for fun, with a roast meter made of your real numbers.
+- **My problems**: paste a question (functions, whole classes such as LRU Cache, or SQL), or type quick notes in class and let the AI write the question.
+- **Help**: 58 pages, and a question box answered by the AI on your device.
+
+## Install it on a phone
+Download `JOASE-0.6.1.apk` from the [releases](../../releases) on the phone, tap it, and allow the installation when Android asks. It needs Android 10 or newer. The app brings Python and all lessons. At the first start it offers to download the AI (1.1 GB, Qwen2.5-Coder 1.5B), and works without it too.
+
+## Install it on a PC
+Run `JOASE_0.6.1_x64-setup.exe` from the [releases](../../releases). It needs no administrator rights and no internet, and brings its own Python and all lessons. A PC without WebView2 (Windows 11 has it) fetches that once.
+
+Your progress is kept apart in `%APPDATA%\app.joase.desktop`, so installing a newer version keeps it.
+
+The AI is optional: Ollama with `qwen2.5-coder:3b` and `embeddinggemma`, and `qwen3:4b` for Hang out. JOASE finds it beside the folder in the `OLLAMA_MODELS` setting, starts it, and stops it again.
+
+## Build the phone app and the web version
+```powershell
+backend\.venv\Scripts\python tools\mobile.py --apk
+```
+Downloads, tools and results are in `E:\joase-mobile` (or in the folder named by `JOASE_MOBILE`). The app is signed with `mobile/joase-release.keystore`. Keep a copy of that file and its password file: without them no newer version can replace the installed app. The folder `web` there is the same app as a website. It needs https, or localhost.
+
+How it works: `backend/joase_api/phone.py` runs the same backend on Python in WebAssembly, `app/src/phone` holds the bar, the code keys and the two workers, and `mobile/android` is a window around it that also runs llama.cpp.
+
+## Build the installer
+```powershell
+backend\.venv\Scripts\python tools\bundle.py
+cd app; npx tauri build --config src-tauri/tauri.installer.json
+```
+The result is in `app/src-tauri/target/release/bundle/nsis`. If Tauri's own download of NSIS times out, download its two files by hand and point `TAURI_BUNDLER_TOOLS_GITHUB_MIRROR_TEMPLATE` at a local copy. Tauri still checks their fingerprints.
 
 ## Develop
 ```powershell
@@ -13,6 +53,25 @@ cd app; npx tauri dev                                              # window with
 cd backend; .venv\Scripts\python -m pytest -q                      # backend tests
 cd backend; .venv\Scripts\python -m joase_api.check_content         # every solution passes, every wrong one fails
 ```
+To add questions, read `backend/tools/packs/GUIDE.md`. These tools check them:
+```powershell
+cd backend
+.venv\Scripts\python tools\build_pack.py          # builds new problems, each answer worked out by two solutions
+.venv\Scripts\python tools\mutate.py report.json  # small mistakes in each solution: do the tests notice?
+.venv\Scripts\python tools\another.py candidates.json # picks and checks second solutions
+.venv\Scripts\python tools\sharpen.py report.json # adds tests for those that slipped through
+.venv\Scripts\python tools\ai_try.py results.json # the local AI solves every question from its text alone
+```
 The design is in `docs/superpowers/specs`, the plan and API in `docs/superpowers/plans`.
 
-Code you run in JOASE has a time and memory limit, but it is not a sandbox: it can reach the same files you can.
+## Safety
+- Code you run on a PC has a time and memory limit, but it is not a sandbox: it can reach the same files you can. On a phone and in a browser it has no files, no storage and no internet.
+- The AI only ever returns text. The one piece of its code that runs unread, the quick solution for notes, may only compute (`backend/joase_api/guard.py`).
+- The phone's page can load nothing from the internet. The model file is checked against a fixed fingerprint, and the model answers only with a key that is new at every start.
+
+## Licence
+The code is under the [MIT licence](LICENSE). The 45 problems adapted from the CSES Problem Set stay under CC BY-NC-SA 4.0, so they may not be sold: see [content/LICENSES.md](content/LICENSES.md).
+
+The apps bring other people's work with them: Python (PSF), FastAPI and llama.cpp (MIT), Pyodide (MPL 2.0) and the Gabarito font (OFL). The AI model for Android, Qwen2.5-Coder 1.5B (Apache 2.0), is downloaded from Hugging Face.
+
+JOASE is not connected with LeetCode, DataLemur or CSES.

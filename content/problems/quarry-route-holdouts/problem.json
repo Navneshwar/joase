@@ -1,0 +1,38 @@
+{
+ "id": "quarry-route-holdouts",
+ "title": "Quarry Route Holdouts",
+ "topic": "sql-joins",
+ "method": "anti-join",
+ "order": 112,
+ "difficulty": "easy",
+ "statement": "A dispatch office needs the ids of drivers who have never driven the Quarry route. Every member is a driver, including members with no trips. Return `id`.",
+ "examples": [
+  {"input": [{"Member": [[1], [2], [3]], "Run": [[1, "Quarry"], [1, "Pier"], [2, "Pier"]]}], "output": [[2], [3]], "why": "Driver 1 visited the quarry even though another trip went to the pier."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Member": [], "Run": []}], "expected": [], "visible": false},
+  {"args": [{"Member": [[0]], "Run": [[0, "Pier"]]}], "expected": [[0]], "visible": false},
+  {"args": [{"Member": [[1], [2], [3]], "Run": [[1, "Quarry"], [1, "Pier"], [2, "Pier"]]}], "expected": [[2], [3]], "visible": true},
+  {"args": [{"Member": [[1], [2], [0]], "Run": [[1, "Pier"], [0, "Pier"], [2, "Quarry"]]}], "expected": [[1], [0]], "visible": false},
+  {"args": [{"Member": [[3], [5], [1], [9], [8], [4], [0], [2], [7], [6]], "Run": [[0, "Quarry"], [7, "Quarry"], [1, "Pier"], [4, "Pier"], [2, "Quarry"], [1, "Quarry"], [7, "Quarry"], [8, "Quarry"], [0, "Quarry"], [9, "Quarry"]]}], "expected": [[3], [5], [4], [6]], "visible": false},
+  {"args": [{"Member": [[9], [1], [7], [13], [15], [14], [5], [16], [2], [3], [8], [0], [10], [4], [12], [11], [6]], "Run": [[2, "Pier"], [11, "Quarry"], [12, "Quarry"], [14, "Pier"], [15, "Quarry"], [4, "Pier"], [14, "Pier"], [7, "Pier"], [8, "Pier"], [4, "Pier"], [10, "Quarry"], [11, "Quarry"], [11, "Quarry"], [10, "Quarry"], [1, "Pier"], [13, "Quarry"], [1, "Pier"]]}], "expected": [[9], [1], [7], [14], [5], [16], [2], [3], [8], [0], [4], [6]], "visible": false},
+  {"args": [{"Member": [[17], [18], [2], [23], [0], [16], [8], [21], [4], [7], [9], [6], [27], [20], [13], [22], [5], [25], [11], [12], [26], [24], [10], [1], [14], [3], [15], [19]], "Run": [[27, "Pier"], [15, "Pier"], [20, "Quarry"], [15, "Pier"], [21, "Pier"], [13, "Pier"], [12, "Quarry"], [27, "Pier"], [16, "Pier"], [12, "Pier"], [18, "Pier"], [6, "Pier"], [4, "Pier"], [13, "Quarry"], [12, "Quarry"], [3, "Pier"], [21, "Pier"], [0, "Quarry"], [26, "Quarry"], [9, "Quarry"], [8, "Pier"], [16, "Quarry"], [13, "Quarry"], [27, "Quarry"], [17, "Pier"], [0, "Pier"], [19, "Quarry"], [1, "Quarry"]]}], "expected": [[17], [18], [2], [23], [8], [21], [4], [7], [6], [22], [5], [25], [11], [24], [10], [14], [3], [15]], "visible": false},
+  {"args": [{"Member": [[28], [27], [0], [5], [9], [14], [4], [3], [20], [16], [15], [10], [24], [13], [32], [29], [11], [42], [35], [36], [37], [22], [6], [26], [33], [23], [1], [2], [8], [34], [12], [38], [18], [40], [31], [41], [21], [17], [39], [25], [30], [7], [19]], "Run": [[38, "Pier"], [41, "Quarry"], [24, "Quarry"], [11, "Pier"], [27, "Pier"], [38, "Quarry"], [42, "Pier"], [34, "Quarry"], [23, "Pier"], [11, "Pier"], [36, "Pier"], [19, "Pier"], [31, "Pier"], [4, "Quarry"], [2, "Quarry"], [21, "Quarry"], [5, "Pier"], [16, "Quarry"], [32, "Quarry"], [11, "Quarry"], [24, "Pier"], [23, "Pier"], [14, "Pier"], [25, "Quarry"], [30, "Pier"], [14, "Quarry"], [11, "Pier"], [35, "Quarry"], [3, "Pier"], [28, "Pier"], [14, "Pier"], [19, "Quarry"], [33, "Pier"], [25, "Pier"], [22, "Pier"], [21, "Quarry"], [17, "Pier"], [36, "Pier"], [13, "Quarry"], [1, "Pier"], [14, "Pier"], [40, "Pier"], [21, "Pier"]]}], "expected": [[28], [27], [0], [5], [9], [3], [20], [15], [10], [29], [42], [36], [37], [22], [6], [26], [33], [23], [1], [8], [12], [18], [40], [31], [17], [39], [30], [7]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "Which trips disqualify a driver?",
+  "Anti-join only the quarry trips.",
+  "Restrict the matching rows to Quarry. Keep drivers for whom that match fails."
+ ],
+ "wrong": {"wrong_1.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sales-person/"},
+ "tables": [{"name": "Member", "columns": [["id", "INT"]], "note": "Unique member id. All columns are non-NULL."}, {"name": "Run", "columns": [["member", "INT"], ["route", "TEXT"]], "note": "Each row is a trip by a listed member. Routes may repeat. All columns are non-NULL."}],
+ "columns": ["id"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Member": [[1], [2], [3]], "Run": [[1, "Quarry"], [1, "Pier"], [2, "Pier"]]}], [[3]], "526ad264904565f4"], "submit": [1, "wrong_answer", [{"Member": [[0]], "Run": [[0, "Pier"]]}], [], "97dc77c877b41bc5"]}}
+}

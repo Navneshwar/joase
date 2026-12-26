@@ -1,0 +1,41 @@
+{
+ "id": "mirror-the-panel",
+ "title": "Mirror the Panel",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 114,
+ "difficulty": "easy",
+ "statement": "A number `panel` is written with exactly 32 binary digits, zeros in front included. Read these 32 digits from right to left and return the number you get.",
+ "examples": [
+  {"input": [1], "output": 2147483648, "why": "The single 1 moves to the front: 2³¹."},
+  {"input": [43261596], "output": 964176192, "why": ""}
+ ],
+ "constraints": ["0 <= panel < 2³²"],
+ "function": "mirror_the_panel",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": 2147483648, "visible": true},
+  {"args": [0], "expected": 0, "visible": false},
+  {"args": [2], "expected": 1073741824, "visible": false},
+  {"args": [3], "expected": 3221225472, "visible": false},
+  {"args": [255], "expected": 4278190080, "visible": false},
+  {"args": [65536], "expected": 32768, "visible": false},
+  {"args": [43261596], "expected": 964176192, "visible": true},
+  {"args": [12345678], "expected": 1921400064, "visible": false},
+  {"args": [4294967295], "expected": 4294967295, "visible": false},
+  {"args": [4294967293], "expected": 3221225471, "visible": false},
+  {"args": [2147483648], "expected": 1, "visible": false},
+  {"args": [1431655765], "expected": 2863311530, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "wrong_loop"],
+ "hints": [
+  "What happens to the zeros in front?",
+  "Take digits from the right end of one number and add them to the right end of another.",
+  "Repeat 32 times: double the result, add the last binary digit of the input, and halve the input."
+ ],
+ "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-bits/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [1], 1, "7ab2107738e4f41b"], "submit": [4, "wrong_answer", [1], 1, "af7bc9d183dde34e"]}, "wrong_2.py": {"run": [0, "wrong_answer", [1], 1073741824, "b8317c0985fdc3b4"], "submit": [1, "wrong_answer", [1], 1073741824, "71a5f37f3d81751e"]}}
+}

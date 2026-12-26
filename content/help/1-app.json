@@ -1,0 +1,378 @@
+[
+ {
+  "id": "start-here",
+  "title": "Where do I start?",
+  "group": "Using JOASE",
+  "words": [
+   "begin",
+   "first",
+   "new",
+   "order",
+   "plan"
+  ],
+  "body": "Open Learn and read one method, for example One Pass. Play its picture until you can say aloud what each step does. Then solve two easy problems of that method.\n\n- Little time: one review problem and one new problem a day is enough.\n- Before an interview: use Interview to practise with a clock and without hints.\n- Not sure which method fits: use the quiz in Learn."
+ },
+ {
+  "id": "stuck",
+  "title": "I am stuck on a problem",
+  "group": "Using JOASE",
+  "words": [
+   "help",
+   "hint",
+   "blocked",
+   "cannot"
+  ],
+  "body": "- Work out the smallest example on paper, step by step.\n- Press Replay my code. Look for the first step where a value is not what you expected.\n- Try your own input below the code. JOASE also tells you the right answer.\n- Ask for one hint, then try again before you ask for the next.\n- After the third hint you can watch the idea move without seeing the code.\n- If you open the solution, solve the problem again the next day without it."
+ },
+ {
+  "id": "run-or-test",
+  "title": "Run examples or run all tests?",
+  "group": "Using JOASE",
+  "words": [
+   "submit",
+   "difference",
+   "button",
+   "hidden",
+   "shortcut",
+   "keyboard"
+  ],
+  "body": "Run examples checks only the examples you can see. It is quick and does not count.\n\nRun all tests also uses hidden tests: empty inputs, equal values and very large inputs. Only this counts as solved. If a hidden test fails, JOASE shows you its input.\n\nIn the editor, Ctrl + Enter runs the examples and Ctrl + Shift + Enter runs all tests."
+ },
+ {
+  "id": "replay-help",
+  "title": "How do I read the replay?",
+  "group": "Using JOASE",
+  "words": [
+   "picture",
+   "animation",
+   "step",
+   "play",
+   "graphic",
+   "visual"
+  ],
+  "body": "The replay runs your own code and stops at every line.\n\n- Blocks in a row are a list. A coloured marker shows an index that your code uses in this list.\n- Round boxes with arrows are a linked list or a tree. Names above a box are the variables that point to it.\n- A table is a list of lists. Changed cells light up.\n- Pairs are a dictionary, loose boxes are a set or a queue.\n- Open calls show which function waits for which.\n\nUse Step and Back, or drag the bar. Switch between 2D and 3D above the picture."
+ },
+ {
+  "id": "sql-replay",
+  "title": "How do I read a SQL replay?",
+  "group": "Using JOASE",
+  "words": [
+   "stages",
+   "query",
+   "table",
+   "picture"
+  ],
+  "body": "A database does not work in the order you write. The replay shows the real order: read a table, join, keep rows, group, keep groups, choose columns, sort.\n\nEach stage shows its rows. Find the first stage with a wrong row or a missing one. The mistake is in that part of the query."
+ },
+ {
+  "id": "quick-notes",
+  "title": "How do I use quick notes in class?",
+  "group": "Using JOASE",
+  "words": [
+   "professor",
+   "dictate",
+   "fast",
+   "gibberish",
+   "lecture",
+   "class",
+   "voice",
+   "speech",
+   "dictation",
+   "microphone",
+   "voice",
+   "dictate",
+   "speak",
+   "microphone"
+  ],
+  "body": "Press Alt + N on any page, or open My problems. Type as fast as you can. Spelling does not matter, and everything is saved while you type.\n\n- Ctrl + Enter saves the note and gives you an empty one for the next question.\n- After class press Make a question. The AI writes a full question with a title, inputs and examples.\n- Check the examples. Your code is tested against them.\n- Change anything you like, then press Add and solve. You can change it again later.\n\nToo fast to type? Click into the note and press the Windows key and H. Windows then writes down what it hears. This needs a microphone and the internet.\n\nIf typing is too slow, click into the note and press Windows + H. Windows then types what it hears. That is a part of Windows, not of JOASE: it needs the internet and sends the sound to Microsoft. Ask before you record somebody else."
+ },
+ {
+  "id": "own-problems",
+  "title": "How do I add a problem from a website?",
+  "group": "Using JOASE",
+  "words": [
+   "paste",
+   "leetcode",
+   "import",
+   "custom",
+   "class",
+   "design"
+  ],
+  "body": "Open My problems and press Add a problem. Copy the whole question from its title to its constraints, and the code it starts with. JOASE turns the examples into tests.\n\nQuestions that ask for a whole class work too, such as LRU Cache or Min Stack. Paste the class with its empty methods.\n\nFor SQL, choose SQL and give the tables as CREATE TABLE and INSERT lines, plus one query that is right. JOASE makes more tests from it by leaving rows out."
+ },
+ {
+  "id": "reviews",
+  "title": "Why does a solved problem come back?",
+  "group": "Using JOASE",
+  "words": [
+   "review",
+   "due",
+   "again",
+   "repeat",
+   "days",
+   "schedule"
+  ],
+  "body": "You forget most of what you see only once. A problem that needed several tries or a hint comes back after 1, 3, 7, 14 and 30 days. Each success makes the pause longer. A failure makes it shorter.\n\nReviews do not show the topic, because recognising it is part of the exercise."
+ },
+ {
+  "id": "ai-help",
+  "title": "What can the AI do, and what not?",
+  "group": "Using JOASE",
+  "words": [
+   "model",
+   "ollama",
+   "offline",
+   "wrong",
+   "trust",
+   "qwen"
+  ],
+  "body": "It runs on your own device and needs no internet. It chooses hints, answers questions in the Help desk, talks about solved problems and turns notes into questions.\n\nIt is a small model and can be wrong. Only the tests decide whether your code is right. On a PC with the AI on an external drive, plug it in before you start JOASE. On a phone you download the AI once, at the first start or in Settings. The first answer can take a minute or two while the model loads."
+ },
+ {
+  "id": "camps",
+  "title": "How do I take a camp?",
+  "group": "Using JOASE",
+  "words": [
+   "gold",
+   "mountain",
+   "progress",
+   "roadmap"
+  ],
+  "body": "A camp turns gold when three quarters of its problems are solved. You can climb the camps in any order. The red flag marks the next one that is not gold yet."
+ },
+ {
+  "id": "tests-mode",
+  "title": "How do the tests work?",
+  "group": "Using JOASE",
+  "words": [
+   "test",
+   "exam",
+   "paper",
+   "interview",
+   "mock",
+   "easy",
+   "medium",
+   "hard",
+   "score"
+  ],
+  "body": "Open Interview and choose Tests. Each test has one easy, one medium and one hard question. The Python tests together hold every Python interview question, and the SQL tests every SQL question.\n\nThe editor starts empty, even if you solved a question before. There are no hints, no notes and no old answers until you finish. Your older code is safe and comes back after the test.\n\nWhen the time is over or you press Finish now, you see what you solved and in which minute. The number under each test is your best result."
+ },
+ {
+  "id": "my-report",
+  "title": "How do I read my report?",
+  "group": "Using JOASE",
+  "words": [
+   "report",
+   "level",
+   "improve",
+   "progress",
+   "weak",
+   "strong",
+   "skill"
+  ],
+  "body": "The report is on the Roadmap, in the Journal, and under Ctrl + K. It shows your level, what is missing for the next one, and up to five things to work on. Each one has a button that takes you there.\n\nThe levels are JOASE's own scale, from Newcomer to Strong candidate. Each level lists exactly what it needs, for example ten solved questions in three topics. No company uses this scale.\n\nWith only a few questions solved, the report is a first impression. It gets better the more you practise."
+ },
+ {
+  "id": "pro-tools",
+  "title": "What are the pro tools?",
+  "group": "Using JOASE",
+  "words": [
+   "lambda",
+   "counter",
+   "zip",
+   "enumerate",
+   "comprehension",
+   "professional",
+   "shorter",
+   "teach",
+   "tool"
+  ],
+  "body": "Learn has a page called Pro tools. It teaches the short forms that professionals use, such as `lambda`, `Counter`, `zip`, list comprehensions, and window functions in SQL.\n\nEach page gives you the long way first. Rewrite it with the new tool, and JOASE checks two things: the results are the same, and the tool is really in your code.\n\nAfter you solve a question in Python, JOASE also reads your code. If a line could use one of these tools, it says which line and links the page."
+ },
+ {
+  "id": "training-games",
+  "title": "What are the training games?",
+  "group": "Using JOASE",
+  "words": [
+   "train",
+   "game",
+   "bug",
+   "break",
+   "rebuild",
+   "puzzle",
+   "cost",
+   "computer"
+  ],
+  "body": "Train has short games for the skills around the code.\n\nBreak the code: find an input that proves a bug, then repair it. Rebuild the solution: put loose lines back in order. Be the computer: say what a variable will be after the next line. Guess the cost: judge how fast some code is, then see it measured.\n\nSome games show you a solution. That question then counts as solved only when you solve it again on a later day."
+ },
+ {
+  "id": "race",
+  "title": "What does “Race the model solution” show?",
+  "group": "Using JOASE",
+  "words": [
+   "race",
+   "fast",
+   "slow",
+   "steps",
+   "lines",
+   "compare"
+  ],
+  "body": "After you solve a Python question, you can race the model solution. Both programs get the same inputs, from small to large, and JOASE counts how many lines each one runs.\n\nLook at the longest bars. If yours grows much faster, a loop repeats work. Work inside of built-in functions such as `sorted()` is not counted, so a short bar is not always a fast program."
+ },
+ {
+  "id": "hang-out",
+  "title": "What is Hang out?",
+  "group": "Using JOASE",
+  "words": [
+   "chat",
+   "talk",
+   "friend",
+   "roast",
+   "fun",
+   "bored",
+   "joke"
+  ],
+  "body": "A place to talk with the knight about anything but code. You choose how hard it teases you: Kind, Cheeky or Savage.\n\nThe roast meter uses only real numbers from your history, such as your most common mistake. It falls when you work on those habits.\n\nThe talk runs on this PC and is forgotten when you close JOASE. The first answer can take a minute while the model loads. It is a small program: fun to talk to, but not a source of facts. If you feel really bad, please talk to a person you trust."
+ },
+ {
+  "id": "jump",
+  "title": "How do I get around faster?",
+  "group": "Using JOASE",
+  "words": [
+   "shortcut",
+   "keyboard",
+   "search",
+   "ctrl",
+   "jump",
+   "find"
+  ],
+  "body": "Press Ctrl + K anywhere and type a few letters: a question by its real name or number, a method, a game or a help page. Enter opens it.\n\nAlt + N opens Quick notes. In the editor, Ctrl + Enter runs the examples and Ctrl + Shift + Enter runs all tests. During an interview, Ctrl + K and Alt + N are off.\n\nOn a phone, tap the knight. His menu has every page, and a search at the top."
+ },
+ {
+  "id": "today",
+  "title": "How does the plan for today work?",
+  "group": "Using JOASE",
+  "words": [
+   "today",
+   "plan",
+   "daily",
+   "date",
+   "exam",
+   "schedule",
+   "pace",
+   "goal"
+  ],
+  "body": "Open Today. It puts your day in order: reviews that are due, a few flashcards, new questions, and one short game, tool or test. Press Start and go from step to step.\n\nBelow it you can set the date of your interview or exam, a study list such as Blind 75, and how many questions you want to do each day. JOASE then says whether you finish in time. It plans the last fifth of the time for reviews and tests.\n\nNothing is lost if you skip a day. The reviews wait for you."
+ },
+ {
+  "id": "flashcards",
+  "title": "How do the flashcards work?",
+  "group": "Using JOASE",
+  "words": [
+   "card",
+   "flashcard",
+   "remember",
+   "memory",
+   "repeat",
+   "learn"
+  ],
+  "body": "Say the answer aloud, then turn the card with Space. Then be honest: 1 for not known, 2 for almost, 3 for known.\n\nA card you knew comes back after 1 day, then after 3, 7, 16, 35 and 90 days. A card you did not know starts again from the beginning.\n\nThe cards come from the method pages, the pro tools and your own mistakes. Up to 8 new ones appear each day."
+ },
+ {
+  "id": "scratchpad",
+  "title": "What is the scratchpad for?",
+  "group": "Using JOASE",
+  "words": [
+   "scratch",
+   "class",
+   "program",
+   "input",
+   "run",
+   "professor",
+   "playground",
+   "visualize"
+  ],
+  "body": "For any code that is not an interview question, for example a program from class. You find it in My problems and with Ctrl + K.\n\nRun it to see the output. If the program uses `input()`, write its answers into the box below the editor, one per line. Watch it step by step to see how every variable changes. Your own classes for linked lists and trees are drawn as well, if they use names such as `next`, `left` and `right`.\n\nFor SQL, put `CREATE TABLE` and `INSERT` first and the query last. The AI can explain the code in simple words."
+ },
+ {
+  "id": "copy-notebook",
+  "title": "How do I save, print or move my data?",
+  "group": "Using JOASE",
+  "words": [
+   "backup",
+   "export",
+   "import",
+   "restore",
+   "print",
+   "notebook",
+   "pdf",
+   "copy",
+   "another"
+  ],
+  "body": "Open Settings and look at Your data.\n\nSave my notebook writes one page with every question you solved, your code and your notes. Open it in a browser and print it, or save it as a PDF.\n\nSave a copy writes everything into one file. Load a copy brings it back, also on another PC. It replaces what is there, and JOASE keeps a safety copy first."
+ },
+ {
+  "id": "another-way",
+  "title": "What do I see after I solve a question?",
+  "group": "Using JOASE",
+  "words": [
+   "another",
+   "way",
+   "second",
+   "alternative",
+   "solution",
+   "similar",
+   "after"
+  ],
+  "body": "On the left you can compare your code with the model solution. For more than 300 questions there is also another way to solve it, with a different idea, for example sorting instead of a dictionary. Every one was run against all tests. Some are simple but slow, and JOASE says so.\n\nBelow it are questions that use the same idea. Trying one of them at once is the best way to keep it.\n\nYou can also race the model solution, rebuild it from loose lines, and write your own notes."
+ },
+ {
+  "id": "core-subjects",
+  "title": "How do I learn the theory questions?",
+  "group": "Using JOASE",
+  "words": [
+   "theory",
+   "database",
+   "dbms",
+   "oop",
+   "operating",
+   "network",
+   "subject",
+   "viva",
+   "placement",
+   "hr"
+  ],
+  "body": "Open Learn and choose Core subjects. You find 136 questions about data structures, databases, object-oriented programming, operating systems, networks, Python, software basics and about yourself. Say your answer aloud before you open ours.\n\nPractise them as cards to keep them. From then on, a few theory cards are part of your plan for each day."
+ },
+ {
+  "id": "on-the-phone",
+  "title": "What is different on a phone?",
+  "group": "Using JOASE",
+  "words": [
+   "mobile",
+   "android",
+   "apk",
+   "app",
+   "keyboard",
+   "tablet",
+   "browser"
+  ],
+  "body": "The questions, tests, games, cards and lessons are the same. What changes is how you reach them.\n\n- Tap the knight in the middle of the bar for the menu.\n- A question has three pages: Question, Code and Result. The two buttons at the bottom change with the page.\n- Above the keyboard is a row with brackets, the colon, indenting and the cursor keys. Push it sideways for more.\n- Endless code is stopped after 12 seconds. On a PC it is 5.\n- The AI is a smaller model than on the PC, so its answers are simpler and take longer.\n\nThe phone and the PC keep separate progress. To move it, choose Save a copy in Settings on one device and Load a copy on the other."
+ },
+ {
+  "id": "safe-ai",
+  "title": "Is the AI safe to use?",
+  "group": "Using JOASE",
+  "words": [
+   "security",
+   "privacy",
+   "safe",
+   "private",
+   "virus",
+   "injection",
+   "permission",
+   "trust"
+  ],
+  "body": "What you type stays on your device. The AI cannot open files, start programs or reach the internet. JOASE only shows its answer as text.\n\nThere is one case where JOASE runs code by the AI: the quick solution that checks the examples in your quick notes. That code may only compute. JOASE reads it before it starts and refuses anything else, for text you paste could try to trick the model.\n\nCode that you run yourself is different. On a PC it can do what any program can do, so don't run code from people you don't trust. On a phone it runs closed off from your files and the internet."
+ }
+]

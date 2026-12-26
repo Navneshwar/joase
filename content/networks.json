@@ -1,0 +1,110 @@
+{
+"arrows-to-depot": {
+"input": "lanes",
+"one_way": true
+},
+"bell-relays": {
+"input": "wires",
+"one_way": true
+},
+"courier-stubs": {
+"input": "stubs",
+"one_way": true
+},
+"exchange-rates": {
+"input": "rates",
+"one_way": false
+},
+"few-stops": {
+"input": "flights",
+"one_way": true
+},
+"flight-discount": {
+"input": "flights",
+"one_way": true
+},
+"fragile-delivery": {
+"input": "links",
+"one_way": false
+},
+"game-routes": {
+"input": "teleports",
+"one_way": true
+},
+"garden-hoses": {
+"input": "hoses",
+"one_way": false
+},
+"high-score": {
+"input": "tunnels",
+"one_way": true
+},
+"irreplaceable-footpaths": {
+"input": "paths",
+"one_way": false
+},
+"island-ferries": {
+"input": "ferries",
+"one_way": false
+},
+"kiln-checklist": {
+"input": "before",
+"one_way": true
+},
+"possible-schedule": {
+"input": "rules",
+"one_way": true
+},
+"quietest-hostel": {
+"input": "trails",
+"one_way": false
+},
+"rewire-the-booths": {
+"input": "cords",
+"one_way": false
+},
+"road-construction": {
+"input": "roads",
+"one_way": false
+},
+"road-reparation": {
+"input": "roads",
+"one_way": false
+},
+"scenery-workshop": {
+"input": "before",
+"one_way": true
+},
+"shortest-call-tree": {
+"input": "lines",
+"one_way": false
+},
+"shortest-routes-i": {
+"input": "roads",
+"one_way": true
+},
+"shortest-routes-ii": {
+"input": "roads",
+"one_way": false
+},
+"silent-referee": {
+"input": "votes",
+"one_way": true
+},
+"tree-diameter": {
+"input": "edges",
+"one_way": false
+},
+"tree-distances-i": {
+"input": "edges",
+"one_way": false
+},
+"tree-distances-ii": {
+"input": "edges",
+"one_way": false
+},
+"tree-matching": {
+"input": "edges",
+"one_way": false
+}
+}

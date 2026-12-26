@@ -1,0 +1,38 @@
+{
+ "id": "rigging-junctions",
+ "title": "Rigging Junctions",
+ "topic": "sql-joins",
+ "method": "self-join",
+ "order": 113,
+ "difficulty": "easy",
+ "statement": "A rigging crew forms a forest. A person with NULL lead is a 'head', even if working alone. Among the rest, a person with any direct reports is a 'branch' and everyone else is a 'tip'. Label every person. Return `id`, `kind` in that column order.",
+ "examples": [
+  {"input": [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [12, null, 20], [13, 3, 30]]}], "output": [[1, "tip"], [2, "tip"], [3, "branch"], [9, "head"], [12, "head"], [13, "tip"]], "why": "Member 12 is a head despite working alone. Member 3 is a branch because member 13 reports to them."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Crew": []}], "expected": [], "visible": false},
+  {"args": [{"Crew": [[0, null, 15]]}], "expected": [[0, "head"]], "visible": false},
+  {"args": [{"Crew": [[0, null, 15], [2, 0, 10], [1, 0, 20]]}], "expected": [[0, "head"], [1, "tip"], [2, "tip"]], "visible": false},
+  {"args": [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [12, null, 20], [13, 3, 30]]}], "expected": [[1, "tip"], [2, "tip"], [3, "branch"], [9, "head"], [12, "head"], [13, "tip"]], "visible": true},
+  {"args": [{"Crew": [[9, null, 35], [5, 0, 15], [2, 0, 15], [1, 0, 10], [6, 0, 35], [7, 0, 40], [3, 1, 35], [0, null, 40], [8, 0, 35], [4, 0, 40]]}], "expected": [[0, "head"], [1, "branch"], [2, "tip"], [3, "tip"], [4, "tip"], [5, "tip"], [6, "tip"], [7, "tip"], [8, "tip"], [9, "head"]], "visible": false},
+  {"args": [{"Crew": [[1, 0, 15], [6, null, 15], [0, null, 10], [12, 0, 15], [11, 0, 10], [9, 0, 15], [2, null, 25], [8, 5, 30], [5, 0, 15], [7, 0, 30], [4, 3, 35], [15, 0, 30], [14, 11, 35], [16, null, 40], [13, 0, 15], [10, 4, 40], [3, 2, 10]]}], "expected": [[0, "head"], [1, "tip"], [2, "head"], [3, "branch"], [4, "branch"], [5, "branch"], [6, "head"], [7, "tip"], [8, "tip"], [9, "tip"], [10, "tip"], [11, "branch"], [12, "tip"], [13, "tip"], [14, "tip"], [15, "tip"], [16, "head"]], "visible": false},
+  {"args": [{"Crew": [[11, 0, 15], [3, 0, 40], [20, 4, 10], [8, 0, 15], [1, 0, 15], [15, 0, 25], [26, 0, 15], [4, 0, 40], [17, 16, 30], [22, 7, 20], [12, 0, 40], [27, 0, 40], [5, 0, 25], [14, null, 20], [19, 0, 15], [24, 0, 25], [9, 3, 20], [10, 0, 25], [18, 0, 40], [6, 3, 10], [16, 0, 30], [2, 0, 30], [21, 11, 30], [13, 0, 25], [0, null, 30], [25, 0, 30], [7, 2, 30], [23, 0, 35]]}], "expected": [[0, "head"], [1, "tip"], [2, "branch"], [3, "branch"], [4, "branch"], [5, "tip"], [6, "tip"], [7, "branch"], [8, "tip"], [9, "tip"], [10, "tip"], [11, "branch"], [12, "tip"], [13, "tip"], [14, "head"], [15, "tip"], [16, "branch"], [17, "tip"], [18, "tip"], [19, "tip"], [20, "tip"], [21, "tip"], [22, "tip"], [23, "tip"], [24, "tip"], [25, "tip"], [26, "tip"], [27, "tip"]], "visible": false},
+  {"args": [{"Crew": [[21, 9, 20], [32, null, 35], [26, null, 25], [17, 0, 40], [34, 0, 10], [9, 4, 35], [30, 0, 25], [2, 0, 35], [1, 0, 15], [23, 0, 30], [4, 2, 40], [38, 18, 15], [16, 0, 30], [35, null, 20], [42, 9, 15], [33, 11, 30], [12, 7, 40], [25, 0, 35], [31, 0, 30], [36, 0, 40], [5, 0, 25], [27, 0, 25], [22, 0, 20], [11, 0, 30], [6, 3, 35], [18, 2, 40], [0, null, 10], [13, 4, 15], [20, 18, 10], [40, 0, 30], [29, 5, 25], [8, 1, 10], [15, 0, 10], [28, 16, 35], [39, 0, 40], [7, null, 40], [24, 8, 20], [37, 0, 40], [3, 0, 10], [14, 7, 40], [41, 0, 30], [19, 0, 30], [10, null, 40]]}], "expected": [[0, "head"], [1, "branch"], [2, "branch"], [3, "branch"], [4, "branch"], [5, "branch"], [6, "tip"], [7, "head"], [8, "branch"], [9, "branch"], [10, "head"], [11, "branch"], [12, "tip"], [13, "tip"], [14, "tip"], [15, "tip"], [16, "branch"], [17, "tip"], [18, "branch"], [19, "tip"], [20, "tip"], [21, "tip"], [22, "tip"], [23, "tip"], [24, "tip"], [25, "tip"], [26, "head"], [27, "tip"], [28, "tip"], [29, "tip"], [30, "tip"], [31, "tip"], [32, "head"], [33, "tip"], [34, "tip"], [35, "head"], [36, "tip"], [37, "tip"], [38, "tip"], [39, "tip"], [40, "tip"], [41, "tip"], [42, "tip"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_group"],
+ "hints": [
+  "Which label takes priority?",
+  "Use a self join to find children.",
+  "Check for a missing lead first. For the others, count matching reports to distinguish branches from tips."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_group"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/tree-node/"},
+ "tables": [{"name": "Crew", "columns": [["id", "INT"], ["lead", "INT"], ["pay", "INT"]], "note": "Unique id. A lead is another crew member or NULL. Pay is non-NULL. All other columns are non-NULL."}],
+ "columns": ["id", "kind"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [12, null, 20], [13, 3, 30]]}], [[1, "branch"], [2, "branch"], [3, "branch"], [9, "head"], [12, "head"], [13, "branch"]], "8cb856069bf21a53"], "submit": [2, "wrong_answer", [{"Crew": [[0, null, 15], [2, 0, 10], [1, 0, 20]]}], [[0, "head"], [1, "branch"], [2, "branch"]], "6649ec420888530a"]}}
+}

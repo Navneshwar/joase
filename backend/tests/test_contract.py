@@ -21,10 +21,11 @@ def test_contract_and_data(client):
     assert client.get("/api/ai-status").json()["status"]=="off"
     assert client.put("/api/problems/echo/draft",json={"code":""}).is_success
     p = client.get("/api/problems/echo").json()
-    assert p.keys()==set("id title topic difficulty statement examples function starter code status hints hint_steps link params constraints checklist solution_open".split())
+    assert p.keys()==set(("id title topic difficulty statement examples function starter code status hints hint_steps link params constraints checklist solution_open again interview "
+        "lists kinds network scene method method_title asked lang solved tables columns time space solution remark").split())
     assert p["code"]==""
     r = run(client,"def solve(x): return 0","run")
-    assert r.keys()==set("attempt_id passed tests_passed tests_total failure stdout ms move label beaten gold".split())
+    assert r.keys()==set("attempt_id passed tests_passed tests_total failure stdout ms move label beaten gold seconds".split())
     assert r["failure"].keys()==set("kind input expected actual error line".split())
     assert client.get("/api/export").json()["attempts"][0]["code"]=="def solve(x): return 0"
     assert client.delete(f"/api/attempts/{r['attempt_id']}").is_success
@@ -150,3 +151,13 @@ def test_cors(client,origin,allowed):
                                               "Access-Control-Request-Headers":"X-Joase-Token"})
     assert (r.headers.get("access-control-allow-origin")==origin)==allowed
 
+
+
+def test_packed_problems_are_the_same(tmp_path):
+    from joase_api.content import PACKED, Catalog
+    import shutil
+    shutil.copytree(ROOT, tmp_path/"c")
+    loose = Catalog(tmp_path/"c")
+    (tmp_path/"c"/PACKED).write_text(json.dumps(loose.problems), encoding="utf8")
+    shutil.rmtree(tmp_path/"c"/"problems")
+    assert Catalog(tmp_path/"c").problems == loose.problems

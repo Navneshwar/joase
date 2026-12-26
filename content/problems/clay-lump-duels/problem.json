@@ -1,0 +1,43 @@
+{
+ "id": "clay-lump-duels",
+ "title": "Clay Lump Duels",
+ "topic": "dynamic-programming",
+ "method": "knapsack",
+ "order": 135,
+ "difficulty": "medium",
+ "statement": "Choose any two clay lumps and press them against each other. Two equal weights disappear. Otherwise replace the pair with one lump weighing their absolute difference. Continue until at most one lump remains. Return the least final weight you can achieve, using 0 when no lump remains.",
+ "examples": [
+  {"input": [[6, 4, 5]], "output": 3, "why": "Press 6 against 4, then 2 against 5, leaving 3."},
+  {"input": [[8, 8]], "output": 0, "why": ""}
+ ],
+ "constraints": ["At most 600 positive integer weights, each at most 40."],
+ "function": "clay_lump_duels",
+ "compare": "return",
+ "tests": [
+  {"args": [[]], "expected": 0, "visible": false},
+  {"args": [[1]], "expected": 1, "visible": false},
+  {"args": [[40]], "expected": 40, "visible": false},
+  {"args": [[8, 8]], "expected": 0, "visible": true},
+  {"args": [[40, 40]], "expected": 0, "visible": false},
+  {"args": [[6, 4, 5]], "expected": 3, "visible": true},
+  {"args": [[1, 40, 1]], "expected": 38, "visible": false},
+  {"args": [[25, 14, 18, 3, 15]], "expected": 3, "visible": false},
+  {"args": [[40, 40, 40, 40, 40, 40]], "expected": 0, "visible": false},
+  {"args": [[38, 11, 2, 32, 5, 1, 30, 39]], "expected": 0, "visible": false},
+  {"args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], "expected": 0, "visible": false},
+  {"args": [[23, 9, 21, 1, 24, 33, 3, 33, 2, 35, 19, 24]], "expected": 1, "visible": false},
+  {"args": [[24, 2, 27, 36, 38, 3, 3, 32, 13, 28, 7, 4, 39, 7, 34, 20, 24, 16, 16]], "expected": 1, "visible": false},
+  {"args": [[4, 31, 22, 11, 11, 35, 3, 12, 36, 32, 12, 29, 23, 10, 34, 23, 31, 14, 17, 4, 36, 35, 39, 37, 19, 35, 17, 34, 34, 21, 37, 16, 3, 19, 16, 40, 27, 11, 2, 40, 33, 32, 1, 4, 5, 34, 31, 18, 15, 13, 39, 37, 11, 32, 23, 3, 20, 9, 4, 39, 37, 18, 16, 13, 7, 10, 39, 8, 39, 13, 9, 30, 19, 37, 34, 35, 35, 4, 2, 4, 22, 5, 28, 40, 18, 37, 10, 12, 23, 2, 8, 29, 10, 38, 8, 4, 24, 9, 18, 37, 25, 21, 33, 38, 16, 24, 24, 29, 18, 13, 29, 25, 36, 21, 35, 5, 40, 2, 27, 36, 39, 32, 31, 23, 38, 3, 34, 16, 28, 26, 15, 18, 10, 11, 30, 16, 20, 29, 20, 16, 19, 6, 7, 17, 23, 19, 36, 26, 34, 5, 31, 21, 36, 37, 20, 17, 7, 11, 36, 3, 30, 27, 11, 3, 33, 14, 22, 2, 6, 7, 14, 3, 33, 11, 31, 4, 4, 7, 21, 15, 37, 32, 22, 36, 16, 16, 17, 12, 38, 30, 20, 12, 30, 20, 5, 21, 1, 8, 20, 8, 23, 34, 3, 30, 26, 7, 40, 24, 12, 14, 34, 3, 28, 36, 7, 19, 13, 18, 32, 32, 19, 1, 12, 36, 24, 19, 23, 8, 5, 24, 38, 27, 31, 25, 7, 1, 5, 35, 2, 23, 13, 15, 11, 15, 39, 26, 10, 12, 32, 36, 30, 10, 8, 30, 40, 6, 40, 25, 13, 23, 17, 7, 8, 1, 40, 28, 34, 22, 26, 40, 3, 34, 18, 2, 39, 23, 7, 25, 16, 14, 36, 1, 17, 14, 24, 1, 15, 31, 30, 12, 36, 14, 15, 8, 19, 13, 36, 24, 38, 24, 21, 37, 40, 5, 28, 36, 8, 10, 6, 36, 5, 15, 6, 3, 16, 22, 11, 7, 5, 21, 9, 38, 27, 25, 26, 19, 9, 2, 35, 17, 3, 27, 8, 28, 23, 39, 20, 31, 11, 26, 20, 18, 40, 35, 26, 5, 2, 2, 9, 9, 7, 6, 30, 33, 24, 12, 29, 25, 20, 6, 29, 3, 29, 14, 23, 12, 12, 9, 12, 30, 7, 13, 24, 14, 27, 21, 36, 9, 34, 9, 38, 36, 7, 3, 32, 16, 2, 16, 32, 30, 31, 21, 30, 17, 1, 37, 5, 6, 30, 38, 39, 24, 29, 2, 22, 23, 16, 12, 22, 28, 39, 1, 6, 19, 30, 23, 12, 11, 11, 20, 21, 23, 20, 4, 18, 30, 15, 21, 12, 22, 19, 20, 30, 38, 29, 27, 4, 33, 18, 5, 26, 22, 18, 14, 9, 35, 33, 25, 1, 4, 14, 5, 37, 34, 29, 19, 7, 5, 9, 21, 27, 7, 30, 36, 40, 40, 23, 22, 1, 1, 7, 26, 14, 14, 15, 23, 3, 30, 11, 32, 3, 34, 27, 32, 31, 39, 31, 31, 9, 2, 34, 19, 39, 15, 40, 12, 15, 27, 14, 36, 9, 3, 23, 20, 11, 12, 2, 21, 38, 38, 14, 37, 6, 6, 6, 15, 38, 30, 20, 30, 30, 39, 27, 25, 32, 4, 8, 26, 29, 23, 29, 14, 28, 28, 18, 8, 26, 25, 10, 33, 39, 27, 5, 29, 38, 32, 16, 7, 2, 33, 36, 3, 37, 13, 4, 33, 40, 11, 1, 26, 23, 6, 33, 23, 3, 21, 35, 22, 19, 31, 24, 32, 31, 10, 13, 16, 29, 8, 23, 29, 7, 9, 18, 9, 35, 33, 34, 34, 2, 7, 1, 9, 26, 20, 40, 21, 23, 4, 16, 35]], "expected": 0, "visible": false}
+ ],
+ "time": "O(n × S) time bound for total weight S",
+ "space": "O(S) bits",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "Can a final weight be described as a difference between group totals?",
+  "Find the closest partition using subset sums.",
+  "Track the sums achievable by putting each lump in one group or the other. Choose the reachable sum nearest half the total."
+ ],
+ "wrong": {"wrong_1.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/last-stone-weight-ii/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[8, 8]], 8, "b7d576f97c3a3bd4"], "submit": [3, "wrong_answer", [[8, 8]], 8, "3695db81762e7ed0"]}}
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "id": "sort-then-pick",
+  "title": "Sort, Then Pick",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "idea": "After sorting in the right way, the best next choice is always the first one that fits. You never take a choice back. The hard part is to find what to sort by.",
+  "signs": [
+   "Choose as many or as few as possible",
+   "One choice is never worse than all others"
+  ],
+  "steps": [
+   "Find the choice that leaves the most room for the rest",
+   "Sort by this",
+   "Go through and take everything that fits",
+   "Try to find an example that breaks your rule before you trust it"
+  ],
+  "traps": [
+   "Sorting by the wrong thing: for meetings the end counts, not the start or the length",
+   "Believing a rule without testing it on a small tricky case"
+  ],
+  "demo": {
+   "code": "def most_films(films):\n    films = sorted(films, key=lambda film: film[1])\n    free = count = 0\n    for start, end in films:\n        if start >= free:\n            count += 1\n            free = end\n    return count",
+   "function": "most_films",
+   "args": [
+    [
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "farthest-reach",
+  "title": "Keep the Farthest Reach",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "Do not decide which jump to take. Only remember how far you could get with everything seen so far. If the next place lies beyond that, you are stuck.",
+  "signs": [
+   "Jumps, fuel or coverage along a line",
+   "\"Can you reach the end?\""
+  ],
+  "steps": [
+   "Keep the farthest reachable place",
+   "At each place check that it can be reached",
+   "Update the farthest place from here"
+  ],
+  "traps": [
+   "Taking the biggest jump, which may lead to a dead end",
+   "Updating the reach from a place you cannot get to"
+  ],
+  "demo": {
+   "code": "def can_cross(jumps):\n    reach = 0\n    for place in range(len(jumps)):\n        if place > reach:\n            return False\n        reach = max(reach, place + jumps[place])\n    return True",
+   "function": "can_cross",
+   "args": [
+    [
+     2,
+     3,
+     1,
+     0,
+     4
+    ]
+   ]
+  }
+ }
+]

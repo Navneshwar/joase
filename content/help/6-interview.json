@@ -1,0 +1,57 @@
+[
+ {
+  "id": "how-fast",
+  "title": "How fast is fast enough?",
+  "group": "Speed and interviews",
+  "words": [
+   "big",
+   "o",
+   "complexity",
+   "time",
+   "notation",
+   "speed",
+   "n"
+  ],
+  "body": "Python does about 10 to 50 million simple steps per second. Look at the largest input:\n\n- n up to 20: trying everything is fine, O(2ⁿ).\n- n up to 500: three loops, O(n³).\n- n up to 5 000: two loops, O(n²).\n- n up to 1 000 000: one loop, or sorting, O(n log n).\n- Larger: halve it, O(log n), or find a formula.\n\nOne loop after another adds. One loop inside another multiplies."
+ },
+ {
+  "id": "which-method",
+  "title": "Which method should I try?",
+  "group": "Speed and interviews",
+  "words": [
+   "pattern",
+   "choose",
+   "recognise",
+   "approach"
+  ],
+  "body": "- Sorted input: binary search or two pointers.\n- Longest or shortest run: sliding window.\n- Sum of a run, also with negative numbers: running totals.\n- Seen before, or partner: dictionary or set.\n- Next larger or smaller: stack.\n- The k largest: heap.\n- Fewest steps: breadth first search.\n- All possible ways: backtracking.\n- Best value or number of ways: dynamic programming.\n- Overlapping times: sort by start or end."
+ },
+ {
+  "id": "talk-through",
+  "title": "What do I say in an interview?",
+  "group": "Speed and interviews",
+  "words": [
+   "communicate",
+   "explain",
+   "steps",
+   "clarify",
+   "think",
+   "aloud"
+  ],
+  "body": "1. Repeat the question in your own words. Ask about empty input, repeats and size.\n2. Work through one small example aloud.\n3. Name the simple slow way and its cost.\n4. Say what work it repeats, and how you avoid that.\n5. Write the code and say what each part does.\n6. Test it with your example and an edge case.\n7. Give the time and memory cost.\n\nSilence is worse than a wrong first idea."
+ },
+ {
+  "id": "edge-cases",
+  "title": "Which cases should I test?",
+  "group": "Speed and interviews",
+  "words": [
+   "edge",
+   "corner",
+   "empty",
+   "duplicates",
+   "negative",
+   "tests"
+  ],
+  "body": "- Nothing: empty list or text, no node.\n- One item, and two items.\n- All values equal.\n- Negative numbers and 0.\n- Already sorted, and sorted backwards.\n- The answer is at the very start or the very end.\n- There is no answer.\n- For SQL: NULL, ties, no matching row, the same row twice."
+ }
+]

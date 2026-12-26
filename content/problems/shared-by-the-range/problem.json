@@ -1,0 +1,41 @@
+{
+ "id": "shared-by-the-range",
+ "title": "Shared by the Range",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 118,
+ "difficulty": "medium",
+ "statement": "Combine all whole numbers from `low` to `high`, both included, with the bitwise and (`&`). Return the result. The range can be very long, so do not go through it.",
+ "examples": [
+  {"input": [5, 7], "output": 4, "why": "101 & 110 & 111 = 100."},
+  {"input": [1, 2147483647], "output": 0, "why": ""}
+ ],
+ "constraints": ["0 <= low <= high < 2³¹"],
+ "function": "shared_by_the_range",
+ "compare": "return",
+ "tests": [
+  {"args": [5, 7], "expected": 4, "visible": true},
+  {"args": [0, 0], "expected": 0, "visible": false},
+  {"args": [9, 9], "expected": 9, "visible": false},
+  {"args": [0, 1], "expected": 0, "visible": false},
+  {"args": [6, 7], "expected": 6, "visible": false},
+  {"args": [12, 15], "expected": 12, "visible": false},
+  {"args": [10, 20], "expected": 0, "visible": false},
+  {"args": [26, 30], "expected": 24, "visible": false},
+  {"args": [1000, 1023], "expected": 992, "visible": false},
+  {"args": [1024, 1100], "expected": 1024, "visible": false},
+  {"args": [1, 2147483647], "expected": 0, "visible": true},
+  {"args": [2147483646, 2147483647], "expected": 2147483646, "visible": false}
+ ],
+ "time": "O(number of digits)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "When you count from 5 to 7, which binary digits change at least once?",
+  "Only the digits at the front that both ends share survive.",
+  "Drop the last digit of both numbers until they are equal. That is the shared front part. Put as many zeros behind it as you dropped digits."
+ ],
+ "wrong": {"wrong_1.py": "wrong_return", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/bitwise-and-of-numbers-range/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5, 7], 1, "b49b8574f3ed26bd"], "submit": [5, "wrong_answer", [5, 7], 1, "47d68c2b10b95932"]}, "wrong_2.py": {"run": [0, "wrong_answer", [5, 7], 5, "7cbe74c51881f3d4"], "submit": [8, "wrong_answer", [5, 7], 5, "98816cf8e6337f6a"]}}
+}

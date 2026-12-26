@@ -1,0 +1,41 @@
+{
+ "id": "three-parent-seeds",
+ "title": "Three Parent Seeds",
+ "topic": "dynamic-programming",
+ "method": "linear-dp",
+ "order": 113,
+ "difficulty": "easy",
+ "statement": "A plant has 0 seeds in year 0, and 1 seed each in years 1 and 2. From then on, the number of seeds is the sum of the three years before. Return the number of seeds in year `n`.",
+ "examples": [
+  {"input": [4], "output": 4, "why": "0, 1, 1, 2, 4."},
+  {"input": [0], "output": 0, "why": ""}
+ ],
+ "constraints": ["0 <= n <= 60"],
+ "function": "three_parent_seeds",
+ "compare": "return",
+ "tests": [
+  {"args": [4], "expected": 4, "visible": true},
+  {"args": [0], "expected": 0, "visible": true},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 1, "visible": false},
+  {"args": [3], "expected": 2, "visible": false},
+  {"args": [5], "expected": 7, "visible": false},
+  {"args": [6], "expected": 13, "visible": false},
+  {"args": [10], "expected": 149, "visible": false},
+  {"args": [17], "expected": 10609, "visible": false},
+  {"args": [25], "expected": 1389537, "visible": false},
+  {"args": [37], "expected": 2082876103, "visible": false},
+  {"args": [60], "expected": 2544489349890656, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "wrong_start"],
+ "hints": [
+  "Which years do you need to work out year 10?",
+  "Three variables are enough.",
+  "Hold the values of three years in a row. In every step drop the oldest and add the sum of all three. After n steps the first variable holds year n."
+ ],
+ "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/n-th-tribonacci-number/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4], 6, "0fc65cb8acec2a75"], "submit": [2, "wrong_answer", [4], 6, "41af015ab802c5a9"]}, "wrong_2.py": {"run": [0, "wrong_answer", [4], 13, "f4ebf879413fa19f"], "submit": [0, "wrong_answer", [4], 13, "adbb235f195bde83"]}}
+}

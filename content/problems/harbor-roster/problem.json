@@ -1,0 +1,38 @@
+{
+ "id": "harbor-roster",
+ "title": "Harbor Roster",
+ "topic": "sql-joins",
+ "method": "left-join",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "A harbor clerk prints one line per boat. Include its label and assigned pier. Leave the pier NULL for a boat waiting for space. Return `id`, `label`, `pier` in that column order.",
+ "examples": [
+  {"input": [{"Boat": [[4, "Kite"], [8, "Kite"], [9, "Fern"]], "Berth": [[4, "East"], [9, "West"]]}], "output": [[4, "Kite", "East"], [8, "Kite", null], [9, "Fern", "West"]], "why": "Both boats called Kite appear. Only boat 4 has an assigned pier among those two."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Boat": [], "Berth": []}], "expected": [], "visible": false},
+  {"args": [{"Boat": [[0, "Ash"]], "Berth": []}], "expected": [[0, "Ash", null]], "visible": false},
+  {"args": [{"Boat": [[0, "Kite"], [1, "Ash"], [2, "Kite"]], "Berth": [[1, "West"]]}], "expected": [[0, "Kite", null], [1, "Ash", "West"], [2, "Kite", null]], "visible": false},
+  {"args": [{"Boat": [[4, "Kite"], [8, "Kite"], [9, "Fern"]], "Berth": [[4, "East"], [9, "West"]]}], "expected": [[4, "Kite", "East"], [8, "Kite", null], [9, "Fern", "West"]], "visible": true},
+  {"args": [{"Boat": [[3, "Fern"], [4, "Fern"], [0, "Fern"], [9, "Kite"], [1, "Kite"], [7, "Ash"], [6, "Fern"], [8, "Ash"], [5, "Kite"], [2, "Kite"]], "Berth": [[5, "West"], [4, "East"], [1, "East"], [2, "West"]]}], "expected": [[3, "Fern", null], [4, "Fern", "East"], [0, "Fern", null], [9, "Kite", null], [1, "Kite", "East"], [7, "Ash", null], [6, "Fern", null], [8, "Ash", null], [5, "Kite", "West"], [2, "Kite", "West"]], "visible": false},
+  {"args": [{"Boat": [[14, "Kite"], [7, "Fern"], [2, "Ash"], [16, "Fern"], [13, "Kite"], [15, "Ash"], [11, "Ash"], [9, "Kite"], [3, "Fern"], [1, "Ash"], [0, "Ash"], [4, "Fern"], [10, "Fern"], [6, "Kite"], [8, "Ash"], [12, "Fern"], [5, "Kite"]], "Berth": [[11, "West"], [16, "West"], [0, "East"], [7, "West"]]}], "expected": [[14, "Kite", null], [7, "Fern", "West"], [2, "Ash", null], [16, "Fern", "West"], [13, "Kite", null], [15, "Ash", null], [11, "Ash", "West"], [9, "Kite", null], [3, "Fern", null], [1, "Ash", null], [0, "Ash", "East"], [4, "Fern", null], [10, "Fern", null], [6, "Kite", null], [8, "Ash", null], [12, "Fern", null], [5, "Kite", null]], "visible": false},
+  {"args": [{"Boat": [[11, "Ash"], [10, "Fern"], [4, "Ash"], [1, "Kite"], [18, "Fern"], [7, "Ash"], [21, "Ash"], [15, "Ash"], [19, "Ash"], [27, "Kite"], [20, "Kite"], [26, "Ash"], [17, "Fern"], [24, "Kite"], [12, "Fern"], [25, "Ash"], [6, "Fern"], [16, "Ash"], [13, "Kite"], [5, "Ash"], [2, "Kite"], [8, "Ash"], [0, "Fern"], [14, "Ash"], [3, "Ash"], [9, "Fern"], [22, "Kite"], [23, "Fern"]], "Berth": [[24, "East"], [15, "East"], [13, "West"], [2, "West"], [5, "East"], [20, "East"], [12, "West"], [17, "West"], [21, "West"], [11, "West"]]}], "expected": [[11, "Ash", "West"], [10, "Fern", null], [4, "Ash", null], [1, "Kite", null], [18, "Fern", null], [7, "Ash", null], [21, "Ash", "West"], [15, "Ash", "East"], [19, "Ash", null], [27, "Kite", null], [20, "Kite", "East"], [26, "Ash", null], [17, "Fern", "West"], [24, "Kite", "East"], [12, "Fern", "West"], [25, "Ash", null], [6, "Fern", null], [16, "Ash", null], [13, "Kite", "West"], [5, "Ash", "East"], [2, "Kite", "West"], [8, "Ash", null], [0, "Fern", null], [14, "Ash", null], [3, "Ash", null], [9, "Fern", null], [22, "Kite", null], [23, "Fern", null]], "visible": false},
+  {"args": [{"Boat": [[7, "Ash"], [28, "Kite"], [21, "Kite"], [18, "Ash"], [20, "Ash"], [22, "Fern"], [19, "Fern"], [25, "Fern"], [33, "Fern"], [36, "Ash"], [24, "Fern"], [13, "Ash"], [10, "Kite"], [12, "Fern"], [35, "Fern"], [29, "Kite"], [14, "Fern"], [16, "Kite"], [4, "Fern"], [30, "Kite"], [38, "Fern"], [6, "Kite"], [37, "Kite"], [26, "Fern"], [31, "Ash"], [17, "Ash"], [23, "Kite"], [32, "Fern"], [0, "Ash"], [15, "Kite"], [34, "Kite"], [40, "Kite"], [41, "Fern"], [2, "Ash"], [42, "Ash"], [1, "Fern"], [39, "Fern"], [11, "Kite"], [3, "Kite"], [9, "Ash"], [8, "Fern"], [27, "Ash"], [5, "Kite"]], "Berth": [[42, "West"], [5, "East"], [4, "East"], [2, "East"], [37, "West"], [6, "West"], [7, "West"], [20, "West"], [13, "West"], [22, "West"], [34, "East"], [33, "West"], [3, "East"], [40, "West"], [19, "East"], [21, "East"], [1, "East"], [27, "West"], [10, "East"], [36, "East"], [16, "East"]]}], "expected": [[7, "Ash", "West"], [28, "Kite", null], [21, "Kite", "East"], [18, "Ash", null], [20, "Ash", "West"], [22, "Fern", "West"], [19, "Fern", "East"], [25, "Fern", null], [33, "Fern", "West"], [36, "Ash", "East"], [24, "Fern", null], [13, "Ash", "West"], [10, "Kite", "East"], [12, "Fern", null], [35, "Fern", null], [29, "Kite", null], [14, "Fern", null], [16, "Kite", "East"], [4, "Fern", "East"], [30, "Kite", null], [38, "Fern", null], [6, "Kite", "West"], [37, "Kite", "West"], [26, "Fern", null], [31, "Ash", null], [17, "Ash", null], [23, "Kite", null], [32, "Fern", null], [0, "Ash", null], [15, "Kite", null], [34, "Kite", "East"], [40, "Kite", "West"], [41, "Fern", null], [2, "Ash", "East"], [42, "Ash", "West"], [1, "Fern", "East"], [39, "Fern", null], [11, "Kite", null], [3, "Kite", "East"], [9, "Ash", null], [8, "Fern", null], [27, "Ash", "West"], [5, "Kite", "East"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_join"],
+ "hints": [
+  "Which list contains every boat?",
+  "Start with the roster and use a left join.",
+  "Match on the boat id. An unmatched berth then contributes a NULL pier."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_join"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/combine-two-tables/"},
+ "tables": [{"name": "Boat", "columns": [["id", "INT"], ["label", "TEXT"]], "note": "Each boat has a unique id. Labels may repeat. All columns are non-NULL."}, {"name": "Berth", "columns": [["boat", "INT"], ["pier", "TEXT"]], "note": "At most one berth per boat. All columns are non-NULL."}],
+ "columns": ["id", "label", "pier"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Boat": [[4, "Kite"], [8, "Kite"], [9, "Fern"]], "Berth": [[4, "East"], [9, "West"]]}], [[4, "Kite", "East"], [9, "Fern", "West"]], "c4900b86e9e33771"], "submit": [1, "wrong_answer", [{"Boat": [[0, "Ash"]], "Berth": []}], [], "d94e6a37d533bc2c"]}}
+}

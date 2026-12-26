@@ -1,0 +1,57 @@
+[
+ {
+  "id": "sqlerr-column",
+  "title": "no such column",
+  "group": "SQL errors",
+  "words": [
+   "ambiguous",
+   "column",
+   "name",
+   "table",
+   "missing"
+  ],
+  "body": "- Look for a typo and compare it with the table shown beside the problem.\n- You use a name from SELECT inside WHERE. Repeat the expression, or use a WITH step.\n- Text needs single quotes: `'Rome'`. Without quotes it is read as a column.\n\nambiguous column name: both tables have this column. Write the short table name in front, like `g.id`."
+ },
+ {
+  "id": "sqlerr-syntax",
+  "title": "near \"...\": syntax error",
+  "group": "SQL errors",
+  "words": [
+   "incomplete",
+   "input",
+   "comma",
+   "missing"
+  ],
+  "body": "The mistake is just before the shown word.\n\n- A comma is missing between columns, or there is one too many before FROM.\n- WHERE comes before GROUP BY, HAVING after it, ORDER BY near the end.\n- A bracket is not closed: incomplete input."
+ },
+ {
+  "id": "sqlerr-aggregate",
+  "title": "misuse of aggregate",
+  "group": "SQL errors",
+  "words": [
+   "count",
+   "where",
+   "having",
+   "group",
+   "misuse",
+   "window"
+  ],
+  "body": "COUNT, SUM and others cannot stand in WHERE, because WHERE runs before the grouping. Move the condition to HAVING. For window functions such as RANK, compute them in a WITH step and filter in the next query."
+ },
+ {
+  "id": "sqlerr-rows",
+  "title": "My rows are wrong",
+  "group": "SQL errors",
+  "words": [
+   "duplicate",
+   "too",
+   "many",
+   "missing",
+   "rows",
+   "null",
+   "zero",
+   "percentage"
+  ],
+  "body": "- Too many rows: a join found several partners. Join on all needed columns, or use DISTINCT or EXISTS.\n- Rows are missing: JOIN dropped those without a partner. Use LEFT JOIN. Or a condition met NULL.\n- A percentage is 0: whole numbers were divided. Multiply by 1.0 first.\n- Right rows but not accepted: check the order of the columns, and ORDER BY with its tie rule."
+ }
+]

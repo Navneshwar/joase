@@ -1,0 +1,37 @@
+{
+ "id": "giant-lakes",
+ "title": "Giant Lakes",
+ "topic": "sql-select",
+ "method": "filter-rows",
+ "order": 102,
+ "difficulty": "easy",
+ "statement": "A lake is a giant if its area is at least 3000 or its depth is at least 400. Return `name`, `area` and `depth` of all giants.",
+ "examples": [
+  {"input": [{"Lake": [["Blue", 5000, 90], ["Pin", 12, 400], ["Flat", 2999, 399], ["Edge", 3000, 5]]}], "output": [["Blue", 5000, 90], ["Pin", 12, 400], ["Edge", 3000, 5]], "why": "Flat misses both limits by one."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Lake": []}], "expected": [], "visible": false},
+  {"args": [{"Lake": [["A", 1, 1]]}], "expected": [], "visible": false},
+  {"args": [{"Lake": [["A", 3000, 400]]}], "expected": [["A", 3000, 400]], "visible": false},
+  {"args": [{"Lake": [["Blue", 5000, 90], ["Pin", 12, 400], ["Flat", 2999, 399], ["Edge", 3000, 5]]}], "expected": [["Blue", 5000, 90], ["Pin", 12, 400], ["Edge", 3000, 5]], "visible": true},
+  {"args": [{"Lake": [["Ann", 3000, 400], ["Bo", 3758, 400], ["Cy", 3000, 400], ["Dee", 3000, 590], ["Eli", 4563, 400], ["Fay", 3000, 400]]}], "expected": [["Ann", 3000, 400], ["Bo", 3758, 400], ["Cy", 3000, 400], ["Dee", 3000, 590], ["Eli", 4563, 400], ["Fay", 3000, 400]], "visible": false},
+  {"args": [{"Lake": [["Ann", 3000, 400], ["Bo", 3000, 568], ["Cy", 3000, 4], ["Dee", 3673, 559], ["Eli", 3000, 378], ["Fay", 903, 107], ["Gus", 3000, 400], ["Hal", 5529, 66], ["Ivy", 4555, 585], ["Jo", 4573, 400], ["Kim", 1374, 403], ["Leo", 3000, 400], ["Mia", 4472, 400], ["Ned", 1195, 400], ["Oz", 1929, 408], ["Pia", 3000, 400], ["Quin", 3000, 197], ["Ray", 3658, 120], ["Sue", 3722, 400], ["Tom", 4959, 400]]}], "expected": [["Ann", 3000, 400], ["Bo", 3000, 568], ["Cy", 3000, 4], ["Dee", 3673, 559], ["Eli", 3000, 378], ["Gus", 3000, 400], ["Hal", 5529, 66], ["Ivy", 4555, 585], ["Jo", 4573, 400], ["Kim", 1374, 403], ["Leo", 3000, 400], ["Mia", 4472, 400], ["Ned", 1195, 400], ["Oz", 1929, 408], ["Pia", 3000, 400], ["Quin", 3000, 197], ["Ray", 3658, 120], ["Sue", 3722, 400], ["Tom", 4959, 400]], "visible": false},
+  {"args": [{"Lake": [["Ann", 2530, 400], ["Bo", 3519, 400], ["Cy", 1881, 400], ["Dee", 3000, 16], ["Eli", 5824, 107], ["Fay", 3113, 537], ["Gus", 3000, 649], ["Hal", 3000, 471], ["Ivy", 3000, 400], ["Jo", 3000, 400], ["Kim", 2164, 400], ["Leo", 4109, 400], ["Mia", 3000, 400], ["Ned", 3000, 545], ["Oz", 5865, 384], ["Pia", 5691, 149], ["Quin", 657, 400], ["Ray", 6, 400], ["Sue", 4695, 400], ["Tom", 3688, 400], ["Uma", 2876, 74], ["Vic", 3000, 400], ["Wes", 3000, 642], ["Xia", 4928, 400], ["Yan", 3000, 400], ["Zed", 3000, 400], ["Ann1", 3000, 400], ["Bo1", 1703, 558], ["Cy1", 3000, 400], ["Dee1", 4019, 507], ["Eli1", 3000, 656], ["Fay1", 1449, 400], ["Gus1", 3000, 400], ["Hal1", 2180, 38], ["Ivy1", 3000, 434], ["Jo1", 3000, 400], ["Kim1", 3000, 400], ["Leo1", 528, 422], ["Mia1", 2733, 341], ["Ned1", 3000, 159], ["Oz1", 3000, 400], ["Pia1", 852, 400], ["Quin1", 3000, 400], ["Ray1", 365, 400], ["Sue1", 3000, 400], ["Tom1", 680, 53], ["Uma1", 3000, 400], ["Vic1", 3684, 460], ["Wes1", 856, 558], ["Xia1", 865, 312]]}], "expected": [["Ann", 2530, 400], ["Bo", 3519, 400], ["Cy", 1881, 400], ["Dee", 3000, 16], ["Eli", 5824, 107], ["Fay", 3113, 537], ["Gus", 3000, 649], ["Hal", 3000, 471], ["Ivy", 3000, 400], ["Jo", 3000, 400], ["Kim", 2164, 400], ["Leo", 4109, 400], ["Mia", 3000, 400], ["Ned", 3000, 545], ["Oz", 5865, 384], ["Pia", 5691, 149], ["Quin", 657, 400], ["Ray", 6, 400], ["Sue", 4695, 400], ["Tom", 3688, 400], ["Vic", 3000, 400], ["Wes", 3000, 642], ["Xia", 4928, 400], ["Yan", 3000, 400], ["Zed", 3000, 400], ["Ann1", 3000, 400], ["Bo1", 1703, 558], ["Cy1", 3000, 400], ["Dee1", 4019, 507], ["Eli1", 3000, 656], ["Fay1", 1449, 400], ["Gus1", 3000, 400], ["Ivy1", 3000, 434], ["Jo1", 3000, 400], ["Kim1", 3000, 400], ["Leo1", 528, 422], ["Ned1", 3000, 159], ["Oz1", 3000, 400], ["Pia1", 852, 400], ["Quin1", 3000, 400], ["Ray1", 365, 400], ["Sue1", 3000, 400], ["Uma1", 3000, 400], ["Vic1", 3684, 460], ["Wes1", 856, 558]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Does a small but very deep lake count?",
+  "One of two conditions is enough.",
+  "Join both comparisons with OR. Check what happens exactly at the limits: at least means `>=`."
+ ],
+ "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/big-countries/"},
+ "tables": [{"name": "Lake", "columns": [["name", "TEXT"], ["area", "INT"], ["depth", "INT"]], "note": "`name` is unique. `area` is in square kilometres, `depth` in metres."}],
+ "columns": ["name", "area", "depth"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Lake": [["Blue", 5000, 90], ["Pin", 12, 400], ["Flat", 2999, 399], ["Edge", 3000, 5]]}], [], "e44db17941061375"], "submit": [4, "wrong_answer", [{"Lake": [["Blue", 5000, 90], ["Pin", 12, 400], ["Flat", 2999, 399], ["Edge", 3000, 5]]}], [], "8b8dbeb1b4ed46eb"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Lake": [["Blue", 5000, 90], ["Pin", 12, 400], ["Flat", 2999, 399], ["Edge", 3000, 5]]}], [["Blue", 5000, 90], ["Pin", 12, 400]], "35575ac257425a7e"], "submit": [4, "wrong_answer", [{"Lake": [["Blue", 5000, 90], ["Pin", 12, 400], ["Flat", 2999, 399], ["Edge", 3000, 5]]}], [["Blue", 5000, 90], ["Pin", 12, 400]], "944085b61d882e50"]}}
+}

@@ -1,0 +1,113 @@
+[
+ {
+  "id": "rewire-links",
+  "title": "Change the Links",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "A linked list is changed by changing its arrows. Before you turn an arrow, save where it pointed, or the rest of the list is lost.",
+  "signs": [
+   "Reverse, swap or cut a linked list",
+   "\"Without new nodes\""
+  ],
+  "steps": [
+   "Draw three nodes and the arrows you want",
+   "Save the next node",
+   "Change the arrow",
+   "Move all names one step on"
+  ],
+  "traps": [
+   "Losing the rest of the list by not saving next",
+   "Returning the old first node, which is now the last"
+  ],
+  "demo": {
+   "code": "def turn(head):\n    before = None\n    while head:\n        after = head.next\n        head.next = before\n        before = head\n        head = after\n    return before",
+   "function": "turn",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   "kinds": [
+    "list"
+   ]
+  }
+ },
+ {
+  "id": "fast-and-slow",
+  "title": "Fast and Slow Walker",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "Two walkers start together. One takes two steps while the other takes one. When the fast one is at the end, the slow one is in the middle. If there is a loop, they meet.",
+  "signs": [
+   "Find the middle of a linked list",
+   "Does it have a loop?",
+   "Something at a fixed distance from the end"
+  ],
+  "steps": [
+   "Start both at the first node",
+   "While the fast walker can take two steps, move both",
+   "The slow one is now in the middle"
+  ],
+  "traps": [
+   "Check both fast and fast.next before moving",
+   "With an even number of nodes there are two middles. Which one is asked for?"
+  ],
+  "demo": {
+   "code": "def middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow",
+   "function": "middle",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "kinds": [
+    "list"
+   ]
+  }
+ },
+ {
+  "id": "dummy-head",
+  "title": "Helper Node in Front",
+  "time": "O(n)",
+  "space": "O(1)",
+  "idea": "Put an extra node in front of the list. Then the real first node is no special case, because every node has one before it. At the end return what follows the helper.",
+  "signs": [
+   "The first node may be removed or replaced",
+   "You build a new list piece by piece"
+  ],
+  "steps": [
+   "Create a helper node",
+   "Let a name point to the last finished node, at first the helper",
+   "Attach or skip nodes after it",
+   "Return helper.next"
+  ],
+  "traps": [
+   "Returning the helper itself",
+   "Moving on after removing a node, which skips a check"
+  ],
+  "demo": {
+   "code": "def without(head, unwanted):\n    front = ListNode(0, head)\n    last = front\n    while last.next:\n        if last.next.val == unwanted:\n            last.next = last.next.next\n        else:\n            last = last.next\n    return front.next",
+   "function": "without",
+   "args": [
+    [
+     7,
+     1,
+     7,
+     2
+    ],
+    7
+   ],
+   "kinds": [
+    "list",
+    null
+   ]
+  }
+ }
+]

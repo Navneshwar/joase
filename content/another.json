@@ -1,0 +1,6099 @@
+{
+"above-average-orders": {
+"model": [
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT order_id\nFROM OrderLine o\nGROUP BY order_id\nHAVING NOT EXISTS (SELECT 1 FROM OrderLine x GROUP BY x.order_id HAVING AVG(x.units) >= (SELECT MAX(units) FROM OrderLine y WHERE y.order_id = o.order_id))\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"all-flags-in-a-row": {
+"model": [
+"sorting",
+"counting with Counter",
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def all_flags_in_a_row(rope, flags):\n    width = len(flags[0])\n    if not width:\n        return list(range(len(rope) + 1))\n    if width * len(flags) > len(rope):\n        return []\n    needed = Counter(flags)\n    matches = []\n    for offset in range(width):\n        left = offset\n        counts = {}\n        for pos in range(offset, len(rope) - width + 1, width):\n            word = rope[pos:pos + width]\n            if word not in needed:\n                counts.clear()\n                left = pos + width\n                continue\n            counts[word] = counts.get(word, 0) + 1\n            while counts[word] > needed[word]:\n                counts[rope[left:left + width]] -= 1\n                left += width\n            if pos + width - left == len(flags) * width:\n                matches.append(left)\n    return sorted(matches)\n",
+"slow": false,
+"uses": [
+"sorting",
+"counting with Counter",
+"a dictionary",
+"three loops inside each other"
+]
+},
+{
+"code": "def all_flags_in_a_row(rope, flags):\n    size, whole = len(flags[0]), len(flags[0]) * len(flags)\n    want = sorted(flags)\n    return [i for i in range(len(rope) - whole + 1) if sorted(rope[j:j + size] for j in range(i, i + whole, size)) == want]\n",
+"slow": false,
+"uses": [
+"sorting",
+"two loops inside each other"
+]
+}
+]
+},
+"all-sample-drawers": {
+"model": [
+"NOT EXISTS",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT id\nFROM Member m\nWHERE (SELECT COUNT(DISTINCT drawer) FROM Checkout WHERE member=m.id)=(SELECT COUNT(*) FROM Drawer)\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+},
+{
+"code": "SELECT m.id FROM Member m LEFT JOIN Checkout a ON a.member=m.id GROUP BY m.id\nHAVING count(DISTINCT a.drawer)=(SELECT count(*) FROM Drawer);\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"all-shuffled-tags": {
+"model": [
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def all_shuffled_tags(ribbon, tag):\n    want = sorted(tag)\n    return [i for i in range(len(ribbon) - len(tag) + 1) if sorted(ribbon[i:i + len(tag)]) == want]\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"alternating-scale-pans": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"CASE"
+],
+"ways": [
+{
+"code": "WITH n AS (SELECT day,units,ROW_NUMBER() OVER(PARTITION BY day ORDER BY id) r FROM Entry)\nSELECT day,SUM(units*(r%2)),SUM(units*(1-r%2))\nFROM n\nGROUP BY day\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+]
+},
+{
+"code": "WITH labels AS (SELECT e.*, (SELECT count(*) FROM Entry WHERE day=e.day AND id<=e.id)%2 AS odd FROM Entry e)\nSELECT day,sum(units*odd) AS odd_units,sum(units*(1-odd)) AS even_units FROM labels GROUP BY day;\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"alternating-turns": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def alternating_turns(root):\n    queue = [root] if root else []\n    best = 0\n    for n in queue:\n        queue.extend(c for c in (n.left,n.right) if c)\n        for direction in (0,1):\n            steps = 0\n            p = n\n            while True:\n                p = p.right if direction else p.left\n                if not p:\n                    break\n                steps += 1\n                direction = 1-direction\n            best = max(best,steps)\n    return best\n",
+"slow": false,
+"uses": [
+"three loops inside each other"
+]
+}
+]
+},
+"any-hill": {
+"model": [],
+"ways": [
+{
+"code": "def any_hill(trail):\n    def look(a, b):\n        if a == b:\n            return a\n        m = (a + b) // 2\n        return look(m + 1, b) if trail[m + 1] > trail[m] else look(a, m)\n    return look(0, len(trail) - 1)\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"app-or-counter": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"CASE",
+"UNION",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "WITH m AS (SELECT day, member, SUM(CASE WHEN place = 'app' THEN amount END) AS a, SUM(CASE WHEN place = 'counter' THEN amount END) AS c FROM Spending GROUP BY day, member)\nSELECT day, 'app' AS place, SUM(CASE WHEN c IS NULL THEN a ELSE 0 END) AS total, SUM(c IS NULL) AS members FROM m GROUP BY day\nUNION ALL SELECT day, 'counter', SUM(CASE WHEN a IS NULL THEN c ELSE 0 END), SUM(a IS NULL) FROM m GROUP BY day\nUNION ALL SELECT day, 'both', SUM(CASE WHEN a + c IS NOT NULL THEN a + c ELSE 0 END), SUM(a + c IS NOT NULL) FROM m GROUP BY day\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery",
+"CASE",
+"UNION"
+]
+}
+]
+},
+"archive-dials": {
+"model": [
+"a queue",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def archive_dials(blocked, goal):\n    bad = set(blocked)\n    if '0000' in bad or goal in bad:\n        return -1\n    seen = {'0000'}\n    lay = ['0000']\n    k = 0\n    while lay:\n        if goal in lay:\n            return k\n        new = []\n        for c in lay:\n            for i in range(4):\n                for d in (1, 9):\n                    t = c[:i] + str((int(c[i]) + d) % 10) + c[i + 1:]\n                    if t not in bad and t not in seen:\n                        seen.add(t)\n                        new.append(t)\n        lay = new\n        k += 1\n    return -1\n",
+"slow": false,
+"uses": [
+"a set",
+"four loops inside each other"
+]
+}
+]
+},
+"array-division": {
+"model": [],
+"ways": [
+{
+"code": "def array_division(numbers, k):\n    lo, hi = max(numbers), sum(numbers)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        parts, subtotal = 1, 0\n        for v in numbers:\n            if subtotal + v > mid:\n                parts += 1\n                subtotal = 0\n            subtotal += v\n        if parts <= k:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"arrows-to-depot": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def arrows_to_depot(n, lanes):\n    g = defaultdict(list)\n    for a, b in lanes:\n        g[a].append((b, 1))\n        g[b].append((a, 0))\n    seen = {0}\n    q = [0]\n    c = 0\n    while q:\n        for y, k in g[q.pop()]:\n            if y not in seen:\n                seen.add(y)\n                q.append(y)\n                c += k\n    return c\n",
+"slow": false,
+"uses": [
+"groups with defaultdict",
+"a set",
+"two loops inside each other"
+]
+},
+{
+"code": "def arrows_to_depot(n, lanes):\n    graph = [[] for _ in range(n)]\n    for a,b in lanes:\n        graph[a].append(b)\n        graph[b].append(a)\n    depth = {0:0}\n    stack = [0]\n    while stack:\n        a = stack.pop()\n        for b in graph[a]:\n            if b not in depth:\n                depth[b] = depth[a]+1\n                stack.append(b)\n    return sum(depth[a] < depth[b] for a,b in lanes)\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"author-score": {
+"model": [],
+"ways": [
+{
+"code": "def author_score(quotes):\n    return max(h for h in range(len(quotes) + 1) if sum(q >= h for q in quotes) >= h)\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"average-basket-price": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT fruit_id, COALESCE((SELECT ROUND(1.0 * SUM(s.units * (SELECT q.price FROM Price q WHERE q.fruit_id = s.fruit_id AND s.day >= q.from_day AND s.day <= q.to_day)) / SUM(s.units), 2) FROM Sold s WHERE s.fruit_id = p.fruit_id), 0)\nFROM Price p\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"balanced-parcels": {
+"model": [],
+"ways": [
+{
+"code": "def balanced_parcels(weights):\n    if sum(weights)%2:\n        return False\n    goal = sum(weights)//2\n    sums = {0}\n    for w in weights:\n        sums |= {s+w for s in sums if s+w <= goal}\n        if goal in sums:\n            return True\n    return goal in sums\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"balcony-readings": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def balcony_readings(root):\n    totals, counts = [], []\n    def visit(node, d):\n        if node:\n            if d == len(totals):\n                totals.append(0)\n                counts.append(0)\n            totals[d] += node.val\n            counts[d] += 1\n            visit(node.left, d+1)\n            visit(node.right, d+1)\n    visit(root, 0)\n    return [round(a/b, 2) for a,b in zip(totals, counts)]\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"balloon-arrows": {
+"model": [
+"sorting"
+],
+"ways": [
+{
+"code": "def balloon_arrows(balloons):\n    left, count = [tuple(b) for b in balloons], 0\n    while left:\n        x = min(b for _, b in left)\n        left = [b for b in left if not b[0] <= x <= b[1]]\n        count += 1\n    return count\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"band-inventory": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def band_inventory(root, low, high):\n    queue = [root] if root else []\n    total = 0\n    for bin in queue:\n        if low <= bin.val <= high:\n            total += bin.val\n        queue.extend(c for c in (bin.left,bin.right) if c)\n    return total\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"band-of-players": {
+"model": [
+"sorting",
+"a heap"
+],
+"ways": [
+{
+"code": "def band_of_players(loud, skill, size):\n    return max(sum(loud[i] for i in c) * min(skill[i] for i in c) for c in combinations(range(len(loud)), size))\n",
+"slow": true,
+"uses": [
+"trying every choice"
+]
+}
+]
+},
+"bell-relays": {
+"model": [
+"a heap",
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def bell_relays(n, wires, start):\n    times = [inf] * n\n    times[start] = 0\n    for _ in range(n-1):\n        changed = False\n        for a,b,t in wires:\n            if times[a]+t < times[b]:\n                times[b] = times[a]+t\n                changed = True\n        if not changed:\n            break\n    return -1 if inf in times else max(times)\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"berry-trail": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def berry_trail(tiles):\n    g={(y,x):v for y,r in enumerate(tiles) for x,v in enumerate(r) if v>0}\n    def go(p,s):\n        y,x=p\n        return g[p]+max((go(q,s|{q}) for q in((y+1,x),(y-1,x),(y,x+1),(y,x-1)) if q in g and q not in s),default=0)\n    return max((go(p,{p}) for p in g),default=0)\n",
+"slow": false,
+"uses": [
+"recursion",
+"a set",
+"a dictionary"
+]
+},
+{
+"code": "def berry_trail(tiles):\n    locations = [(i,j) for i,row in enumerate(tiles) for j,v in enumerate(row) if v]\n    if not locations:\n        return 0\n    adjacent = [sum(1 << k for k,(a,b) in enumerate(locations) if abs(i-a)+abs(j-b)==1)\n                for i,j in locations]\n    # For each subset, store all possible last squares of a walk using exactly it.\n    ends = [0]*(1 << len(locations))\n    totals = [0]*len(ends)\n    best = 0\n    for mask in range(1,len(ends)):\n        bit = mask & -mask\n        i,j = locations[bit.bit_length()-1]\n        totals[mask] = totals[mask^bit]+tiles[i][j]\n        if mask == bit:\n            ends[mask] = bit\n        else:\n            bits = mask\n            while bits:\n                last = bits & -bits\n                if ends[mask^last] & adjacent[last.bit_length()-1]:\n                    ends[mask] |= last\n                bits -= last\n        if ends[mask]:\n            best = max(best,totals[mask])\n    return best\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"best-winning-run": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH a AS (SELECT player, day, result, ROW_NUMBER() OVER (PARTITION BY player ORDER BY day) AS n FROM Duel),\nw AS (SELECT player, n - ROW_NUMBER() OVER (PARTITION BY player ORDER BY day) AS g FROM a WHERE result = 'win'),\nc AS (SELECT player, COUNT(*) AS k FROM w GROUP BY player, g)\nSELECT p.player, COALESCE((SELECT MAX(k) FROM c WHERE c.player = p.player), 0) AS best FROM (SELECT DISTINCT player FROM Duel) AS p\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"biggest-house-number": {
+"model": [
+"sorting"
+],
+"ways": [
+{
+"code": "def biggest_house_number(plates):\n    if len(plates) <= 7:\n        return str(max(int(\"\".join(map(str, p))) for p in permutations(plates)))\n    texts = sorted(map(str, plates), key=lambda t: (t * 12)[:12], reverse=True)\n    return str(int(\"\".join(texts)))\n",
+"slow": false,
+"uses": [
+"sorting",
+"trying every choice"
+]
+}
+]
+},
+"both-awake": {
+"model": [],
+"ways": [
+{
+"code": "def both_awake(first, second):\n    return sorted([max(a, c), min(b, d)] for a, b in first for c, d in second if max(a, c) <= min(b, d))\n",
+"slow": true,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"bouquet-orders": {
+"model": [],
+"ways": [
+{
+"code": "def bouquet_orders(opens, bouquets, size):\n    if bouquets == 0 or size == 0:\n        return 0\n    if bouquets * size > len(opens):\n        return -1\n    lo, hi = min(opens), max(opens)\n    while lo < hi:\n        day = (lo + hi) // 2\n        made = run = 0\n        for opening in opens:\n            run = run + 1 if opening <= day else 0\n            if run == size:\n                made += 1\n                run = 0\n        if made >= bouquets:\n            hi = day\n        else:\n            lo = day + 1\n    return lo\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+},
+{
+"code": "def bouquet_orders(opens, bouquets, size):\n    for day in sorted(set(opens)):\n        text = \"\".join(\"x\" if o <= day else \" \" for o in opens)\n        if sum(len(part) // size for part in text.split()) >= bouquets:\n            return day\n    return -1\n",
+"slow": true,
+"uses": [
+"sorting",
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"branch-temperature-gap": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def branch_temperature_gap(root):\n    largest = 0\n    stack = [(root, [])] if root else []\n    while stack:\n        n, earlier = stack.pop()\n        for v in earlier:\n            largest = max(largest, abs(n.val-v))\n        for c in (n.left,n.right):\n            if c:\n                stack.append((c, earlier+[n.val]))\n    return largest\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"broken-lead-references": {
+"model": [
+"NOT EXISTS",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT id\nFROM Roster\nWHERE pay<40 AND lead NOT IN (SELECT id FROM Roster)\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+},
+{
+"code": "SELECT w.id FROM Roster w LEFT JOIN Roster b ON b.id=w.lead\nWHERE w.pay<40 AND w.lead IS NOT NULL AND b.id IS NULL;\n",
+"slow": false,
+"uses": [
+"a join"
+]
+}
+]
+},
+"bunting-letters": {
+"model": [],
+"ways": [
+{
+"code": "def bunting_letters(text, rows):\n    if rows == 1:\n        return text\n    loop = 2 * rows - 2\n    place = lambda i: min(i % loop, loop - i % loop)\n    return \"\".join(text[i] for i in sorted(range(len(text)), key=lambda i: (place(i), i)))\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"busiest-patch-cords": {
+"model": [
+"a CTE",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH sockets AS (SELECT a AS s FROM Tie UNION SELECT b FROM Tie),\n ranked AS (SELECT s,count(*) AS cords,rank() OVER (ORDER BY count(*) DESC) AS pos FROM sockets JOIN Tie ON s IN (a,b) GROUP BY s)\nSELECT s AS socket,cords FROM ranked WHERE pos=1;\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"busy-courses": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT course\nFROM (SELECT course, COUNT(student) AS n FROM Signup GROUP BY course)\nWHERE n >= 5\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"busy-ferry-streaks": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH g AS (SELECT *,julianday(day)-ROW_NUMBER() OVER(ORDER BY day) k FROM Gate WHERE crowd>=40)\nSELECT day,crowd\nFROM g\nWHERE k IN (SELECT k FROM g GROUP BY k HAVING COUNT(*)>2)\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+]
+},
+{
+"code": "SELECT g.day,g.crowd FROM Gate g WHERE EXISTS (SELECT 1 FROM Gate a JOIN Gate b ON b.day=date(a.day,'+1 day') JOIN Gate c ON c.day=date(a.day,'+2 days')\n WHERE min(a.crowd,b.crowd,c.crowd)>=40 AND g.day BETWEEN a.day AND c.day);\n",
+"slow": false,
+"uses": [
+"EXISTS",
+"a join",
+"a subquery"
+]
+}
+]
+},
+"button-samplers": {
+"model": [
+"sorting",
+"counting with Counter",
+"recursion"
+],
+"ways": [
+{
+"code": "def button_samplers(buttons):\n    o = [[]]\n    for v, k in sorted(Counter(buttons).items()):\n        o = [s + [v] * i for s in o for i in range(k + 1)]\n    return o\n",
+"slow": false,
+"uses": [
+"sorting",
+"counting with Counter",
+"two loops inside each other"
+]
+},
+{
+"code": "def button_samplers(buttons):\n    found = {()}\n    for color in sorted(buttons):\n        found |= {s+(color,) for s in found}\n    return list(map(list,found))\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"calls-between-friends": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT a, b, COUNT(*), SUM(s)\nFROM (SELECT from_id AS a, to_id AS b, seconds AS s FROM Call WHERE from_id < to_id UNION ALL SELECT to_id, from_id, seconds FROM Call WHERE from_id > to_id)\nGROUP BY a, b\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"calls-in-a-minute": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def calls_in_a_minute(times):\n    left = 0\n    counts = []\n    for right, time in enumerate(times):\n        while times[left] < time - 60:\n            left += 1\n        counts.append(right - left + 1)\n    return counts\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"camp-name-board": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"CASE"
+],
+"ways": [
+{
+"code": "WITH p AS (SELECT name, camp, (SELECT COUNT(*) FROM Guest AS o WHERE o.camp = g.camp AND o.name <= g.name) AS n FROM Guest AS g)\nSELECT e.name AS east, o.name AS north, w.name AS west\nFROM (SELECT DISTINCT n FROM p) AS a\nLEFT JOIN p AS e ON e.n = a.n AND e.camp = 'East' LEFT JOIN p AS o ON o.n = a.n AND o.camp = 'North' LEFT JOIN p AS w ON w.n = a.n AND w.camp = 'West'\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"cancel-ledger-runs": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def cancel_ledger_runs(head):\n    values = []\n    while head:\n        values.append(head.val)\n        head = head.next\n    result = values\n    i = 0\n    while i < len(result):\n        total = 0\n        end = i\n        for j in range(i,len(result)):\n            total += result[j]\n            if total == 0:\n                end = j+1\n        if end > i:\n            del result[i:end]\n        else:\n            i += 1\n    head = None\n    for value in reversed(result):\n        head = ListNode(value,head)\n    return head\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"captured-ponds": {
+"model": [
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def captured_ponds(chart):\n    grid = [list(row) for row in chart]\n    stack = []\n    for r, row in enumerate(grid):\n        for c, cell in enumerate(row):\n            if cell == 'O' and (r == 0 or r + 1 == len(grid) or c == 0 or c + 1 == len(row)\n                                or c >= len(grid[r - 1]) or c >= len(grid[r + 1])):\n                row[c] = '*'\n                stack.append((r, c))\n    while stack:\n        r, c = stack.pop()\n        for i, j in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)):\n            if 0 <= i < len(grid) and 0 <= j < len(grid[i]) and grid[i][j] == 'O':\n                grid[i][j] = '*'\n                stack.append((i, j))\n    return [''.join(row).replace('O', 'X').replace('*', 'O') for row in grid]\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"card-trader-profit": {
+"model": [
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT card, TOTAL(price) FILTER (WHERE action = 'sell') - TOTAL(price) FILTER (WHERE action = 'buy')\nFROM Trade\nGROUP BY card\n",
+"slow": false,
+"uses": [
+"grouping"
+]
+}
+]
+},
+"case-stamps": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def case_stamps(stamp):\n    return [''.join(t) for t in product(*[(c.lower(),c.upper()) if c.isalpha() else (c,) for c in stamp])]\n",
+"slow": false,
+"uses": [
+"trying every choice",
+"two loops inside each other"
+]
+},
+{
+"code": "def case_stamps(stamp):\n    choices = [(ch.lower(),ch.upper()) if ch.isalpha() else (ch,) for ch in stamp]\n    return [''.join(row) for row in product(*choices)]\n",
+"slow": false,
+"uses": [
+"trying every choice"
+]
+}
+]
+},
+"chart-shelf-leaders": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH c AS (SELECT artist,COUNT(*) n FROM Spin WHERE place<=10 GROUP BY artist)\nSELECT artist,(SELECT COUNT(DISTINCT n) FROM c WHERE n>=x.n) p\nFROM c x\nWHERE p<=5\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+},
+{
+"code": "WITH totals AS (SELECT artist,count(*) AS n FROM Spin WHERE place BETWEEN 1 AND 10 GROUP BY artist),\n positions AS (SELECT a.artist,1+count(DISTINCT b.n) AS place FROM totals a LEFT JOIN totals b ON b.n>a.n GROUP BY a.artist) SELECT artist,place FROM positions WHERE place<=5;\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"cheapest-kit-pairs": {
+"model": [
+"a heap"
+],
+"ways": [
+{
+"code": "def cheapest_kit_pairs(bases, caps, count):\n    return [[i,j] for _,i,j in heapq.nsmallest(count,((a+b,i,j) for i,a in enumerate(bases[:count]) for j,b in enumerate(caps[:count//(i+1)+1])))]\n",
+"slow": false,
+"uses": [
+"a heap",
+"two loops inside each other"
+]
+},
+{
+"code": "def cheapest_kit_pairs(bases, caps, count):\n    # Neither index beyond the first count entries can enter the requested prefix.\n    candidates = [(a+b,i,j) for i,a in enumerate(bases[:count]) for j,b in enumerate(caps[:count])]\n    return [[i,j] for cost,i,j in sorted(candidates)[:count]]\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"cheque-in-words": {
+"model": [],
+"ways": [
+{
+"code": "def cheque_in_words(amount):\n    names = [(10**9, \"Billion\"), (10**6, \"Million\"), (1000, \"Thousand\"), (100, \"Hundred\"), (90, \"Ninety\"), (80, \"Eighty\"), (70, \"Seventy\"), (60, \"Sixty\"), (50, \"Fifty\"), (40, \"Forty\"), (30, \"Thirty\"), (20, \"Twenty\"), (19, \"Nineteen\"), (18, \"Eighteen\"), (17, \"Seventeen\"), (16, \"Sixteen\"), (15, \"Fifteen\"), (14, \"Fourteen\"), (13, \"Thirteen\"), (12, \"Twelve\"), (11, \"Eleven\"), (10, \"Ten\"), (9, \"Nine\"), (8, \"Eight\"), (7, \"Seven\"), (6, \"Six\"), (5, \"Five\"), (4, \"Four\"), (3, \"Three\"), (2, \"Two\"), (1, \"One\")]\n    if amount == 0:\n        return \"Zero\"\n    for v, w in names:\n        if amount >= v:\n            front = cheque_in_words(amount // v) + \" \" if v >= 100 else \"\"\n            return front + w + (\" \" + cheque_in_words(amount % v) if amount % v else \"\")\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"clay-lump-duels": {
+"model": [],
+"ways": [
+{
+"code": "def clay_lump_duels(lumps):\n    differences = {0}\n    for weight in lumps:\n        differences = {x for gap in differences for x in (gap+weight,abs(gap-weight))}\n    return min(differences)\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"cleared-signup-share": {
+"model": [
+"a CTE",
+"a join",
+"a subquery",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT COALESCE(ROUND(AVG(id IN (SELECT signup FROM CheckLog WHERE result='pass')),2),0)\nFROM Signup\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+},
+{
+"code": "SELECT coalesce(round(avg(EXISTS (SELECT 1 FROM CheckLog WHERE signup=s.id AND result='pass')),2),0) AS share\nFROM Signup s;\n",
+"slow": false,
+"uses": [
+"EXISTS",
+"a subquery"
+]
+}
+]
+},
+"climb-score-ladder": {
+"model": [
+"a window function"
+],
+"ways": [
+{
+"code": "SELECT id,(SELECT COUNT(DISTINCT points) FROM Climb WHERE points>=c.points)\nFROM Climb c\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"closed-paving": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def closed_paving(yard):\n    @cache\n    def routes(i,j):\n        if i == len(yard) or j == len(yard[0]) or yard[i][j]:\n            return 0\n        if (i,j) == (len(yard)-1,len(yard[0])-1):\n            return 1\n        return routes(i+1,j) + routes(i,j+1)\n    return routes(0,0)\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion"
+]
+}
+]
+},
+"closest-shelf-numbers": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def closest_shelf_numbers(root):\n    values = []\n    def walk(n):\n        if n:\n            values.append(n.val)\n            walk(n.left)\n            walk(n.right)\n    walk(root)\n    return min(abs(a - b) for a, b in combinations(values, 2)) if len(values) < 400 else min(b - a for a, b in zip(sorted(values), sorted(values)[1:]))\n",
+"slow": false,
+"uses": [
+"sorting",
+"trying every choice",
+"recursion"
+]
+}
+]
+},
+"closest-trio": {
+"model": [
+"sorting",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def closest_trio(weights, target):\n    return min((sum(t) for t in combinations(weights, 3)), key=lambda s: (abs(s - target), s))\n",
+"slow": true,
+"uses": [
+"trying every choice"
+]
+}
+]
+},
+"clover-patch": {
+"model": [
+"a set",
+"four loops inside each other"
+],
+"ways": [
+{
+"code": "def clover_patch(tiles):\n    rows, cols = len(tiles), len(tiles[0])\n    n = rows * cols\n    parent = list(range(n))\n    def root(x):\n        while x != parent[x]:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    counts = Counter()\n    for i in range(rows):\n        for j in range(cols):\n            if tiles[i][j]:\n                cell = i * cols + j\n                if i and tiles[i-1][j]:\n                    parent[root(cell-cols)] = root(cell)\n                if j and tiles[i][j-1]:\n                    parent[root(cell-1)] = root(cell)\n    for i in range(rows):\n        for j in range(cols):\n            if tiles[i][j]:\n                counts[root(i*cols+j)] += 1\n    return max(counts.values(), default=0)\n",
+"slow": false,
+"uses": [
+"counting with Counter",
+"two loops inside each other"
+]
+}
+]
+},
+"coin-combinations-i": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def coin_combinations_i(coins, x):\n    coins = sorted(set(c for c in coins if c <= x))\n    ways = [1] + [0] * x\n    for total in range(1, x + 1):\n        count = 0\n        for c in coins:\n            if c > total:\n                break\n            count += ways[total - c]\n        ways[total] = count % 1000000007\n    return ways[x]\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"cooling-machines": {
+"model": [
+"a heap",
+"counting with Counter",
+"a queue"
+],
+"ways": [
+{
+"code": "def cooling_machines(jobs, pause):\n    if not jobs:\n        return 0\n    counts = Counter(jobs).values()\n    peak = max(counts)\n    return max(len(jobs), (peak - 1) * (pause + 1) + sum(c == peak for c in counts))\n",
+"slow": false,
+"uses": [
+"counting with Counter"
+]
+}
+]
+},
+"copy-the-club-map": {
+"model": [
+"a queue",
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def copy_the_club_map(friends, start):\n    order = [start]\n    index = {start: 0}\n    result = []\n    for member in order:\n        row = []\n        for friend in friends[member]:\n            if friend not in index:\n                index[friend] = len(order)\n                order.append(friend)\n            row.append(index[friend])\n        result.append(row)\n    return result\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def copy_the_club_map(friends, start):\n    order = [start]\n    for member in order:\n        order += [f for f in friends[member] if f not in order]\n    return [[order.index(f) for f in friends[m]] for m in order]\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"count-the-trees": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def count_the_trees(n):\n    return math.comb(2 * n, n) // (n + 1)\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"counter-favourites": {
+"model": [
+"a heap",
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def counter_favourites(orders, count):\n    groups = defaultdict(list)\n    for name in set(orders):\n        groups[orders.count(name)].append(name)\n    ranked = []\n    for frequency in sorted(groups,reverse=True):\n        ranked.extend(sorted(groups[frequency]))\n    return ranked[:count]\n",
+"slow": false,
+"uses": [
+"sorting",
+"groups with defaultdict",
+"a set"
+]
+}
+]
+},
+"courier-stubs": {
+"model": [
+"sorting",
+"groups with defaultdict"
+],
+"ways": [
+{
+"code": "def courier_stubs(stubs, start):\n    choices = defaultdict(Counter)\n    for a,b in stubs:\n        choices[a][b] += 1\n    trip = [start]\n    def finish():\n        if len(trip) == len(stubs)+1:\n            return True\n        a = trip[-1]\n        for b in sorted(choices[a]):\n            if choices[a][b]:\n                choices[a][b] -= 1\n                trip.append(b)\n                if finish():\n                    return True\n                trip.pop()\n                choices[a][b] += 1\n        return False\n    finish()\n    return trip\n",
+"slow": false,
+"uses": [
+"sorting",
+"counting with Counter",
+"groups with defaultdict",
+"recursion"
+]
+}
+]
+},
+"crew-pay-bands": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT 'low',(SELECT COUNT(*) FROM Crew WHERE pay<30)\nUNION ALL\nSELECT 'mid',(SELECT COUNT(*) FROM Crew WHERE pay BETWEEN 30 AND 50)\nUNION ALL\nSELECT 'high',(SELECT COUNT(*) FROM Crew WHERE pay>50)\n",
+"slow": false,
+"uses": [
+"a subquery",
+"UNION"
+]
+},
+{
+"code": "SELECT 'low' AS band,count(*) AS workers FROM Crew WHERE pay<30 UNION ALL\nSELECT 'mid',count(*) FROM Crew WHERE pay BETWEEN 30 AND 50 UNION ALL SELECT 'high',count(*) FROM Crew WHERE pay>50;\n",
+"slow": false,
+"uses": [
+"UNION"
+]
+}
+]
+},
+"crossword-helper": {
+"model": [
+"recursion",
+"a dictionary"
+],
+"ways": [
+{
+"code": "def crossword_helper(steps):\n    masks = {}\n    counts = {}\n    answers = []\n    for action, word in steps:\n        size = len(word)\n        count = counts.get(size, 0)\n        if action == 'add':\n            bit = 1 << count\n            counts[size] = count + 1\n            for i, letter in enumerate(word):\n                key = size, i, letter\n                masks[key] = masks.get(key, 0) | bit\n        else:\n            matches = (1 << count) - 1\n            for i, letter in enumerate(word):\n                if letter != '.':\n                    matches &= masks.get((size, i, letter), 0)\n                    if not matches:\n                        break\n            answers.append(bool(matches))\n    return answers\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def crossword_helper(steps):\n    words, answers = [], []\n    for action, text in steps:\n        if action == \"add\":\n            words.append(text)\n        else:\n            answers.append(any(len(w) == len(text) and all(p in (\".\", c) for p, c in zip(text, w)) for w in words))\n    return answers\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"cupboard-keys": {
+"model": [
+"a queue",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def cupboard_keys(keys):\n    opened = {0}\n    while True:\n        reachable = opened.union(*(keys[i] for i in opened))\n        if reachable == opened:\n            return len(opened) == len(keys)\n        opened = reachable\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"customers-per-month": {
+"model": [
+"grouping",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT m, SUM(n), COUNT(*)\nFROM (SELECT SUBSTR(day, 1, 7) AS m, customer_id, COUNT(*) AS n FROM Parcel WHERE NOT value <= 20 GROUP BY m, customer_id)\nGROUP BY m\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"daily-clay-ledger": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT member,day,(SELECT SUM(units) FROM Entry WHERE member=e.member AND day<=e.day)\nFROM Entry e\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"daily-stall-report": {
+"model": [
+"grouping",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT a.day, a.stall, a.n, b.n\nFROM (SELECT day, stall, COUNT(*) AS n FROM (SELECT DISTINCT day, stall, seller_id FROM Sample) GROUP BY day, stall) a\nJOIN (SELECT day, stall, COUNT(*) AS n FROM (SELECT DISTINCT day, stall, taster_id FROM Sample) GROUP BY day, stall) b USING (day, stall)\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"dearest-order": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH c AS (SELECT orders, goods, quantity, quantity * price AS cost, SUM(quantity * price) OVER (PARTITION BY orders) AS v FROM Line JOIN Goods ON id = goods),\nk AS (SELECT *, DENSE_RANK() OVER (ORDER BY v DESC, orders) AS n FROM c)\nSELECT goods, quantity, cost FROM k WHERE n = 1\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a join",
+"a subquery"
+]
+}
+]
+},
+"deeper-canal-days": {
+"model": [
+"a join"
+],
+"ways": [
+{
+"code": "SELECT day\nFROM (SELECT *,LAG(day) OVER(ORDER BY day) pd,LAG(depth) OVER(ORDER BY day) p FROM Gauge)\nWHERE julianday(day)-julianday(pd)=1 AND depth>p\n",
+"slow": false,
+"uses": [
+"a window function",
+"a subquery"
+]
+},
+{
+"code": "WITH readings AS (\n SELECT *, lag(depth) OVER (ORDER BY day) AS prior_depth,\n lag(day) OVER (ORDER BY day) AS prior_day FROM Gauge\n) SELECT day FROM readings WHERE date(prior_day, '+1 day') = day AND depth > prior_depth;\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery"
+]
+}
+]
+},
+"dial-one-step": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def dial_one_step(n):\n    return [i ^ (i >> 1) for i in range(2 ** n)]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"dimmer-switches": {
+"model": [],
+"ways": [
+{
+"code": "def dimmer_switches(n, turns):\n    lamps = [0] * n\n    for first, last, change in turns:\n        for i in range(first - 1, last):\n            lamps[i] += change\n    return lamps\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"direct-crew-payroll": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT lead,COUNT(*),CAST(AVG(pay)+0.5 AS INT)\nFROM Crew\nWHERE lead IS NOT NULL\nGROUP BY lead\n",
+"slow": false,
+"uses": [
+"grouping"
+]
+}
+]
+},
+"divisible-pegs": {
+"model": [
+"sorting",
+"recursion",
+"a set"
+],
+"ways": [
+{
+"code": "def divisible_pegs(n):\n    @lru_cache(None)\n    def f(m,i):\n        return 1 if i>n else sum(f(m|1<<t,i+1) for t in range(1,n+1) if not m>>t&1 and (t%i==0 or i%t==0))\n    return f(0,1)\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion"
+]
+},
+{
+"code": "def divisible_pegs(n):\n    ways = [0]*(1 << n)\n    ways[0] = 1\n    for mask in range(1,1 << n):\n        peg = mask.bit_count()\n        for tile in range(1,n+1):\n            bit = 1 << (tile-1)\n            if mask & bit and (peg % tile == 0 or tile % peg == 0):\n                ways[mask] += ways[mask ^ bit]\n    return ways[-1]\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"dock-tag-ledger": {
+"model": [
+"a join"
+],
+"ways": [
+{
+"code": "SELECT p.pier, b.label FROM Boat b JOIN Berth p ON p.boat=b.id\nUNION ALL SELECT NULL, label FROM Boat WHERE id NOT IN (SELECT boat FROM Berth);\n",
+"slow": false,
+"uses": [
+"a join",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"downhill-dyes": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def downhill_dyes(dyes):\n    if not dyes:\n        return 0\n    @cache\n    def drop(i,j):\n        if not 0 <= j < len(dyes[0]):\n            return inf\n        if i == len(dyes)-1:\n            return dyes[i][j]\n        return dyes[i][j]+min(drop(i+1,j+k) for k in (-1,0,1))\n    return min(drop(0,j) for j in range(len(dyes[0])))\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion"
+]
+}
+]
+},
+"ending-chutes": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def ending_chutes(exits):\n    n = len(exits)\n    left = [len(e) for e in exits]\n    back = defaultdict(list)\n    for i, e in enumerate(exits):\n        for j in e:\n            back[j].append(i)\n    q = [i for i in range(n) if not left[i]]\n    ok = set(q)\n    while q:\n        for i in back[q.pop()]:\n            left[i] -= 1\n            if left[i] == 0:\n                ok.add(i)\n                q.append(i)\n    return sorted(ok)\n",
+"slow": false,
+"uses": [
+"sorting",
+"groups with defaultdict",
+"a set",
+"two loops inside each other"
+]
+},
+{
+"code": "def ending_chutes(exits):\n    safe = set()\n    while True:\n        new = {i for i, row in enumerate(exits) if all(j in safe for j in row)}\n        if new == safe:\n            return sorted(safe)\n        safe = new\n",
+"slow": true,
+"uses": [
+"sorting",
+"a set",
+"three loops inside each other"
+]
+}
+]
+},
+"engraver-queue": {
+"model": [
+"sorting",
+"a heap",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def engraver_queue(jobs):\n    pending = set(range(len(jobs)))\n    order = []\n    clock = 0\n    while pending:\n        clock = max(clock,min(jobs[i][0] for i in pending))\n        i = min((i for i in pending if jobs[i][0]<=clock),key=lambda i:(jobs[i][1],i))\n        order.append(i)\n        pending.remove(i)\n        clock += jobs[i][1]\n    return order\n",
+"slow": true,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"exactly-k-flavours": {
+"model": [
+"counting with Counter",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def exactly_k_flavours(sweets, k):\n    def _at_most(limit):\n        counts = {}\n        left = total = 0\n        for i, v in enumerate(sweets):\n            counts[v] = counts.get(v, 0) + 1\n            while len(counts) > limit:\n                old = sweets[left]\n                counts[old] -= 1\n                if not counts[old]:\n                    del counts[old]\n                left += 1\n            total += i - left + 1\n        return total\n    return _at_most(k) - _at_most(k - 1)\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def exactly_k_flavours(sweets, k):\n    count = 0\n    for i in range(len(sweets)):\n        seen = set()\n        for s in sweets[i:]:\n            seen.add(s)\n            count += len(seen) == k\n    return count\n",
+"slow": true,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"fair-coin-streak": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def fair_coin_streak(flips):\n    best = 0\n    for i in range(len(flips)):\n        heads = 0\n        for j in range(i, len(flips)):\n            heads += flips[j]\n            if 2 * heads == j - i + 1:\n                best = max(best, j - i + 1)\n    return best\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"fair-stall-pay": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"a subquery",
+"CASE",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT s.month, s.stall, CASE WHEN s.a = m.a THEN 'same' WHEN s.a > m.a THEN 'higher' ELSE 'lower' END AS comparison\nFROM (SELECT SUBSTR(day, 1, 7) AS month, stall, AVG(amount) AS a FROM Pay JOIN Worker ON id = worker GROUP BY 1, 2) AS s\nJOIN (SELECT SUBSTR(day, 1, 7) AS month, AVG(amount) AS a FROM Pay GROUP BY 1) AS m ON m.month = s.month\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery",
+"CASE"
+]
+}
+]
+},
+"fairground-hops": {
+"model": [
+"a queue",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def fairground_hops(track):\n    n = len(track)\n    seen = {0}\n    lay = [0]\n    k = 0\n    while lay:\n        if n - 1 in lay:\n            return k\n        new = []\n        for i in lay:\n            for h in range(1, 7):\n                j = i + h\n                if j < n:\n                    if track[j] != -1:\n                        j = track[j]\n                    if j not in seen:\n                        seen.add(j)\n                        new.append(j)\n        lay = new\n        k += 1\n    return -1\n",
+"slow": false,
+"uses": [
+"a set",
+"three loops inside each other"
+]
+},
+{
+"code": "def fairground_hops(track):\n    n = len(track)\n    turns = [inf]*n\n    turns[-1] = 0\n    for _ in range(n):\n        changed = False\n        for a in range(n-2,-1,-1):\n            best = 1 + min(turns[k if track[k] == -1 else track[k]]\n                           for k in range(a+1,min(a+7,n)))\n            if best < turns[a]:\n                turns[a] = best\n                changed = True\n        if not changed:\n            break\n    return -1 if turns[0] == inf else turns[0]\n",
+"slow": false,
+"uses": [
+"three loops inside each other"
+]
+}
+]
+},
+"fans-of-each-band": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT band_id, COUNT(*) OVER (PARTITION BY band_id)\nFROM Fan\nORDER BY 1\n",
+"slow": false,
+"uses": [
+"a window function",
+"DISTINCT"
+]
+}
+]
+},
+"february-bestsellers": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT name, t\nFROM Plant\nJOIN (SELECT plant_id, SUM(units) AS t FROM PlantOrder WHERE strftime('%Y-%m', day) = '2026-02' GROUP BY plant_id) ON plant_id = id\nWHERE t > 99\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"ferry-in-days": {
+"model": [],
+"ways": [
+{
+"code": "def ferry_in_time(crates, days):\n    @lru_cache(None)\n    def best(i, d):\n        if d == 1:\n            return sum(crates[i:])\n        if i == len(crates):\n            return 0\n        return min(max(sum(crates[i:j]), best(j, d - 1)) for j in range(i + 1, len(crates) + 1))\n    return best(0, days)\n",
+"slow": true,
+"uses": [
+"remembered answers",
+"recursion"
+]
+}
+]
+},
+"ferry-seat-check": {
+"model": [
+"sorting",
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def ferry_seat_check(groups, seats):\n    d = Counter()\n    for p, a, b in groups:\n        d[a] += p\n        d[b] -= p\n    return all((x <= seats for x in accumulate((d[k] for k in sorted(d)))))\n",
+"slow": false,
+"uses": [
+"sorting",
+"counting with Counter",
+"running totals",
+"two loops inside each other"
+]
+},
+{
+"code": "def ferry_seat_check(groups, seats):\n    departures = []\n    free = seats\n    for start,end,num in sorted((a,b,p) for p,a,b in groups):\n        while departures and departures[0][0]<=start:\n            free += heapq.heappop(departures)[1]\n        free -= num\n        if free<0:\n            return False\n        heapq.heappush(departures,(end,num))\n    return True\n",
+"slow": false,
+"uses": [
+"sorting",
+"a heap",
+"two loops inside each other"
+]
+}
+]
+},
+"fewest-shelves-of-letters": {
+"model": [
+"a set"
+],
+"ways": [
+{
+"code": "def fewest_pieces(ribbon):\n    best = [0]\n    for i in range(1, len(ribbon) + 1):\n        low, j, seen = inf, i - 1, set()\n        while j >= 0 and ribbon[j] not in seen:\n            seen.add(ribbon[j])\n            low = min(low, best[j] + 1)\n            j -= 1\n        best.append(low)\n    return best[-1]\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"fill-the-sudoku": {
+"model": [
+"recursion",
+"a set"
+],
+"ways": [
+{
+"code": "def fill_the_sudoku(board):\n    cells = list(map(list, board))\n    masks = [511] * 27\n    empty = []\n    for i, row in enumerate(cells):\n        for j, ch in enumerate(row):\n            groups = (i, 9 + j, 18 + i // 3 * 3 + j // 3)\n            if ch == '.':\n                empty.append((i, j, groups))\n            else:\n                for g in groups:\n                    masks[g] &= ~(1 << (int(ch) - 1))\n\n    def _fill(k):\n        if k == len(empty):\n            return True\n        best, options = k, 1023\n        for t in range(k, len(empty)):\n            a, b, c = empty[t][2]\n            allowed = masks[a] & masks[b] & masks[c]\n            if allowed.bit_count() < options.bit_count():\n                best, options = t, allowed\n                if options.bit_count() <= 1:\n                    break\n        empty[k], empty[best] = empty[best], empty[k]\n        i, j, groups = empty[k]\n        while options:\n            bit = options & -options\n            options ^= bit\n            for g in groups:\n                masks[g] ^= bit\n            cells[i][j] = str(bit.bit_length())\n            if _fill(k + 1):\n                return True\n            for g in groups:\n                masks[g] ^= bit\n        empty[k], empty[best] = empty[best], empty[k]\n        return False\n\n    _fill(0)\n    return [''.join(row) for row in cells]\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"fire-drill": {
+"model": [
+"a queue",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def fire_drill(plan, start):\n    h, w = len(plan), len(plan[0])\n    reach, steps = {tuple(start)}, 0\n    while True:\n        out = [(y, x) for y, x in reach if (y in (0, h - 1) or x in (0, w - 1)) and [y, x] != start]\n        if out:\n            return steps\n        more = reach | {(y + a, x + b) for y, x in reach for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + a < h and 0 <= x + b < w and plan[y + a][x + b] == \".\"}\n        if more == reach:\n            return -1\n        reach, steps = more, steps + 1\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"first-and-last-call": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery",
+"UNION",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "WITH b AS (SELECT caller AS m, receiver AS o, at, SUBSTR(at, 1, 10) AS d FROM Call UNION ALL SELECT receiver, caller, at, SUBSTR(at, 1, 10) FROM Call),\ne AS (SELECT m, d, MIN(at) AS f, MAX(at) AS l FROM b GROUP BY m, d)\nSELECT DISTINCT e.m AS member FROM e JOIN b AS x ON x.m = e.m AND x.at = e.f JOIN b AS y ON y.m = e.m AND y.at = e.l WHERE x.o = y.o\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION",
+"DISTINCT"
+]
+}
+]
+},
+"first-gym-visit": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT member_id, visit_date\nFROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY visit_date) AS n FROM Visit)\nWHERE n = 1\n",
+"slow": false,
+"uses": [
+"a window function",
+"a subquery"
+]
+}
+]
+},
+"first-month-dispatch": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT model,month,units\nFROM Batch b\nWHERE NOT EXISTS (SELECT 1 FROM Batch WHERE model=b.model AND month<b.month);\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"a subquery"
+]
+}
+]
+},
+"first-parcel-rush": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT coalesce(round(100.0*sum(wanted=filed)/count(*),2),0) AS rush_pct FROM Parcel p WHERE NOT EXISTS\n (SELECT 1 FROM Parcel q WHERE q.guest=p.guest AND (q.filed,q.id)<(p.filed,p.id));\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"a subquery"
+]
+}
+]
+},
+"first-refrain": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def first_refrain(song, line):\n    return song.find(line)\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"first-year-of-sale": {
+"model": [
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH firsts AS (SELECT toy_id, MIN(year) AS first_year FROM YearSale GROUP BY toy_id)\nSELECT s.toy_id, f.first_year, s.units, s.price\nFROM YearSale AS s\nJOIN firsts AS f ON s.toy_id = f.toy_id AND s.year = f.first_year;\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+]
+},
+{
+"code": "SELECT toy_id, year, units, price\nFROM (SELECT *, RANK() OVER (PARTITION BY toy_id ORDER BY year) AS n FROM YearSale)\nWHERE n = 1\n",
+"slow": false,
+"uses": [
+"a window function",
+"a subquery"
+]
+}
+]
+},
+"five-day-streaks": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT a.id, a.name\nFROM Account a\nJOIN Session s ON s.account_id = a.id\nWHERE (SELECT COUNT(DISTINCT t.day) FROM Session t WHERE t.account_id = a.id AND t.day BETWEEN s.day AND date(s.day, '+4 days')) = 5\nORDER BY a.id\n",
+"slow": false,
+"uses": [
+"a join",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"fleet-through-the-year": {
+"model": [
+"a CTE",
+"a join",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH RECURSIVE n(m) AS (SELECT 1 UNION ALL SELECT m + 1 FROM n WHERE m < 12),\nj AS (SELECT CASE WHEN joined < '2026-01-01' THEN 1 ELSE CAST(SUBSTR(joined, 6, 2) AS INT) END AS m, COUNT(*) AS c FROM Driver WHERE joined < '2027-01-01' GROUP BY 1),\nt AS (SELECT CAST(SUBSTR(day, 6, 2) AS INT) AS m, COUNT(*) AS c FROM Trip JOIN Taken ON trip = id WHERE day BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1)\nSELECT n.m AS month, SUM(COALESCE(j.c, 0)) OVER (ORDER BY n.m) AS drivers, COALESCE(t.c, 0) AS trips FROM n LEFT JOIN j ON j.m = n.m LEFT JOIN t ON t.m = n.m\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"CASE",
+"UNION"
+]
+}
+]
+},
+"flip-full-bundles": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def flip_full_bundles(head, k):\n    values = []\n    while head:\n        values.append(head.val)\n        head = head.next\n    result = []\n    for i in range(0,len(values),k):\n        part = values[i:i+k]\n        result.extend(reversed(part) if len(part) == k else part)\n    head = None\n    for value in reversed(result):\n        head = ListNode(value,head)\n    return head\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"flooded-mosaic": {
+"model": [
+"a heap",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def flooded_mosaic(tiles):\n    rows, cols = len(tiles), len(tiles[0])\n    def neighbors(i, j):\n        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            a, b = i + di, j + dj\n            if 0 <= a < rows and 0 <= b < cols:\n                yield a, b\n    def possible(limit):\n        if tiles[0][0] > limit:\n            return False\n        stack = [(0,0)]\n        seen = set(stack)\n        while stack:\n            i,j = stack.pop()\n            if (i,j) == (rows-1,cols-1):\n                return True\n            for a,b in neighbors(i,j):\n                if (a,b) not in seen and tiles[a][b] <= limit:\n                    seen.add((a,b))\n                    stack.append((a,b))\n        return False\n    low, high = 0, max(map(max, tiles))\n    while low < high:\n        mid = (low + high) // 2\n        if possible(mid):\n            high = mid\n        else:\n            low = mid + 1\n    return low\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"flower-breeding": {
+"model": [
+"a queue",
+"a set",
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def flower_breeding(start, goal, known):\n    reach, steps = {start}, 0\n    while goal not in reach:\n        more = reach | {k for k in known if any(sum(a != b for a, b in zip(k, c)) == 1 for c in reach)}\n        if more == reach:\n            return -1\n        reach, steps = more, steps + 1\n    return steps\n",
+"slow": false,
+"uses": [
+"a set",
+"three loops inside each other"
+]
+}
+]
+},
+"folded-family-tree": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def folded_family_tree(text):\n    stack = []\n    for part in reversed(text.split(\",\")):\n        if part == \"#\":\n            stack.append(None)\n        else:\n            node = TreeNode(int(part))\n            node.left, node.right = stack.pop(), stack.pop()\n            stack.append(node)\n    return stack[0]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"folded-map": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def folded_map(field):\n    if len({v for row in field for v in row}) == 1:\n        return field[0][0]\n    h = len(field) // 2\n    return [folded_map([row[a:a + h] for row in field[b:b + h]]) for b in (0, h) for a in (0, h)]\n",
+"slow": false,
+"uses": [
+"recursion",
+"a set"
+]
+}
+]
+},
+"four-dice-bags": {
+"model": [
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def four_dice_bags(a, b, c, d):\n    return sum(w + x + y + z == 0 for w in a for x in b for y in c for z in d)\n",
+"slow": true,
+"uses": []
+}
+]
+},
+"four-lamp-posts": {
+"model": [
+"counting with Counter",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def four_lamp_posts(steps):\n    columns = {}\n    answers = []\n    for action, x, y in steps:\n        column = columns.setdefault(x, {})\n        if action == 'add':\n            column[y] = column.get(y, 0) + 1\n        else:\n            total = 0\n            for other_y, count in column.items():\n                side = other_y - y\n                if side:\n                    for other_x in (x - side, x + side):\n                        other = columns.get(other_x, {})\n                        total += count * other.get(y, 0) * other.get(other_y, 0)\n            answers.append(total)\n    return answers\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"three loops inside each other"
+]
+},
+{
+"code": "def four_lamp_posts(steps):\n    posts, answers = [], []\n    for action, x, y in steps:\n        if action == \"add\":\n            posts.append((x, y))\n        else:\n            total = 0\n            for a, b in posts:\n                if b == y and a != x:\n                    for s in (a - x, x - a):\n                        total += posts.count((x, y + s)) * posts.count((a, y + s))\n            answers.append(total)\n    return answers\n",
+"slow": false,
+"uses": [
+"three loops inside each other"
+]
+}
+]
+},
+"fragile-delivery": {
+"model": [
+"a heap",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def fragile_delivery(n, links, start, finish):\n    g = defaultdict(list)\n    for a, b, p in links:\n        g[a].append((b, p / 100))\n        g[b].append((a, p / 100))\n    best = {}\n    h = [(-1.0, start)]\n    while h:\n        p, x = heappop(h)\n        if x in best:\n            continue\n        best[x] = -p\n        for y, q in g[x]:\n            if y not in best and q > 0:\n                heappush(h, (p * q, y))\n    return round(best.get(finish, 0), 6)\n",
+"slow": false,
+"uses": [
+"a heap",
+"groups with defaultdict",
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def fragile_delivery(n, links, start, finish):\n    best = [0.0]*n\n    best[start] = 1.0\n    for _ in range(n-1):\n        changed = False\n        for a,b,p in links:\n            factor = p/100\n            if best[b] < best[a]*factor:\n                best[b] = best[a]*factor\n                changed = True\n            if best[a] < best[b]*factor:\n                best[a] = best[b]*factor\n                changed = True\n        if not changed:\n            break\n    return round(best[finish],6)\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"free-seats-together": {
+"model": [
+"a join",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT id\nFROM (SELECT id, free, LAG(free, 1, 0) OVER (ORDER BY id) AS before, LEAD(free, 1, 0) OVER (ORDER BY id) AS after FROM Seat)\nWHERE free = 1 AND (before = 1 OR after = 1)\nORDER BY id\n",
+"slow": false,
+"uses": [
+"a window function",
+"a subquery"
+]
+}
+]
+},
+"full-bench-badges": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT member,MIN(seq)\nFROM Tryout t\nWHERE (SELECT COUNT(DISTINCT bench) FROM Tryout WHERE member=t.member AND seq<=t.seq)=(SELECT COUNT(*) FROM Bench)\nGROUP BY member\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+},
+{
+"code": "SELECT t.member, min(t.seq) AS seq FROM Tryout t\nWHERE NOT EXISTS (\n    SELECT 1 FROM Bench b\n    WHERE NOT EXISTS (\n        SELECT 1 FROM Tryout p\n        WHERE p.member=t.member AND p.bench=b.id AND p.seq<=t.seq\n    )\n)\nGROUP BY t.member;\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"full-egg-cartons": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def full_egg_cartons(eggs, size):\n    for i in range(len(eggs)):\n        total = eggs[i]\n        for j in range(i + 1, len(eggs)):\n            total += eggs[j]\n            if total % size == 0:\n                return True\n    return False\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"full-theatre-tree": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def full_rows_tree(root):\n    def _height(node):\n        height = 0\n        while node:\n            height += 1\n            node = node.left\n        return height\n\n    height = _height(root)\n    count = 0\n    while root:\n        right = _height(root.right)\n        count += 1 << right\n        root = root.right if right == height - 1 else root.left\n        height -= 1\n    return count\n",
+"slow": false,
+"uses": []
+},
+{
+"code": "def full_rows_tree(root):\n    return 1 + full_rows_tree(root.left) + full_rows_tree(root.right) if root else 0\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"gallery-walks": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def gallery_walks(doors):\n    @cache\n    def suffix(room):\n        if room == len(doors)-1:\n            return [[room]]\n        return [[room] + tail for nxt in doors[room] for tail in suffix(nxt)]\n    return suffix(0)\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion"
+]
+}
+]
+},
+"garden-hoses": {
+"model": [],
+"ways": [
+{
+"code": "def garden_hoses(n, hoses):\n    near = defaultdict(list)\n    for a, b in hoses:\n        near[a].append(b)\n        near[b].append(a)\n    before, todo = {0: None}, [0]\n    while todo:\n        tap = todo.pop()\n        for other in near[tap]:\n            if other == before[tap]:\n                continue\n            if other in before:\n                return False\n            before[other] = tap\n            todo.append(other)\n    return len(before) == n\n",
+"slow": false,
+"uses": [
+"groups with defaultdict",
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"garden-ring": {
+"model": [],
+"ways": [
+{
+"code": "def garden_ring(joy):\n    n, ring = len(joy), joy + joy\n    best = max(joy)\n    for start in range(n):\n        total = 0\n        for size in range(1, n + 1):\n            total += ring[start + size - 1]\n            best = max(best, total)\n    return best\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"gentle-trolley": {
+"model": [
+"a heap",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def gentle_trolley(tiles):\n    rows, cols = len(tiles), len(tiles[0])\n    def neighbors(i, j):\n        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            a, b = i + di, j + dj\n            if 0 <= a < rows and 0 <= b < cols:\n                yield a, b\n    def possible(limit):\n        if 0 > limit:\n            return False\n        stack = [(0,0)]\n        seen = set(stack)\n        while stack:\n            i,j = stack.pop()\n            if (i,j) == (rows-1,cols-1):\n                return True\n            for a,b in neighbors(i,j):\n                if (a,b) not in seen and abs(tiles[i][j] - tiles[a][b]) <= limit:\n                    seen.add((a,b))\n                    stack.append((a,b))\n        return False\n    low, high = 0, max(map(max, tiles))\n    while low < high:\n        mid = (low + high) // 2\n        if possible(mid):\n            high = mid\n        else:\n            low = mid + 1\n    return low\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"giant-lakes": {
+"model": [],
+"ways": [
+{
+"code": "SELECT *\nFROM Lake\nWHERE area >= 3000\nUNION\nSELECT *\nFROM Lake\nWHERE depth >= 400\n",
+"slow": false,
+"uses": [
+"UNION"
+]
+}
+]
+},
+"good-and-bad-days": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH r AS (SELECT 'failed' AS s, day FROM Failed UNION SELECT 'passed', day FROM Passed), y AS (SELECT * FROM r WHERE day LIKE '2026-%'), m AS (SELECT *, SUM(new) OVER (ORDER BY day) AS g FROM (SELECT *, CASE WHEN LAG(s) OVER (ORDER BY day) = s AND LAG(day) OVER (ORDER BY day) = date(day, '-1 day') THEN 0 ELSE 1 END AS new FROM y))\nSELECT s, MIN(day), MAX(day)\nFROM m\nGROUP BY g\nORDER BY 2\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"CASE",
+"UNION"
+]
+}
+]
+},
+"good-climbers": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def good_climbers(root):\n    stack = [(root, root.val)] if root else []\n    count = 0\n    while stack:\n        node, peak = stack.pop()\n        count += node.val >= peak\n        peak = max(peak, node.val)\n        for child in (node.left, node.right):\n            if child:\n                stack.append((child, peak))\n    return count\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"group-champions": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH t AS (SELECT id, team, COALESCE((SELECT SUM(first_points) FROM Match WHERE first = id), 0) + COALESCE((SELECT SUM(second_points) FROM Match WHERE second = id), 0) AS s FROM Player)\nSELECT team, id AS player FROM t AS a WHERE NOT EXISTS (SELECT 1 FROM t AS b WHERE b.team = a.team AND (b.s > a.s OR (b.s = a.s AND b.id < a.id)))\n",
+"slow": false,
+"uses": [
+"a CTE",
+"NOT EXISTS",
+"a subquery"
+]
+}
+]
+},
+"growing-every-year": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH t AS (SELECT customer, SUBSTR(day, 1, 4) + 0 AS y, SUM(price) AS s FROM Bill GROUP BY 1, 2)\nSELECT DISTINCT customer FROM t AS a WHERE NOT EXISTS (\n    SELECT 1 FROM t AS b WHERE b.customer = a.customer AND b.y > (SELECT MIN(y) FROM t WHERE customer = a.customer) AND NOT EXISTS (SELECT 1 FROM t AS c WHERE c.customer = b.customer AND c.y = b.y - 1 AND c.s < b.s))\n",
+"slow": false,
+"uses": [
+"a CTE",
+"NOT EXISTS",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"growing-name-tags": {
+"model": [
+"sorting",
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def growing_name_tags(tags):\n    by_length = defaultdict(list)\n    for word in set(tags):\n        by_length[len(word)].append(word)\n    @cache\n    def grow(word):\n        sizes = [1]\n        for other in by_length[len(word)+1]:\n            stream = iter(other)\n            if all(c in stream for c in word):\n                sizes.append(1+grow(other))\n        return max(sizes)\n    return max((grow(w) for w in tags),default=0)\n",
+"slow": false,
+"uses": [
+"groups with defaultdict",
+"remembered answers",
+"recursion",
+"a set"
+]
+}
+]
+},
+"guess-the-number": {
+"model": [],
+"ways": [
+{
+"code": "def guess_the_number(n, secret):\n    def go(numbers):\n        g = numbers[(len(numbers) - 1) // 2] if len(numbers) % 2 == 0 else numbers[len(numbers) // 2]\n        return [g] if g == secret else [g] + go(numbers[:g - numbers[0]] if secret < g else numbers[g - numbers[0] + 1:])\n    return go(range(1, n + 1))\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"half-filled-forms": {
+"model": [
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "SELECT member_id\nFROM (SELECT member_id FROM Contact UNION ALL SELECT member_id FROM Address)\nGROUP BY member_id\nHAVING COUNT(*) = 1\nORDER BY member_id;\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"hanging-columns": {
+"model": [
+"sorting",
+"groups with defaultdict",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def hanging_columns(root):\n    o = defaultdict(list)\n\n    def f(n, d, c):\n        if n:\n            o[c].append((d, n.val))\n            f(n.left, d + 1, c - 1)\n            f(n.right, d + 1, c + 1)\n    f(root, 0, 0)\n    return [[v for _, v in sorted(o[c])] for c in sorted(o)]\n",
+"slow": false,
+"uses": [
+"sorting",
+"groups with defaultdict",
+"recursion"
+]
+},
+{
+"code": "def hanging_columns(root):\n    records = []\n    def visit(n, x, y):\n        if n:\n            records.append((x,y,n.val))\n            visit(n.left,x-1,y+1)\n            visit(n.right,x+1,y+1)\n    visit(root,0,0)\n    return [[v for x,y,v in group] for col,group in groupby(sorted(records), key=lambda p:p[0])]\n",
+"slow": false,
+"uses": [
+"sorting",
+"runs with groupby",
+"recursion"
+]
+}
+]
+},
+"harbor-roster": {
+"model": [
+"a join"
+],
+"ways": [
+{
+"code": "SELECT id, label, (SELECT pier FROM Berth WHERE boat = b.id) AS pier\nFROM Boat b;\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"harvest-helpers": {
+"model": [
+"a heap",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def harvest_helpers(wages, count, view):\n    left = min(view, len(wages))\n    right = max(left, len(wages) - view) - 1\n    heap = [(wages[i], i) for i in range(left)]\n    heap.extend((wages[i], i) for i in range(right + 1, len(wages)))\n    heapify(heap)\n    total = 0\n    for _ in range(count):\n        wage, i = heappop(heap)\n        total += wage\n        if left <= right:\n            if i < left:\n                heappush(heap, (wages[left], left))\n                left += 1\n            else:\n                heappush(heap, (wages[right], right))\n                right -= 1\n    return total\n",
+"slow": false,
+"uses": [
+"a heap"
+]
+},
+{
+"code": "def harvest_helpers(wages, count, view):\n    row, total = wages[:], 0\n    for _ in range(count):\n        seen = sorted(set(range(min(view, len(row)))) | set(range(max(0, len(row) - view), len(row))))\n        i = min(seen, key=lambda i: (row[i], i))\n        total += row.pop(i)\n    return total\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set"
+]
+}
+]
+},
+"harvest-rest": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def harvest_rest(root):\n    @cache\n    def best(n):\n        if not n:\n            return 0\n        children = [c for c in (n.left,n.right) if c]\n        take = n.val + sum(best(g) for c in children for g in (c.left,c.right))\n        return max(take, sum(best(c) for c in children))\n    return best(root)\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion"
+]
+}
+]
+},
+"heavier-bin-totals": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def heavier_bin_totals(root):\n    nodes = [root] if root else []\n    for n in nodes:\n        nodes.extend(c for c in (n.left,n.right) if c)\n    values = sorted(n.val for n in nodes)\n    suffix = {}\n    amount = 0\n    for v in reversed(values):\n        amount += v\n        suffix[v] = amount\n    for n in nodes:\n        n.val = suffix[n.val]\n    return root\n",
+"slow": false,
+"uses": [
+"sorting",
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"hidden-copies": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def hidden_copies(text, word):\n    if len(word) > len(text):\n        return 0\n    positions = defaultdict(list)\n    for i in reversed(range(len(word))):\n        positions[word[i]].append(i)\n    ways = [1] + [0] * len(word)\n    for letter in text:\n        for i in positions.get(letter, ()):\n            ways[i + 1] += ways[i]\n    return ways[-1]\n",
+"slow": false,
+"uses": [
+"groups with defaultdict",
+"two loops inside each other"
+]
+}
+]
+},
+"higher-deck-pay": {
+"model": [
+"a join"
+],
+"ways": [
+{
+"code": "SELECT id FROM Crew c\nWHERE pay > (SELECT pay FROM Crew WHERE id = c.lead);\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"hiring-on-a-budget": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH s AS (SELECT pay, (SELECT SUM(b.pay) FROM Applicant AS b WHERE b.level = a.level AND b.pay <= a.pay) AS t FROM Applicant AS a WHERE level = 'senior'),\nj AS (SELECT (SELECT SUM(b.pay) FROM Applicant AS b WHERE b.level = a.level AND b.pay <= a.pay) AS t FROM Applicant AS a WHERE level = 'junior')\nSELECT 'junior' AS level, (SELECT COUNT(*) FROM j WHERE t + COALESCE((SELECT SUM(pay) FROM s WHERE s.t <= 70000), 0) <= 70000) AS hired\nUNION ALL SELECT 'senior', (SELECT COUNT(*) FROM s WHERE t <= 70000)\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"holiday-bonus": {
+"model": [
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT id, pay * (id % 2) * (substr(name, 1, 1) <> 'M') AS bonus\nFROM Clerk\nORDER BY id\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"home-repair-yard": {
+"model": [
+"NOT EXISTS",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT worker,yard\nFROM Posting\nWHERE main='Y'\nUNION\nSELECT worker,MIN(yard)\nFROM Posting\nGROUP BY worker\nHAVING COUNT(*)=1\n",
+"slow": false,
+"uses": [
+"grouping",
+"UNION"
+]
+},
+{
+"code": "SELECT worker,coalesce(max(yard) FILTER (WHERE main='Y'),min(yard)) AS yard\nFROM Posting\nGROUP BY worker;\n",
+"slow": false,
+"uses": [
+"grouping"
+]
+}
+]
+},
+"irreplaceable-footpaths": {
+"model": [
+"sorting"
+],
+"ways": [
+{
+"code": "def irreplaceable_footpaths(n, paths):\n    g = defaultdict(list)\n    for a, b in paths:\n        g[a].append(b)\n        g[b].append(a)\n    num, low, out = ({}, {}, [])\n    st = [(0, -1, iter(g[0]))]\n    num[0] = low[0] = 0\n    while st:\n        x, p, it = st[-1]\n        for y in it:\n            if y == p:\n                continue\n            if y in num:\n                low[x] = min(low[x], num[y])\n            else:\n                num[y] = low[y] = len(num)\n                st.append((y, x, iter(g[y])))\n                break\n        else:\n            st.pop()\n            if p >= 0:\n                low[p] = min(low[p], low[x])\n                if low[x] > num[p]:\n                    out.append(sorted([x, p]))\n    return out\n",
+"slow": false,
+"uses": [
+"sorting",
+"groups with defaultdict",
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def irreplaceable_footpaths(n, paths):\n    graph = [set() for _ in range(n)]\n    for a,b in paths:\n        graph[a].add(b)\n        graph[b].add(a)\n    result = []\n    for a,b in paths:\n        graph[a].remove(b)\n        graph[b].remove(a)\n        seen = {a}\n        stack = [a]\n        while stack and b not in seen:\n            fresh = graph[stack.pop()] - seen\n            seen.update(fresh)\n            stack.extend(fresh)\n        if b not in seen:\n            result.append(sorted([a,b]))\n        graph[a].add(b)\n        graph[b].add(a)\n    return result\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"island-ferries": {
+"model": [],
+"ways": [
+{
+"code": "def island_ferries(n, ferries):\n    left, groups = set(range(n)), 0\n    near = defaultdict(list)\n    for a, b in ferries:\n        near[a].append(b)\n        near[b].append(a)\n    while left:\n        todo = [left.pop()]\n        groups += 1\n        while todo:\n            for other in near[todo.pop()]:\n                if other in left:\n                    left.remove(other)\n                    todo.append(other)\n    return groups\n",
+"slow": false,
+"uses": [
+"groups with defaultdict",
+"a set",
+"three loops inside each other"
+]
+}
+]
+},
+"join-the-reeds": {
+"model": [
+"a queue",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def join_the_reeds(tiles):\n    rows, cols = len(tiles), len(tiles[0])\n    def neighbors(i, j):\n        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            a, b = i + di, j + dj\n            if 0 <= a < rows and 0 <= b < cols:\n                yield a, b\n    unseen = {(i,j) for i in range(rows) for j in range(cols) if tiles[i][j]}\n    first = [unseen.pop()]\n    for cell in first:\n        for other in neighbors(*cell):\n            if other in unseen:\n                unseen.remove(other)\n                first.append(other)\n    return min(abs(i-a)+abs(j-b)-1 for i,j in first for a,b in unseen)\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"joker-brackets": {
+"model": [],
+"ways": [
+{
+"code": "def joker_brackets(text):\n    states = {0}\n    for c in text:\n        step = {\"(\": [1], \")\": [-1], \"*\": [1, 0, -1]}[c]\n        states = {s + d for s in states for d in step if s + d >= 0}\n    return 0 in states\n",
+"slow": true,
+"uses": [
+"a set",
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"junction-ring": {
+"model": [
+"sorting",
+"a set",
+"a dictionary",
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def junction_ring(root, start, steps):\n    paths = {}\n    def walk(n, path):\n        if n:\n            paths[n.val] = path\n            walk(n.left,path+'L')\n            walk(n.right,path+'R')\n    walk(root,'')\n    source = paths[start]\n    result = []\n    for label,path in paths.items():\n        common = 0\n        for a,b in zip(source,path):\n            if a != b:\n                break\n            common += 1\n        if len(source)+len(path)-2*common == steps:\n            result.append(label)\n    return sorted(result)\n",
+"slow": false,
+"uses": [
+"sorting",
+"recursion",
+"a dictionary"
+]
+}
+]
+},
+"keep-a-bin-band": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def keep_a_bin_band(root, low, high):\n    result = None\n    stack = [root] if root else []\n    while stack:\n        n = stack.pop()\n        stack.extend(c for c in (n.right,n.left) if c)\n        if low <= n.val <= high:\n            fresh = TreeNode(n.val)\n            if not result:\n                result = fresh\n                continue\n            p = result\n            side = 'left' if n.val < p.val else 'right'\n            while getattr(p, side):\n                p = getattr(p, side)\n                side = 'left' if n.val < p.val else 'right'\n            setattr(p, side, fresh)\n    return result\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"keep-the-skyline": {
+"model": [],
+"ways": [
+{
+"code": "def keep_the_skyline(head):\n    values = []\n    while head:\n        values.append(head.val)\n        head = head.next\n    result = []\n    for height in values:\n        while result and result[-1] < height:\n            result.pop()\n        result.append(height)\n    head = None\n    for value in reversed(result):\n        head = ListNode(value,head)\n    return head\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"kiln-checklist": {
+"model": [
+"a heap",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def kiln_checklist(n, before):\n    left = set(range(n))\n    need = {i: set() for i in left}\n    for a, b in before:\n        need[b].add(a)\n    ready = [i for i in range(n) if not need[i]]\n    heapify(ready)\n    out = []\n    after = defaultdict(list)\n    for a, b in set(map(tuple, before)):\n        after[a].append(b)\n    while ready:\n        x = heappop(ready)\n        out.append(x)\n        for b in after[x]:\n            need[b].discard(x)\n            if not need[b]:\n                heappush(ready, b)\n    return out if len(out) == n else []\n",
+"slow": false,
+"uses": [
+"a heap",
+"groups with defaultdict",
+"a set",
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def kiln_checklist(n, before):\n    needs = [set() for _ in range(n)]\n    for a, b in before:\n        needs[b].add(a)\n    done = set()\n    order = []\n    while len(done) < n:\n        for b in range(n):\n            if b not in done and needs[b] <= done:\n                done.add(b)\n                order.append(b)\n                break\n        else:\n            return []\n    return order\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"kiln-entry-passes": {
+"model": [
+"binary search",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def kiln_entry_passes(days, prices):\n\n    @lru_cache(None)\n    def f(d):\n        if d <= 0:\n            return 0\n        if d not in D:\n            return f(d - 1)\n        return min(f(d - 1) + prices[0], f(d - 7) + prices[1], f(d - 30) + prices[2])\n    D = set(days)\n    for d in range(max(days, default=0)):\n        f(d)\n    return f(max(days, default=0))\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion",
+"a set"
+]
+},
+{
+"code": "def kiln_entry_passes(days, prices):\n    visits = set(days)\n    paid = [0]\n    for day in range(1,max(days,default=0)+1):\n        cost = paid[-1]\n        if day in visits:\n            cost = min(paid[max(0,day-span)]+p for span,p in zip((1,7,30),prices))\n        paid.append(cost)\n    return paid[-1]\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"kiln-turnaround": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT kiln,ROUND(1.0*SUM(CASE phase WHEN 'close' THEN tick ELSE -tick END)/COUNT(DISTINCT load),2)\nFROM Pulse\nGROUP BY kiln\n",
+"slow": false,
+"uses": [
+"grouping",
+"CASE",
+"DISTINCT"
+]
+}
+]
+},
+"known-by-how-many": {
+"model": [
+"a CTE",
+"grouping",
+"a subquery",
+"UNION",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "WITH m AS (SELECT one AS i FROM Friend UNION SELECT two FROM Friend)\nSELECT i AS member, ROUND((SELECT COUNT(*) FROM Friend WHERE i IN (one, two)) * 100.0 / COUNT(*) OVER (), 2) AS percentage FROM m\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"lantern-circle": {
+"model": [],
+"ways": [
+{
+"code": "def lantern_circle(gains):\n    if not gains:\n        return 0\n    states = {(False,False):0, (True,True):gains[0]}\n    for gain in gains[1:]:\n        following = {}\n        for (first,last),total in states.items():\n            for take in (False,True):\n                if take and last:\n                    continue\n                key = first,take\n                following[key] = max(following.get(key,0),total+gain*take)\n        states = following\n    return max(v for (first,last),v in states.items() if len(gains)==1 or not(first and last))\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"three loops inside each other"
+]
+}
+]
+},
+"lantern-relays": {
+"model": [
+"a queue",
+"a set",
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def lantern_relays(lamps):\n    n = len(lamps)\n    b = 0\n    g = [[j for j, (u, v, _) in enumerate(lamps) if j != i and (u - x) ** 2 + (v - y) ** 2 <= r * r] for i, (x, y, r) in enumerate(lamps)]\n    for i in range(n):\n        s = {i}\n        q = [i]\n        while q:\n            for j in g[q.pop()]:\n                if j not in s:\n                    s.add(j)\n                    q.append(j)\n        b = max(b, len(s))\n    return b\n",
+"slow": false,
+"uses": [
+"a set",
+"three loops inside each other"
+]
+},
+{
+"code": "def lantern_relays(lamps):\n    reach = []\n    for x,y,radius in lamps:\n        reach.append(sum(1 << j for j,(u,v,_) in enumerate(lamps)\n                         if (x-u)**2 + (y-v)**2 <= radius**2))\n    for k,row in enumerate(reach):\n        for i,bits in enumerate(reach):\n            if bits & (1 << k):\n                reach[i] |= row\n    return max((bits.bit_count() for bits in reach),default=0)\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"largest-choirs": {
+"model": [
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH counts AS (SELECT project_id, COUNT(*) AS n FROM Helper GROUP BY project_id)\nSELECT project_id\nFROM counts\nWHERE n = (SELECT MAX(n) FROM counts);\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery"
+]
+},
+{
+"code": "SELECT project_id\nFROM (SELECT project_id, RANK() OVER (ORDER BY COUNT(*) DESC) AS place FROM Helper GROUP BY project_id)\nWHERE place = 1\n",
+"slow": false,
+"uses": [
+"a window function",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"last-crate-aboard": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT slot\nFROM Crate c\nWHERE (SELECT SUM(mass) FROM Crate WHERE slot<=c.slot)<=25\nORDER BY slot DESC\nLIMIT 1\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"last-ride-of-each-bike": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT bike, ended\nFROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY bike ORDER BY ended DESC) AS n FROM Ride)\nWHERE n = 1\nORDER BY ended DESC, bike\n",
+"slow": false,
+"uses": [
+"a window function",
+"a subquery"
+]
+}
+]
+},
+"left-pan-weights": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def left_pan_weights(root):\n    t = 0\n    q = [(root, False)]\n    while q:\n        n, l = q.pop()\n        if n:\n            if l and (not n.left) and (not n.right):\n                t += n.val\n            q += [(n.left, True), (n.right, False)]\n    return t\n",
+"slow": false,
+"uses": []
+},
+{
+"code": "def left_pan_weights(root):\n    queue = [root] if root else []\n    total = 0\n    for parent in queue:\n        leaf = parent.left\n        if leaf and not (leaf.left or leaf.right):\n            total += leaf.val\n        queue.extend(child for child in (parent.left, parent.right) if child)\n    return total\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"letter-trails": {
+"model": [
+"recursion",
+"a set",
+"a dictionary"
+],
+"ways": [
+{
+"code": "def letter_trails(board, words):\n    if not board:\n        return []\n    at = defaultdict(list)\n    for y, r in enumerate(board):\n        for x, c in enumerate(r):\n            at[c].append((y, x))\n    cnt = Counter(''.join(board))\n\n    def ok(w):\n        if Counter(w) - cnt:\n            return False\n        if cnt[w[0]] > cnt[w[-1]]:\n            w = w[::-1]\n\n        def go(y, x, i, s):\n            if i == len(w):\n                return True\n            for a, b in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):\n                if 0 <= a < len(board) and 0 <= b < len(board[0]) and (board[a][b] == w[i]) and ((a, b) not in s):\n                    if go(a, b, i + 1, s | {(a, b)}):\n                        return True\n            return False\n        return any((go(y, x, 1, {(y, x)}) for y, x in at[w[0]]))\n    return [w for w in dict.fromkeys(words) if ok(w)]\n",
+"slow": false,
+"uses": [
+"counting with Counter",
+"groups with defaultdict",
+"recursion",
+"a set"
+]
+},
+{
+"code": "def letter_trails(board, words):\n    cells = {(i,j):ch for i,row in enumerate(board) for j,ch in enumerate(row)}\n    stock = Counter(cells.values())\n    def exists(word):\n        if Counter(word) - stock:\n            return False\n        stack = [(pos,1,{pos}) for pos,ch in cells.items() if ch == word[0]]\n        while stack:\n            (i,j),k,used = stack.pop()\n            if k == len(word):\n                return True\n            for pos in ((i-1,j),(i+1,j),(i,j-1),(i,j+1)):\n                if pos not in used and cells.get(pos) == word[k]:\n                    stack.append((pos,k+1,used | {pos}))\n        return False\n    return [word for word in set(words) if exists(word)]\n",
+"slow": false,
+"uses": [
+"counting with Counter",
+"a set",
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"lift-dispatch-losses": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT day,ROUND(AVG(status='stopped'),2)\nFROM Lift\nWHERE rider IN (SELECT id FROM Badge WHERE blocked=0) AND pilot IN (SELECT id FROM Badge WHERE blocked=0) AND day BETWEEN '2026-03-01' AND '2026-03-03'\nGROUP BY day\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery"
+]
+},
+{
+"code": "WITH allowed AS (SELECT id FROM Badge WHERE blocked=0)\nSELECT day,round(1.0*count(*) FILTER (WHERE status='stopped')/count(*),2) AS stopped_share FROM Lift\nWHERE rider IN allowed AND pilot IN allowed AND day>='2026-03-01' AND day<'2026-03-04' GROUP BY day;\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"limited-market-days": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def limited_market_days(prices, limit):\n    previous = [0]*(len(prices)+1)\n    for _ in range(limit):\n        row = [0]\n        for day, price in enumerate(prices):\n            best = row[-1]\n            for buy in range(day):\n                best = max(best, previous[buy]+price-prices[buy])\n            row.append(best)\n        previous = row\n    return previous[-1]\n",
+"slow": false,
+"uses": [
+"three loops inside each other"
+]
+}
+]
+},
+"loading-line": {
+"model": [],
+"ways": [
+{
+"code": "def loading_line(head, cutoff):\n    values = []\n    while head:\n        values.append(head.val)\n        head = head.next\n    result = sorted(values,key=lambda weight: weight >= cutoff)\n    head = None\n    for value in reversed(result):\n        head = ListNode(value,head)\n    return head\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"locker-twice": {
+"model": [],
+"ways": [
+{
+"code": "def locker_twice(keys):\n    seen = set()\n    for k in keys:\n        if k in seen:\n            return k\n        seen.add(k)\n",
+"slow": false,
+"uses": [
+"a set"
+]
+}
+]
+},
+"longest-good-fence": {
+"model": [],
+"ways": [
+{
+"code": "def longest_good_fence(fence):\n    best = 0\n    for i in range(len(fence)):\n        depth = 0\n        for j in range(i, len(fence)):\n            depth += 1 if fence[j] == \"(\" else -1\n            if depth < 0:\n                break\n            if depth == 0:\n                best = max(best, j - i + 1)\n    return best\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"longest-hikers": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT name, (SELECT TOTAL(distance) FROM Hike WHERE hiker_id = h.id) AS t\nFROM Hiker h\nORDER BY t DESC, name\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"longest-pipe-run": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def longest_pipe_run(root):\n    if not root:\n        return 0\n    def farthest(start, edges):\n        queue = [(start, None, 0)]\n        for node, parent, distance in queue:\n            for other in edges[node]:\n                if other != parent:\n                    queue.append((other, node, distance + 1))\n        return queue[-1]\n    edges = defaultdict(list)\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        for child in (node.left, node.right):\n            if child:\n                edges[node].append(child)\n                edges[child].append(node)\n                stack.append(child)\n    end = farthest(root, edges)[0]\n    return farthest(end, edges)[2]\n",
+"slow": false,
+"uses": [
+"groups with defaultdict",
+"two loops inside each other"
+]
+}
+]
+},
+"loudest-pair": {
+"model": [
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def loudest_pair(waves):\n    return max(a ^ b for a in waves for b in waves)\n",
+"slow": true,
+"uses": []
+}
+]
+},
+"low-high-middle": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def low_high_middle(sea):\n    n = len(sea)\n    return any(min(sea[:j], default=inf) < sea[k] < sea[j] for j in range(n) for k in range(j + 1, n))\n",
+"slow": true,
+"uses": []
+}
+]
+},
+"lucky-draw-box": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def lucky_draw_box(steps):\n    row, answers = [], []\n    for action, x in steps:\n        if action == \"draw\":\n            answers.append(row[x])\n            continue\n        there = x in row\n        answers.append(there if action == \"remove\" else not there)\n        if action == \"put\" and not there:\n            row += [x]\n        if action == \"remove\" and there:\n            row[row.index(x)] = row[-1]\n            row = row[:-1]\n    return answers\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"luggage-tape": {
+"model": [],
+"ways": [
+{
+"code": "def luggage_tape(tape):\n    labels, digits = [], \"\"\n    letters = iter(tape)\n    for c in letters:\n        if c == \"#\":\n            labels.append(\"\".join(next(letters) for _ in range(int(digits))))\n            digits = \"\"\n        else:\n            digits += c\n    return labels\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"march-bench-traffic": {
+"model": [
+"grouping",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "WITH visits AS (SELECT DISTINCT member,day FROM Entry WHERE day>='2026-03-01' AND day<'2026-03-31')\nSELECT day,count(*) AS members FROM visits GROUP BY day;\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"market-price-snapshot": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"a subquery",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT ware,COALESCE((SELECT coins FROM Price WHERE ware=p.ware AND day<='2026-03-05' ORDER BY day DESC LIMIT 1),10)\nFROM Price p\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"market-script": {
+"model": [
+"sorting",
+"a heap",
+"a set",
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def market_script(words):\n    L = {c for w in words for c in w}\n    e = set()\n    for a, b in zip(words, words[1:]):\n        for x, y in zip(a, b):\n            if x != y:\n                e.add((x, y))\n                break\n        else:\n            if len(a) > len(b):\n                return ''\n    out = ''\n    while L:\n        f = [c for c in L if not any((b == c and a in L for a, b in e))]\n        if not f:\n            return ''\n        out += min(f)\n        L.remove(min(f))\n    return out\n",
+"slow": false,
+"uses": [
+"a set",
+"three loops inside each other"
+]
+},
+{
+"code": "def market_script(words):\n    letters = sorted(set(''.join(words)))\n    for trial in permutations(letters):\n        rank = {ch:i for i,ch in enumerate(trial)}\n        keys = [[rank[ch] for ch in word] for word in words]\n        if keys == sorted(keys):\n            return ''.join(trial)\n    return ''\n",
+"slow": false,
+"uses": [
+"sorting",
+"trying every choice",
+"a set",
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"market-ticket-labels": {
+"model": [
+"a join"
+],
+"ways": [
+{
+"code": "SELECT ticket, (SELECT label FROM Ware WHERE id = s.ware) AS label, units\nFROM Sale s;\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"marquee-orders": {
+"model": [
+"counting with Counter",
+"recursion"
+],
+"ways": [
+{
+"code": "def marquee_orders(tiles):\n    rows = {()}\n    for tile in tiles:\n        rows = {row[:i]+(tile,)+row[i:] for row in rows for i in range(len(row)+1)}\n    return list(map(list,rows))\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"matching-fringe": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def matching_fringe(first, second):\n\n    def f(n):\n        if not n:\n            return []\n        return f(n.left) + f(n.right) if n.left or n.right else [n.val]\n    return f(first) == f(second)\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"matching-weights": {
+"model": [
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def matching_weights(plates, target):\n    s = sorted(plates)\n    i, j, pairs = 0, len(s) - 1, 0\n    while i < j:\n        if s[i] + s[j] == target:\n            pairs, i, j = pairs + 1, i + 1, j - 1\n        elif s[i] + s[j] < target:\n            i += 1\n        else:\n            j -= 1\n    return pairs\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"menu-of-the-day": {
+"model": [
+"grouping",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT day, count(dish) AS amount, group_concat(dish, ',') AS dishes\nFROM (SELECT DISTINCT day, dish FROM Dish ORDER BY day, dish)\nGROUP BY day\nORDER BY day;\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"middle-bean": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH RECURSIVE bean(size, left) AS (\n    SELECT size, amount FROM Jar UNION ALL SELECT size, left - 1 FROM bean WHERE left > 1\n), placed AS (SELECT size, ROW_NUMBER() OVER (ORDER BY size) AS n, COUNT(*) OVER () AS total FROM bean)\nSELECT ROUND(AVG(size), 1) AS median FROM placed WHERE n IN ((total + 1) / 2, (total + 2) / 2)\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"mirror-stamps": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def mirror_stamps(strip):\n    previous = set()\n    total = 0\n    for end,ch in enumerate(strip):\n        starts = {end}\n        if end and strip[end-1] == ch:\n            starts.add(end-1)\n        starts.update(i-1 for i in previous if i and strip[i-1] == ch)\n        total += len(starts)\n        previous = starts\n    return total\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"mirror-strip-cuts": {
+"model": [
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def mirror_strip_cuts(strip):\n    cost = [0]\n    for end in range(1,len(strip)+1):\n        best = end\n        for start in range(end):\n            part = strip[start:end]\n            if part == part[::-1]:\n                best = min(best,cost[start]+1)\n        cost.append(best)\n    return max(0,cost[-1]-1)\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"missing-runners": {
+"model": [],
+"ways": [
+{
+"code": "def missing_runners(scans):\n    return sorted(set(range(1, len(scans) + 1)) - set(scans))\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set"
+]
+}
+]
+},
+"missing-seat-number": {
+"model": [],
+"ways": [
+{
+"code": "def missing_seat_number(taken, k):\n    seat, busy = 0, set(taken)\n    while k:\n        seat += 1\n        k -= seat not in busy\n    return seat\n",
+"slow": false,
+"uses": [
+"a set"
+]
+}
+]
+},
+"missing-ticket-numbers": {
+"model": [
+"a CTE",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH RECURSIVE gaps(lo, hi) AS (SELECT LAG(id, 1, 0) OVER (ORDER BY id), id FROM Ticket), missing(id, hi) AS (SELECT lo+1, hi FROM gaps WHERE hi-lo>1 UNION ALL SELECT id+1, hi FROM missing WHERE hi-id>1)\nSELECT id\nFROM missing\nORDER BY id;\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery",
+"UNION"
+]
+},
+{
+"code": "SELECT n.key + 1 AS id\nFROM (SELECT MAX(id) AS top FROM Ticket) m, json_each('[' || substr(replace(hex(zeroblob(m.top)), '00', ',1'), 2) || ']') n\nEXCEPT\nSELECT id\nFROM Ticket\nORDER BY 1\n",
+"slow": false,
+"uses": [
+"a subquery",
+"EXCEPT"
+]
+}
+]
+},
+"mix-the-paint": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def mix_the_paint(paints, wanted):\n    matched = set()\n    for paint in paints:\n        if all(a <= b for a, b in zip(paint, wanted)):\n            matched.update(i for i, v in enumerate(paint) if v == wanted[i])\n    return len(matched) == 3\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"mixed-fridge-magnets": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def mixed_fridge_magnets(first, second):\n    return sorted(first) == sorted(second)\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"monthly-drawer-audit": {
+"model": [
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT substr(day,1,7),zone,COUNT(*),SUM(state='paid'),SUM(coins),SUM(coins*(state='paid'))\nFROM Drawer\nGROUP BY 1,2\n",
+"slow": false,
+"uses": [
+"grouping"
+]
+},
+{
+"code": "WITH totals AS (SELECT strftime('%Y-%m',day) AS m,zone,state,count(*) AS n,sum(coins) AS amount FROM Drawer GROUP BY m,zone,state)\nSELECT m AS month,zone,sum(n) AS tickets,coalesce(max(n) FILTER (WHERE state='paid'),0) AS paid_tickets,sum(amount) AS coins,coalesce(max(amount) FILTER (WHERE state='paid'),0) AS paid_coins FROM totals GROUP BY m,zone;\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"mop-the-floor": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def mop_the_floor(floor):\n    cells = [(r, c) for r in range(len(floor)) for c in range(len(floor[0]))]\n    cells.sort(key=lambda x: (x[0] + x[1], x[0] if (x[0] + x[1]) % 2 else -x[0]))\n    return [floor[r][c] for r, c in cells]\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"moss-on-the-wall": {
+"model": [
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def moss_on_the_wall(wall):\n    count = Counter((r + a, c + b) for r, row in enumerate(wall) for c, v in enumerate(row) if v for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b)\n    return [[1 if count[r, c] == 3 or (v and count[r, c] == 2) else 0 for c, v in enumerate(row)] for r, row in enumerate(wall)]\n",
+"slow": false,
+"uses": [
+"counting with Counter"
+]
+}
+]
+},
+"museum-arrows": {
+"model": [],
+"ways": [
+{
+"code": "def museum_arrows(arrows):\n    room, seen = 0 if arrows else -1, set()\n    while room != -1 and room not in seen:\n        seen.add(room)\n        room = arrows[room]\n    return room != -1\n",
+"slow": false,
+"uses": [
+"a set"
+]
+}
+]
+},
+"nearest-drain": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def nearest_drain(tiles):\n    h, w = (len(tiles), len(tiles[0]))\n    d = [[0 if v == 0 else 10 ** 9 for v in r] for r in tiles]\n    for y in range(h):\n        for x in range(w):\n            if y:\n                d[y][x] = min(d[y][x], d[y - 1][x] + 1)\n            if x:\n                d[y][x] = min(d[y][x], d[y][x - 1] + 1)\n    for y in range(h - 1, -1, -1):\n        for x in range(w - 1, -1, -1):\n            if y < h - 1:\n                d[y][x] = min(d[y][x], d[y + 1][x] + 1)\n            if x < w - 1:\n                d[y][x] = min(d[y][x], d[y][x + 1] + 1)\n    return d\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+},
+{
+"code": "def nearest_drain(tiles):\n    rows, cols = len(tiles), len(tiles[0])\n    drains = [(i,j) for i in range(rows) for j in range(cols) if not tiles[i][j]]\n    return [[min(abs(i-a) + abs(j-b) for a,b in drains) for j in range(cols)] for i in range(rows)]\n",
+"slow": true,
+"uses": []
+}
+]
+},
+"nearest-house-numbers": {
+"model": [],
+"ways": [
+{
+"code": "def nearest_house_numbers(houses, count, here):\n    return sorted(sorted(houses, key=lambda h: (abs(h - here), h))[:count])\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"nearest-trail-end": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def nearest_trail_end(root):\n    def shortest(node):\n        if not node:\n            return inf\n        if not (node.left or node.right):\n            return 1\n        return 1 + min(shortest(node.left), shortest(node.right))\n    return shortest(root) if root else 0\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"neighbour-on-the-right": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def neighbour_on_the_right(root):\n    rows = []\n    def walk(node, depth):\n        if node:\n            if depth == len(rows):\n                rows.append([])\n            if rows[depth]:\n                rows[depth][-1][1] = node.val\n            rows[depth].append([node.val, None])\n            walk(node.left, depth + 1)\n            walk(node.right, depth + 1)\n    walk(root, 0)\n    return rows\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"nested-print-frames": {
+"model": [
+"sorting",
+"binary search"
+],
+"ways": [
+{
+"code": "def nested_print_frames(frames):\n    ordered = sorted(frames)\n    best = []\n    for i,(w,h) in enumerate(ordered):\n        best.append(1+max((best[j] for j in range(i) if ordered[j][0]<w and ordered[j][1]<h),default=0))\n    return max(best,default=0)\n",
+"slow": false,
+"uses": [
+"sorting",
+"two loops inside each other"
+]
+}
+]
+},
+"never-best-nor-worst": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT id, name FROM Student AS s WHERE EXISTS (SELECT 1 FROM Result WHERE student = s.id) AND NOT EXISTS (\n    SELECT 1 FROM Result AS r WHERE r.student = s.id AND (r.score = (SELECT MAX(score) FROM Result WHERE exam = r.exam) OR r.score = (SELECT MIN(score) FROM Result WHERE exam = r.exam)))\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"EXISTS",
+"a subquery"
+]
+}
+]
+},
+"next-bus-letter": {
+"model": [],
+"ways": [
+{
+"code": "def next_bus_letter(lines, mine):\n    return lines[bisect_right(lines, mine) % len(lines)]\n",
+"slow": false,
+"uses": [
+"binary search"
+]
+}
+]
+},
+"next-discount": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def next_discount(prices):\n    return [p - next((q for q in prices[i + 1:] if q <= p), 0) for i, p in enumerate(prices)]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"nine-drawer-tally": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def nine_drawer_tally(k, total):\n    result = []\n    for mask in range(512):\n        row = [i+1 for i in range(9) if mask & (1 << i)]\n        if len(row) == k and sum(row) == total:\n            result.append(row)\n    return result\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"no-equal-crowds": {
+"model": [
+"sorting",
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def no_equal_crowds(text):\n    used, removed = set(), 0\n    for count in Counter(text).values():\n        while count and count in used:\n            count -= 1\n            removed += 1\n        used.add(count)\n    return removed\n",
+"slow": false,
+"uses": [
+"counting with Counter",
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"no-repeated-stickers": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def no_repeated_stickers(strip):\n    best = 0\n    for i in range(len(strip)):\n        seen = set()\n        for c in strip[i:]:\n            if c in seen:\n                break\n            seen.add(c)\n        best = max(best, len(seen))\n    return best\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"number-dispenser": {
+"model": [
+"a heap",
+"a set"
+],
+"ways": [
+{
+"code": "def number_dispenser(steps):\n    out, given = set(), []\n    for step in steps:\n        if step[0] == \"return\":\n            out.discard(step[1])\n        else:\n            n = 1\n            while n in out:\n                n += 1\n            out.add(n)\n            given.append(n)\n    return given\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"numbered-coupons": {
+"model": [
+"sorting",
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def numbered_coupons(coupons):\n    c = Counter(coupons)\n    a = b = 0\n    for v in range(1, max(coupons, default=0) + 1):\n        a, b = (b, max(b, a + v * c[v]))\n    return b\n",
+"slow": false,
+"uses": [
+"counting with Counter"
+]
+},
+{
+"code": "def numbered_coupons(coupons):\n    points = [0]*(max(coupons,default=0)+1)\n    for v in coupons:\n        points[v] += v\n    @cache\n    def choose(v):\n        if v >= len(points):\n            return 0\n        return max(choose(v+1),points[v]+choose(v+2))\n    return choose(1)\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion"
+]
+}
+]
+},
+"odd-house-parades": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def odd_house_parades(houses, k):\n    counts = {0: 1}\n    odds = total = 0\n    for x in houses:\n        odds += x % 2\n        total += counts.get(odds - k, 0)\n        counts[odds] = counts.get(odds, 0) + 1\n    return total\n",
+"slow": false,
+"uses": [
+"a dictionary"
+]
+}
+]
+},
+"one-doctor": {
+"model": [
+"sorting"
+],
+"ways": [
+{
+"code": "def one_doctor(visits):\n    return not any(a < d and c < b for i, (a, b) in enumerate(visits) for c, d in visits[i + 1:])\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"one-more-booking": {
+"model": [],
+"ways": [
+{
+"code": "def one_more_booking(bookings, extra):\n    out = []\n    for a, b in sorted(bookings + [extra]):\n        if out and a <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], b)\n        else:\n            out.append([a, b])\n    return out\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"one-of-each-label": {
+"model": [],
+"ways": [
+{
+"code": "def one_of_each_label(labels):\n    labels[:] = sorted(set(labels))\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set"
+]
+}
+]
+},
+"one-of-each-letter": {
+"model": [
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def neatest_name_tag(text):\n    if not text:\n        return \"\"\n    for c in sorted(set(text)):\n        rest = text[text.index(c):]\n        if set(rest) == set(text):\n            return c + neatest_name_tag(rest.replace(c, \"\"))\n",
+"slow": false,
+"uses": [
+"sorting",
+"recursion",
+"a set"
+]
+}
+]
+},
+"one-price-per-line": {
+"model": [
+"UNION"
+],
+"ways": [
+{
+"code": "WITH s(shop) AS (VALUES ('market'), ('kiosk'), ('online')), a AS (SELECT id, shop, CASE shop WHEN 'market' THEN market WHEN 'kiosk' THEN kiosk ELSE online END AS price FROM Flower CROSS JOIN s)\nSELECT *\nFROM a\nWHERE price IS NOT NULL\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"a subquery",
+"CASE"
+]
+}
+]
+},
+"one-projector": {
+"model": [
+"sorting"
+],
+"ways": [
+{
+"code": "def one_projector(lessons):\n    s = sorted(lessons)\n    best = []\n    for i, (a, b) in enumerate(s):\n        best.append(1 + max((best[j] for j in range(i) if s[j][1] <= a), default=0))\n    return len(s) - max(best, default=0)\n",
+"slow": true,
+"uses": [
+"sorting",
+"two loops inside each other"
+]
+}
+]
+},
+"only-in-one-garden": {
+"model": [
+"sorting",
+"a set"
+],
+"ways": [
+{
+"code": "def only_in_one_garden(first, second):\n    def only(x, y):\n        return [v for i, v in enumerate(sorted(x)) if v not in y and v not in sorted(x)[:i]]\n    return [only(first, second), only(second, first)]\n",
+"slow": true,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"only-small-factors": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def only_small_factors(teeth):\n    return any(2 ** a * 3 ** b * 5 ** c == teeth for a in range(32) for b in range(21) for c in range(15))\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"only-sold-in-spring": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT id, name\nFROM Toy\nWHERE id IN (SELECT toy_id FROM ToySale) AND NOT EXISTS (SELECT 1 FROM ToySale WHERE toy_id = Toy.id AND (day < '2026-01-01' OR day > '2026-03-31'))\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"a subquery"
+]
+}
+]
+},
+"orchard-beacons": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def orchard_beacons(root):\n    @cache\n    def cost(n, has, parent_has):\n        if not n:\n            return inf if has else 0\n        options = []\n        for left in (False, True):\n            for right in (False, True):\n                if has or parent_has or left or right:\n                    options.append(int(has) + cost(n.left,left,has) + cost(n.right,right,has))\n        return min(options)\n    return min(cost(root,False,False), cost(root,True,False))\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion"
+]
+}
+]
+},
+"orchard-cabling": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def orchard_cabling(posts):\n    far = {i: inf for i in range(1, len(posts))}\n    now = 0\n    total = 0\n    while far:\n        for i in far:\n            far[i] = min(far[i], abs(posts[i][0] - posts[now][0]) + abs(posts[i][1] - posts[now][1]))\n        now = min(far, key=far.get)\n        total += far.pop(now)\n    return total\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def orchard_cabling(posts):\n    n = len(posts)\n    parent = list(range(n))\n    def root(x):\n        while x != parent[x]:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    edges = sorted((abs(x-u)+abs(y-v),i,j) for i,(x,y) in enumerate(posts)\n                   for j,(u,v) in enumerate(posts[:i]))\n    total = 0\n    for cost,i,j in edges:\n        if root(i) != root(j):\n            total += cost\n            parent[root(i)] = root(j)\n    return total\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"orchard-growth-book": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"CASE"
+],
+"ways": [
+{
+"code": "WITH y AS (SELECT grove,yr,SUM(kilos) k FROM Harvest GROUP BY 1,2)\nSELECT a.grove,a.yr,ROUND((a.k-b.k)*100.0/b.k,2)\nFROM y a\nLEFT JOIN y b ON b.grove=a.grove AND b.yr=a.yr-1\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"order-the-swatches": {
+"model": [
+"sorting",
+"recursion"
+],
+"ways": [
+{
+"code": "def order_the_swatches(head):\n    values = []\n    while head:\n        values.append(head.val)\n        head = head.next\n    heapify(values)\n    result = [heappop(values) for _ in range(len(values))]\n    head = None\n    for value in reversed(result):\n        head = ListNode(value,head)\n    return head\n",
+"slow": false,
+"uses": [
+"a heap"
+]
+}
+]
+},
+"orders-in-the-year": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT id, joined, (SELECT COUNT(*) FROM BookOrder o WHERE o.reader_id = r.id AND substr(o.day, 1, 4) = '2026')\nFROM Reader r\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"overlay-the-lamps": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def overlay_the_lamps(first, second):\n    slots = {}\n    for start in (first, second):\n        queue = [(start, 1)] if start else []\n        for node, i in queue:\n            slots[i] = slots.get(i, 0) + node.val\n            for j, child in enumerate((node.left, node.right)):\n                if child:\n                    queue.append((child, 2*i+j))\n    nodes = {i: TreeNode(v) for i,v in slots.items()}\n    for i, node in nodes.items():\n        node.left = nodes.get(2*i)\n        node.right = nodes.get(2*i+1)\n    return nodes.get(1)\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"three loops inside each other"
+]
+}
+]
+},
+"own-photo-fans": {
+"model": [
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT viewer_id AS id\nFROM PhotoView\nWHERE owner_id = viewer_id\nGROUP BY viewer_id\nORDER BY 1\n",
+"slow": false,
+"uses": [
+"grouping"
+]
+}
+]
+},
+"packing-crew-score": {
+"model": [
+"sorting",
+"a heap"
+],
+"ways": [
+{
+"code": "def packing_crew_score(crew, limit):\n    best = 0\n    for threshold in {a for s,a in crew}:\n        speeds = sorted((s for s,a in crew if a>=threshold),reverse=True)\n        best = max(best,threshold*sum(speeds[:limit]))\n    return best\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"page-ranges": {
+"model": [],
+"ways": [
+{
+"code": "def page_ranges(pages):\n    ranges = []\n    i = 0\n    while i < len(pages):\n        start = pages[i]\n        while i + 1 < len(pages) and pages[i + 1] == pages[i] + 1:\n            i += 1\n        end = pages[i]\n        ranges.append(str(start) if start == end else f\"{start}-{end}\")\n        i += 1\n    return ranges\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+},
+{
+"code": "def page_ranges(pages):\n    out = []\n    for _, g in groupby(enumerate(pages), lambda x: x[1] - x[0]):\n        g = [v for _, v in g]\n        out.append(f\"{g[0]}-{g[-1]}\" if len(g) > 1 else str(g[0]))\n    return out\n",
+"slow": false,
+"uses": [
+"runs with groupby",
+"two loops inside each other"
+]
+}
+]
+},
+"pages-your-friends-like": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "SELECT m.member, l.page, COUNT(DISTINCT l.member) AS friends\nFROM (SELECT one AS member FROM Friend UNION SELECT two FROM Friend) AS m\nJOIN Friend AS f ON m.member IN (f.one, f.two) JOIN Likes AS l ON l.member = CASE WHEN f.one = m.member THEN f.two ELSE f.one END\nWHERE NOT EXISTS (SELECT 1 FROM Likes AS x WHERE x.member = m.member AND x.page = l.page) GROUP BY m.member, l.page\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"a join",
+"grouping",
+"a subquery",
+"CASE",
+"UNION",
+"DISTINCT"
+]
+}
+]
+},
+"paired-counter-stools": {
+"model": [
+"a window function",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT s.seat,COALESCE(o.guest,s.guest)\nFROM Stool s\nLEFT JOIN Stool o ON o.seat=s.seat+(CASE WHEN s.seat%2 THEN 1 ELSE -1 END)\n",
+"slow": false,
+"uses": [
+"a join",
+"CASE"
+]
+},
+{
+"code": "SELECT CASE WHEN seat%2=0 THEN seat-1 WHEN seat<(SELECT max(seat) FROM Stool) THEN seat+1 ELSE seat END AS seat, guest\nFROM Stool;\n",
+"slow": false,
+"uses": [
+"a subquery",
+"CASE"
+]
+}
+]
+},
+"patient-tree-reader": {
+"model": [],
+"ways": [
+{
+"code": "def patient_tree_reader(root, steps):\n    values, todo = [], [root]\n    while todo:\n        node = todo.pop()\n        if node:\n            values.append(node.val)\n            todo += [node.left, node.right]\n    values.sort(reverse=True)\n    return [bool(values) if s == \"more\" else values.pop() for s in steps]\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"plank-triangles": {
+"model": [
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT x, y, z, iif(2 * max(x, y, z) < x + y + z, 'Yes', 'No')\nFROM Plank\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"plant-a-number": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def plant_a_number(root, value):\n    leaf = TreeNode(value, None, None)\n    if root is None:\n        return leaf\n    node = root\n    while True:\n        side = \"left\" if value < node.val else \"right\"\n        child = getattr(node, side)\n        if child is None:\n            setattr(node, side, leaf)\n            return root\n        node = child\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"plate-dispenser": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def plate_dispenser(washed, taken):\n    place = {p: i for i, p in enumerate(washed)}\n    order = [place[t] for t in taken]\n    # Impossible exactly when a later, then an earlier, then a middle plate is taken.\n    return not any(order[j] < order[k] < order[i] for i in range(len(order)) for j in range(i + 1, len(order)) for k in range(j + 1, len(order)))\n",
+"slow": true,
+"uses": [
+"a dictionary"
+]
+}
+]
+},
+"plus-or-minus": {
+"model": [
+"groups with defaultdict",
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def plus_or_minus(numbers, target):\n    rest = sum(numbers) - abs(target)\n    if rest < 0 or rest % 2:\n        return 0\n    goal = rest // 2\n    ways = {0: 1}\n    for x in numbers:\n        for subtotal, count in list(ways.items()):\n            if subtotal + x <= goal:\n                ways[subtotal + x] = ways.get(subtotal + x, 0) + count\n    return ways.get(goal, 0)\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"podium-chalk-marks": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT wall,id,points\nFROM Climb c\nWHERE (SELECT COUNT(DISTINCT points) FROM Climb WHERE wall=c.wall AND points>c.points)<3\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"popping-row": {
+"model": [],
+"ways": [
+{
+"code": "def popping_row(row, k):\n    again = True\n    while again:\n        again = False\n        for i in range(len(row) - k + 1):\n            if row[i:i + k] == row[i] * k:\n                row, again = row[:i] + row[i + k:], True\n                break\n    return row\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"poster-fair-picks": {
+"model": [
+"a CTE",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "SELECT *\nFROM (SELECT 'judge',judge FROM Vote GROUP BY judge ORDER BY COUNT(*) DESC,judge LIMIT 1)\nUNION ALL\nSELECT *\nFROM (SELECT 'poster',poster FROM Vote WHERE day LIKE '2026-03%' GROUP BY poster ORDER BY AVG(stars) DESC,poster LIMIT 1)\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery",
+"UNION"
+]
+},
+{
+"code": "WITH candidates AS (SELECT 'judge' AS award,judge AS winner,count(*) AS score FROM Vote GROUP BY judge\n UNION ALL SELECT 'poster',poster,avg(stars) FROM Vote WHERE substr(day,1,7)='2026-03' GROUP BY poster),\n ranked AS (SELECT *,row_number() OVER (PARTITION BY award ORDER BY score DESC,winner) AS pos FROM candidates) SELECT award,winner FROM ranked WHERE pos=1;\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"poster-from-magazine": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def poster_from_magazine(poster, magazine):\n    return all(poster.count(c) <= magazine.count(c) for c in set(poster))\n",
+"slow": false,
+"uses": [
+"a set"
+]
+}
+]
+},
+"practice-card-grid": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT m.id,c.id,(SELECT COUNT(*) FROM Attempt WHERE member=m.id AND course=c.id)\nFROM Member m,Course c\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"price-tag-history": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def price_tag_history(tags, questions):\n    times = [time for time, _ in tags]\n    prices = [-1] + [price for _, price in tags]\n    return [prices[bisect_right(times, q)] for q in questions]\n",
+"slow": false,
+"uses": [
+"binary search"
+]
+},
+{
+"code": "def price_tag_history(tags, questions):\n    return [next((p for t, p in reversed(tags) if t <= q), -1) for q in questions]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"prime-lockers": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def prime_lockers(n):\n    return sum(all(k % d for d in range(2, int(k ** .5) + 1)) for k in range(2, n))\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"proper-mail-addresses": {
+"model": [],
+"ways": [
+{
+"code": "WITH s AS (SELECT *, substr(mail, 1, length(mail) - 9) AS front FROM Subscriber WHERE substr(mail, -9) = '@post.com' AND length(mail) > 9)\nSELECT id, name, mail\nFROM s\nWHERE substr(front, 1, 1) GLOB '[A-Za-z]' AND trim(lower(front), 'abcdefghijklmnopqrstuvwxyz0123456789_.-') = ''\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a subquery"
+]
+}
+]
+},
+"prune-mailing-cards": {
+"model": [
+"EXISTS",
+"a subquery"
+],
+"ways": [
+{
+"code": "DELETE\nFROM Contact\nWHERE id NOT IN (SELECT min(id) FROM Contact GROUP BY address);\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"pupils-per-club": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT title, (SELECT COUNT(*) FROM Pupil WHERE club_id = c.id) AS n\nFROM Club c\nORDER BY n DESC, title\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"purchases-per-visit": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH c AS (SELECT (SELECT COUNT(*) FROM Purchase AS p WHERE p.member = v.member AND p.day = v.day) AS k FROM Visit AS v),\nn AS (SELECT 0 AS i UNION SELECT ROW_NUMBER() OVER () FROM Purchase)\nSELECT i AS purchases, (SELECT COUNT(*) FROM c WHERE k = i) AS visits FROM n WHERE i <= COALESCE((SELECT MAX(k) FROM c), 0)\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"pyramid-of-sums": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def pyramid_of_sums(rows):\n    import math\n    return [[math.comb(r, c) for c in range(r + 1)] for r in range(rows)]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"quarry-route-holdouts": {
+"model": [
+"a join"
+],
+"ways": [
+{
+"code": "SELECT id\nFROM Member\nEXCEPT\nSELECT member\nFROM Run\nWHERE route='Quarry';\n",
+"slow": false,
+"uses": [
+"EXCEPT"
+]
+}
+]
+},
+"queens-count": {
+"model": [
+"recursion",
+"a set"
+],
+"ways": [
+{
+"code": "def peaceful_queens(n):\n    board = (1 << n) - 1\n\n    def _place(columns, left, right):\n        if columns == board:\n            return 1\n        choices = board & ~(columns | left | right)\n        count = 0\n        while choices:\n            bit = choices & -choices\n            choices ^= bit\n            count += _place(columns | bit, (left | bit) << 1, (right | bit) >> 1)\n        return count\n\n    return _place(0, 0, 0)\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+},
+{
+"code": "def peaceful_queens(n):\n    boards = [()]\n    for row in range(n):\n        boards = [b + (c,) for b in boards for c in range(n) if all(c != q and abs(c - q) != row - i for i, q in enumerate(b))]\n    return len(boards)\n",
+"slow": false,
+"uses": [
+"three loops inside each other"
+]
+}
+]
+},
+"quiet-rooks-and-diagonals": {
+"model": [
+"recursion",
+"a set"
+],
+"ways": [
+{
+"code": "def quiet_rooks_and_diagonals(n):\n    b = [[]]\n    for r in range(n):\n        b = [p + [c] for p in b for c in range(n) if all((c != q and abs(c - q) != r - i for i, q in enumerate(p)))]\n    return b\n",
+"slow": false,
+"uses": [
+"three loops inside each other"
+]
+},
+{
+"code": "def quiet_rooks_and_diagonals(n):\n    result = []\n    for cols in permutations(range(n)):\n        if len({i-c for i,c in enumerate(cols)}) == n and len({i+c for i,c in enumerate(cols)}) == n:\n            result.append(list(cols))\n    return result\n",
+"slow": false,
+"uses": [
+"trying every choice",
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"quietest-hostel": {
+"model": [
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def quietest_hostel(n, trails, budget):\n    g = defaultdict(list)\n    for a, b, d in trails:\n        g[a].append((b, d))\n        g[b].append((a, d))\n    res = []\n    for s in range(n):\n        d = {}\n        h = [(0, s)]\n        while h:\n            c, x = heappop(h)\n            if x in d or c > budget:\n                continue\n            d[x] = c\n            for y, l in g[x]:\n                heappush(h, (c + l, y))\n        res.append((len(d), -s))\n    return -min(res)[1]\n",
+"slow": false,
+"uses": [
+"a heap",
+"groups with defaultdict",
+"a dictionary",
+"three loops inside each other"
+]
+},
+{
+"code": "def quietest_hostel(n, trails, budget):\n    graph = [[] for _ in range(n)]\n    for a,b,d in trails:\n        graph[a].append((b,d))\n        graph[b].append((a,d))\n    best = n+1\n    answer = 0\n    for i in range(n):\n        queue = [(0,i)]\n        seen = set()\n        while queue:\n            d,a = heappop(queue)\n            if a in seen:\n                continue\n            seen.add(a)\n            for b,cost in graph[a]:\n                if b not in seen and d+cost <= budget:\n                    heappush(queue,(d+cost,b))\n        if len(seen) <= best:\n            best,answer = len(seen),i\n    return answer\n",
+"slow": false,
+"uses": [
+"a heap",
+"a set",
+"three loops inside each other"
+]
+}
+]
+},
+"quilt-binding": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def quilt_binding(tiles):\n    rows, cols = len(tiles), len(tiles[0])\n    def neighbors(i, j):\n        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            a, b = i + di, j + dj\n            if 0 <= a < rows and 0 <= b < cols:\n                yield a, b\n    return sum(4 - sum(tiles[a][b] for a, b in neighbors(i, j))\n               for i in range(rows) for j in range(cols) if tiles[i][j])\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"rack-span": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def rack_span(root):\n    first = {}\n    def span(node, d, slot):\n        if not node:\n            return 0\n        first.setdefault(d, slot)\n        return max(slot-first[d]+1, span(node.left, d+1, 2*slot),\n                   span(node.right, d+1, 2*slot+1))\n    return span(root, 0, 0)\n",
+"slow": false,
+"uses": [
+"recursion",
+"a dictionary"
+]
+}
+]
+},
+"radio-circles": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def radio_circles(contact):\n    unseen = set(range(len(contact)))\n    count = 0\n    while unseen:\n        count += 1\n        stack = [unseen.pop()]\n        while stack:\n            row = contact[stack.pop()]\n            found = {j for j in unseen if row[j]}\n            stack.extend(found)\n            unseen -= found\n    return count\n",
+"slow": false,
+"uses": [
+"a set",
+"three loops inside each other"
+]
+}
+]
+},
+"radio-reply-share": {
+"model": [
+"a join",
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT id,COALESCE((SELECT ROUND(AVG(status='ok'),2) FROM Reply WHERE member=id),0)\nFROM Member\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"rainfall-map": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def rainfall_map(rain, questions):\n    return [sum(sum(row[b:d + 1]) for row in rain[a:c + 1]) for a, b, c, d in questions]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"raise-to-match": {
+"model": [
+"sorting",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def raise_to_match(heights, soil):\n    best = 0\n    for goal in set(heights):\n        left, count = soil, 0\n        for h in sorted((h for h in heights if h <= goal), reverse=True):\n            left -= goal - h\n            if left < 0:\n                break\n            count += 1\n        best = max(best, count)\n    return best\n",
+"slow": true,
+"uses": [
+"sorting",
+"a set",
+"three loops inside each other"
+]
+}
+]
+},
+"ranked-glaze-trays": {
+"model": [
+"a heap"
+],
+"ways": [
+{
+"code": "def ranked_glaze_trays(trays, rank):\n    lo,hi = trays[0][0],trays[-1][-1]\n    while lo<hi:\n        mid = (lo+hi)//2\n        if sum(bisect.bisect_right(row,mid) for row in trays) >= rank:\n            hi = mid\n        else:\n            lo = mid+1\n    return lo\n",
+"slow": false,
+"uses": [
+"binary search",
+"two loops inside each other"
+]
+}
+]
+},
+"rebuild-the-tree": {
+"model": [
+"recursion",
+"a dictionary"
+],
+"ways": [
+{
+"code": "def rebuild_the_tree(top_down, left_right):\n    if not top_down:\n        return None\n    root = TreeNode(top_down[0], None, None)\n    stack = [root]\n    i = 0\n    for value in top_down[1:]:\n        child = TreeNode(value, None, None)\n        parent = stack[-1]\n        if parent.val != left_right[i]:\n            parent.left = child\n        else:\n            while stack and stack[-1].val == left_right[i]:\n                parent = stack.pop()\n                i += 1\n            parent.right = child\n        stack.append(child)\n    return root\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"receipt-equations": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def receipt_equations(digits, target):\n    found = []\n    for gaps in product(('', '+', '-', '*'),repeat=len(digits)-1):\n        numbers = [digits[0]]\n        ops = []\n        for op,ch in zip(gaps,digits[1:]):\n            if op:\n                ops.append(op)\n                numbers.append(ch)\n            else:\n                numbers[-1] += ch\n        if any(len(s)>1 and s.startswith('0') for s in numbers):\n            continue\n        terms = [int(numbers[0])]\n        for op,s in zip(ops,numbers[1:]):\n            number = int(s)\n            if op == '*':\n                terms[-1] *= number\n            else:\n                terms.append(number if op == '+' else -number)\n        if sum(terms) == target:\n            found.append(digits[0]+''.join(op+ch for op,ch in zip(gaps,digits[1:])))\n    return found\n",
+"slow": false,
+"uses": [
+"trying every choice",
+"two loops inside each other"
+]
+}
+]
+},
+"rehearsal-booths": {
+"model": [
+"sorting",
+"a heap",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def rehearsal_booths(bookings):\n    events = Counter()\n    for a,b in bookings:\n        events[a] += 1\n        events[b] -= 1\n    active = peak = 0\n    for moment in sorted(events):\n        active += events[moment]\n        peak = max(peak,active)\n    return peak\n",
+"slow": false,
+"uses": [
+"sorting",
+"counting with Counter"
+]
+}
+]
+},
+"rent-by-the-year": {
+"model": [
+"a CTE",
+"a join",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH RECURSIVE d(boat, day, stop, pay) AS (SELECT boat, start, stop, per_day FROM Rental UNION ALL SELECT boat, DATE(day, '+1 day'), stop, pay FROM d WHERE day < stop)\nSELECT d.boat, name, SUBSTR(day, 1, 4) AS year, SUM(pay) AS total FROM d JOIN Boat ON id = d.boat GROUP BY d.boat, name, year\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"repaint-the-fence": {
+"model": [
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def repaint_the_fence(boards, k):\n    counts = Counter()\n    left = peak = 0\n    for right, colour in enumerate(boards):\n        counts[colour] += 1\n        peak = max(peak, counts[colour])\n        if right - left + 1 > peak + k:\n            counts[boards[left]] -= 1\n            left += 1\n    return len(boards) - left\n",
+"slow": false,
+"uses": [
+"counting with Counter"
+]
+}
+]
+},
+"repeating-bell-codes": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT code\nFROM (SELECT code,LAG(code) OVER(ORDER BY seq) a,LAG(code,2) OVER(ORDER BY seq) b FROM Bell)\nWHERE code=a AND code=b\n",
+"slow": false,
+"uses": [
+"a window function",
+"a subquery",
+"DISTINCT"
+]
+},
+{
+"code": "SELECT DISTINCT code FROM Bell b WHERE\n (SELECT count(*) FROM (SELECT code FROM Bell WHERE seq<=b.seq ORDER BY seq DESC LIMIT 3) t WHERE t.code=b.code)=3;\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"requested-prize-tier": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT (SELECT points FROM (SELECT DISTINCT points,DENSE_RANK() OVER(ORDER BY points DESC) r FROM Climb) WHERE r=(SELECT n FROM Target))\n",
+"slow": false,
+"uses": [
+"a window function",
+"a subquery",
+"DISTINCT"
+]
+},
+{
+"code": "SELECT max(c.points) AS points FROM Climb c WHERE\n (SELECT count(DISTINCT points) FROM Climb WHERE points>c.points)=(SELECT n-1 FROM Target);\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"retire-a-bin": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def retire_a_bin(root, key):\n    # Preorder insertion recreates a BST. Substitute the successor in that order.\n    order = []\n    removed = None\n    stack = [root] if root else []\n    while stack:\n        current = stack.pop()\n        if current is not removed:\n            if current.val != key:\n                order.append(current.val)\n            elif current.left and current.right:\n                removed = current.right\n                while removed.left:\n                    removed = removed.left\n                order.append(removed.val)\n        stack.extend(c for c in (current.right, current.left) if c)\n    result = None\n    for v in order:\n        if result is None:\n            result = TreeNode(v)\n            continue\n        p = result\n        while True:\n            side = 'left' if v < p.val else 'right'\n            if getattr(p, side) is None:\n                setattr(p, side, TreeNode(v))\n                break\n            p = getattr(p, side)\n    return result\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"returning-bench-members": {
+"model": [
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT count(*) AS returning_members\nFROM (SELECT member FROM Entry WHERE substr(day,1,7) IN ('2026-02','2026-03') GROUP BY member HAVING count(DISTINCT substr(day,1,7))=2);\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"retype-the-sign": {
+"model": [
+"sorting",
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def rearrange_the_sign(first, second):\n    if set(first) != set(second) or len(first) != len(second):\n        return False\n    letters = sorted(set(first))\n    if len(letters) <= 6:\n        return any(all(first.count(x) == second.count(y) for x, y in zip(letters, p)) for p in permutations(letters))\n    return sorted(first.count(x) for x in letters) == sorted(second.count(x) for x in letters)\n",
+"slow": false,
+"uses": [
+"sorting",
+"trying every choice",
+"a set"
+]
+}
+]
+},
+"reverse-lamp-sides": {
+"model": [
+"CASE"
+],
+"ways": [
+{
+"code": "WITH reverse_side(old,new) AS (VALUES ('L','R'), ('R','L'))\nUPDATE Lamp SET side=(SELECT new FROM reverse_side WHERE old=Lamp.side);\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a subquery"
+]
+}
+]
+},
+"rewire-the-booths": {
+"model": [],
+"ways": [
+{
+"code": "def rewire_the_booths(n, cords):\n    graph = [set() for _ in range(n)]\n    for a,b in cords:\n        graph[a].add(b)\n        graph[b].add(a)\n    unseen = set(range(n))\n    groups = 0\n    spare = 0\n    while unseen:\n        groups += 1\n        stack = [unseen.pop()]\n        degree = size = 0\n        while stack:\n            a = stack.pop()\n            size += 1\n            degree += len(graph[a])\n            new = graph[a] & unseen\n            stack.extend(new)\n            unseen -= new\n        spare += degree//2 - size + 1\n    return groups-1 if spare >= groups-1 else -1\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"ribbon-run": {
+"model": [],
+"ways": [
+{
+"code": "def ribbon_run(lengths, wanted):\n    start = bisect_left(lengths, wanted)\n    if start == len(lengths) or lengths[start] != wanted:\n        return [-1, -1]\n    return [start, bisect_right(lengths, wanted) - 1]\n",
+"slow": false,
+"uses": [
+"binary search"
+]
+}
+]
+},
+"rich-piggy-banks": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT name, b\nFROM Child\nJOIN (SELECT piggy, SUM(amount) AS b FROM Coin GROUP BY piggy) USING (piggy)\nWHERE b > 1000\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"richest-floor": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def richest_floor(root):\n    sums = Counter()\n    def walk(node, depth):\n        if node:\n            sums[depth] += node.val\n            walk(node.left, depth + 1)\n            walk(node.right, depth + 1)\n    walk(root, 1)\n    return min(sums, key=lambda d: (-sums[d], d))\n",
+"slow": false,
+"uses": [
+"counting with Counter",
+"recursion"
+]
+}
+]
+},
+"richest-path": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def richest_path(root):\n    if root is None:\n        return 0\n    best = root.val\n    stack = [(root, False)]\n    gains = {}\n    while stack:\n        node, visited = stack.pop()\n        if visited:\n            left = gains.pop(id(node.left), 0)\n            right = gains.pop(id(node.right), 0)\n            best = max(best, node.val + left + right)\n            gains[id(node)] = max(0, node.val + max(left, right))\n        else:\n            stack.append((node, True))\n            for child in (node.left, node.right):\n                if child is not None:\n                    stack.append((child, False))\n    return best\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"ridge-walk-supplies": {
+"model": [
+"a heap"
+],
+"ways": [
+{
+"code": "def ridge_walk_supplies(heights, pegs, ladders):\n\n    def can(k):\n        u = sorted((max(0, b - a) for a, b in zip(heights[:k], heights[1:k + 1])))\n        return sum(u[:max(0, len(u) - ladders)]) <= pegs\n    if not heights:\n        return -1\n    a, b = (0, len(heights) - 1)\n    while a < b:\n        m = (a + b + 1) // 2\n        if can(m):\n            a = m\n        else:\n            b = m - 1\n    return a\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"rigging-junctions": {
+"model": [
+"a join",
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT id, CASE WHEN lead IS NULL THEN 'head' WHEN EXISTS (SELECT 1 FROM Crew d WHERE d.lead=c.id) THEN 'branch' ELSE 'tip' END AS kind\nFROM Crew c;\n",
+"slow": false,
+"uses": [
+"EXISTS",
+"a subquery",
+"CASE"
+]
+}
+]
+},
+"robot-to-the-door": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def robot_to_the_door(rows, columns):\n    total = rows + columns - 2\n    ways = 1\n    for i in range(1, min(rows, columns)):\n        ways = ways * (total - i + 1) // i\n    return ways\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"rope-splice-bill": {
+"model": [
+"a heap"
+],
+"ways": [
+{
+"code": "def rope_splice_bill(lengths):\n    a = deque(sorted(lengths))\n    b = deque()\n    t = 0\n    while len(a) + len(b) > 1:\n        s = 0\n        for _ in range(2):\n            s += (a if a and (not b or a[0] <= b[0]) else b).popleft()\n        t += s\n        b.append(s)\n    return t\n",
+"slow": false,
+"uses": [
+"sorting",
+"a queue",
+"two loops inside each other"
+]
+},
+{
+"code": "def rope_splice_bill(lengths):\n    original = deque(sorted(lengths))\n    joined = deque()\n    def smallest():\n        if original and (not joined or original[0]<=joined[0]):\n            return original.popleft()\n        return joined.popleft()\n    cost = 0\n    while len(original)+len(joined)>1:\n        amount = smallest()+smallest()\n        joined.append(amount)\n        cost += amount\n    return cost\n",
+"slow": false,
+"uses": [
+"sorting",
+"a queue"
+]
+}
+]
+},
+"round-table-tall": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def round_table(ages):\n    n = len(ages)\n    return [next((ages[(i + d) % n] for d in range(1, n) if ages[(i + d) % n] > ages[i]), -1) for i in range(n)]\n",
+"slow": true,
+"uses": []
+}
+]
+},
+"rows-like-columns": {
+"model": [
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def rows_like_columns(quilt):\n    n = len(quilt)\n    return sum(all(quilt[r][i] == quilt[i][c] for i in range(n)) for r in range(n) for c in range(n))\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"runner-up-bid": {
+"model": [
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT (SELECT DISTINCT points FROM Bid ORDER BY points DESC LIMIT 1 OFFSET 1) AS points;\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"runs-of-page-numbers": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT a.number, (SELECT MIN(b.number) FROM Page b WHERE b.number >= a.number AND b.number + 1 NOT IN (SELECT number FROM Page))\nFROM Page a\nWHERE a.number - 1 NOT IN (SELECT number FROM Page)\nORDER BY 1\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"same-number-of-votes": {
+"model": [
+"a set",
+"a dictionary"
+],
+"ways": [
+{
+"code": "def no_two_tied(votes):\n    counts = Counter(votes)\n    return len(set(counts.values())) == len(counts)\n",
+"slow": false,
+"uses": [
+"counting with Counter",
+"a set"
+]
+},
+{
+"code": "def no_two_tied(votes):\n    totals = sorted(votes.count(c) for c in set(votes))\n    return all(a != b for a, b in zip(totals, totals[1:]))\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set"
+]
+}
+]
+},
+"same-songs-same-day": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION",
+"EXCEPT",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "WITH h AS (SELECT DISTINCT member, song, day FROM Heard)\nSELECT DISTINCT a.member, b.member AS suggestion FROM h AS a JOIN h AS b ON a.day = b.day AND a.song = b.song AND a.member <> b.member\nWHERE NOT EXISTS (SELECT 1 FROM Friend WHERE one = MIN(a.member, b.member) AND two = MAX(a.member, b.member)) GROUP BY a.member, b.member, a.day HAVING COUNT(*) > 2\n",
+"slow": false,
+"uses": [
+"a CTE",
+"NOT EXISTS",
+"a join",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"same-tune-other-key": {
+"model": [
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def same_tune(tunes):\n    def shift(t, k):\n        return \"\".join(chr((ord(c) - 97 + k) % 26 + 97) for c in t)\n    out = []\n    for t in tunes:\n        for g in out:\n            if any(shift(g[0], k) == t for k in range(26)):\n                g.append(t)\n                break\n        else:\n            out.append([t])\n    return out\n",
+"slow": true,
+"uses": [
+"three loops inside each other"
+]
+}
+]
+},
+"saw-line": {
+"model": [
+"counting with Counter",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def saw_line(wall):\n    total, best = sum(wall[0]), len(wall)\n    for x in range(1, total):\n        cut = 0\n        for row in wall:\n            edge, hit = 0, True\n            for plank in row:\n                edge += plank\n                hit = hit and edge != x\n            cut += hit\n        best = min(best, cut)\n    return best\n",
+"slow": false,
+"uses": [
+"three loops inside each other"
+]
+}
+]
+},
+"scattered-post-cards": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def scattered_post_cards(cards, first):\n    order = []\n    while first is not None:\n        card = next(c for c in cards if c[0] == first)\n        order.append(card)\n        first = card[2]\n    ids = [c[0] for c in order]\n    return [[c[1], ids.index(c[3]) if c[3] is not None else None] for c in order]\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"scenery-workshop": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def scenery_workshop(hours, before):\n    n = len(hours)\n    deg = [0] * n\n    g = defaultdict(list)\n    s = [0] * n\n    for a, b in before:\n        g[a].append(b)\n        deg[b] += 1\n    q = [i for i in range(n) if not deg[i]]\n    for x in q:\n        for y in g[x]:\n            s[y] = max(s[y], s[x] + hours[x])\n            deg[y] -= 1\n            if not deg[y]:\n                q.append(y)\n    return max((s[i] + hours[i] for i in range(n)), default=0)\n",
+"slow": false,
+"uses": [
+"groups with defaultdict",
+"two loops inside each other"
+]
+},
+{
+"code": "def scenery_workshop(hours, before):\n    end = hours[:]\n    while True:\n        old = end[:]\n        for a,b in before:\n            end[b] = max(end[b],old[a]+hours[b])\n        if old == end:\n            return max(end,default=0)\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"search-box-tips": {
+"model": [
+"sorting",
+"binary search",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def search_box_tips(goods, typed):\n    return [sorted(g for g in goods if g.startswith(typed[:i + 1]))[:3] for i in range(len(typed))]\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"search-quality": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT word, ROUND(SUM(CAST(stars AS REAL) / place) / COUNT(*), 2), ROUND(100.0 * COUNT(CASE WHEN stars < 3 THEN 1 END) / COUNT(*), 2)\nFROM Lookup\nGROUP BY word\n",
+"slow": false,
+"uses": [
+"grouping",
+"CASE"
+]
+}
+]
+},
+"second-day-clay-club": {
+"model": [
+"a CTE",
+"EXISTS",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH daily AS (SELECT DISTINCT member,day FROM Entry),\n seq AS (SELECT *,row_number() OVER w AS pos,lead(day) OVER w AS next_day FROM daily WINDOW w AS (PARTITION BY member ORDER BY day))\nSELECT coalesce(round(avg(coalesce(next_day=date(day,'+1 day'),0)),2),0) AS share FROM seq WHERE pos=1;\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"second-day-guests": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH seen AS (SELECT member, day, ROW_NUMBER() OVER (PARTITION BY member ORDER BY day) AS n, LEAD(day) OVER (PARTITION BY member ORDER BY day) AS later FROM Visit)\nSELECT day AS start_day, COUNT(*) AS members, ROUND(AVG(CASE WHEN JULIANDAY(later) - JULIANDAY(day) = 1 THEN 1.0 ELSE 0.0 END), 2) AS share\nFROM seen WHERE n = 1 GROUP BY day\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery",
+"CASE"
+]
+}
+]
+},
+"second-sale-favourite": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"a subquery",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT s.id AS seller, CASE WHEN EXISTS (\n    SELECT 1 FROM Sale AS x JOIN Item AS i ON i.id = x.item WHERE x.seller = s.id AND i.brand = s.favourite\n    AND (SELECT COUNT(*) FROM Sale AS e WHERE e.seller = s.id AND e.day < x.day) = 1) THEN 'yes' ELSE 'no' END AS matches FROM Seller AS s\n",
+"slow": false,
+"uses": [
+"EXISTS",
+"a join",
+"a subquery",
+"CASE"
+]
+}
+]
+},
+"secret-dance": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def secret_dance(pattern, moves):\n    words = moves.split()\n    return len(words) == len(pattern) and all((a == b) == (u == v) for a, u in zip(pattern, words) for b, v in zip(pattern, words))\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"seven-day-till": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT day,(SELECT SUM(coins) FROM Tally WHERE day BETWEEN date(t.day,'-6 days') AND t.day) s,ROUND((SELECT SUM(coins) FROM Tally WHERE day BETWEEN date(t.day,'-6 days') AND t.day)/7.0,2)\nFROM (SELECT DISTINCT day FROM Tally) t\nWHERE day>=(SELECT date(MIN(day),'+6 days') FROM Tally)\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+},
+{
+"code": "SELECT d.day, sum(t.coins) AS total, round(sum(t.coins)/7.0,2) AS daily_mean\nFROM (SELECT DISTINCT day FROM Tally) d JOIN Tally t ON t.day BETWEEN date(d.day,'-6 days') AND d.day\nWHERE d.day>=date((SELECT min(day) FROM Tally),'+6 days') GROUP BY d.day;\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"share-of-members-in-race": {
+"model": [
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH m AS (SELECT COUNT(*) AS total FROM Member)\nSELECT race_id, ROUND(100.0 * COUNT(member_id) / MAX(total), 2) AS p\nFROM Entry\nCROSS JOIN m\nGROUP BY race_id\nORDER BY p DESC, race_id ASC\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"shared-appraisals": {
+"model": [
+"NOT EXISTS",
+"EXISTS",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH marked AS (SELECT new,count(*) OVER (PARTITION BY old) AS matches,count(*) OVER (PARTITION BY x,y) AS sites FROM Plot)\nSELECT coalesce(sum(new),0) AS total FROM marked WHERE matches>1 AND sites=1;\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery"
+]
+}
+]
+},
+"shared-dial-window": {
+"model": [
+"a heap"
+],
+"ways": [
+{
+"code": "def shared_dial_window(channels):\n    if not channels or not all(channels):\n        return []\n    e = sorted(((v, i) for i, c in enumerate(channels) for v in c))\n    c = Counter()\n    l = 0\n    b = None\n    for v, i in e:\n        c[i] += 1\n        while len(c) == len(channels):\n            u, k = e[l]\n            if b is None or (v - u, u) < (b[1] - b[0], b[0]):\n                b = [u, v]\n            c[k] -= 1\n            if not c[k]:\n                del c[k]\n            l += 1\n    return b\n",
+"slow": false,
+"uses": [
+"sorting",
+"counting with Counter",
+"two loops inside each other"
+]
+}
+]
+},
+"shared-hobbies": {
+"model": [
+"sorting",
+"a set"
+],
+"ways": [
+{
+"code": "def shared_hobbies(first, second):\n    out = []\n    for x in sorted(first):\n        if x in second and x not in out:\n            out.append(x)\n    return out\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"shared-junction": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def shared_junction(root, first, second):\n    parents = {root.val: None}\n    queue = [root]\n    for node in queue:\n        for child in (node.left, node.right):\n            if child:\n                parents[child.val] = node.val\n                queue.append(child)\n    ancestors = set()\n    while first is not None:\n        ancestors.add(first)\n        first = parents[first]\n    while second not in ancestors:\n        second = parents[second]\n    return second\n",
+"slow": false,
+"uses": [
+"a set",
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"shared-order": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def shared_order(first, second):\n    if len(first) < len(second):\n        first, second = second, first\n    masks = {}\n    for i, ch in enumerate(second):\n        masks[ch] = masks.get(ch, 0) | (1 << i)\n    # Set bits mark columns where the LCS length increases.\n    row = 0\n    for ch in first:\n        hits = row | masks.get(ch, 0)\n        row = hits & ~(hits - ((row << 1) | 1))\n    return row.bit_count()\n",
+"slow": false,
+"uses": [
+"a dictionary"
+]
+}
+]
+},
+"shared-phone-numbers": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT a.number\nFROM Phone a\nJOIN Phone b ON a.number = b.number AND a.id < b.id\n",
+"slow": false,
+"uses": [
+"a join",
+"DISTINCT"
+]
+}
+]
+},
+"shop-shares": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def fair_shop_shares(amounts, shops):\n    heap = [(-a, a, 1) for a in amounts]\n    heapify(heap)\n    for _ in range(shops - len(amounts)):\n        _, a, k = heappop(heap)\n        heappush(heap, (-ceil(a / (k + 1)), a, k + 1))\n    return -heap[0][0]\n",
+"slow": false,
+"uses": [
+"a heap"
+]
+}
+]
+},
+"shopping-sum": {
+"model": [],
+"ways": [
+{
+"code": "def shopping_sum(text):\n    total = 0\n    for sign, term in re.findall(r\"([+-]?)([^+-]+)\", text.replace(\" \", \"\")):\n        bits = re.split(r\"([*/])\", term)\n        value = int(bits[0])\n        for op, n in zip(bits[1::2], bits[2::2]):\n            value = value * int(n) if op == \"*\" else value // int(n)\n        total += -value if sign == \"-\" else value\n    return total\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"shorten-the-words": {
+"model": [
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def shorten_the_words(roots, note):\n    return \" \".join(min((r for r in roots if w.startswith(r)), key=len, default=w) for w in note.split())\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"shortest-call-tree": {
+"model": [
+"sorting",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def shortest_call_tree(n, lines):\n    g = defaultdict(list)\n    for a, b in lines:\n        g[a].append(b)\n        g[b].append(a)\n\n    def far(s):\n        d = {s: None}\n        q = [s]\n        for x in q:\n            for y in g[x]:\n                if y not in d:\n                    d[y] = x\n                    q.append(y)\n        path = [q[-1]]\n        while d[path[-1]] is not None:\n            path.append(d[path[-1]])\n        return path\n    p = far(far(0)[0])\n    k = len(p)\n    return sorted({p[(k - 1) // 2], p[k // 2]})\n",
+"slow": false,
+"uses": [
+"sorting",
+"groups with defaultdict",
+"a set",
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def shortest_call_tree(n, lines):\n    graph = [[] for _ in range(n)]\n    for a,b in lines:\n        graph[a].append(b)\n        graph[b].append(a)\n    heights = []\n    for start in range(n):\n        stack = [(start,-1,0)]\n        height = 0\n        while stack:\n            a,parent,d = stack.pop()\n            height = max(height,d)\n            stack.extend((b,a,d+1) for b in graph[a] if b != parent)\n        heights.append(height)\n    best = min(heights)\n    return [i for i,h in enumerate(heights) if h == best]\n",
+"slow": true,
+"uses": [
+"three loops inside each other"
+]
+}
+]
+},
+"shortest-tour": {
+"model": [
+"sorting",
+"a heap",
+"a set",
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def shortest_tour(tours, days):\n    return [min((b - a + 1 for a, b in tours if a <= d <= b), default=-1) for d in days]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"shuttle-changes": {
+"model": [
+"groups with defaultdict",
+"a queue",
+"a set",
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def shuttle_changes(loops, start, finish):\n    reached = {start}\n    count = 0\n    while finish not in reached:\n        fresh = set(reached)\n        for stops in loops:\n            if not reached.isdisjoint(stops):\n                fresh.update(stops)\n        if fresh == reached:\n            return -1\n        reached = fresh\n        count += 1\n    return count\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"shy-campers": {
+"model": [
+"sorting"
+],
+"ways": [
+{
+"code": "def shy_campers(spots, tents):\n    spots = sorted(spots)\n    lo, hi = 0, (spots[-1] - spots[0]) // (tents - 1)\n    while lo < hi:\n        mid = (lo + hi + 1) // 2\n        last, placed = spots[0], 1\n        for spot in spots[1:]:\n            if spot - last >= mid:\n                placed += 1\n                last = spot\n        if placed >= tents:\n            lo = mid\n        else:\n            hi = mid - 1\n    return lo\n",
+"slow": false,
+"uses": [
+"sorting",
+"two loops inside each other"
+]
+},
+{
+"code": "def shy_campers(spots, tents):\n    return max(min(b - a for a, b in zip(c, c[1:])) for c in combinations(sorted(spots), tents))\n",
+"slow": true,
+"uses": [
+"sorting",
+"trying every choice"
+]
+}
+]
+},
+"signed-trail-slips": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def signed_trail_slips(root, target):\n    stack = [(root, [])] if root else []\n    matches = []\n    while stack:\n        node, prefix = stack.pop()\n        path = prefix + [node.val]\n        if not node.left and not node.right and sum(path) == target:\n            matches.append(path)\n        for child in (node.right, node.left):\n            if child:\n                stack.append((child, path))\n    return matches\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"silent-referee": {
+"model": [],
+"ways": [
+{
+"code": "def silent_referee(n, votes):\n    outgoing = {a for a,b in votes}\n    pairs = set(map(tuple,votes))\n    for b in range(1,n+1):\n        if b not in outgoing and all((a,b) in pairs for a in range(1,n+1) if a != b):\n            return b\n    return -1\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"sliding-window-median": {
+"model": [
+"sorting",
+"binary search"
+],
+"ways": [
+{
+"code": "def sliding_window_median(numbers, k):\n    values = sorted(set(numbers))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    step = 1 << (size.bit_length() - 1)\n\n    def _update(value, delta):\n        index = ranks[value]\n        while index <= size:\n            tree[index] += delta\n            index += index & -index\n\n    result = []\n    for i, value in enumerate(numbers):\n        _update(value, 1)\n        if i >= k:\n            _update(numbers[i - k], -1)\n        if i + 1 >= k:\n            # Skip frequency blocks strictly below the median rank.\n            rank, index, jump = (k + 1) // 2, 0, step\n            while jump:\n                nxt = index + jump\n                if nxt <= size and tree[nxt] < rank:\n                    rank -= tree[nxt]\n                    index = nxt\n                jump //= 2\n            result.append(values[index])\n    return result\n",
+"slow": false,
+"uses": [
+"sorting",
+"a set",
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"slip-count-histogram": {
+"model": [
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH tagged AS (SELECT DISTINCT member,count(*) OVER (PARTITION BY member) AS slips FROM Entry WHERE substr(day,1,7)='2026-03')\nSELECT DISTINCT slips,count(*) OVER (PARTITION BY slips) AS members FROM tagged;\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"small-backpack-cache": {
+"model": [
+"a dictionary"
+],
+"ways": [
+{
+"code": "def small_backpack(size, steps):\n    cache, reads = OrderedDict(), []\n    for op, key, *args in steps:\n        if op == 'put':\n            cache[key] = args[0]\n            cache.move_to_end(key)\n            if len(cache) > size:\n                cache.popitem(last=False)\n        else:\n            reads.append(cache.get(key, -1))\n            if key in cache:\n                cache.move_to_end(key)\n    return reads\n",
+"slow": false,
+"uses": [
+"remembered answers"
+]
+},
+{
+"code": "def small_backpack(size, steps):\n    items, out = [], []\n    for step in steps:\n        hit = next((i for i, (k, _) in enumerate(items) if k == step[1]), None)\n        old = items.pop(hit) if hit is not None else None\n        if step[0] == \"put\":\n            items.append((step[1], step[2]))\n            items = items[-size:]\n        else:\n            if old:\n                items.append(old)\n            out.append(old[1] if old else -1)\n    return out\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"small-seed-grants": {
+"model": [
+"a join"
+],
+"ways": [
+{
+"code": "SELECT id,(SELECT coins FROM GrantLog WHERE member=id) c\nFROM Member\nWHERE id NOT IN (SELECT member FROM GrantLog WHERE coins>=40)\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+},
+{
+"code": "SELECT member AS id, coins FROM GrantLog WHERE coins < 40\nUNION ALL SELECT id, NULL FROM Member WHERE id NOT IN (SELECT member FROM GrantLog);\n",
+"slow": false,
+"uses": [
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"sorted-price-pair": {
+"model": [],
+"ways": [
+{
+"code": "def sorted_price_pair(prices, target):\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            if prices[i] + prices[j] == target:\n                return [i + 1, j + 1]\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"space-in-the-barn": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "WITH v AS (SELECT id, width * length * height AS one FROM Crate)\nSELECT barn, SUM(units * (SELECT one FROM v WHERE id = crate_id))\nFROM Stock\nGROUP BY barn\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"spiral-staircase": {
+"model": [],
+"ways": [
+{
+"code": "def spiral_staircase(n):\n    out, low = [], n * n + 1\n    while low > 1:\n        low, out = low - len(out), [list(range(low - len(out), low))] + [list(x) for x in zip(*out[::-1])]\n    return out\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"split-into-words": {
+"model": [
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def split_into_words(text, words):\n    trie = {}\n    for word in words:\n        node = trie\n        for char in word:\n            node = node.setdefault(char, {})\n        node[None] = True\n    reachable = bytearray(len(text) + 1)\n    reachable[0] = 1\n    for start in range(len(text)):\n        if reachable[start]:\n            node = trie\n            for end in range(start, len(text)):\n                node = node.get(text[end])\n                if node is None:\n                    break\n                if None in node:\n                    reachable[end + 1] = 1\n    return bool(reachable[-1])\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"spreading-rust": {
+"model": [
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def spreading_rust(plates):\n    clean, frontier = set(), []\n    for i, row in enumerate(plates):\n        for j, v in enumerate(row):\n            if v == 1:\n                clean.add((i, j))\n            elif v == 2:\n                frontier.append((i, j))\n    days = 0\n    while clean and frontier:\n        following = []\n        for i, j in frontier:\n            for p in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)):\n                if p in clean:\n                    clean.remove(p)\n                    following.append(p)\n        frontier = following\n        days += 1\n    return -1 if clean else days\n",
+"slow": false,
+"uses": [
+"a set",
+"three loops inside each other"
+]
+}
+]
+},
+"square-cut-order": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def square_cut_order(area):\n    r = [int(sqrt(area) + 1)]\n    lay = {area}\n    k = 0\n    while 0 not in lay:\n        lay = {x - i * i for x in lay for i in range(1, int(sqrt(x)) + 1)}\n        k += 1\n    return k\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"square-frame": {
+"model": [
+"sorting",
+"recursion",
+"a set"
+],
+"ways": [
+{
+"code": "def square_frame(sticks):\n    side, extra = divmod(sum(sticks), 4)\n    if extra or not side or max(sticks) > side:\n        return False\n    sticks = sorted(sticks, reverse=True)\n    stack = [(0, (0, 0, 0, 0))]\n    while stack:\n        i, sides = stack.pop()\n        if i == len(sticks):\n            return True\n        for j, used in enumerate(sides):\n            if used + sticks[i] <= side and used not in sides[:j]:\n                updated = sides[:j] + (used + sticks[i],) + sides[j + 1:]\n                stack.append((i + 1, updated))\n    return False\n",
+"slow": false,
+"uses": [
+"sorting",
+"two loops inside each other"
+]
+}
+]
+},
+"stall-upgrades": {
+"model": [
+"sorting",
+"a heap",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def stall_upgrades(jobs, funds, limit):\n    remaining = jobs[:]\n    for _ in range(limit):\n        choices = [(gain,i) for i,(minimum,gain) in enumerate(remaining) if minimum<=funds]\n        if not choices:\n            break\n        gain,i = max(choices)\n        remaining.pop(i)\n        funds += gain\n    return funds\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"stars-on-one-line": {
+"model": [
+"counting with Counter",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def stars_on_one_line(stars):\n    best = 0\n    for i, (x, y) in enumerate(stars):\n        if len(stars) - i <= best:\n            break\n        slopes = {}\n        best = max(best, 1)\n        for u, v in stars[i+1:]:\n            dx, dy = u - x, v - y\n            divisor = math.gcd(dx, dy)\n            if dx < 0 or (dx == 0 and dy < 0):\n                divisor = -divisor\n            slope = (dx // divisor, dy // divisor)\n            slopes[slope] = slopes.get(slope, 0) + 1\n            best = max(best, slopes[slope] + 1)\n    return best\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def stars_on_one_line(stars):\n    if len(stars) < 3:\n        return len(stars)\n    return max(sum((b[0] - a[0]) * (c[1] - a[1]) == (b[1] - a[1]) * (c[0] - a[0]) for c in stars) for a, b in combinations(stars, 2))\n",
+"slow": true,
+"uses": [
+"trying every choice"
+]
+}
+]
+},
+"steady-drone-flight": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def steady_drone_flight(heights, limit):\n    best = 0\n    for i in range(len(heights)):\n        hi = lo = heights[i]\n        for j in range(i, len(heights)):\n            hi, lo = max(hi, heights[j]), min(lo, heights[j])\n            if hi - lo > limit:\n                break\n            best = max(best, j - i + 1)\n    return best\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"stencil-filter": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def stencil_filter(label, stencil):\n    s = {0}\n    for c in stencil:\n        if c == '*':\n            s = set(range(min(s), len(label) + 1)) if s else s\n        else:\n            s = {i + 1 for i in s if i < len(label) and c in ('?', label[i])}\n    return len(label) in s\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+},
+{
+"code": "def stencil_filter(label, stencil):\n    i = j = 0\n    star = -1\n    end = 0\n    while i < len(label):\n        if j < len(stencil) and stencil[j] in ('?',label[i]):\n            i += 1\n            j += 1\n        elif j < len(stencil) and stencil[j] == '*':\n            star = j\n            end = i\n            j += 1\n        elif star >= 0:\n            end += 1\n            i,j = end,star+1\n        else:\n            return False\n    return all(c=='*' for c in stencil[j:])\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"sticky-keyboard": {
+"model": [],
+"ways": [
+{
+"code": "def sticky_keyboard(name, typed):\n    a = [(k, len(list(g))) for k, g in groupby(name)]\n    b = [(k, len(list(g))) for k, g in groupby(typed)]\n    return len(a) == len(b) and all(x[0] == y[0] and x[1] <= y[1] for x, y in zip(a, b))\n",
+"slow": false,
+"uses": [
+"runs with groupby"
+]
+}
+]
+},
+"strong-tea-pairs": {
+"model": [
+"sorting",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def strong_tea(leaves, kettles, goal):\n    kettles = sorted(kettles)\n    return [len(kettles) - bisect_left(kettles, (goal + v - 1) // v) for v in leaves]\n",
+"slow": false,
+"uses": [
+"sorting",
+"binary search"
+]
+},
+{
+"code": "def strong_tea(leaves, kettles, goal):\n    return [sum(leaf * k >= goal for k in kettles) for leaf in leaves]\n",
+"slow": true,
+"uses": []
+}
+]
+},
+"studio-signups": {
+"model": [
+"sorting",
+"groups with defaultdict",
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def studio_signups(slips):\n    graph = defaultdict(set)\n    names = {}\n    for name, first, *rest in slips:\n        names[first] = name\n        graph[first].update(rest)\n        for tag in rest:\n            names[tag] = name\n            graph[tag].add(first)\n    rows = []\n    while names:\n        start = next(iter(names))\n        name = names.pop(start)\n        stack = [start]\n        tags = []\n        while stack:\n            tag = stack.pop()\n            tags.append(tag)\n            for other in graph[tag]:\n                if other in names:\n                    del names[other]\n                    stack.append(other)\n        rows.append([name] + sorted(tags))\n    return rows\n",
+"slow": false,
+"uses": [
+"sorting",
+"groups with defaultdict",
+"a set",
+"a dictionary",
+"three loops inside each other"
+]
+}
+]
+},
+"subjects-per-tutor": {
+"model": [
+"grouping",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT tutor_id, COUNT(*)\nFROM (SELECT DISTINCT tutor_id, subject_id FROM Lesson)\nGROUP BY tutor_id\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"sums-on-the-way": {
+"model": [
+"counting with Counter",
+"recursion"
+],
+"ways": [
+{
+"code": "def sums_on_the_way(root, target):\n    counts = {0: 1}\n    total = 0\n    stack = [(root, 0, False)]\n    while stack:\n        node, prefix, leaving = stack.pop()\n        if leaving:\n            counts[prefix] -= 1\n            if not counts[prefix]:\n                del counts[prefix]\n        elif node:\n            prefix += node.val\n            total += counts.get(prefix - target, 0)\n            counts[prefix] = counts.get(prefix, 0) + 1\n            stack.extend(((node, prefix, True), (node.right, prefix, False), (node.left, prefix, False)))\n    return total\n",
+"slow": false,
+"uses": [
+"a dictionary"
+]
+}
+]
+},
+"switchback-labels": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def switchback_labels(root):\n    rows = []\n    def walk(node, depth):\n        if node:\n            if depth == len(rows):\n                rows.append([])\n            rows[depth].append(node.val)\n            walk(node.left, depth + 1)\n            walk(node.right, depth + 1)\n    walk(root, 0)\n    for i in range(1, len(rows), 2):\n        rows[i].reverse()\n    return rows\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"taller-to-the-right": {
+"model": [
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def taller_to_the_right(asked, row):\n    return [next((h for h in row[row.index(a):] if h > a), -1) for a in asked]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"task-before-last": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT member, task, began, ended FROM Work AS w\nWHERE (SELECT COUNT(*) FROM Work AS n WHERE n.member = w.member AND n.began > w.began) = 1 OR (SELECT COUNT(*) FROM Work AS a WHERE a.member = w.member) = 1\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"tasting-flight": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def tasting_flight(n, k):\n    return [list(c) for c in combinations(range(1,n+1),k)] if k<=n else []\n",
+"slow": false,
+"uses": [
+"trying every choice"
+]
+}
+]
+},
+"tea-and-honey-no-milk": {
+"model": [
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT b.id, b.name\nFROM Buyer b\nJOIN Sale s ON s.buyer_id = b.id\nGROUP BY b.id, b.name\nHAVING COUNT(CASE WHEN s.item = 'tea' THEN 1 END) > 0 AND COUNT(CASE WHEN s.item = 'honey' THEN 1 END) > 0 AND COUNT(CASE WHEN s.item = 'milk' THEN 1 END) = 0\nORDER BY b.id;\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"CASE"
+]
+},
+{
+"code": "SELECT b.id, b.name\nFROM Buyer b\nJOIN Sale s ON s.buyer_id = b.id\nGROUP BY b.id, b.name\nHAVING SUM(item = 'tea') > 0 AND SUM(item = 'honey') > 0 AND SUM(item = 'milk') = 0\nORDER BY b.id\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping"
+]
+}
+]
+},
+"team-score-so-far": {
+"model": [
+"a window function"
+],
+"ways": [
+{
+"code": "SELECT a.team, a.day, SUM(b.points)\nFROM Point a\nJOIN Point b ON b.team = a.team AND b.day <= a.day\nGROUP BY a.team, a.day\nORDER BY a.team, a.day\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping"
+]
+}
+]
+},
+"third-supply-slip": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT member,id,units\nFROM Entry e\nWHERE (SELECT COUNT(*) FROM Entry x WHERE x.member=e.member AND (x.day<e.day OR x.day=e.day AND x.id<e.id))=2\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"three-day-press-pace": {
+"model": [
+"a window function",
+"a CTE",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH d AS (SELECT member,day,SUM(units) u FROM Entry GROUP BY 1,2)\nSELECT a.member,a.day,ROUND(AVG(b.u),2)\nFROM d a\nJOIN d b ON b.member=a.member AND b.day BETWEEN date(a.day,'-2 days') AND a.day\nGROUP BY 1,2\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+]
+},
+{
+"code": "SELECT e.member,e.day,round(1.0*sum(p.units)/count(DISTINCT p.day),2) AS mean_units\nFROM (SELECT DISTINCT member,day FROM Entry) e JOIN Entry p ON p.member=e.member AND p.day BETWEEN date(e.day,'-2 days') AND e.day GROUP BY e.member,e.day;\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"three-latest-letters": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT f.name, f.id, l.id, l.day\nFROM Letter l\nJOIN Friend f ON f.id = l.friend_id\nWHERE (SELECT COUNT(*) FROM Letter x WHERE x.friend_id = l.friend_id AND x.day > l.day) < 3\nORDER BY 1, 2, 4 DESC\n",
+"slow": false,
+"uses": [
+"a join",
+"a subquery"
+]
+}
+]
+},
+"three-month-average": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH RECURSIVE n(m) AS (SELECT 1 UNION ALL SELECT m + 1 FROM n WHERE m < 10)\nSELECT m AS month, ROUND(COALESCE(SUM(km), 0) / 3.0, 2) AS km, ROUND(COALESCE(SUM(minutes), 0) / 3.0, 2) AS minutes\nFROM n LEFT JOIN (SELECT CAST(SUBSTR(day, 6, 2) AS INT) AS mm, km, minutes FROM Trip JOIN Taken ON trip = id WHERE day >= '2026-01-01' AND day < '2027-01-01') ON mm BETWEEN m AND m + 2 GROUP BY m\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION"
+]
+}
+]
+},
+"three-month-savings": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT a.person_id, a.month, SUM(b.amount)\nFROM Saving a\nJOIN Saving b ON a.person_id = b.person_id AND b.month BETWEEN a.month - 2 AND a.month\nWHERE a.month <> (SELECT MAX(month) FROM Saving WHERE person_id = a.person_id)\nGROUP BY a.person_id, a.month\nORDER BY 1, 2 DESC\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"three-parent-seeds": {
+"model": [],
+"ways": [
+{
+"code": "def three_parent_seeds(n):\n    @lru_cache(None)\n    def seeds(y):\n        return min(y, 1) if y < 3 else seeds(y - 1) + seeds(y - 2) + seeds(y - 3)\n    return seeds(n)\n",
+"slow": false,
+"uses": [
+"remembered answers",
+"recursion"
+]
+}
+]
+},
+"three-sticks": {
+"model": [
+"sorting",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def three_sticks(sticks):\n    return sum(a + b > c and a + c > b and b + c > a for a, b, c in combinations(sticks, 3))\n",
+"slow": true,
+"uses": [
+"trying every choice"
+]
+}
+]
+},
+"ticket-seen-before": {
+"model": [
+"a set"
+],
+"ways": [
+{
+"code": "def ticket_seen_before(tickets):\n    s = sorted(tickets)\n    return any(a == b for a, b in zip(s, s[1:]))\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"tidy-one-stretch": {
+"model": [],
+"ways": [
+{
+"code": "def tidy_one_stretch(shelf):\n    s = sorted(shelf)\n    off = [i for i in range(len(s)) if s[i] != shelf[i]]\n    return off[-1] - off[0] + 1 if off else 0\n",
+"slow": false,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"tile-tolls": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def tile_tolls(tolls):\n    if not tolls:\n        return 0\n    queue = [(tolls[0][0],0,0)]\n    seen = set()\n    while queue:\n        cost,i,j = heappop(queue)\n        if (i,j) in seen:\n            continue\n        seen.add((i,j))\n        if (i,j) == (len(tolls)-1,len(tolls[0])-1):\n            return cost\n        for a,b in ((i+1,j),(i,j+1)):\n            if a < len(tolls) and b < len(tolls[0]):\n                heappush(queue,(cost+tolls[a][b],a,b))\n",
+"slow": false,
+"uses": [
+"a heap",
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"top-orderer": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "WITH c AS (SELECT guest_id, COUNT(*) AS n FROM Meal GROUP BY guest_id)\nSELECT guest_id\nFROM c\nWHERE n = (SELECT MAX(n) FROM c)\n",
+"slow": false,
+"uses": [
+"a CTE",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"top-score-board": {
+"model": [
+"a heap",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def top_score_board(k, start, added):\n    board = sorted(start, reverse=True)[:k]\n    board.reverse()\n    answers = []\n    for score in added:\n        if len(board) < k:\n            heappush(board, score)\n        elif score > board[0]:\n            heapreplace(board, score)\n        answers.append(board[0])\n    return answers\n",
+"slow": false,
+"uses": [
+"sorting",
+"a heap"
+]
+},
+{
+"code": "def top_score_board(k, start, added):\n    return [sorted(start + added[:i + 1])[-k] for i in range(len(added))]\n",
+"slow": true,
+"uses": [
+"sorting"
+]
+}
+]
+},
+"treasure-code-clues": {
+"model": [
+"counting with Counter"
+],
+"ways": [
+{
+"code": "def treasure_code_clues(code, guess):\n    right = sum(a == b for a, b in zip(code, guess))\n    left = [a for a, b in zip(code, guess) if a != b]\n    misplaced = 0\n    for a, b in zip(code, guess):\n        if a != b and b in left:\n            left.remove(b)\n            misplaced += 1\n    return [right, misplaced]\n",
+"slow": false,
+"uses": []
+}
+]
+},
+"tree-diameter": {
+"model": [
+"a dictionary",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def tree_diameter(n, edges):\n    graph = [[] for _ in range(n + 1)]\n    for a, b in edges:\n        graph[a].append(b)\n        graph[b].append(a)\n\n    def _farthest(start):\n        best = (0, start)\n        stack = [(start, 0, 0)]\n        while stack:\n            node, parent, depth = stack.pop()\n            best = max(best, (depth, node))\n            for child in graph[node]:\n                if child != parent:\n                    stack.append((child, node, depth + 1))\n        return best\n\n    return _farthest(_farthest(1)[1])[0]\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"tree-inside-a-tree": {
+"model": [
+"recursion"
+],
+"ways": [
+{
+"code": "def tree_inside_a_tree(big, small):\n    # Intern subtrees bottom-up; zero represents a missing child.\n    shapes = {}\n    def _shape(root, wanted):\n        stack = [(root, False)]\n        values = []\n        while stack:\n            node, visited = stack.pop()\n            if node is None:\n                values.append(0)\n            elif visited:\n                right, left = values.pop(), values.pop()\n                key = (node.val, left, right)\n                code = shapes.setdefault(key, len(shapes) + 1)\n                if code == wanted:\n                    return wanted\n                values.append(code)\n            else:\n                stack.extend(((node, True), (node.right, False), (node.left, False)))\n        return values.pop()\n    target = _shape(small, None)\n    return _shape(big, target) == target\n",
+"slow": false,
+"uses": [
+"a dictionary"
+]
+}
+]
+},
+"tree-on-a-string": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def tree_on_a_string(root):\n    order = []\n    def walk(n):\n        if n:\n            order.append(n.val)\n            walk(n.left)\n            walk(n.right)\n    walk(root)\n    top = None\n    for v in reversed(order):\n        top = TreeNode(v, None, top)\n    return top\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"true-or-false-quiz": {
+"model": [
+"a join",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT left_name, sign, right_name, CASE WHEN sign = substr('<=>', 2 + (d > 0) - (d < 0), 1) THEN 'true' ELSE 'false' END\nFROM (SELECT *, (SELECT value FROM Thing WHERE name = left_name) - (SELECT value FROM Thing WHERE name = right_name) AS d FROM Claim)\n",
+"slow": false,
+"uses": [
+"a subquery",
+"CASE"
+]
+}
+]
+},
+"two-basket-orchard": {
+"model": [
+"counting with Counter",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def two_basket_orchard(trees):\n    best = 0\n    for i in range(len(trees)):\n        j, kinds = i, set()\n        while j < len(trees) and len(kinds | {trees[j]}) <= 2:\n            kinds.add(trees[j])\n            j += 1\n        best = max(best, j - i)\n    return best\n",
+"slow": true,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"two-choirs": {
+"model": [],
+"ways": [
+{
+"code": "def two_choirs(first, second):\n    if not first:\n        return second\n    return first[0] + two_choirs(second, first[1:]) if len(first) + len(second) < 900 else \"\".join(a + b for a, b in zip_longest(first, second, fillvalue=\"\"))\n",
+"slow": false,
+"uses": [
+"recursion"
+]
+}
+]
+},
+"two-ink-labels": {
+"model": [
+"three loops inside each other"
+],
+"ways": [
+{
+"code": "def two_ink_labels(labels, pale, dark):\n    states = {(0,0):0}\n    for label in labels:\n        following = states.copy()\n        for (used,ink),count in states.items():\n            key = used+label.count('0'), ink+label.count('1')\n            if key[0]<=pale and key[1]<=dark:\n                following[key] = max(following.get(key,0),count+1)\n        states = following\n    return max(states.values())\n",
+"slow": false,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"two-odd-socks": {
+"model": [
+"sorting"
+],
+"ways": [
+{
+"code": "def two_odd_socks(socks):\n    return sorted(s for s, n in Counter(socks).items() if n == 1)\n",
+"slow": false,
+"uses": [
+"sorting",
+"counting with Counter"
+]
+}
+]
+},
+"two-of-each-stamp": {
+"model": [],
+"ways": [
+{
+"code": "def two_of_each_stamp(stamps):\n    stamps[:] = [s for v, g in groupby(stamps) for s in list(g)[:2]]\n",
+"slow": false,
+"uses": [
+"runs with groupby"
+]
+}
+]
+},
+"two-offices": {
+"model": [
+"sorting"
+],
+"ways": [
+{
+"code": "def two_offices(fares):\n    best = {0: 0}\n    for a, b in fares:\n        new = {}\n        for k, c in best.items():\n            new[k + 1] = min(new.get(k + 1, inf), c + a)\n            new[k] = min(new.get(k, inf), c + b)\n        best = new\n    return best[len(fares) // 2]\n",
+"slow": true,
+"uses": [
+"a dictionary",
+"two loops inside each other"
+]
+}
+]
+},
+"two-pile-queue": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def two_pile_queue(steps):\n    queue, answers = deque(), []\n    for s in steps:\n        if s[0] == \"push\":\n            queue.append(s[1])\n        elif s[0] == \"empty\":\n            answers.append(len(queue) == 0)\n        else:\n            answers.append(queue[0])\n            if s[0] == \"pop\":\n                queue.popleft()\n    return answers\n",
+"slow": false,
+"uses": [
+"a queue"
+]
+}
+]
+},
+"two-rivers": {
+"model": [
+"sorting",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def two_rivers(land):\n    if not land or not land[0]:\n        return []\n    h, w = len(land), len(land[0])\n\n    def _upstream(row, col):\n        visited = {(row, j) for j in range(w)} | {(i, col) for i in range(h)}\n        stack = list(visited)\n        while stack:\n            i, j = stack.pop()\n            for a, b in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)):\n                if 0 <= a < h and 0 <= b < w and land[a][b] >= land[i][j] and (a, b) not in visited:\n                    visited.add((a, b))\n                    stack.append((a, b))\n        return visited\n\n    both = _upstream(0, 0) & _upstream(h - 1, w - 1)\n    return [[i, j] for i in range(h) for j in range(w) if (i, j) in both]\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"two-row-tiles": {
+"model": [],
+"ways": [
+{
+"code": "def two_row_tiles(n):\n    ways = Counter({0: 1})\n    for _ in range(n):\n        new = Counter()\n        for m, w in ways.items():\n            # m tells which fields of this column are already covered.\n            if m == 3:\n                new[0] += w\n            elif m == 0:\n                for k in (0, 3, 1, 2):\n                    new[k] += w\n            else:\n                new[3] += w\n                new[3 - m] += w\n        ways = new\n    return ways[0] % 1000000007\n",
+"slow": false,
+"uses": [
+"counting with Counter",
+"a dictionary",
+"three loops inside each other"
+]
+}
+]
+},
+"undone-chores": {
+"model": [
+"a CTE",
+"a join",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH RECURSIVE parts(chore_id, part, last) AS (SELECT id, 1, parts FROM Chore UNION ALL SELECT chore_id, part + 1, last FROM parts WHERE part < last)\nSELECT chore_id, part\nFROM parts\nEXCEPT\nSELECT chore_id, part\nFROM Done;\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a subquery",
+"UNION",
+"EXCEPT"
+]
+},
+{
+"code": "WITH d(x) AS (VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20))\nSELECT id, x\nFROM Chore\nJOIN d ON x <= parts\nEXCEPT\nSELECT chore_id, part\nFROM Done\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"EXCEPT"
+]
+}
+]
+},
+"unrepeated-labels": {
+"model": [
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def unrepeated_labels(head):\n    values = []\n    while head:\n        values.append(head.val)\n        head = head.next\n    counts = Counter(values)\n    result = [v for v in values if counts[v] == 1]\n    head = None\n    for value in reversed(result):\n        head = ListNode(value,head)\n    return head\n",
+"slow": false,
+"uses": [
+"counting with Counter"
+]
+}
+]
+},
+"unstamped-gate-visits": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT guest, count(*) AS unstamped FROM Visit v\nWHERE NOT EXISTS (SELECT 1 FROM Stamp WHERE visit=v.id) GROUP BY guest;\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"unused-library-cards": {
+"model": [
+"a join"
+],
+"ways": [
+{
+"code": "SELECT id\nFROM Member\nEXCEPT\nSELECT member\nFROM Loan\n",
+"slow": false,
+"uses": [
+"EXCEPT"
+]
+},
+{
+"code": "SELECT id FROM Member m\nWHERE NOT EXISTS (SELECT 1 FROM Loan WHERE member = m.id);\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"a subquery"
+]
+}
+]
+},
+"up-and-down-road": {
+"model": [],
+"ways": [
+{
+"code": "def up_and_down_road(heights):\n    n = len(heights)\n    up, down = [1] * n, [1] * n\n    for i in range(n):\n        for j in range(i):\n            if heights[i] > heights[j]:\n                up[i] = max(up[i], down[j] + 1)\n            elif heights[i] < heights[j]:\n                down[i] = max(down[i], up[j] + 1)\n    return max(up + down)\n",
+"slow": true,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"village-notice-board": {
+"model": [
+"a heap",
+"groups with defaultdict",
+"a set",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def village_notice_board(steps):\n    follows = {}\n    posts = {}\n    results = []\n    for time, (action, person, *args) in enumerate(steps):\n        if action == 'post':\n            posts.setdefault(person, []).append((time, args[0]))\n        elif action == 'follow':\n            follows.setdefault(person, set()).add(args[0])\n        elif action == 'unfollow':\n            if person in follows:\n                follows[person].discard(args[0])\n        else:\n            heap = []\n            for author in follows.get(person, set()) | {person}:\n                if author in posts:\n                    i = len(posts[author]) - 1\n                    heap.append((-posts[author][i][0], author, i))\n            heapify(heap)\n            notes = []\n            while heap and len(notes) < 10:\n                _, author, i = heappop(heap)\n                notes.append(posts[author][i][1])\n                if i:\n                    heappush(heap, (-posts[author][i - 1][0], author, i - 1))\n            results.append(notes)\n    return results\n",
+"slow": false,
+"uses": [
+"a heap",
+"a set",
+"a dictionary",
+"two loops inside each other"
+]
+},
+{
+"code": "def village_notice_board(steps):\n    posts, follows, seen = [], set(), []\n    for s in steps:\n        if s[0] == \"post\":\n            posts.append(s[1:])\n        elif s[0] == \"follow\":\n            follows.add((s[1], s[2]))\n        elif s[0] == \"unfollow\":\n            follows -= {(s[1], s[2])}\n        else:\n            seen.append([n for p, n in reversed(posts) if p == s[1] or (s[1], p) in follows][:10])\n    return seen\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"village-vote": {
+"model": [
+"a queue"
+],
+"ways": [
+{
+"code": "def village_vote(row):\n    people = list(row)\n    i = 0\n    while len(set(people)) > 1:\n        me = people[i]\n        n = len(people)\n        j = next((i + d) % n for d in range(1, n) if people[(i + d) % n] != me)\n        people.pop(j)\n        if j < i:\n            i -= 1\n        i = (i + 1) % len(people)\n    return people[0]\n",
+"slow": false,
+"uses": [
+"a set",
+"two loops inside each other"
+]
+}
+]
+},
+"wall-record-holders": {
+"model": [
+"a window function",
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT wall,id,points\nFROM Climb c\nWHERE points=(SELECT MAX(points) FROM Climb WHERE wall=c.wall)\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"water-cart-stops": {
+"model": [
+"a heap",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def water_cart_stops(distance, water, wells):\n    b=[water]\n    for p,s in wells:\n        b=[max(b[k] if k<len(b) else -1,b[k-1]+s if k and b[k-1]>=p else -1) for k in range(len(b)+1)]\n    return next((k for k,v in enumerate(b) if v>=distance),-1)\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"way-to-the-exit": {
+"model": [
+"a queue",
+"two loops inside each other"
+],
+"ways": [
+{
+"code": "def way_to_the_exit(plan):\n    h, w = len(plan), len(plan[0])\n    far = [[0 if f == 0 else inf for f in row] for row in plan]\n    changed = True\n    while changed:\n        changed = False\n        for y in range(h):\n            for x in range(w):\n                if plan[y][x] != -1:\n                    for a, b in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):\n                        if 0 <= a < h and 0 <= b < w and plan[a][b] != -1 and far[a][b] + 1 < far[y][x]:\n                            far[y][x], changed = far[a][b] + 1, True\n    return [[-1 if plan[y][x] == -1 else -2 if far[y][x] == inf else far[y][x] for x in range(w)] for y in range(h)]\n",
+"slow": false,
+"uses": [
+"four loops inside each other"
+]
+}
+]
+},
+"weather-in-november": {
+"model": [
+"a join",
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "WITH a AS (SELECT valley_id, SUM(degrees) * 1.0 / COUNT(*) AS m FROM Reading WHERE day BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY valley_id)\nSELECT name, iif(m >= 25, 'Hot', iif(m > 15, 'Warm', 'Cold'))\nFROM a\nJOIN Valley ON id = valley_id\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+]
+}
+]
+},
+"weekday-shelf": {
+"model": [
+"a join",
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "WITH t AS (SELECT kind, CAST(JULIANDAY(day) + 0.5 AS INT) % 7 AS d, SUM(amount) AS a FROM Bought JOIN Good ON id = good GROUP BY 1, 2)\nSELECT kind, COALESCE((SELECT a FROM t WHERE t.kind = k.kind AND d = 0), 0) AS monday, COALESCE((SELECT a FROM t WHERE t.kind = k.kind AND d = 1), 0) AS tuesday, COALESCE((SELECT a FROM t WHERE t.kind = k.kind AND d = 2), 0) AS wednesday, COALESCE((SELECT a FROM t WHERE t.kind = k.kind AND d = 3), 0) AS thursday, COALESCE((SELECT a FROM t WHERE t.kind = k.kind AND d = 4), 0) AS friday, COALESCE((SELECT a FROM t WHERE t.kind = k.kind AND d = 5), 0) AS saturday, COALESCE((SELECT a FROM t WHERE t.kind = k.kind AND d = 6), 0) AS sunday FROM (SELECT DISTINCT kind FROM Good) AS k\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"wide-watch-teams": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT lead\nFROM Crew\nWHERE lead IS NOT NULL\nGROUP BY lead\nHAVING COUNT(*)>4\n",
+"slow": false,
+"uses": [
+"grouping"
+]
+},
+{
+"code": "SELECT id\nFROM Crew boss\nWHERE (SELECT count(*) FROM Crew WHERE lead = boss.id) >= 5;\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
+"winter-rack-pivot": {
+"model": [
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT model,(SELECT units FROM Batch WHERE model=b.model AND month='2026-01') AS jan,\n (SELECT units FROM Batch WHERE model=b.model AND month='2026-02') AS feb,\n (SELECT units FROM Batch WHERE model=b.model AND month='2026-03') AS mar FROM Batch b;\n",
+"slow": false,
+"uses": [
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
+"word-built-by-letters": {
+"model": [
+"sorting",
+"a set"
+],
+"ways": [
+{
+"code": "def word_built_by_letters(words):\n    ok = [w for w in words if all(w[:i] in words for i in range(1, len(w)))]\n    return min(ok, key=lambda w: (-len(w), w), default=\"\")\n",
+"slow": false,
+"uses": [
+"two loops inside each other"
+]
+}
+]
+},
+"workshop-crew-experience": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT job, round(avg((SELECT years FROM Worker WHERE id=s.worker)), 2) AS mean_years\nFROM Shift s\nGROUP BY job;\n",
+"slow": false,
+"uses": [
+"grouping",
+"a subquery"
+]
+}
+]
+}
+}

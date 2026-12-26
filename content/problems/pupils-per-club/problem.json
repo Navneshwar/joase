@@ -1,0 +1,37 @@
+{
+ "id": "pupils-per-club",
+ "title": "Pupils per Club",
+ "topic": "sql-joins",
+ "method": "left-join",
+ "order": 132,
+ "difficulty": "medium",
+ "statement": "Return for each club its `title` and number of `pupils`, also if it is 0. Sort by `pupils` from high to low, and equal ones by `title` in dictionary order. All titles are different.",
+ "examples": [
+  {"input": [{"Club": [[1, "Robots"], [2, "Drama"], [3, "Law"]], "Pupil": [[1, "Jo", 1], [2, "Jan", 1], [3, "Mo", 2]]}], "output": [["Robots", 2], ["Drama", 1], ["Law", 0]], "why": "Nobody is in Law."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"Club": [], "Pupil": []}], "expected": [], "visible": false},
+  {"args": [{"Club": [[1, "B"], [2, "A"]], "Pupil": []}], "expected": [["A", 0], ["B", 0]], "visible": false},
+  {"args": [{"Club": [[1, "Robots"], [2, "Drama"], [3, "Law"]], "Pupil": [[1, "Jo", 1], [2, "Jan", 1], [3, "Mo", 2]]}], "expected": [["Robots", 2], ["Drama", 1], ["Law", 0]], "visible": true},
+  {"args": [{"Club": [[2, "Cy"], [0, "Ann"], [1, "Bo"]], "Pupil": [[0, "Ann", 0], [1, "Bo", 0], [2, "Cy", 1], [3, "Dee", 0], [4, "Eli", 1], [5, "Fay", 1]]}], "expected": [["Ann", 3], ["Bo", 3], ["Cy", 0]], "visible": false},
+  {"args": [{"Club": [[2, "Cy"], [4, "Eli"], [0, "Ann"], [1, "Bo"], [5, "Fay"], [3, "Dee"]], "Pupil": [[0, "Ann", 3], [1, "Bo", 1], [2, "Cy", 3], [3, "Dee", 3], [4, "Eli", 1], [5, "Fay", 2], [6, "Gus", 4], [7, "Hal", 3], [8, "Ivy", 5], [9, "Jo", 5], [10, "Kim", 3], [11, "Leo", 3]]}], "expected": [["Dee", 6], ["Bo", 2], ["Fay", 2], ["Cy", 1], ["Eli", 1], ["Ann", 0]], "visible": false},
+  {"args": [{"Club": [[11, "Leo"], [3, "Dee"], [7, "Hal"], [4, "Eli"], [1, "Bo"], [6, "Gus"], [2, "Cy"], [5, "Fay"], [9, "Jo"], [10, "Kim"], [8, "Ivy"], [0, "Ann"]], "Pupil": [[0, "Ann", 10], [1, "Bo", 9], [2, "Cy", 4], [3, "Dee", 1], [4, "Eli", 1], [5, "Fay", 6], [6, "Gus", 6], [7, "Hal", 3], [8, "Ivy", 2], [9, "Jo", 7], [10, "Kim", 11], [11, "Leo", 6], [12, "Mia", 5], [13, "Ned", 2], [14, "Oz", 5], [15, "Pia", 5], [16, "Quin", 11], [17, "Ray", 0], [18, "Sue", 9], [19, "Tom", 4], [20, "Uma", 9], [21, "Vic", 2], [22, "Wes", 7], [23, "Xia", 1]]}], "expected": [["Bo", 3], ["Cy", 3], ["Fay", 3], ["Gus", 3], ["Jo", 3], ["Eli", 2], ["Hal", 2], ["Leo", 2], ["Ann", 1], ["Dee", 1], ["Kim", 1], ["Ivy", 0]], "visible": false},
+  {"args": [{"Club": [[14, "Oz"], [0, "Ann"], [13, "Ned"], [1, "Bo"], [10, "Kim"], [15, "Pia"], [12, "Mia"], [6, "Gus"], [8, "Ivy"], [9, "Jo"], [18, "Sue"], [11, "Leo"], [19, "Tom"], [7, "Hal"], [4, "Eli"], [3, "Dee"], [16, "Quin"], [2, "Cy"], [5, "Fay"], [17, "Ray"]], "Pupil": [[0, "Ann", 7], [1, "Bo", 18], [2, "Cy", 9], [3, "Dee", 16], [4, "Eli", 18], [5, "Fay", 4], [6, "Gus", 16], [7, "Hal", 2], [8, "Ivy", 3], [9, "Jo", 18], [10, "Kim", 1], [11, "Leo", 7], [12, "Mia", 6], [13, "Ned", 15], [14, "Oz", 16], [15, "Pia", 19], [16, "Quin", 9], [17, "Ray", 15], [18, "Sue", 5], [19, "Tom", 19], [20, "Uma", 2], [21, "Vic", 13], [22, "Wes", 5], [23, "Xia", 10], [24, "Yan", 14], [25, "Zed", 10], [26, "Ann1", 8], [27, "Bo1", 5], [28, "Cy1", 2], [29, "Dee1", 19], [30, "Eli1", 13], [31, "Fay1", 19], [32, "Gus1", 16], [33, "Hal1", 19], [34, "Ivy1", 2], [35, "Jo1", 17], [36, "Kim1", 18], [37, "Leo1", 6], [38, "Mia1", 15], [39, "Ned1", 19]]}], "expected": [["Tom", 6], ["Cy", 4], ["Quin", 4], ["Sue", 4], ["Fay", 3], ["Pia", 3], ["Gus", 2], ["Hal", 2], ["Jo", 2], ["Kim", 2], ["Ned", 2], ["Bo", 1], ["Dee", 1], ["Eli", 1], ["Ivy", 1], ["Oz", 1], ["Ray", 1], ["Ann", 0], ["Leo", 0], ["Mia", 0]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null", "wrong_join"],
+ "hints": [
+  "Which clubs would a normal JOIN lose?",
+  "Start from the clubs and keep those without pupils.",
+  "LEFT JOIN from Club to Pupil. Count a column of Pupil, because `COUNT(*)` would count the empty row of a club without pupils as 1."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "wrong_join"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-student-number-in-departments/"},
+ "tables": [{"name": "Club", "columns": [["id", "INT"], ["title", "TEXT"]], "note": "`id` is unique."}, {"name": "Pupil", "columns": [["id", "INT"], ["name", "TEXT"], ["club_id", "INT"]], "note": "`id` is unique. `club_id` is always a club in `Club`."}],
+ "columns": ["title", "pupils"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Club": [[1, "Robots"], [2, "Drama"], [3, "Law"]], "Pupil": [[1, "Jo", 1], [2, "Jan", 1], [3, "Mo", 2]]}], [["Robots", 2], ["Drama", 1], ["Law", 1]], "d369c9eb31a1029d"], "submit": [1, "wrong_answer", [{"Club": [[1, "B"], [2, "A"]], "Pupil": []}], [["A", 1], ["B", 1]], "6d37a8bcd22e4e2f"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Club": [[1, "Robots"], [2, "Drama"], [3, "Law"]], "Pupil": [[1, "Jo", 1], [2, "Jan", 1], [3, "Mo", 2]]}], [["Robots", 2], ["Drama", 1]], "8f1e477242a5b39b"], "submit": [1, "wrong_answer", [{"Club": [[1, "B"], [2, "A"]], "Pupil": []}], [], "bcfe41acdaef5208"]}}
+}

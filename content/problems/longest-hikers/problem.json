@@ -1,0 +1,37 @@
+{
+ "id": "longest-hikers",
+ "title": "The Longest Hikers",
+ "topic": "sql-joins",
+ "method": "left-join",
+ "order": 130,
+ "difficulty": "easy",
+ "statement": "Return for each hiker the `name` and the `total` distance of all hikes, 0 if there is none. Sort by `total` from high to low, and equal ones by `name` in dictionary order.",
+ "examples": [
+  {"input": [{"Hiker": [[1, "Ann"], [2, "Bo"], [3, "Ann"], [4, "Cy"]], "Hike": [[1, 1, 120], [2, 2, 300], [3, 1, 30], [4, 3, 90]]}], "output": [["Bo", 300], ["Ann", 150], ["Ann", 90], ["Cy", 0]], "why": "There are two different Anns."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"Hiker": [], "Hike": []}], "expected": [], "visible": false},
+  {"args": [{"Hiker": [[2, "B"], [1, "A"]], "Hike": []}], "expected": [["A", 0], ["B", 0]], "visible": false},
+  {"args": [{"Hiker": [[1, "Ann"], [2, "Bo"], [3, "Ann"], [4, "Cy"]], "Hike": [[1, 1, 120], [2, 2, 300], [3, 1, 30], [4, 3, 90]]}], "expected": [["Bo", 300], ["Ann", 150], ["Ann", 90], ["Cy", 0]], "visible": true},
+  {"args": [{"Hiker": [[0, "Cy"], [1, "Cy"], [2, "Ann"]], "Hike": [[0, 0, 7], [1, 0, 9], [2, 3, 3], [3, 3, 1], [4, 1, 6], [5, 1, 8]]}], "expected": [["Cy", 16], ["Cy", 14], ["Ann", 0]], "visible": false},
+  {"args": [{"Hiker": [[0, "Bo"], [1, "Ivy"], [2, "Dee"], [3, "Dee"], [4, "Cy"], [5, "Eli"], [6, "Dee"], [7, "Dee"]], "Hike": [[0, 2, 4], [1, 3, 2], [2, 0, 8], [3, 4, 5], [4, 0, 3], [5, 2, 2], [6, 2, 6], [7, 8, 9], [8, 7, 4], [9, 8, 6], [10, 2, 2], [11, 0, 9], [12, 2, 7], [13, 5, 2], [14, 5, 3], [15, 4, 4]]}], "expected": [["Dee", 21], ["Bo", 20], ["Cy", 9], ["Eli", 5], ["Dee", 4], ["Dee", 2], ["Dee", 0], ["Ivy", 0]], "visible": false},
+  {"args": [{"Hiker": [[0, "Pia"], [1, "Oz"], [2, "Ned"], [3, "Cy"], [4, "Pia"], [5, "Mia"], [6, "Ann"], [7, "Oz"], [8, "Pia"], [9, "Kim"], [10, "Oz"], [11, "Bo"], [12, "Bo"], [13, "Eli"], [14, "Cy"]], "Hike": [[0, 12, 8], [1, 13, 3], [2, 3, 1], [3, 15, 6], [4, 8, 4], [5, 14, 4], [6, 2, 3], [7, 14, 2], [8, 6, 6], [9, 10, 7], [10, 11, 4], [11, 10, 8], [12, 3, 3], [13, 13, 8], [14, 12, 5], [15, 1, 3], [16, 9, 7], [17, 0, 8], [18, 15, 4], [19, 6, 5], [20, 1, 9], [21, 3, 5], [22, 13, 8], [23, 14, 8], [24, 7, 3], [25, 14, 4], [26, 7, 6], [27, 0, 4], [28, 0, 3], [29, 8, 9]]}], "expected": [["Eli", 19], ["Cy", 18], ["Oz", 15], ["Pia", 15], ["Bo", 13], ["Pia", 13], ["Oz", 12], ["Ann", 11], ["Cy", 9], ["Oz", 9], ["Kim", 7], ["Bo", 4], ["Ned", 3], ["Mia", 0], ["Pia", 0]], "visible": false},
+  {"args": [{"Hiker": [[0, "Ned"], [1, "Ann"], [2, "Leo"], [3, "Wes"], [4, "Sue"], [5, "Pia"], [6, "Kim"], [7, "Ned"], [8, "Tom"], [9, "Eli"], [10, "Ann"], [11, "Xia"], [12, "Tom"], [13, "Zed"], [14, "Wes"], [15, "Jo"], [16, "Ivy"], [17, "Bo"], [18, "Leo"], [19, "Vic"], [20, "Wes"], [21, "Uma"], [22, "Wes"], [23, "Xia"], [24, "Quin"]], "Hike": [[0, 19, 4], [1, 14, 6], [2, 22, 5], [3, 7, 9], [4, 1, 9], [5, 16, 6], [6, 13, 7], [7, 6, 1], [8, 10, 8], [9, 14, 5], [10, 7, 1], [11, 4, 9], [12, 0, 3], [13, 2, 3], [14, 3, 9], [15, 9, 4], [16, 11, 2], [17, 18, 2], [18, 14, 7], [19, 3, 8], [20, 8, 1], [21, 10, 5], [22, 5, 9], [23, 6, 5], [24, 9, 2], [25, 6, 1], [26, 18, 9], [27, 18, 2], [28, 22, 6], [29, 5, 2], [30, 22, 6], [31, 10, 4], [32, 4, 2], [33, 1, 2], [34, 16, 7], [35, 7, 2], [36, 4, 1], [37, 3, 2], [38, 13, 2], [39, 16, 4], [40, 21, 1], [41, 12, 6], [42, 15, 7], [43, 3, 5], [44, 4, 1], [45, 10, 1], [46, 23, 4], [47, 1, 4], [48, 7, 5], [49, 9, 5]]}], "expected": [["Wes", 24], ["Ann", 18], ["Wes", 18], ["Ivy", 17], ["Ned", 17], ["Wes", 17], ["Ann", 15], ["Leo", 13], ["Sue", 13], ["Eli", 11], ["Pia", 11], ["Zed", 9], ["Jo", 7], ["Kim", 7], ["Tom", 6], ["Vic", 4], ["Xia", 4], ["Leo", 3], ["Ned", 3], ["Xia", 2], ["Tom", 1], ["Uma", 1], ["Bo", 0], ["Quin", 0], ["Wes", 0]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null", "wrong_group", "wrong_join"],
+ "hints": [
+  "What if two hikers are both called Ann?",
+  "Group by the id, not only by the name.",
+  "LEFT JOIN keeps hikers without hikes, and COALESCE turns their NULL into 0. Sort by two columns."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_group", "wrong_2.sql": "missed_null", "wrong_3.sql": "wrong_join"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/top-travellers/"},
+ "tables": [{"name": "Hiker", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique. Two hikers can have the same name."}, {"name": "Hike", "columns": [["id", "INT"], ["hiker_id", "INT"], ["distance", "INT"]], "note": "`id` is unique."}],
+ "columns": ["name", "total"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Hiker": [[1, "Ann"], [2, "Bo"], [3, "Ann"], [4, "Cy"]], "Hike": [[1, 1, 120], [2, 2, 300], [3, 1, 30], [4, 3, 90]]}], [["Bo", 300], ["Ann", 240], ["Cy", 0]], "f81c1c850630ec0b"], "submit": [2, "wrong_answer", [{"Hiker": [[1, "Ann"], [2, "Bo"], [3, "Ann"], [4, "Cy"]], "Hike": [[1, 1, 120], [2, 2, 300], [3, 1, 30], [4, 3, 90]]}], [["Bo", 300], ["Ann", 240], ["Cy", 0]], "caf2174a18d2d19e"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Hiker": [[1, "Ann"], [2, "Bo"], [3, "Ann"], [4, "Cy"]], "Hike": [[1, 1, 120], [2, 2, 300], [3, 1, 30], [4, 3, 90]]}], [["Bo", 300], ["Ann", 150], ["Ann", 90], ["Cy", null]], "9c7e67c108628814"], "submit": [1, "wrong_answer", [{"Hiker": [[2, "B"], [1, "A"]], "Hike": []}], [["A", null], ["B", null]], "2e89ae9816696f4f"]}, "wrong_3.sql": {"run": [0, "wrong_answer", [{"Hiker": [[1, "Ann"], [2, "Bo"], [3, "Ann"], [4, "Cy"]], "Hike": [[1, 1, 120], [2, 2, 300], [3, 1, 30], [4, 3, 90]]}], [["Bo", 300], ["Ann", 150], ["Ann", 90]], "315377d763960909"], "submit": [1, "wrong_answer", [{"Hiker": [[2, "B"], [1, "A"]], "Hike": []}], [], "8d986b5489224b98"]}}
+}

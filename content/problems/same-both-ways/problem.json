@@ -1,0 +1,42 @@
+{
+ "id": "same-both-ways",
+ "title": "Same Both Ways",
+ "topic": "others",
+ "method": "simulation",
+ "order": 121,
+ "difficulty": "easy",
+ "statement": "Return True if the whole number `n` reads the same from left to right and from right to left. A negative number never does, because of its minus sign. Try it without turning the number into text.",
+ "examples": [
+  {"input": [121], "output": true, "why": ""},
+  {"input": [-121], "output": false, "why": "Backwards it would be 121-."}
+ ],
+ "constraints": ["-2³¹ <= n < 2³¹"],
+ "function": "same_both_ways",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": true, "visible": false},
+  {"args": [7], "expected": true, "visible": false},
+  {"args": [10], "expected": false, "visible": false},
+  {"args": [11], "expected": true, "visible": false},
+  {"args": [121], "expected": true, "visible": true},
+  {"args": [100], "expected": false, "visible": false},
+  {"args": [-121], "expected": false, "visible": true},
+  {"args": [1001], "expected": true, "visible": false},
+  {"args": [1221], "expected": true, "visible": false},
+  {"args": [12321], "expected": true, "visible": false},
+  {"args": [123421], "expected": false, "visible": false},
+  {"args": [2147447412], "expected": true, "visible": false},
+  {"args": [2147483647], "expected": false, "visible": false}
+ ],
+ "time": "O(number of digits)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "How do you get the last digit of a number?",
+  "Build the number backwards and compare.",
+  "`n % 10` is the last digit and `n // 10` removes it. Append each digit to a new number by multiplying that by 10. At the end compare it with the original."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/palindrome-number/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [-121], true, "f1483dae6407968a"], "submit": [12, "wrong_answer", [-121], true, "a66ae8ccb9ef8571"]}, "wrong_2.py": {"run": [1, "wrong_answer", [121], false, "29d15d2c417ea887"], "submit": [6, "wrong_answer", [7], false, "125cf36826632ee8"]}}
+}

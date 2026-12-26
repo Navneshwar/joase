@@ -1,0 +1,13 @@
+WITH runs AS (
+    -- The number of failures so far stays the same during one run.
+    SELECT player, result,
+           SUM(result <> 'win') OVER (PARTITION BY player ORDER BY day) AS run
+    FROM Duel
+), lengths AS (
+    SELECT player, run, COUNT(*) AS wins
+    FROM runs
+    GROUP BY player, run
+)
+SELECT player, MAX(wins) AS best
+FROM lengths
+GROUP BY player

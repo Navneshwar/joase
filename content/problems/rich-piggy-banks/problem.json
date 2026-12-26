@@ -1,0 +1,37 @@
+{
+ "id": "rich-piggy-banks",
+ "title": "Rich Piggy Banks",
+ "topic": "sql-joins",
+ "method": "inner-join",
+ "order": 128,
+ "difficulty": "easy",
+ "statement": "The balance of a piggy bank is the sum of all its amounts. Return `name` and `balance` of all children with a balance above 1000.",
+ "examples": [
+  {"input": [{"Child": [[1, "Ann"], [2, "Bo"]], "Coin": [[1, 1, 700], [2, 1, 700], [3, 1, -300], [4, 2, 1000]]}], "output": [["Ann", 1100]], "why": "Bo has exactly 1000, which is not above it."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Child": [], "Coin": []}], "expected": [], "visible": false},
+  {"args": [{"Child": [[1, "A"]], "Coin": []}], "expected": [], "visible": false},
+  {"args": [{"Child": [[1, "A"]], "Coin": [[1, 1, 1001]]}], "expected": [["A", 1001]], "visible": false},
+  {"args": [{"Child": [[1, "Ann"], [2, "Bo"]], "Coin": [[1, 1, 700], [2, 1, 700], [3, 1, -300], [4, 2, 1000]]}], "expected": [["Ann", 1100]], "visible": true},
+  {"args": [{"Child": [[0, "Ann"], [1, "Bo"], [2, "Cy"]], "Coin": [[0, 2, 502], [1, 1, 726], [2, 1, 87], [3, 0, -194], [4, 0, -297], [5, 0, 400], [6, 1, 42], [7, 1, 108], [8, 0, 890], [9, 0, 765], [10, 2, 619], [11, 1, 715], [12, 1, 83], [13, 0, 258], [14, 2, 532]]}], "expected": [["Ann", 1822], ["Bo", 1761], ["Cy", 1653]], "visible": false},
+  {"args": [{"Child": [[0, "Ann"], [1, "Bo"], [2, "Cy"], [3, "Dee"], [4, "Eli"], [5, "Fay"]], "Coin": [[0, 4, 876], [1, 4, -186], [2, 1, 264], [3, 2, 790], [4, 0, 799], [5, 3, 344], [6, 5, 266], [7, 2, 404], [8, 1, 459], [9, 0, -136], [10, 1, -66], [11, 0, 340], [12, 2, 0], [13, 5, 536], [14, 3, 466], [15, 0, 422], [16, 2, -167], [17, 5, 40], [18, 5, 497], [19, 5, 4], [20, 2, 88], [21, 4, 351], [22, 2, 653], [23, 0, 668], [24, 2, -52], [25, 4, 735], [26, 0, 72], [27, 1, 184], [28, 4, 507], [29, 5, 859]]}], "expected": [["Ann", 2165], ["Cy", 1716], ["Eli", 2283], ["Fay", 2202]], "visible": false},
+  {"args": [{"Child": [[0, "Ann"], [1, "Bo"], [2, "Cy"], [3, "Dee"], [4, "Eli"], [5, "Fay"], [6, "Gus"], [7, "Hal"], [8, "Ivy"], [9, "Jo"], [10, "Kim"], [11, "Leo"]], "Coin": [[0, 9, 109], [1, 7, 837], [2, 10, 508], [3, 2, -153], [4, 0, 354], [5, 7, 298], [6, 11, 146], [7, 5, -214], [8, 2, 856], [9, 6, 722], [10, 10, 133], [11, 10, 421], [12, 9, -263], [13, 5, -10], [14, 4, 719], [15, 2, 509], [16, 6, 805], [17, 0, 118], [18, 3, -123], [19, 11, -110], [20, 0, 863], [21, 7, 576], [22, 11, 769], [23, 4, 643], [24, 1, -9], [25, 2, -257], [26, 6, -229], [27, 2, 240], [28, 11, 15], [29, 8, 676], [30, 5, 492], [31, 7, 138], [32, 1, -62], [33, 7, 322], [34, 8, 334], [35, 3, 673], [36, 9, 465], [37, 4, 520], [38, 11, 669], [39, 9, 750], [40, 11, -160], [41, 9, 686], [42, 6, 854], [43, 6, 189], [44, 3, 788], [45, 0, 743], [46, 4, 442], [47, 7, 762], [48, 0, 494], [49, 5, 326], [50, 7, 511], [51, 11, 90], [52, 9, 236], [53, 9, -242], [54, 5, 538], [55, 5, 794], [56, 1, 14], [57, 9, 321], [58, 10, 534], [59, 4, 99]]}], "expected": [["Ann", 2572], ["Cy", 1195], ["Dee", 1338], ["Eli", 2423], ["Fay", 1926], ["Gus", 2341], ["Hal", 3444], ["Ivy", 1010], ["Jo", 2062], ["Kim", 1596], ["Leo", 1419]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "off_by_one", "wrong_group"],
+ "hints": [
+  "Where are the names, and where are the amounts?",
+  "Join both tables, then add up per child.",
+  "Join on the piggy bank, group by child, and sum the amounts. The limit is about the sum, so it goes in HAVING."
+ ],
+ "wrong": {"wrong_1.sql": "off_by_one", "wrong_2.sql": "wrong_group"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/bank-account-summary-ii/"},
+ "tables": [{"name": "Child", "columns": [["piggy", "INT"], ["name", "TEXT"]], "note": "`piggy` is unique, and so is `name`."}, {"name": "Coin", "columns": [["id", "INT"], ["piggy", "INT"], ["amount", "INT"]], "note": "`id` is unique. `amount` is positive when money goes in and negative when it comes out."}],
+ "columns": ["name", "balance"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Child": [[1, "Ann"], [2, "Bo"]], "Coin": [[1, 1, 700], [2, 1, 700], [3, 1, -300], [4, 2, 1000]]}], [["Ann", 1100], ["Bo", 1000]], "73c33c08e50e2513"], "submit": [6, "wrong_answer", [{"Child": [[1, "Ann"], [2, "Bo"]], "Coin": [[1, 1, 700], [2, 1, 700], [3, 1, -300], [4, 2, 1000]]}], [["Ann", 1100], ["Bo", 1000]], "3d459444eb391ace"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Child": [[1, "Ann"], [2, "Bo"]], "Coin": [[1, 1, 700], [2, 1, 700], [3, 1, -300], [4, 2, 1000]]}], [], "e44db17941061375"], "submit": [3, "wrong_answer", [{"Child": [[1, "Ann"], [2, "Bo"]], "Coin": [[1, 1, 700], [2, 1, 700], [3, 1, -300], [4, 2, 1000]]}], [], "927f0892a4cc6ac4"]}}
+}

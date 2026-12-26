@@ -1,0 +1,42 @@
+{
+ "id": "flower-breeding",
+ "title": "Flower Breeding",
+ "topic": "graphs",
+ "method": "breadth-first-search",
+ "order": 128,
+ "difficulty": "medium",
+ "statement": "The colour of a flower is a code of 8 letters, each `A`, `C`, `G` or `T`. In one breeding step exactly one letter changes, and the new code must be in the list `known`. Return the smallest number of steps from the code `start` to the code `goal`, or -1 if it cannot be done. If both are equal, return 0. The start does not have to be in the list.",
+ "examples": [
+  {"input": ["AACCGGTT", "AAACGGTA", ["AACCGGTA", "AACCGCTA", "AAACGGTA"]], "output": 2, "why": ""},
+  {"input": ["AACCGGTT", "AACCGGTA", []], "output": -1, "why": ""}
+ ],
+ "constraints": ["0 <= len(known) <= 1000"],
+ "function": "flower_breeding",
+ "compare": "return",
+ "tests": [
+  {"args": ["AACCGGTT", "AACCGGTA", []], "expected": -1, "visible": true},
+  {"args": ["AAAAAAAA", "AAAAAAAA", []], "expected": 0, "visible": false},
+  {"args": ["AAAAAAAA", "CCAAAAAA", ["CCAAAAAA"]], "expected": -1, "visible": false},
+  {"args": ["AAAAAAAA", "CCAAAAAA", ["CAAAAAAA", "CCAAAAAA"]], "expected": 2, "visible": false},
+  {"args": ["AACCGGTT", "AAACGGTA", ["AACCGGTA", "AACCGCTA", "AAACGGTA"]], "expected": 2, "visible": true},
+  {"args": ["AAAAAAAA", "AAAAAAAC", ["CAAAAAAA", "CCAAAAAA", "ACAAAAAA", "AAAAAAAC"]], "expected": 1, "visible": false},
+  {"args": ["AAAAAAAA", "AAAAACCA", ["AAAAAAAG", "AAAAAACC", "AAAAACAG", "AAAAACCA", "AAAAACCC"]], "expected": -1, "visible": false},
+  {"args": ["AAAAAAAA", "AAAAAGCA", ["AAAAAACA", "AAAAAAGA", "AAAAAAGC", "AAAAAAGG", "AAAAACAA", "AAAAACCA", "AAAAACGC", "AAAAAGCA"]], "expected": 2, "visible": false},
+  {"args": ["AAAAAAAA", "AAAAAGGG", ["AAAAAAAG", "AAAAAACA", "AAAAAAGG", "AAAAACAG", "AAAAACGA", "AAAAAGGA", "AAAAAGGC", "AAAAAGGG"]], "expected": 3, "visible": false},
+  {"args": ["AAAAAAAA", "AAAAACGC", ["AAAAAAAG", "AAAAAACA", "AAAAAAGC", "AAAAAAGG", "AAAAACAC", "AAAAACAG", "AAAAACGC", "AAAAAGAA", "AAAAAGAG", "AAAAAGGC", "AAAAAGGG"]], "expected": 4, "visible": false},
+  {"args": ["AAAAAAAA", "AAAAAGCG", ["AAAAAAAA", "AAAAAACA", "AAAAAACG", "AAAAAAGG", "AAAAACAA", "AAAAACCA", "AAAAAGAC", "AAAAAGCA", "AAAAAGCC", "AAAAAGCG", "AAAAAGGA", "AAAAAGGG"]], "expected": 3, "visible": false},
+  {"args": ["AAAAAAAA", "AAAAAGGC", ["AAAAAACA", "AAAAAAGC", "AAAAAAGG", "AAAAACAC", "AAAAACAG", "AAAAACCA", "AAAAACCC", "AAAAACGC", "AAAAACGG", "AAAAAGAA", "AAAAAGCA", "AAAAAGCG", "AAAAAGGA", "AAAAAGGC", "AAAAAGGG"]], "expected": 3, "visible": false},
+  {"args": ["AAAAAAAA", "TTTTTTTT", ["AAAAAAAA", "AAAAAAAT", "AAAAAATA", "AAAAAATT", "AAAAATAA", "AAAAATAT", "AAAAATTA", "AAAAATTT", "AAAATAAA", "AAAATAAT", "AAAATATA", "AAAATATT", "AAAATTAA", "AAAATTAT", "AAAATTTA", "AAAATTTT", "AAATAAAA", "AAATAAAT", "AAATAATA", "AAATAATT", "AAATATAA", "AAATATAT", "AAATATTA", "AAATATTT", "AAATTAAA", "AAATTAAT", "AAATTATA", "AAATTATT", "AAATTTAA", "AAATTTAT", "AAATTTTA", "AAATTTTT", "AATAAAAA", "AATAAAAT", "AATAAATA", "AATAAATT", "AATAATAA", "AATAATAT", "AATAATTA", "AATAATTT", "AATATAAA", "AATATAAT", "AATATATA", "AATATATT", "AATATTAA", "AATATTAT", "AATATTTA", "AATATTTT", "AATTAAAA", "AATTAAAT", "AATTAATA", "AATTATAA", "AATTATAT", "AATTATTA", "AATTATTT", "AATTTAAA", "AATTTAAT", "AATTTATA", "AATTTATT", "AATTTTAA", "AATTTTAT", "AATTTTTA", "AATTTTTT", "ATAAAAAA", "ATAAAAAT", "ATAAAATA", "ATAAAATT", "ATAAATAA", "ATAAATAT", "ATAAATTA", "ATAAATTT", "ATAATAAA", "ATAATAAT", "ATAATATA", "ATAATATT", "ATAATTAA", "ATAATTAT", "ATAATTTA", "ATAATTTT", "ATATAAAA", "ATATAAAT", "ATATAATA", "ATATAATT", "ATATATAA", "ATATATAT", "ATATATTA", "ATATATTT", "ATATTAAA", "ATATTAAT", "ATATTATA", "ATATTATT", "ATATTTAA", "ATATTTAT", "ATATTTTA", "ATATTTTT", "ATTAAAAA", "ATTAAAAT", "ATTAAATA", "ATTAAATT", "ATTAATAA", "ATTAATAT", "ATTAATTA", "ATTAATTT", "ATTATAAA", "ATTATAAT", "ATTATATA", "ATTATATT", "ATTATTAA", "ATTATTTA", "ATTATTTT", "ATTTAAAA", "ATTTAAAT", "ATTTAATA", "ATTTAATT", "ATTTATAA", "ATTTATAT", "ATTTATTA", "ATTTATTT", "ATTTTAAA", "ATTTTAAT", "ATTTTATA", "ATTTTATT", "ATTTTTAA", "ATTTTTTA", "ATTTTTTT", "TAAAAAAA", "TAAAAAAT", "TAAAAATA", "TAAAAATT", "TAAAATAA", "TAAAATAT", "TAAAATTA", "TAAAATTT", "TAAATAAA", "TAAATAAT", "TAAATATA", "TAAATATT", "TAAATTAA", "TAAATTAT", "TAAATTTA", "TAAATTTT", "TAATAAAA", "TAATAAAT", "TAATAATA", "TAATAATT", "TAATATAA", "TAATATAT", "TAATATTA", "TAATATTT", "TAATTAAA", "TAATTAAT", "TAATTATA", "TAATTATT", "TAATTTAA", "TAATTTAT", "TAATTTTA", "TAATTTTT", "TATAAAAA", "TATAAAAT", "TATAAATA", "TATAAATT", "TATAATAA", "TATAATAT", "TATAATTA", "TATAATTT", "TATATAAA", "TATATAAT", "TATATATA", "TATATATT", "TATATTAA", "TATATTAT", "TATATTTA", "TATATTTT", "TATTAAAA", "TATTAAAT", "TATTAATA", "TATTAATT", "TATTATAA", "TATTATAT", "TATTATTA", "TATTATTT", "TATTTAAA", "TATTTAAT", "TATTTATA", "TATTTATT", "TATTTTAA", "TATTTTAT", "TATTTTTA", "TATTTTTT", "TTAAAAAA", "TTAAAAAT", "TTAAAATA", "TTAAAATT", "TTAAATAA", "TTAAATAT", "TTAAATTA", "TTAAATTT", "TTAATAAA", "TTAATAAT", "TTAATATA", "TTAATATT", "TTAATTAA", "TTAATTAT", "TTAATTTA", "TTAATTTT", "TTATAAAA", "TTATAAAT", "TTATAATA", "TTATAATT", "TTATATAA", "TTATATAT", "TTATATTA", "TTATATTT", "TTATTAAA", "TTATTAAT", "TTATTATA", "TTATTATT", "TTATTTAA", "TTATTTAT", "TTATTTTA", "TTATTTTT", "TTTAAAAA", "TTTAAAAT", "TTTAAATA", "TTTAAATT", "TTTAATAA", "TTTAATAT", "TTTAATTA", "TTTAATTT", "TTTATAAA", "TTTATAAT", "TTTATATA", "TTTATATT", "TTTATTAA", "TTTATTAT", "TTTATTTA", "TTTATTTT", "TTTTAAAA", "TTTTAAAT", "TTTTAATA", "TTTTAATT", "TTTTATAA", "TTTTATAT", "TTTTATTA", "TTTTATTT", "TTTTTAAA", "TTTTTAAT", "TTTTTATA", "TTTTTATT", "TTTTTTAA", "TTTTTTAT", "TTTTTTTA", "TTTTTTTT"]], "expected": 8, "visible": false}
+ ],
+ "time": "O(codes · 8 · 4)",
+ "space": "O(codes)",
+ "mistakes": ["misread", "wrong_structure"],
+ "hints": [
+  "Which codes can you reach in one step?",
+  "Codes are places, and a change of one letter is a link. You look for the shortest way.",
+  "Search in waves from the start. For each code try all other letters at every place, and keep those in the list that you have not used yet. The first time you see the goal, the number of steps is the smallest."
+ ],
+ "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-genetic-mutation/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["AAAAAAAA", "AAAAAGGC", ["AAAAAACA", "AAAAAAGC", "AAAAAAGG", "AAAAACAC", "AAAAACAG", "AAAAACCA", "AAAAACCC", "AAAAACGC", "AAAAACGG", "AAAAAGAA", "AAAAAGCA", "AAAAAGCG", "AAAAAGGA", "AAAAAGGC", "AAAAAGGG"]], 5, "42f2ae4feefeea3a"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", ["AAAAAAAA", "CCAAAAAA", ["CCAAAAAA"]], 2, "9130fdb7f8d374ad"]}}
+}

@@ -1,0 +1,38 @@
+{
+ "id": "market-ticket-labels",
+ "title": "Market Ticket Labels",
+ "topic": "sql-joins",
+ "method": "inner-join",
+ "order": 103,
+ "difficulty": "easy",
+ "statement": "At a rope market, each sale ticket names a ware by id. Print one row per ticket with the ware's label and the number of units on that ticket. Return `ticket`, `label`, `units` in that column order.",
+ "examples": [
+  {"input": [{"Ware": [[4, "Twine"], [2, "Twine"]], "Sale": [[2, 4, 8], [6, 4, 3]]}], "output": [[2, "Twine", 8], [6, "Twine", 3]], "why": "The two tickets both refer to ware 4 and keep their own quantities."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows",
+ "tests": [
+  {"args": [{"Ware": [], "Sale": []}], "expected": [], "visible": false},
+  {"args": [{"Ware": [[0, "Hook"]], "Sale": [[0, 0, 5]]}], "expected": [[0, "Hook", 5]], "visible": false},
+  {"args": [{"Ware": [[4, "Twine"], [2, "Twine"]], "Sale": [[2, 4, 8], [6, 4, 3]]}], "expected": [[2, "Twine", 8], [6, "Twine", 3]], "visible": true},
+  {"args": [{"Ware": [[0, "Cord"], [2, "Hook"], [1, "Cord"]], "Sale": [[1, 1, 2], [0, 2, 1], [2, 1, 1]]}], "expected": [[1, "Cord", 2], [0, "Hook", 1], [2, "Cord", 1]], "visible": false},
+  {"args": [{"Ware": [[0, "Hook"], [1, "Hook"], [8, "Hook"], [4, "Hook"], [2, "Hook"], [3, "Cord"], [7, "Cord"], [6, "Hook"], [5, "Hook"], [9, "Cord"]], "Sale": [[6, 4, 6], [1, 2, 4], [4, 9, 4], [9, 4, 2], [7, 4, 1], [8, 9, 5], [3, 0, 5], [2, 5, 5], [0, 8, 3], [5, 5, 4]]}], "expected": [[6, "Hook", 6], [1, "Hook", 4], [4, "Cord", 4], [9, "Hook", 2], [7, "Hook", 1], [8, "Cord", 5], [3, "Hook", 5], [2, "Hook", 5], [0, "Hook", 3], [5, "Hook", 4]], "visible": false},
+  {"args": [{"Ware": [[2, "Cord"], [13, "Hook"], [8, "Cord"], [4, "Hook"], [11, "Hook"], [14, "Cord"], [6, "Cord"], [16, "Cord"], [0, "Cord"], [5, "Hook"], [1, "Cord"], [12, "Cord"], [10, "Hook"], [3, "Hook"], [7, "Hook"], [15, "Cord"], [9, "Hook"]], "Sale": [[13, 0, 4], [3, 0, 2], [8, 4, 5], [10, 9, 1], [0, 16, 6], [12, 12, 3], [1, 2, 4], [6, 13, 6], [15, 5, 4], [7, 14, 2], [11, 7, 3], [4, 6, 1], [14, 4, 6], [16, 0, 5], [9, 14, 1], [2, 10, 6], [5, 6, 6]]}], "expected": [[13, "Cord", 4], [3, "Cord", 2], [8, "Hook", 5], [10, "Hook", 1], [0, "Cord", 6], [12, "Cord", 3], [1, "Cord", 4], [6, "Hook", 6], [15, "Hook", 4], [7, "Cord", 2], [11, "Hook", 3], [4, "Cord", 1], [14, "Hook", 6], [16, "Cord", 5], [9, "Cord", 1], [2, "Hook", 6], [5, "Cord", 6]], "visible": false},
+  {"args": [{"Ware": [[19, "Hook"], [26, "Hook"], [23, "Cord"], [15, "Hook"], [27, "Cord"], [0, "Hook"], [9, "Hook"], [17, "Cord"], [13, "Cord"], [11, "Cord"], [1, "Hook"], [2, "Cord"], [22, "Hook"], [4, "Hook"], [21, "Hook"], [25, "Hook"], [3, "Hook"], [14, "Hook"], [7, "Hook"], [6, "Hook"], [5, "Hook"], [8, "Hook"], [16, "Hook"], [10, "Cord"], [12, "Hook"], [18, "Hook"], [24, "Cord"], [20, "Cord"]], "Sale": [[11, 27, 1], [13, 13, 6], [0, 0, 4], [16, 22, 3], [23, 26, 3], [7, 20, 1], [14, 27, 4], [6, 21, 2], [27, 2, 5], [12, 15, 5], [2, 9, 5], [26, 2, 6], [21, 3, 1], [22, 23, 2], [15, 12, 1], [8, 2, 5], [3, 9, 2], [25, 2, 5], [20, 9, 1], [18, 24, 6], [5, 1, 4], [19, 13, 5], [24, 26, 1], [4, 18, 6], [9, 0, 5], [10, 22, 6], [1, 22, 5], [17, 4, 4]]}], "expected": [[11, "Cord", 1], [13, "Cord", 6], [0, "Hook", 4], [16, "Hook", 3], [23, "Hook", 3], [7, "Cord", 1], [14, "Cord", 4], [6, "Hook", 2], [27, "Cord", 5], [12, "Hook", 5], [2, "Hook", 5], [26, "Cord", 6], [21, "Hook", 1], [22, "Cord", 2], [15, "Hook", 1], [8, "Cord", 5], [3, "Hook", 2], [25, "Cord", 5], [20, "Hook", 1], [18, "Cord", 6], [5, "Hook", 4], [19, "Cord", 5], [24, "Hook", 1], [4, "Hook", 6], [9, "Hook", 5], [10, "Hook", 6], [1, "Hook", 5], [17, "Hook", 4]], "visible": false},
+  {"args": [{"Ware": [[25, "Hook"], [14, "Cord"], [37, "Hook"], [21, "Cord"], [41, "Cord"], [4, "Hook"], [3, "Hook"], [18, "Cord"], [13, "Cord"], [2, "Hook"], [10, "Hook"], [17, "Hook"], [19, "Cord"], [15, "Cord"], [5, "Hook"], [9, "Hook"], [39, "Cord"], [24, "Hook"], [11, "Cord"], [0, "Cord"], [32, "Hook"], [23, "Hook"], [28, "Hook"], [31, "Cord"], [38, "Hook"], [34, "Hook"], [27, "Hook"], [12, "Cord"], [6, "Cord"], [40, "Hook"], [7, "Hook"], [26, "Cord"], [42, "Hook"], [20, "Cord"], [1, "Cord"], [36, "Hook"], [33, "Cord"], [8, "Cord"], [35, "Cord"], [30, "Hook"], [29, "Hook"], [22, "Hook"], [16, "Hook"]], "Sale": [[30, 17, 1], [31, 10, 6], [42, 30, 4], [0, 40, 2], [5, 12, 5], [14, 24, 2], [41, 15, 4], [7, 16, 6], [4, 11, 5], [25, 25, 5], [21, 18, 6], [19, 20, 1], [27, 1, 1], [6, 30, 6], [37, 14, 3], [15, 6, 5], [33, 3, 3], [2, 42, 3], [34, 10, 6], [29, 37, 6], [18, 1, 4], [35, 34, 6], [13, 37, 5], [38, 22, 3], [39, 37, 3], [24, 30, 2], [28, 23, 1], [9, 29, 4], [36, 27, 2], [26, 10, 2], [20, 18, 5], [12, 5, 4], [40, 24, 3], [3, 7, 6], [10, 24, 3], [23, 14, 2], [22, 7, 3], [16, 17, 5], [8, 35, 2], [11, 37, 5], [17, 7, 1], [1, 14, 4], [32, 0, 4]]}], "expected": [[30, "Hook", 1], [31, "Hook", 6], [42, "Hook", 4], [0, "Hook", 2], [5, "Cord", 5], [14, "Hook", 2], [41, "Cord", 4], [7, "Hook", 6], [4, "Cord", 5], [25, "Hook", 5], [21, "Cord", 6], [19, "Cord", 1], [27, "Cord", 1], [6, "Hook", 6], [37, "Cord", 3], [15, "Cord", 5], [33, "Hook", 3], [2, "Hook", 3], [34, "Hook", 6], [29, "Hook", 6], [18, "Cord", 4], [35, "Hook", 6], [13, "Hook", 5], [38, "Hook", 3], [39, "Hook", 3], [24, "Hook", 2], [28, "Hook", 1], [9, "Hook", 4], [36, "Hook", 2], [26, "Hook", 2], [20, "Cord", 5], [12, "Hook", 4], [40, "Hook", 3], [3, "Hook", 6], [10, "Hook", 3], [23, "Cord", 2], [22, "Hook", 3], [16, "Hook", 5], [8, "Cord", 2], [11, "Hook", 5], [17, "Hook", 1], [1, "Cord", 4], [32, "Cord", 4]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "wrong_join"],
+ "hints": [
+  "Which id identifies the item on a ticket?",
+  "Join each sale to the ware catalog.",
+  "Use the ware reference to find the label. Keep the ticket and quantity from the sale."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_join"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/product-sales-analysis-i/"},
+ "tables": [{"name": "Ware", "columns": [["id", "INT"], ["label", "TEXT"]], "note": "Unique id. Several wares may share a label. All columns are non-NULL."}, {"name": "Sale", "columns": [["ticket", "INT"], ["ware", "INT"], ["units", "INT"]], "note": "Unique ticket. Each sale refers to a listed ware. All columns are non-NULL."}],
+ "columns": ["ticket", "label", "units"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Ware": [[4, "Twine"], [2, "Twine"]], "Sale": [[2, 4, 8], [6, 4, 3]]}], [[2, "Twine", 8]], "229a98fb320689ce"], "submit": [2, "wrong_answer", [{"Ware": [[4, "Twine"], [2, "Twine"]], "Sale": [[2, 4, 8], [6, 4, 3]]}], [[2, "Twine", 8]], "45c70a6b15730727"]}}
+}

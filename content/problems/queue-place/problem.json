@@ -6,396 +6,43 @@
  "difficulty": "easy",
  "statement": "Children stand in a queue from shortest to tallest. Heights are integers and may repeat. A newcomer joins in front of everyone who is as tall or taller, so the queue stays in order. Return the zero-based position where the newcomer stands. The queue may be empty.",
  "examples": [
-  {
-   "input": [
-    [
-     2,
-     4,
-     9
-    ],
-    4
-   ],
-   "output": 1,
-   "why": "The newcomer stands in front of the child who is also 4."
-  },
-  {
-   "input": [
-    [
-     2,
-     4,
-     9
-    ],
-    5
-   ],
-   "output": 2,
-   "why": "Two children are shorter than 5, so the newcomer takes position 2."
-  }
+  {"input": [[2, 4, 9], 4], "output": 1, "why": "The newcomer stands in front of the child who is also 4."},
+  {"input": [[2, 4, 9], 5], "output": 2, "why": "Two children are shorter than 5, so the newcomer takes position 2."}
  ],
  "function": "queue_place",
  "compare": "return",
  "tests": [
-  {
-   "args": [
-    [],
-    5
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     5
-    ],
-    5
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     5
-    ],
-    2
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     5
-    ],
-    9
-   ],
-   "expected": 1,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     2,
-     4,
-     9
-    ],
-    4
-   ],
-   "expected": 1,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     2,
-     4,
-     9
-    ],
-    5
-   ],
-   "expected": 2,
-   "visible": true
-  },
-  {
-   "args": [
-    [
-     2,
-     2,
-     2
-    ],
-    2
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -14,
-     13,
-     54,
-     56
-    ],
-    46
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -14,
-     13,
-     54,
-     56
-    ],
-    48
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -14,
-     13,
-     54,
-     56
-    ],
-    15
-   ],
-   "expected": 2,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -15,
-     -13,
-     7,
-     8,
-     19,
-     43
-    ],
-    9
-   ],
-   "expected": 4,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -15,
-     -13,
-     7,
-     8,
-     19,
-     43
-    ],
-    35
-   ],
-   "expected": 5,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -15,
-     -13,
-     7,
-     8,
-     19,
-     43
-    ],
-    64
-   ],
-   "expected": 6,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -16,
-     2,
-     10,
-     31,
-     33,
-     33,
-     36,
-     45,
-     59
-    ],
-    34
-   ],
-   "expected": 6,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -16,
-     2,
-     10,
-     31,
-     33,
-     33,
-     36,
-     45,
-     59
-    ],
-    20
-   ],
-   "expected": 3,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -16,
-     2,
-     10,
-     31,
-     33,
-     33,
-     36,
-     45,
-     59
-    ],
-    -23
-   ],
-   "expected": 0,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -16,
-     -14,
-     -11,
-     -10,
-     -8,
-     -7,
-     -1,
-     2,
-     8,
-     11,
-     13,
-     15,
-     23,
-     41,
-     45,
-     49,
-     49,
-     50,
-     50,
-     56
-    ],
-    4
-   ],
-   "expected": 8,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -16,
-     -14,
-     -11,
-     -10,
-     -8,
-     -7,
-     -1,
-     2,
-     8,
-     11,
-     13,
-     15,
-     23,
-     41,
-     45,
-     49,
-     49,
-     50,
-     50,
-     56
-    ],
-    -3
-   ],
-   "expected": 6,
-   "visible": false
-  },
-  {
-   "args": [
-    [
-     -16,
-     -14,
-     -11,
-     -10,
-     -8,
-     -7,
-     -1,
-     2,
-     8,
-     11,
-     13,
-     15,
-     23,
-     41,
-     45,
-     49,
-     49,
-     50,
-     50,
-     56
-    ],
-    -6
-   ],
-   "expected": 6,
-   "visible": false
-  }
+  {"args": [[], 5], "expected": 0, "visible": false},
+  {"args": [[5], 5], "expected": 0, "visible": false},
+  {"args": [[5], 2], "expected": 0, "visible": false},
+  {"args": [[5], 9], "expected": 1, "visible": false},
+  {"args": [[2, 4, 9], 4], "expected": 1, "visible": true},
+  {"args": [[2, 4, 9], 5], "expected": 2, "visible": true},
+  {"args": [[2, 2, 2], 2], "expected": 0, "visible": false},
+  {"args": [[-14, 13, 54, 56], 46], "expected": 2, "visible": false},
+  {"args": [[-14, 13, 54, 56], 48], "expected": 2, "visible": false},
+  {"args": [[-14, 13, 54, 56], 15], "expected": 2, "visible": false},
+  {"args": [[-15, -13, 7, 8, 19, 43], 9], "expected": 4, "visible": false},
+  {"args": [[-15, -13, 7, 8, 19, 43], 35], "expected": 5, "visible": false},
+  {"args": [[-15, -13, 7, 8, 19, 43], 64], "expected": 6, "visible": false},
+  {"args": [[-16, 2, 10, 31, 33, 33, 36, 45, 59], 34], "expected": 6, "visible": false},
+  {"args": [[-16, 2, 10, 31, 33, 33, 36, 45, 59], 20], "expected": 3, "visible": false},
+  {"args": [[-16, 2, 10, 31, 33, 33, 36, 45, 59], -23], "expected": 0, "visible": false},
+  {"args": [[-16, -14, -11, -10, -8, -7, -1, 2, 8, 11, 13, 15, 23, 41, 45, 49, 49, 50, 50, 56], 4], "expected": 8, "visible": false},
+  {"args": [[-16, -14, -11, -10, -8, -7, -1, 2, 8, 11, 13, 15, 23, 41, 45, 49, 49, 50, 50, 56], -3], "expected": 6, "visible": false},
+  {"args": [[-16, -14, -11, -10, -8, -7, -1, 2, 8, 11, 13, 15, 23, 41, 45, 49, 49, 50, 50, 56], -6], "expected": 6, "visible": false}
  ],
- "mistakes": [
-  "wrong_start",
-  "misread",
-  "off_by_one",
-  "missed_empty"
- ],
+ "mistakes": ["wrong_start", "misread", "off_by_one", "missed_empty"],
  "hints": [
   "Which children must stand in front of the newcomer?",
   "Look for a border: the first child who is not shorter than the newcomer.",
   "Keep a range of possible positions from 0 to the queue length. If the middle child is shorter, the place is after them. Otherwise it is at the middle or before. Stop when one position is left."
  ],
- "wrong": {
-  "wrong_1.py": "wrong_start",
-  "wrong_2.py": "misread"
- },
- "link": {
-  "title": "Similar on LeetCode: 35. Search Insert Position",
-  "url": "https://leetcode.com/problems/search-insert-position/"
- },
- "signs": {
-  "wrong_1.py": {
-   "run": null,
-   "submit": [
-    17,
-    "wrong_answer",
-    [
-     [
-      5
-     ],
-     9
-    ],
-    0,
-    "cc734f46087fb7e3"
-   ]
-  },
-  "wrong_2.py": {
-   "run": [
-    1,
-    "wrong_answer",
-    [
-     [
-      2,
-      4,
-      9
-     ],
-     4
-    ],
-    2,
-    "fbb7966e34a14d7e"
-   ],
-   "submit": [
-    16,
-    "wrong_answer",
-    [
-     [
-      5
-     ],
-     5
-    ],
-    1,
-    "b0ae2180bd596f59"
-   ]
-  }
- }
+ "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode: 35. Search Insert Position", "url": "https://leetcode.com/problems/search-insert-position/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [17, "wrong_answer", [[5], 9], 0, "cc734f46087fb7e3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 4, 9], 4], 2, "fbb7966e34a14d7e"], "submit": [16, "wrong_answer", [[5], 5], 1, "b0ae2180bd596f59"]}},
+ "method": "binary-search",
+ "time": "O(log n)",
+ "space": "O(1)",
+ "constraints": ["0 <= len(heights) <= 20", "-16 <= heights[i] <= 59", "-23 <= newcomer <= 64"]
 }
