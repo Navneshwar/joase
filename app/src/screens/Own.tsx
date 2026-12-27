@@ -67,7 +67,7 @@ function Notes({ state, focus, say, chosen }: { state: State; focus: boolean; sa
     <section className="sheet notes">
       <h2>Quick notes</h2>
       <p>For class: type as fast as you can. Spelling does not matter. The AI turns it into a full question that you can edit.</p>
-      <textarea ref={box} rows={5} autoFocus={focus} aria-label="Quick note" placeholder={'giv arr n target, find 2 nos sum = targt, retrn index, ex 2 7 11 15 t 9 ans 0 1'} value={text} onChange={e => type(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save() } }} />
+      <textarea ref={box} rows={5} autoFocus={focus} aria-label="Quick note" placeholder={'giv arr n target, find 2 nos sum = targt, retrn index, ex 4 9 6 20 t 10 ans 0 2'} value={text} onChange={e => type(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save() } }} />
       <div className="row"><button className="main" disabled={!text.trim() || busy !== null} onClick={async () => make(await save())}>Make a question</button><button disabled={!text.trim()} onClick={save}>Save and write the next one</button><span className="soft">{PHONE ? 'The microphone on your keyboard types what you say.' : 'Ctrl + Enter saves. Alt + N brings you here from any page. Windows + H types what you say, if you are online.'}</span></div>
       {notes.length > 0 && <ul className="note-list">{notes.map(n => (
         <li key={n.id}><textarea rows={Math.min(6, n.text.split('\n').length + 1)} aria-label={`Note from ${n.at}`} defaultValue={n.text} onBlur={e => { if (e.target.value !== n.text) change(n, e.target.value) }} />
@@ -108,7 +108,7 @@ function Form({ start, id, note, warnings, go, say, close, again }: { start: Own
         <Switch label="Language" value={form.kind} options={TRACKS} onChange={kind => set({ kind })} />
         <label>Title {!sql && <small>Optional if the question below has one</small>}<input maxLength={120} required={sql} value={form.title} onChange={e => set({ title: e.target.value })} /></label>
         <label>The question {!sql && <small>You can paste a whole question from LeetCode, from its title to the constraints. JOASE turns the examples into tests.</small>}
-          <textarea className="words" required rows={sql ? 6 : 12} maxLength={40000} placeholder={sql ? 'Which guests have never ordered a meal? Return their names.' : 'What the question asks\n\nExample 1:\nInput: nums = [2,7], target = 9\nOutput: [0,1]\n\nConstraints:\n2 <= nums.length'} value={form.statement} onChange={e => set({ statement: e.target.value })} /></label>
+          <textarea className="words" required rows={sql ? 6 : 12} maxLength={40000} placeholder={sql ? 'Which guests have never ordered a meal? Return their names.' : 'What the question asks\n\nExample 1:\nInput: nums = [4,6], target = 10\nOutput: [0,1]\n\nConstraints:\n2 <= nums.length'} value={form.statement} onChange={e => set({ statement: e.target.value })} /></label>
         {sql ? <>
           <label>The tables with some rows <small>JOASE makes more tests by leaving rows out.</small>
             <textarea required rows={8} spellCheck={false} placeholder={"CREATE TABLE Guest (id INT, name TEXT);\nINSERT INTO Guest VALUES (1, 'Ann'), (2, 'Bo');"} value={form.tables} onChange={e => set({ tables: e.target.value })} /></label>

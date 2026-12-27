@@ -24,7 +24,7 @@ interface Tried { actual: unknown; failure: Failure | null; stdout: string; know
 interface Advice { id: string; title: string; line: number }
 interface Way { code: string; slow: boolean; new: string[]; gone: string[] }
 interface More { ways: Way[]; similar: ProblemRow[] }
-interface Lap { size: number; mine: number | null; model: number | null }
+interface Lap { size: number; number: boolean; mine: number | null; model: number | null }
 interface Submit { id: number; at: string; passed: boolean; code: string; ms: number; label: string | null }
 
 /** Draws the input of an example, if a picture says more than the brackets. */
@@ -49,7 +49,7 @@ function Race({ laps, close }: { laps: Lap[]; close: () => void }) {
   return (
     <div className="result">
       <div className="row"><h2>Lines run, you against the model solution</h2><button className="plain" onClick={close}>Close</button></div>
-      <ul className="race two">{laps.map(l => <li key={l.size}><span>{l.size.toLocaleString()} {l.size === 1 ? 'value' : 'values'}</span><div>{bar(l.mine, 'mine')}{bar(l.model, 'model')}</div></li>)}</ul>
+      <ul className="race two">{laps.map(l => <li key={l.size}><span>{l.number ? 'Number ' : ''}{l.size.toLocaleString()}{l.number ? '' : l.size === 1 ? ' value' : ' values'}</span><div>{bar(l.mine, 'mine')}{bar(l.model, 'model')}</div></li>)}</ul>
       <p className="soft">The upper bar is yours. Work inside of built-in functions such as sorted() is not counted. “Stopped” means an error or more than 400,000 lines.</p>
     </div>
   )

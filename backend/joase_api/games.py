@@ -215,13 +215,15 @@ def add(app, store, catalog, problem, free_now):
         note("cost", pid, right)
         open_solution(p)  # its code was on the screen, and now its name is too
         rows = await run_in_threadpool(race, p, p["solution"])
-        return dict(right=right, time=p["time"], space=p.get("space"), title=p["title"], measured=[dict(size=r["size"], steps=r["model"]) for r in rows])
+        return dict(right=right, time=p["time"], space=p.get("space"), title=p["title"], measured=[dict(size=r["size"], number=r["number"], steps=r["model"]) for r in rows])
 
     def race(p, code):
         """How many lines both programs run on the same tests, from small inputs to large ones."""
+        # A question such as "how many primes below n" holds one value whatever its size, so there the number itself counts.
+        number = all(type(v) is int for t in p["tests"] for v in t["args"])
         sizes = {}
         for t in p["tests"]:
-            size = weight(t["args"])
+            size = max(map(abs, t["args"])) if number else weight(t["args"])
             if size <= 5000:
                 sizes[size] = t["args"]
         chosen = sorted(sizes)
@@ -231,7 +233,7 @@ def add(app, store, catalog, problem, free_now):
         count = lambda text: runner.count(text, p["function"], inputs, p.get("kinds"))
         theirs = count(p["solution"])
         mine = theirs if code == p["solution"] else count(code)
-        return [dict(size=s, mine=a, model=b) for s, a, b in zip(chosen, mine, theirs)]
+        return [dict(size=s, number=number, mine=a, model=b) for s, a, b in zip(chosen, mine, theirs)]
 
     @app.post("/api/problems/{pid}/race")
     async def run_race(pid: str, body: Fix):

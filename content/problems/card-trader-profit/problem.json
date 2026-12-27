@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A trader buys and sells cards one at a time. Return each `card` with its total `profit`: all sale prices minus all purchase prices. It can be negative.",
  "examples": [
-  {"input": [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], "output": [["Dragon", 8000], ["Elf", -20]], "why": "Elf lost 20."}
+  {"input": [{"Trade": [["Phoenix", "buy", 1, 120], ["Phoenix", "sell", 4, 200], ["Golem", "buy", 2, 75], ["Golem", "sell", 3, 60]]}], "output": [["Golem", -15], ["Phoenix", 80]], "why": "Golem lost 15."}
  ],
  "constraints": [],
  "function": "query",
@@ -15,7 +15,7 @@
  "tests": [
   {"args": [{"Trade": []}], "expected": [], "visible": false},
   {"args": [{"Trade": [["A", "buy", 1, 5], ["A", "sell", 2, 5]]}], "expected": [["A", 0]], "visible": false},
-  {"args": [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], "expected": [["Dragon", 8000], ["Elf", -20]], "visible": true},
+  {"args": [{"Trade": [["Phoenix", "buy", 1, 120], ["Phoenix", "sell", 4, 200], ["Golem", "buy", 2, 75], ["Golem", "sell", 3, 60]]}], "expected": [["Golem", -15], ["Phoenix", 80]], "visible": true},
   {"args": [{"Trade": [["A", "buy", 0, 30], ["A", "sell", 1, 51], ["B", "buy", 0, 56], ["B", "sell", 1, 28], ["C", "buy", 0, 17], ["C", "sell", 1, 28]]}], "expected": [["A", 21], ["B", -28], ["C", 11]], "visible": false},
   {"args": [{"Trade": [["A", "buy", 0, 29], ["A", "sell", 1, 9], ["A", "buy", 2, 52], ["A", "sell", 3, 11], ["B", "buy", 0, 99], ["B", "sell", 1, 19], ["B", "buy", 2, 74], ["B", "sell", 3, 15], ["C", "buy", 0, 91], ["C", "sell", 1, 79], ["C", "buy", 2, 54], ["C", "sell", 3, 82], ["D", "buy", 0, 38], ["D", "sell", 1, 39], ["D", "buy", 2, 71], ["D", "sell", 3, 60]]}], "expected": [["A", -61], ["B", -139], ["C", 16], ["D", -10]], "visible": false},
   {"args": [{"Trade": [["A", "buy", 0, 47], ["A", "sell", 1, 53], ["A", "buy", 2, 1], ["A", "sell", 3, 24], ["A", "buy", 4, 56], ["A", "sell", 5, 90], ["A", "buy", 6, 97], ["A", "sell", 7, 72], ["B", "buy", 0, 75], ["B", "sell", 1, 58], ["B", "buy", 2, 60], ["B", "sell", 3, 53], ["B", "buy", 4, 89], ["B", "sell", 5, 23], ["B", "buy", 6, 48], ["B", "sell", 7, 20]]}], "expected": [["A", 38], ["B", -118]], "visible": false},
@@ -33,5 +33,5 @@
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/capital-gainloss/"},
  "tables": [{"name": "Trade", "columns": [["card", "TEXT"], ["action", "TEXT"], ["step", "INT"], ["price", "INT"]], "note": "`card` and `step` together are unique. `action` is 'buy' or 'sell'. Every sale follows a purchase of the same card."}],
  "columns": ["card", "profit"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], [["Dragon", -8000], ["Elf", 20]], "3c3ebd306a126aa1"], "submit": [2, "wrong_answer", [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], [["Dragon", -8000], ["Elf", 20]], "6752cdc0ea17701f"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Trade": [["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]]}], [["Dragon", 9000], ["Elf", 10]], "b361bf5174d642de"], "submit": [1, "wrong_answer", [{"Trade": [["A", "buy", 1, 5], ["A", "sell", 2, 5]]}], [["A", 5]], "b994d1693c216d2f"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Trade": [["Phoenix", "buy", 1, 120], ["Phoenix", "sell", 4, 200], ["Golem", "buy", 2, 75], ["Golem", "sell", 3, 60]]}], [["Golem", 15], ["Phoenix", -80]], "b8fe841eb58f636d"], "submit": [2, "wrong_answer", [{"Trade": [["Phoenix", "buy", 1, 120], ["Phoenix", "sell", 4, 200], ["Golem", "buy", 2, 75], ["Golem", "sell", 3, 60]]}], [["Golem", 15], ["Phoenix", -80]], "23247ac2b3682531"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Trade": [["Phoenix", "buy", 1, 120], ["Phoenix", "sell", 4, 200], ["Golem", "buy", 2, 75], ["Golem", "sell", 3, 60]]}], [["Golem", 60], ["Phoenix", 200]], "41fb2c95c76a4945"], "submit": [1, "wrong_answer", [{"Trade": [["A", "buy", 1, 5], ["A", "sell", 2, 5]]}], [["A", 5]], "041b6ca0cb6c2bb4"]}}
 }

@@ -10,7 +10,7 @@
   {"input": [[10, 2]], "output": "210", "why": "210 is more than 102."},
   {"input": [[7, 72, 70, 4]], "output": "772704", "why": ""}
  ],
- "constraints": ["1 <= len(plates) <= 500", "0 <= plates[i]"],
+ "constraints": ["1 <= len(plates) <= 500", "0 <= plates[i] <= 100000"],
  "function": "biggest_house_number",
  "compare": "return",
  "tests": [

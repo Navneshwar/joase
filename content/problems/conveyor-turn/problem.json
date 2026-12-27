@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Boxes stand on a round conveyor belt, listed in `boxes`. The belt moves `k` places to the right, and a box that leaves the end comes back at the start. Change `boxes` itself so that it shows the new order. `k` can be larger than the number of boxes.",
  "examples": [
-  {"input": [[1, 2, 3, 4, 5], 2], "output": [4, 5, 1, 2, 3], "why": "4 and 5 leave the end and come back in front."},
+  {"input": [[6, 1, 8, 3], 1], "output": [3, 6, 1, 8], "why": "3 leaves the end and comes back in front."},
   {"input": [[7, 8], 3], "output": [8, 7], "why": "Three moves with two boxes are the same as one."}
  ],
  "constraints": ["1 <= len(boxes) <= 20000", "0 <= k"],
@@ -19,7 +19,7 @@
   {"args": [[9, 48], 5], "expected": [48, 9], "visible": false},
   {"args": [[1, 2, 3], 0], "expected": [1, 2, 3], "visible": false},
   {"args": [[1, 2, 3], 3], "expected": [1, 2, 3], "visible": false},
-  {"args": [[1, 2, 3, 4, 5], 2], "expected": [4, 5, 1, 2, 3], "visible": true},
+  {"args": [[6, 1, 8, 3], 1], "expected": [3, 6, 1, 8], "visible": true},
   {"args": [[75, 34, -1, 60], 7], "expected": [34, -1, 60, 75], "visible": false},
   {"args": [[58, 30, 96, 70, 41, 34], 17], "expected": [30, 96, 70, 41, 34, 58], "visible": false},
   {"args": [[7, 79, 58, 85, 52, 30, 74, -2, 61], 19], "expected": [61, 7, 79, 58, 85, 52, 30, 74, -2], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/rotate-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 8], 3], [7, 8], "c1b72776d871566a"], "submit": [5, "wrong_answer", [[7, 8], 3], [7, 8], "22e5aa442e407a58"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[7, 8], 3], [7, 8], "6190e34f84cb5133"], "submit": [3, "wrong_answer", [[7, 8], 3], [7, 8], "f70b95902b3f64e6"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 8], 3], [7, 8], "c1b72776d871566a"], "submit": [5, "wrong_answer", [[7, 8], 3], [7, 8], "22e5aa442e407a58"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[7, 8], 3], [7, 8], "3f9103d1eaf5e1b8"], "submit": [3, "wrong_answer", [[7, 8], 3], [7, 8], "ab7677dd583dc4f8"]}}
 }

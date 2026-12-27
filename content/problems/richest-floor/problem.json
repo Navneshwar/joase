@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Add up the values of each level of a binary tree. The root is on level 1. Return the number of the level with the largest sum. If several levels share it, return the one nearest to the root. The tree is not empty.",
  "examples": [
-  {"input": [[1, 7, 0, 7, -8]], "output": 2, "why": "The sums are 1, 7 and -1."},
+  {"input": [[2, 3, 5, 1, null, null, 4]], "output": 2, "why": "The sums are 2, 8 and 5."},
   {"input": [[-5, -2, -3]], "output": 1, "why": "Both levels give -5, so level 1."}
  ],
  "constraints": ["The tree has 1 to 3000 nodes"],
@@ -19,9 +19,9 @@
   {"args": [[-9, -1]], "expected": 2, "visible": false},
   {"args": [[0, 0, 0]], "expected": 1, "visible": false},
   {"args": [[-5, -2, -3]], "expected": 1, "visible": true},
-  {"args": [[1, 7, 0, 7, -8]], "expected": 2, "visible": true},
   {"args": [[-9, null, 5, 7]], "expected": 3, "visible": false},
   {"args": [[-3, -3, -2, 3, null, 0]], "expected": 3, "visible": false},
+  {"args": [[2, 3, 5, 1, null, null, 4]], "expected": 2, "visible": true},
   {"args": [[1, null, -2, null, 6, 4, null, -3, -9, 0, 1]], "expected": 3, "visible": false},
   {"args": [[0, -9, -8, 4, -4, 1, 1, -8, 5, 8, null, null, null, null, -1, -9]], "expected": 4, "visible": false},
   {"args": [[-2, -6, 5, null, null, -5, -3, -5, 8, null, -2, 0, -6, null, -5, null, null, null, null, null, -2, -2, null, -9, null, 5, -5, -7, null, -3, -7, null, null, null, null, -1]], "expected": 4, "visible": false},

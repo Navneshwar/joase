@@ -2223,7 +2223,7 @@
 },
 {
 "code": "def irreplaceable_footpaths(n, paths):\n    graph = [set() for _ in range(n)]\n    for a,b in paths:\n        graph[a].add(b)\n        graph[b].add(a)\n    result = []\n    for a,b in paths:\n        graph[a].remove(b)\n        graph[b].remove(a)\n        seen = {a}\n        stack = [a]\n        while stack and b not in seen:\n            fresh = graph[stack.pop()] - seen\n            seen.update(fresh)\n            stack.extend(fresh)\n        if b not in seen:\n            result.append(sorted([a,b]))\n        graph[a].add(b)\n        graph[b].add(a)\n    return result\n",
-"slow": false,
+"slow": true,
 "uses": [
 "sorting",
 "a set",
@@ -3112,7 +3112,7 @@
 "ways": [
 {
 "code": "def nested_print_frames(frames):\n    ordered = sorted(frames)\n    best = []\n    for i,(w,h) in enumerate(ordered):\n        best.append(1+max((best[j] for j in range(i) if ordered[j][0]<w and ordered[j][1]<h),default=0))\n    return max(best,default=0)\n",
-"slow": false,
+"slow": true,
 "uses": [
 "sorting",
 "two loops inside each other"
@@ -3270,7 +3270,7 @@
 "ways": [
 {
 "code": "def one_doctor(visits):\n    return not any(a < d and c < b for i, (a, b) in enumerate(visits) for c, d in visits[i + 1:])\n",
-"slow": false,
+"slow": true,
 "uses": []
 }
 ]

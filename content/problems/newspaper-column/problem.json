@@ -7,7 +7,7 @@
  "difficulty": "hard",
  "statement": "Set the `words` of an article in lines of exactly `width` characters. Put as many words as possible on each line, with at least one space between them. Spread the extra spaces as evenly as possible between the words. If they do not divide evenly, the gaps further left get one more. The last line, and any line with a single word, is filled with spaces at the end instead. Return the lines.",
  "examples": [
-  {"input": [["This", "is", "an", "example", "of", "text", "layout."], 16], "output": ["This    is    an", "example  of text", "layout.         "], "why": ""},
+  {"input": [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], "output": ["Rain  falls on", "the   old  red", "roof          "], "why": ""},
   {"input": [["a", "bc"], 4], "output": ["a bc"], "why": "The last line gets its spaces at the end."}
  ],
  "constraints": ["1 <= len(words) <= 5000", "No word is longer than width"],
@@ -20,8 +20,8 @@
   {"args": [["ab", "cd"], 2], "expected": ["ab", "cd"], "visible": false},
   {"args": [["a", "b", "c", "d"], 3], "expected": ["a b", "c d"], "visible": false},
   {"args": [["ccc", "bacaab", "b", "cb", "bccb"], 8], "expected": ["ccc     ", "bacaab b", "cb bccb "], "visible": false},
+  {"args": [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], "expected": ["Rain  falls on", "the   old  red", "roof          "], "visible": true},
   {"args": [["what", "must", "be", "acknowledgment", "shall", "be"], 16], "expected": ["what   must   be", "acknowledgment  ", "shall be        "], "visible": false},
-  {"args": [["This", "is", "an", "example", "of", "text", "layout."], 16], "expected": ["This    is    an", "example  of text", "layout.         "], "visible": true},
   {"args": [["cccaac", "baca", "c", "aa", "aaabca", "cba", "acb", "cbbaac", "caccb"], 12], "expected": ["cccaac  baca", "c  aa aaabca", "cba      acb", "cbbaac caccb"], "visible": false},
   {"args": [["babba", "aacaa", "aa", "cbaaa", "b", "bac", "accccb", "bbbcac", "aca", "aaabc", "ba", "ac", "aaabc", "ccca", "acbc", "acbcb", "cc", "bbbbb", "cbbb", "cbbba"], 15], "expected": ["babba  aacaa aa", "cbaaa   b   bac", "accccb   bbbcac", "aca aaabc ba ac", "aaabc ccca acbc", "acbcb  cc bbbbb", "cbbb cbbba     "], "visible": false},
   {"args": [["aabbaa", "baca", "aaa", "abacb", "bbbca", "aca", "baacc", "baac", "baabb", "a", "cba", "abccb", "acc", "caacac", "bc", "ab", "babaab", "a", "abcba", "cabccb", "cac", "ac", "aa", "cbaab", "acaa", "abb", "cccbc", "a", "cc", "abab", "a", "ccca", "accac", "ac", "bbcb", "babccb", "baa", "acac", "b", "ccacca"], 30], "expected": ["aabbaa  baca  aaa  abacb bbbca", "aca  baacc  baac  baabb  a cba", "abccb  acc caacac bc ab babaab", "a abcba cabccb cac ac aa cbaab", "acaa  abb  cccbc  a  cc abab a", "ccca  accac ac bbcb babccb baa", "acac b ccacca                 "], "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/text-justification/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["This", "is", "an", "example", "of", "text", "layout."], 16], ["This   is   an  ", "example of text ", "layout.         "], "7f1e82eb271dc2e7"], "submit": [6, "wrong_answer", [["what", "must", "be", "acknowledgment", "shall", "be"], 16], ["what  must  be  ", "acknowledgment  ", "shall be        "], "39f406f493607f43"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["a", "bc"], 4], ["a   ", "bc  "], "683ade298d132467"], "submit": [3, "error", [["x"], 1], null, "ab1eca23169b20ef"]}, "wrong_3.py": {"run": [1, "wrong_answer", [["This", "is", "an", "example", "of", "text", "layout."], 16], ["This    is    an", "example  of text", "layout."], "8f870d296a284347"], "submit": [5, "wrong_answer", [["x"], 5], ["x"], "87df7b42fffe3835"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain falls on ", "the  old  red ", "roof          "], "32bcf01ea84e2595"], "submit": [6, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain falls on ", "the  old  red ", "roof          "], "701ca41640e3101c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["a", "bc"], 4], ["a   ", "bc  "], "683ade298d132467"], "submit": [3, "error", [["x"], 1], null, "ab1eca23169b20ef"]}, "wrong_3.py": {"run": [1, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain  falls on", "the   old  red", "roof"], "02f4d730aa2f751c"], "submit": [5, "wrong_answer", [["x"], 5], ["x"], "7751e8d15ba2ea79"]}}
 }

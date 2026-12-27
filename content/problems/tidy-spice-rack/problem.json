@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Spice jars stand on a rack. In each row of `rack` the numbers grow from left to right, and in each column from top to bottom. A row may start lower than the row above ended. Return True if `jar` is on the rack.",
  "examples": [
-  {"input": [[[1, 4, 7], [2, 5, 8], [3, 6, 9]], 6], "output": true, "why": ""},
+  {"input": [[[2, 5, 9], [4, 8, 11], [6, 10, 15]], 8], "output": true, "why": ""},
   {"input": [[[1, 3], [2, 5]], 4], "output": false, "why": ""}
  ],
  "constraints": ["1 <= rows, columns <= 130"],
@@ -19,7 +19,7 @@
   {"args": [[[1], [2]], 2], "expected": true, "visible": false},
   {"args": [[[1, 2, 3]], 1], "expected": true, "visible": false},
   {"args": [[[1, 3], [2, 5]], 4], "expected": false, "visible": true},
-  {"args": [[[1, 4, 7], [2, 5, 8], [3, 6, 9]], 6], "expected": true, "visible": true},
+  {"args": [[[2, 5, 9], [4, 8, 11], [6, 10, 15]], 8], "expected": true, "visible": true},
   {"args": [[[0, 2, 4, 6], [3, 6, 9, 12], [6, 10, 14, 18]], 13], "expected": false, "visible": false},
   {"args": [[[0, 2, 4, 6, 8], [3, 6, 9, 12, 15], [6, 10, 14, 18, 22], [9, 14, 19, 24, 29], [12, 18, 24, 30, 36]], 14], "expected": true, "visible": false},
   {"args": [[[0, 2, 4, 6, 8, 10, 12, 14, 16], [3, 6, 9, 12, 15, 18, 21, 24, 27], [6, 10, 14, 18, 22, 26, 30, 34, 38], [9, 14, 19, 24, 29, 34, 39, 44, 49], [12, 18, 24, 30, 36, 42, 48, 54, 60], [15, 22, 29, 36, 43, 50, 57, 64, 71]], 31], "expected": false, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 4, 7], [2, 5, 8], [3, 6, 9]], 6], false, "680a8168a4d5faaf"], "submit": [9, "wrong_answer", [[[1, 4, 7], [2, 5, 8], [3, 6, 9]], 6], false, "a4185726b95e2030"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[[5]], 5], false, "ae3c6dcdff9c5678"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[2, 5, 9], [4, 8, 11], [6, 10, 15]], 8], false, "680a8168a4d5faaf"], "submit": [9, "wrong_answer", [[[2, 5, 9], [4, 8, 11], [6, 10, 15]], 8], false, "a4185726b95e2030"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[[5]], 5], false, "ae3c6dcdff9c5678"]}}
 }

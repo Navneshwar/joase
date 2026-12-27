@@ -4,7 +4,7 @@
  "topic": "graphs",
  "order": 5,
  "difficulty": "medium",
- "statement": "There are `n` cities and `m` flight connections between them. Your task is to determine the length of the shortest route from Syrjälä to every city.\n\nEach road is [from, to, length] and goes one way. Return the shortest distance from city 1 to every city, in order.",
+ "statement": "There are `n` cities and `m` flight connections between them. Your task is to determine the length of the shortest route from Syrjälä, which is city 1, to every city. Every city can be reached.\n\nEach road is [from, to, length] and goes one way. Return the shortest distance from city 1 to every city, in order.",
  "examples": [
   {"input": [3, [[1, 2, 6], [1, 3, 2], [3, 2, 3], [1, 3, 4]]], "output": [0, 5, 2], "why": ""},
   {"input": [2, [[1, 2, 5], [2, 1, 1]]], "output": [0, 5], "why": ""}

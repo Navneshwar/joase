@@ -5,7 +5,7 @@
  "method": "matching-stack",
  "order": 118,
  "difficulty": "medium",
- "statement": "Work out a sum given as `text`, for example `3+2*2`. It holds whole numbers without a sign, `+`, `-`, `*`, `/` and spaces, but no brackets. Multiplying and dividing come first. Division drops everything after the point, toward zero, so 7/2 is 3. Do not use `eval`.",
+ "statement": "Work out a sum given as `text`, for example `7-2*3`. It holds whole numbers without a sign, `+`, `-`, `*`, `/` and spaces, but no brackets. Multiplying and dividing come first. Division drops everything after the point, toward zero, so 7/2 is 3. Do not use `eval`.",
  "examples": [
   {"input": ["4+3*5"], "output": 19, "why": ""},
   {"input": [" 9/2 - 1 "], "output": 3, "why": "9/2 is 4."}

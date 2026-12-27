@@ -5730,14 +5730,14 @@ Licence: MIT OR Apache-2.0
 The same text as for windows 0.62.2.
 
 ======================================================================
-windows-sys 0.61.2
+windows-sys 0.101.0
 https://github.com/microsoft/windows-rs
 Licence: MIT OR Apache-2.0
 
 The same text as for windows 0.62.2.
 
 ======================================================================
-windows-sys 0.101.0
+windows-sys 0.61.2
 https://github.com/microsoft/windows-rs
 Licence: MIT OR Apache-2.0
 

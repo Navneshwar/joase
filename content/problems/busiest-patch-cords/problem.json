@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Each patch cord joins two distinct sockets. Count cords touching each socket and list all sockets tied for the largest count. An empty rack gives no rows. Return `socket`, `cords` in that column order.",
  "examples": [
-  {"input": [{"Tie": [[3, 1], [2, 3], [1, 2], [4, 2], [3, 4]]}], "output": [[2, 3], [3, 3]], "why": "Sockets 2 and 3 each touch three cords. The other sockets touch two."}
+  {"input": [{"Tie": [[5, 8], [8, 2], [5, 2], [2, 9], [9, 5]]}], "output": [[2, 3], [5, 3]], "why": "Sockets 2 and 5 each touch three cords. The other sockets touch two."}
  ],
  "constraints": [],
  "function": "query",
@@ -16,7 +16,7 @@
   {"args": [{"Tie": []}], "expected": [], "visible": false},
   {"args": [{"Tie": [[6, 0]]}], "expected": [[0, 1], [6, 1]], "visible": false},
   {"args": [{"Tie": [[4, 3], [6, 2], [7, 2]]}], "expected": [[2, 2]], "visible": false},
-  {"args": [{"Tie": [[3, 1], [2, 3], [1, 2], [4, 2], [3, 4]]}], "expected": [[2, 3], [3, 3]], "visible": true},
+  {"args": [{"Tie": [[5, 8], [8, 2], [5, 2], [2, 9], [9, 5]]}], "expected": [[2, 3], [5, 3]], "visible": true},
   {"args": [{"Tie": [[6, 1], [9, 3], [2, 1], [3, 0], [6, 5], [4, 1], [9, 1], [10, 1], [4, 2], [10, 6]]}], "expected": [[1, 5]], "visible": false},
   {"args": [{"Tie": [[7, 6], [8, 4], [7, 4], [5, 0], [5, 4], [10, 8], [8, 3], [4, 0], [10, 2], [9, 6], [7, 2], [1, 0], [7, 3], [5, 2], [3, 1], [7, 1], [9, 2]]}], "expected": [[7, 5]], "visible": false},
   {"args": [{"Tie": [[6, 2], [8, 4], [3, 2], [9, 7], [5, 2], [10, 8], [6, 5], [8, 3], [4, 3], [7, 3], [6, 1], [9, 1], [6, 3], [8, 6], [6, 0], [10, 0], [4, 1], [9, 0], [3, 1], [4, 0], [7, 6], [9, 8], [10, 7], [7, 4], [8, 5], [7, 2], [9, 3], [8, 0]]}], "expected": [[3, 7], [6, 7], [8, 7]], "visible": false},
@@ -34,5 +34,5 @@
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/"},
  "tables": [{"name": "Tie", "columns": [["a", "INT"], ["b", "INT"]], "note": "One undirected tie per pair. No self ties. Endpoints may appear in either order. All columns are non-NULL."}],
  "columns": ["socket", "cords"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Tie": [[3, 1], [2, 3], [1, 2], [4, 2], [3, 4]]}], [[1, 1], [2, 1], [3, 1], [4, 1]], "2844d625591afaee"], "submit": [2, "wrong_answer", [{"Tie": [[4, 3], [6, 2], [7, 2]]}], [[2, 1], [3, 1], [4, 1], [6, 1], [7, 1]], "6cbe092a9cf7bdce"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Tie": [[5, 8], [8, 2], [5, 2], [2, 9], [9, 5]]}], [[2, 1], [5, 1], [8, 1], [9, 1]], "3e321661d7a54650"], "submit": [2, "wrong_answer", [{"Tie": [[4, 3], [6, 2], [7, 2]]}], [[2, 1], [3, 1], [4, 1], [6, 1], [7, 1]], "64a5ad80f9edb17c"]}}
 }

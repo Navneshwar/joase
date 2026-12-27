@@ -6,8 +6,8 @@
  "difficulty": "medium",
  "statement": "In a search tree, everything on the left of a node is smaller and everything on the right is larger. Two values `a` and `b` are in the tree. Return the value of the lowest node that has both below it. A node counts as below itself.",
  "examples": [
-  {"input": [[6, 2, 8, 0, 4], 0, 4], "output": 2, "why": "0 is left of 2 and 4 is right of it."},
-  {"input": [[6, 2, 8], 2, 6], "output": 6, "why": "6 is one of the two values."}
+  {"input": [[10, 4, 15, 2, 7], 2, 7], "output": 4, "why": "2 is left of 4 and 7 is right of it."},
+  {"input": [[9, 5, 12], 5, 9], "output": 9, "why": "9 is one of the two values."}
  ],
  "constraints": ["root has 1 to 300 nodes", "0 <= node values <= 900", "0 <= a <= 170", "4 <= b <= 190"],
  "function": "meeting_boss",
@@ -15,9 +15,9 @@
  "tests": [
   {"args": [[4], 4, 4], "expected": 4, "visible": false},
   {"args": [[5, 4], 4, 5], "expected": 5, "visible": false},
-  {"args": [[6, 2, 8], 2, 6], "expected": 6, "visible": true},
+  {"args": [[9, 5, 12], 5, 9], "expected": 9, "visible": true},
   {"args": [[7, 5, 8], 7, 8], "expected": 7, "visible": false},
-  {"args": [[6, 2, 8, 0, 4], 0, 4], "expected": 2, "visible": true},
+  {"args": [[10, 4, 15, 2, 7], 2, 7], "expected": 4, "visible": true},
   {"args": [[7, 5, null, 4], 7, 4], "expected": 7, "visible": false},
   {"args": [[13, 7, null, 6, 12, null, null, 10], 12, 13], "expected": 13, "visible": false},
   {"args": [[9, 3, 10, 2, 4, null, 19, null, null, null, null, 16, 20], 19, 9], "expected": 9, "visible": false},
@@ -35,7 +35,7 @@
  "link": {"title": "Similar on LeetCode: 235. Lowest Common Ancestor of a Binary Search Tree", "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"},
  "kinds": ["tree", null, null],
  "nodes_out": false,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[6, 2, 8], 2, 6], 2, "8a76ba173e910e48"], "submit": [3, "wrong_answer", [[5, 4], 4, 5], 4, "c572cdbe99184aa0"]}},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9, 5, 12], 5, 9], 5, "804c8f4885215bda"], "submit": [3, "wrong_answer", [[5, 4], 4, 5], 4, "406c4785f36c8279"]}},
  "method": "search-tree-order",
  "time": "O(height)",
  "space": "O(1)"

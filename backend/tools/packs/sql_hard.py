@@ -51,8 +51,8 @@ SELECT ROUND(AVG(size), 1) AS median FROM placed WHERE n IN ((total + 1) / 2, (t
 
 E("Fair Stall Pay", "named-steps", "average-salary-departments-vs-company", [T("Worker", "id stall:t", "`id` is unique."), T("Pay", "worker day:t amount", "Every `worker` exists in `Worker`.")], "month stall comparison",
   "For each month and each stall with a payment in that month, compare the average payment of the stall with the average payment of the whole market in the same month. Return `month` like `2026-03`, the `stall`, and `comparison`: `higher`, `lower` or `same`.",
-  [[[[1, "Tea"], [2, "Tea"], [3, "Cloth"]], [[1, "2026-03-31", 90], [2, "2026-03-31", 60], [3, "2026-03-31", 100], [1, "2026-02-28", 70], [3, "2026-02-28", 70]]]],
-  "In March the market average is 83.3. Tea has 75, Cloth has 100. In February all averages are 70.",
+  [[[[1, 'Soup'], [2, 'Soup'], [3, 'Wool']], [[1, '2026-06-30', 50], [2, '2026-06-30', 30], [3, '2026-06-30', 55], [2, '2026-05-31', 45], [3, '2026-05-31', 45]]]],
+  "In June the market average is 45. Soup has 40, Wool has 55. In May all averages are 45.",
   lambda n: [[[i, pick(["Tea", "Cloth", "Fish"])] for i in range(1, n + 1)], [[r(1, n), pick(["2026-01-31", "2026-02-28", "2026-03-31"]), 10 * r(1, 9)] for _ in range(n * 2)]], """
 WITH averages AS (
     SELECT SUBSTR(p.day, 1, 7) AS month, w.stall,
@@ -94,7 +94,7 @@ LEFT JOIN p AS e ON e.n = a.n AND e.camp = 'East' LEFT JOIN p AS o ON o.n = a.n 
 
 E("Second Day Guests", "retention", "game-play-analysis-v", [T("Visit", "member day:t games", "A member has at most one row per day.")], "start_day members share",
   "The start day of a member is the day of the first visit. For each start day, return `start_day`, the number of `members` who started then, and the `share` of them who came back on the very next day, rounded to two decimals.",
-  [[[[1, "2026-03-01", 5], [1, "2026-03-02", 6], [2, "2026-03-01", 1], [3, "2026-03-04", 0], [2, "2026-03-03", 5]]]], "Members 1 and 2 started on March 1, and only member 1 came back the next day.",
+  [[[[4, '2026-05-10', 2], [4, '2026-05-11', 3], [6, '2026-05-10', 1], [6, '2026-05-12', 4], [7, '2026-05-12', 0], [7, '2026-05-13', 1]]]], "Members 4 and 6 started on May 10, and only member 4 came back the next day.",
   lambda n: [[[m, day(d), r(0, 9)] for m, d in some(n * 2, [(m, d) for m in range(1, n // 2 + 2) for d in range(28, 28 + 6)])]], """
 WITH starts AS (
     SELECT member, MIN(day) AS start_day
@@ -369,7 +369,7 @@ WHERE NOT EXISTS (SELECT 1 FROM Likes AS x WHERE x.member = m.member AND x.page 
 
 E("Same Songs Same Day", "self-join", "leetcodify-friends-recommendations", [T("Heard", "member song day:t", "Rows can repeat."), T("Friend", "one two", "`one` is smaller than `two`, and each pair is unique.")], "member suggestion",
   "Suggest two members to each other if they are not friends yet and heard at least three different songs in common on the same day. Return both directions: `member` and `suggestion`. Each pair appears once per direction, even if it fits on several days.",
-  [[[[1, 10, "2026-03-01"], [1, 11, "2026-03-01"], [1, 12, "2026-03-01"], [2, 10, "2026-03-01"], [2, 11, "2026-03-01"], [2, 12, "2026-03-01"], [3, 10, "2026-03-01"], [3, 11, "2026-03-01"], [3, 12, "2026-03-01"]], [[1, 2]]]], "All three heard the same songs, but 1 and 2 are friends already.",
+  [[[[4, 21, '2026-05-02'], [4, 22, '2026-05-02'], [4, 23, '2026-05-02'], [5, 21, '2026-05-02'], [5, 22, '2026-05-02'], [5, 23, '2026-05-02'], [6, 22, '2026-05-02'], [6, 23, '2026-05-02'], [6, 24, '2026-05-02']], [[5, 6]]]], "Members 4 and 5 heard the same three songs. Members 4 and 6 have only two in common.",
   lambda n: [[[r(1, 5), r(10, 14), day(r(0, 1))] for _ in range(n * 3)], [list(x) for x in some(r(0, 4), [(a, b) for a in range(1, 5) for b in range(a + 1, 6)])]], """
 WITH shared AS (
     SELECT a.member AS one, b.member AS two
@@ -443,7 +443,7 @@ SELECT p.player, COALESCE((SELECT MAX(k) FROM c WHERE c.player = p.player), 0) A
 
 E("Hiring on a Budget", "running-totals", "the-number-of-seniors-and-juniors-to-join-the-company", [T("Applicant", "id level:t pay", "`id` is unique, `level` is `senior` or `junior`, and no two applicants of one level ask for the same `pay`.")], "level hired",
   "A workshop has 70000 to spend on monthly pay. First it hires as many seniors as it can, the cheapest first. With the money left it hires as many juniors as it can, again the cheapest first. Return two rows with `level` (`senior`, `junior`) and the number `hired`.",
-  [[[[1, "senior", 40000], [2, "senior", 20000], [3, "senior", 30000], [4, "junior", 15000], [5, "junior", 10000]]]], "Seniors 2 and 3 cost 50000, and a third does not fit. With 20000 left, only junior 5 fits.",
+  [[[[1, 'senior', 45000], [2, 'senior', 28000], [3, 'senior', 26000], [4, 'junior', 12000], [5, 'junior', 9000]]]], "Seniors 2 and 3 cost 54000, and a third does not fit. With 16000 left, only junior 5 fits.",
   lambda n: [(lambda s, j: [[i, a, p] for i, (a, p) in enumerate([("senior", x) for x in s] + [("junior", x) for x in j], 1)])(some(r(0, n), range(5000, 90000, 5000)), some(r(0, n), range(5000, 60000, 5000)))], """
 WITH costs AS (
     SELECT level, SUM(pay) OVER (PARTITION BY level ORDER BY pay) AS upto

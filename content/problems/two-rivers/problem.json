@@ -9,7 +9,7 @@
   {"input": [[[1, 2], [4, 3]]], "output": [[0, 1], [1, 0], [1, 1]], "why": "From the 1, water only reaches the west river."},
   {"input": [[[5]]], "output": [[0, 0]], "why": "One field touches both."}
  ],
- "constraints": ["1 <= len(land) <= 50"],
+ "constraints": ["1 <= len(land) <= 50", "1 <= len(land[0]) <= 50"],
  "function": "two_rivers",
  "compare": "return",
  "tests": [

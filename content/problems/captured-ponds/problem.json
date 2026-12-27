@@ -9,7 +9,7 @@
   {"input": [["XXXXX", "XOXOX", "XXXOX"]], "output": ["XXXXX", "XXXOX", "XXXOX"], "why": "Only the pond on the right touches the edge."},
   {"input": [["O"]], "output": ["O"], "why": "It lies on the edge."}
  ],
- "constraints": ["1 <= len(chart) <= 60"],
+ "constraints": ["1 <= len(chart) <= 60", "1 <= len(chart[0]) <= 60"],
  "function": "captured_ponds",
  "compare": "return",
  "tests": [

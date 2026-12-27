@@ -122,3 +122,11 @@ def test_jokes_do_not_repeat(client):  # noqa: F811
         lines += [dict(who="me", text="tell me a joke")]
         lines += [dict(who="knight", text=client.post("/api/hang", json=dict(lines=lines)).json()["text"])]
     assert {x["text"] for x in lines if x["who"] == "knight"} == set(friend.JOKES)
+
+
+def test_race_on_a_single_number(client):  # noqa: F811
+    """The size of such an input is the number itself. Its one value would leave only the largest test, which is too long to count."""
+    code = solution(client, "prime-lockers")
+    client.post("/api/problems/prime-lockers/run", json=dict(code=code, mode="submit"))
+    rows = client.post("/api/problems/prime-lockers/race", json=dict(code=code)).json()
+    assert len(rows) > 3 and all(r["number"] and r["mine"] == r["model"] and r["model"] for r in rows)

@@ -9,7 +9,7 @@
   {"input": [[2, 3, 5], 9], "output": 8, "why": ""},
   {"input": [[4], 6], "output": 0, "why": ""}
  ],
- "constraints": ["1 ≤ n ≤ 100", "1 ≤ x ≤ 10⁶", "1 ≤ c_i ≤ 10⁶"],
+ "constraints": ["1 ≤ n ≤ 100", "1 ≤ x ≤ 10⁶", "1 ≤ c_i ≤ 10⁶", "all coin values are different"],
  "function": "coin_combinations_i",
  "compare": "return",
  "tests": [

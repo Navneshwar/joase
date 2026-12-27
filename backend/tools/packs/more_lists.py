@@ -182,7 +182,7 @@ def richest_floor(root):
     return min(sums, key=lambda d: (-sums[d], d))''',
   [(("if total > best:", "if total >= best:"), "wrong_order"), (("best, answer = -inf, 0", "best, answer = 0, 1"), "wrong_start")],
   ["How do you get all nodes of one level together?", "Go through the tree level by level.", "Hold the nodes of one level in a list and add up their values. Then replace the list by all their children. Remember the best sum and its level. Values can be negative, so do not start with 0."],
-  [[[1, 7, 0, 7, -8]], [[-5, -2, -3]]], ["The sums are 1, 7 and -1.", "Both levels give -5, so level 1."], lambda: [[[4]], [[-1]], [[-9, -1]], [[0, 0, 0]]] + [[anytree(n, -9, 9)] for n in (3, 5, 8, 12, 20, 40, 90)] + [[anytree(3000, -99, 99)]], ["The tree has 1 to 3000 nodes"], "O(n)", "O(width)", kinds=["tree"])
+  [[[2, 3, 5, 1, None, None, 4]], [[-5, -2, -3]]], ["The sums are 2, 8 and 5.", "Both levels give -5, so level 1."], lambda: [[[4]], [[-1]], [[-9, -1]], [[0, 0, 0]]] + [[anytree(n, -9, 9)] for n in (3, 5, 8, 12, 20, 40, 90)] + [[anytree(3000, -99, 99)]], ["The tree has 1 to 3000 nodes"], "O(n)", "O(width)", kinds=["tree"])
 
 E("family-branch", "Family Branch", "trees", "search-tree-order", "easy", "search-in-a-binary-search-tree",
   "In a search tree everything on the left of a node is smaller and everything on the right is larger. Find the node with the value `wanted` and return it together with everything below it. Return an empty tree if there is no such node.",
@@ -425,7 +425,7 @@ def flip_to_match(a, b, goal):
 def flip_to_match(a, b, goal):
     return bin((a | b) ^ goal).count("1")''', "misread")],
   ["A lamp should be off, but both switches are on. How many flips?", "Each binary digit can be looked at alone.", "Compare the digits one by one. If the lamp should be on and both switches are off, one flip is enough. If it should be off, every switch that is on costs one flip."],
-  [[2, 6, 5], [1, 2, 3]], ["", "It already fits."], lambda: [[0, 0, 0], [7, 7, 0], [0, 0, 7], [4, 2, 7], [8, 3, 5]] + [[r(0, m), r(0, m), r(0, m)] for m in (15, 15, 99, 999, 10**6, 10**9)], ["0 <= a, b, goal <= 10⁹"], "O(number of digits)", "O(1)")
+  [[4, 1, 2], [5, 2, 7]], ["", "It already fits."], lambda: [[0, 0, 0], [7, 7, 0], [0, 0, 7], [4, 2, 7], [8, 3, 5]] + [[r(0, m), r(0, m), r(0, m)] for m in (15, 15, 99, 999, 10**6, 10**9)], ["0 <= a, b, goal <= 10⁹"], "O(number of digits)", "O(1)")
 
 # Top Interview 150 and Grind 75
 E("take-out-the-weeds", "Take Out the Weeds", "arrays", "rewrite-in-place", "easy", "remove-element",
@@ -530,7 +530,7 @@ def lucky_draw_box(steps):
     return answers''',
   [(("                place[last] = gap\n", ""), "misread"), (("                row[gap] = last\n", ""), "misread")],
   ["A list can draw quickly, a dictionary can search quickly. Which action is slow in each?", "Use both: the list holds the numbers, the dictionary their places.", "Adding goes at the end of the list. To remove, look up the place, move the last number there, update its place in the dictionary, and cut off the end. Drawing is one look into the list."],
-  [[[["put", 1], ["remove", 2], ["put", 2], ["draw", 1], ["remove", 1], ["put", 2], ["draw", 0]]], [[["put", 4], ["put", 4]]]], ["After removing 1, the 2 stands at place 0.", ""],
+  [[[['put', 7], ['put', 3], ['put', 9], ['remove', 7], ['draw', 0], ['remove', 5], ['draw', 1]]], [[["put", 4], ["put", 4]]]], ["After removing 7, the 9 stands at place 0.", ""],
   lambda: [[[["remove", 1]]], [[["put", 1], ["remove", 1], ["put", 1], ["draw", 0]]]] + [[(lambda box: [(lambda a, x: (box.append(x) if a == "put" and x not in box else (box.__setitem__(box.index(x), box[-1]), box.pop()) if a == "remove" and x in box else None, [a, x])[1])(*(("draw", r(0, len(box) - 1)) if box and random.random() < .3 else (random.choice(["put", "put", "remove"]), r(1, m)))) for _ in range(n)])([])] for n, m in ((6, 3), (10, 4), (15, 5), (25, 6), (50, 9), (90, 12), (150, 20))] + [[[["put", i] for i in range(4000)] + [["remove", i] for i in range(0, 4000, 2)] + [["draw", i] for i in range(2000)]]],
   ["1 <= len(steps) <= 8000"], "O(1) per step", "O(n)")
 
@@ -704,7 +704,7 @@ def patient_tree_reader(root, steps):
     return [bool(values) if s == "more" else values.pop() for s in steps]''',
   [(("            go_left(node.right)\n", ""), "misread"), (("go_left(node.right)", "go_left(node.left)"), "wrong_loop")],
   ["Where is the smallest value of a search tree?", "Go left as far as you can and remember the way back.", "Put all nodes on the way to the left on a stack. The top is the next value. After giving it out, its right side comes next, so go into it and again as far left as possible. The stack never holds more than one way down."],
-  [[[7, 3, 15, None, None, 9, 20], ["next", "next", "more", "next"]], [[], ["more"]]], ["3, 7, True, 9.", ""], lambda: [[[1], ["more", "next", "more"]]] + [(lambda v: [bst(v), (lambda left: [("next", left.__setitem__(0, left[0] - 1))[0] if left[0] and random.random() < .7 else "more" for _ in range(2 * n)])([n])])(random.sample(range(9 * n), n)) for n in (2, 3, 5, 8, 14, 30, 60, 90)] + [(lambda v: [bst(v), ["next"] * 2500 + ["more"]])(random.sample(range(99999), 2500))], ["The tree has 0 to 2500 nodes", "All values are different"], "O(1) per step on average", "O(height)", kinds=["tree", None])
+  [[[6, 2, 9, 1], ['next', 'more', 'next', 'next', 'next', 'more']], [[], ["more"]]], ["1, True, 2, 6, 9, False.", ""], lambda: [[[1], ["more", "next", "more"]]] + [(lambda v: [bst(v), (lambda left: [("next", left.__setitem__(0, left[0] - 1))[0] if left[0] and random.random() < .7 else "more" for _ in range(2 * n)])([n])])(random.sample(range(9 * n), n)) for n in (2, 3, 5, 8, 14, 30, 60, 90)] + [(lambda v: [bst(v), ["next"] * 2500 + ["more"]])(random.sample(range(99999), 2500))], ["The tree has 0 to 2500 nodes", "All values are different"], "O(1) per step on average", "O(height)", kinds=["tree", None])
 
 E("full-theatre-tree", "Full Rows Tree", "trees", "tree-depth-first", "easy", "count-complete-tree-nodes",
   "In this binary tree every level is full, except perhaps the last one, and the nodes of the last level stand as far left as possible. Return the number of nodes. Try to look at far fewer nodes than there are.",
@@ -969,6 +969,6 @@ def two_pile_queue(steps):
     return answers''',
   [(("        if not serving:\n", "        if True:\n"), "misread"), (("not arriving and not serving", "not serving"), "misread")],
   ["What happens to the order when you move a whole pile, plate by plate, onto another one?", "One pile takes new plates, the other one serves.", "New plates go on the first pile. To serve, take from the second one. Only when it is empty, turn the first pile over onto it. Each plate moves once, so this is fast on average."],
-  [[[["push", 1], ["push", 2], ["peek"], ["pop"], ["empty"]]], [[["empty"]]]], ["1 is served first. 2 still waits.", ""],
+  [[[['push', 4], ['push', 8], ['pop'], ['push', 6], ['peek'], ['empty']]], [[["empty"]]]], ["4 is served first. Then 8 is next, before 6.", ""],
   lambda: [[[["push", 5], ["pop"], ["empty"]]], [[["push", 1], ["push", 2], ["pop"], ["push", 3], ["pop"], ["pop"]]]] + [[(lambda c: [(lambda a: (c.__setitem__(0, c[0] + (a == "push") - (a == "pop")), [a, r(1, 99)] if a == "push" else [a])[1])(random.choice(["push", "push", "pop", "peek", "empty"] if c[0] else ["push", "push", "empty"])) for _ in range(n)])([0])] for n in (6, 9, 14, 25, 50, 90, 200)] + [[[["push", i] for i in range(4000)] + [["pop"] for _ in range(4000)]]],
   ["1 <= len(steps) <= 8000"], "O(1) per step on average", "O(n)")

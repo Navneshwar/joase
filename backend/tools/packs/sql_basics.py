@@ -54,7 +54,7 @@ E("own-photo-fans", "Fans of Their Own Photos", "sql-select", "sort-and-limit", 
   "SELECT DISTINCT owner_id AS id\nFROM PhotoView\nWHERE owner_id = viewer_id\nORDER BY id;", "SELECT viewer_id AS id FROM PhotoView WHERE owner_id = viewer_id GROUP BY viewer_id ORDER BY 1",
   [(("DISTINCT ", ""), "wrong_duplicates"), (("\nORDER BY id", "\nORDER BY id DESC"), "wrong_order")],
   ["Which two columns must hold the same person?", "Compare two columns of the same row, and remove repeats.", "Keep rows where owner and viewer are equal. The same person can appear many times, so use DISTINCT. Sort at the end."],
-  [dict(PhotoView=[[1, 7, 7, "2026-01-02"], [2, 4, 4, "2026-01-02"], [1, 7, 7, "2026-01-05"], [3, 9, 4, "2026-01-05"]])], ["7 did it twice but is listed once."],
+  [dict(PhotoView=[[5, 2, 2, '2026-01-02'], [6, 8, 8, '2026-01-03'], [5, 2, 2, '2026-01-09'], [7, 3, 8, '2026-01-09']])], ["2 did it twice but is listed once."],
   lambda: [dict(PhotoView=[]), dict(PhotoView=[[1, 2, 3, day(1)]])] + many(lambda n: dict(PhotoView=[[r(1, 9), r(1, 9), r(1, 9), day(r(0, 20))] for _ in range(n)]), 9, 30, 60, 90), compare="rows_in_order")
 
 E("odd-and-lively", "Odd and Lively", "sql-select", "sort-and-limit", "easy", "not-boring-movies",
@@ -63,7 +63,7 @@ E("odd-and-lively", "Odd and Lively", "sql-select", "sort-and-limit", "easy", "n
   "SELECT id, title, review, score\nFROM Play\nWHERE id % 2 = 1 AND review <> 'boring'\nORDER BY score DESC;", "SELECT * FROM Play WHERE NOT (id % 2 = 0 OR review = 'boring') ORDER BY -score",
   [(("id % 2 = 1", "id % 2 = 0"), "misread"), ((" DESC", ""), "wrong_order")],
   ["How do you test whether a number is odd?", "Use the remainder of a division by 2.", "`id % 2 = 1` keeps odd numbers. Add the condition on the review with AND and sort by score from high to low."],
-  [dict(Play=[[1, "Storm", "great", 8.9], [2, "Fog", "fine", 8.5], [3, "Dust", "boring", 6.2], [5, "Rain", "warm", 9.1]])], ["2 is even and 3 is boring."],
+  [dict(Play=[[1, 'Harbor', 'warm', 7.4], [3, 'Lantern', 'boring', 9.0], [4, 'Echo', 'witty', 8.2], [7, 'Comet', 'witty', 7.9]])], ["4 is even and 3 is boring."],
   lambda: [dict(Play=[]), dict(Play=[[4, "X", "boring", 1.5]]), dict(Play=[[7, "X", "not boring", 1.5]])] + many(lambda n: dict(Play=[[i, name(i), pick("boring", "great", "odd"), s / 10] for i, s in zip(range(1, n), random.sample(range(100), n))]), 6, 20, 60), compare="rows_in_order")
 
 E("holiday-bonus", "Holiday Bonus", "sql-select", "case-labels", "easy", "calculate-special-bonus",
@@ -93,7 +93,7 @@ E("half-filled-forms", "Half-filled Forms", "sql-select", "set-operations", "eas
   "SELECT member_id FROM (SELECT member_id FROM Contact UNION ALL SELECT member_id FROM Address) GROUP BY member_id HAVING COUNT(*) = 1 ORDER BY 1",
   [('''SELECT c.member_id FROM Contact c LEFT JOIN Address a ON a.member_id = c.member_id WHERE a.member_id IS NULL ORDER BY 1''', "wrong_join")],
   ["Which two groups of members do you need?", "Find those missing on one side, those missing on the other, and put both lists together.", "Select the ids from the first table that are not in the second, and the other way round. UNION joins the two results. Or stack all ids and keep those that appear once."],
-  [dict(Contact=[[2, "555"], [4, "556"]], Address=[[4, "Rome"], [5, "Oslo"]])], ["4 is complete."],
+  [dict(Contact=[[3, '555'], [7, '556'], [8, '557']], Address=[[7, 'Rome'], [9, 'Oslo']])], ["7 is complete."],
   lambda: [dict(Contact=[], Address=[]), dict(Contact=[], Address=[[1, "A"]]), dict(Contact=[[3, "1"]], Address=[]), dict(Contact=[[3, "1"]], Address=[[3, "A"]])] + many(lambda n: dict(Contact=[[i, str(i)] for i in random.sample(range(n * 2), n)], Address=[[i, "C"] for i in random.sample(range(n * 2), n)]), 5, 20, 50), compare="rows_in_order")
 
 E("one-price-per-line", "One Price per Line", "sql-select", "set-operations", "easy", "rearrange-products-table",
@@ -132,7 +132,7 @@ E("weak-riddles", "Weak Riddles", "sql-select", "filter-rows", "easy", "low-qual
   "SELECT id\nFROM Riddle\nWHERE likes * 1.0 / (likes + dislikes) < 0.6\nORDER BY id;", "SELECT id FROM Riddle WHERE likes * 5 < 3 * (likes + dislikes) ORDER BY id",
   [(("likes * 1.0 /", "likes /"), "python_slip"), (("< 0.6", "<= 0.6"), "off_by_one")],
   ["What is 3 / 5 in SQL when both are whole numbers?", "Work out likes divided by all votes, but not with whole numbers.", "Dividing two whole numbers drops the part after the point, so multiply by 1.0 first. Compare with 0.6 and sort."],
-  [dict(Riddle=[[6, 1290, 425], [11, 60, 40], [1, 40, 60], [3, 0, 2]])], ["11 has exactly 60 percent, so it is not weak."],
+  [dict(Riddle=[[4, 30, 10], [7, 12, 8], [2, 5, 9], [9, 0, 4]])], ["7 has exactly 60 percent, so it is not weak."],
   lambda: [dict(Riddle=[]), dict(Riddle=[[1, 1, 0]]), dict(Riddle=[[2, 3, 2], [1, 2, 2]])] + many(lambda n: dict(Riddle=[[i, r(0, 9), r(1, 9)] for i in random.sample(range(99), n)]), 6, 20, 60), compare="rows_in_order")
 
 # Group and count
@@ -178,7 +178,7 @@ E("first-gym-visit", "First Gym Visit", "sql-aggregate", "group-rows", "easy", "
   "SELECT member_id, MIN(visit_date) AS first_visit\nFROM Visit\nGROUP BY member_id;", "SELECT member_id, visit_date FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY visit_date) AS n FROM Visit) WHERE n = 1",
   [(("MIN(", "MAX("), "misread")],
   ["What makes a date the first one?", "The first date is the smallest one.", "Dates written as year-month-day sort correctly as text. Group by member and take MIN of the date."],
-  [dict(Visit=[[1, 2, "2026-03-01", 5], [1, 2, "2026-02-02", 6], [3, 1, "2026-06-25", 1]])], [""],
+  [dict(Visit=[[4, 1, '2026-05-20', 3], [4, 2, '2026-05-08', 4], [9, 1, '2026-06-01', 2]])], [""],
   lambda: [dict(Visit=[]), dict(Visit=[[4, 1, "2025-12-31", 0], [4, 1, "2026-01-01", 0]])] + many(lambda n: dict(Visit=uniq([[r(1, 8), r(1, 4), day(r(0, 300)), r(0, 9)] for _ in range(n)], 0, 2)), 6, 20, 40, 60))
 
 E("largest-lonely-number", "Largest Lonely Number", "sql-aggregate", "filter-groups", "easy", "biggest-single-number",
@@ -187,7 +187,7 @@ E("largest-lonely-number", "Largest Lonely Number", "sql-aggregate", "filter-gro
   "SELECT MAX(ticket) AS ticket\nFROM (\n    SELECT ticket\n    FROM Raffle\n    GROUP BY ticket\n    HAVING COUNT(*) = 1\n);", "SELECT (SELECT ticket FROM Raffle GROUP BY ticket HAVING COUNT(*) = 1 ORDER BY ticket DESC LIMIT 1) AS ticket",
   [("SELECT ticket FROM Raffle GROUP BY ticket HAVING COUNT(*) = 1 ORDER BY ticket DESC LIMIT 1", "missed_null"), ("SELECT MAX(ticket) AS ticket FROM Raffle", "misread")],
   ["How would you list all numbers that appear once?", "Do it in two steps: first the lonely numbers, then the largest.", "Group and keep groups with one row. Put this query in brackets after FROM and take MAX of it. MAX of nothing gives one row with NULL, just as asked."],
-  [dict(Raffle=[[8], [8], [3], [1], [4], [5], [6], [6]]), dict(Raffle=[[8], [8]])], ["Lonely are 3, 1, 4 and 5.", "There is no lonely number."],
+  [dict(Raffle=[[7], [2], [9], [9], [4], [7]]), dict(Raffle=[[8], [8]])], ["Lonely are 2 and 4.", "There is no lonely number."],
   lambda: [dict(Raffle=[]), dict(Raffle=[[7]]), dict(Raffle=[[-1], [2], [2]])] + many(lambda n: dict(Raffle=[[r(1, n)] for _ in range(n)]), 6, 20, 60))
 
 E("top-orderer", "The Keenest Customer", "sql-aggregate", "group-rows", "easy", "customer-placing-the-largest-number-of-orders",
@@ -206,7 +206,7 @@ E("daily-stall-report", "Daily Stall Report", "sql-aggregate", "group-rows", "ea
   "SELECT a.day, a.stall, a.n, b.n FROM (SELECT day, stall, COUNT(*) AS n FROM (SELECT DISTINCT day, stall, seller_id FROM Sample) GROUP BY day, stall) a JOIN (SELECT day, stall, COUNT(*) AS n FROM (SELECT DISTINCT day, stall, taster_id FROM Sample) GROUP BY day, stall) b USING (day, stall)",
   [(("COUNT(DISTINCT taster_id)", "COUNT(taster_id)"), "wrong_duplicates"), (("GROUP BY day, stall", "GROUP BY day"), "wrong_group")],
   ["What does one row of the answer stand for?", "A group can be made from two columns.", "Group by day and stall together. Count the different values of each of the other two columns."],
-  [dict(Sample=[["2026-05-01", "jam", 0, 1], ["2026-05-01", "jam", 1, 0], ["2026-05-01", "jam", 1, 2], ["2026-05-02", "jam", 0, 1]])], [""],
+  [dict(Sample=[['2026-05-01', 'jam', 4, 9], ['2026-05-01', 'jam', 4, 8], ['2026-05-01', 'jam', 5, 9], ['2026-05-02', 'tea', 5, 8]])], [""],
   lambda: [dict(Sample=[]), dict(Sample=[[day(1), "a", 1, 1]] * 3)] + many(lambda n: dict(Sample=[[day(r(0, 3)), pick("jam", "nuts", "tea"), r(0, 4), r(0, 5)] for _ in range(n)]), 9, 20, 40, 60))
 
 E("time-in-the-pool", "Time in the Pool", "sql-aggregate", "group-rows", "easy", "find-total-time-spent-by-each-employee",
@@ -215,7 +215,7 @@ E("time-in-the-pool", "Time in the Pool", "sql-aggregate", "group-rows", "easy",
   "SELECT day, swimmer_id, SUM(minute_out - minute_in) AS minutes\nFROM Swim\nGROUP BY day, swimmer_id;", "SELECT day, swimmer_id, SUM(minute_out) - SUM(minute_in) FROM Swim GROUP BY swimmer_id, day",
   [(("SUM(minute_out - minute_in)", "MAX(minute_out) - MIN(minute_in)"), "misread"), (("GROUP BY day, swimmer_id", "GROUP BY swimmer_id"), "wrong_group")],
   ["Does the break between two swims count?", "Work out each stay first, then add them up.", "Subtract the two minutes in every row and sum this over each group of day and swimmer."],
-  [dict(Swim=[[1, "2026-11-28", 4, 32], [1, "2026-11-28", 55, 200], [1, "2026-12-03", 1, 42], [2, "2026-11-28", 3, 33]])], ["On the first day: 28 + 145."],
+  [dict(Swim=[[3, '2026-06-05', 10, 35], [3, '2026-06-05', 90, 120], [3, '2026-06-07', 5, 25], [8, '2026-06-05', 20, 80]])], ["Swimmer 3 on the first day: 25 + 30."],
   lambda: [dict(Swim=[]), dict(Swim=[[1, day(0), 0, 1]])] + many(lambda n: dict(Swim=uniq([(lambda a: [r(1, 4), day(r(0, 3)), a, a + r(1, 90)])(r(0, 900)) for _ in range(n)], 0, 1, 2)), 8, 20, 40, 60))
 
 E("search-quality", "Search Quality", "sql-aggregate", "conditional-counting", "easy", "queries-quality-and-percentage",
@@ -225,7 +225,7 @@ E("search-quality", "Search Quality", "sql-aggregate", "conditional-counting", "
   "SELECT word, ROUND(SUM(CAST(stars AS REAL) / place) / COUNT(*), 2), ROUND(100.0 * COUNT(CASE WHEN stars < 3 THEN 1 END) / COUNT(*), 2) FROM Lookup GROUP BY word",
   [(("stars * 1.0 / place", "stars / place"), "python_slip"), (("stars < 3", "stars <= 3"), "off_by_one")],
   ["How can you count only some rows of a group?", "A condition gives 1 or 0, and its average is a share.", "Group by word. Average the ratio, with 1.0 to avoid whole-number division. For the share, average the condition `stars < 3` and multiply by 100. In other databases write CASE WHEN ... THEN 1 ELSE 0 END."],
-  [dict(Lookup=[["dog", "a", 1, 5], ["dog", "b", 2, 5], ["dog", "c", 200, 1], ["cat", "d", 5, 2], ["cat", "e", 3, 3], ["cat", "f", 7, 4]])], ["One of three dog rows is poor."],
+  [dict(Lookup=[['pie', 'a', 1, 4], ['pie', 'b', 4, 2], ['tea', 'c', 2, 3], ['tea', 'd', 2, 5]])], ["One of two pie rows is poor."],
   lambda: [dict(Lookup=[]), dict(Lookup=[["x", "y", 1, 3]]), dict(Lookup=[["x", "y", 2, 1]] * 2)] + many(lambda n: dict(Lookup=[[pick("cat", "dog", "owl"), name(i), r(1, 9), r(1, 5)] for i in range(n)]), 8, 20, 50))
 
 E("card-trader-profit", "Card Trader Profit", "sql-aggregate", "conditional-counting", "medium", "capital-gainloss",
@@ -235,7 +235,7 @@ E("card-trader-profit", "Card Trader Profit", "sql-aggregate", "conditional-coun
   "SELECT card, TOTAL(price) FILTER (WHERE action = 'sell') - TOTAL(price) FILTER (WHERE action = 'buy') FROM Trade GROUP BY card",
   [(("action = 'sell'", "action = 'buy'"), "misread"), (("ELSE -price", "ELSE 0"), "misread")],
   ["Which rows should be added and which taken away?", "Give each row a sign before you add up.", "Inside SUM, use CASE: the price for a sale, minus the price for a purchase. Group by card."],
-  [dict(Trade=[["Dragon", "buy", 1, 1000], ["Dragon", "sell", 5, 9000], ["Elf", "buy", 2, 30], ["Elf", "sell", 3, 10]])], ["Elf lost 20."],
+  [dict(Trade=[['Phoenix', 'buy', 1, 120], ['Phoenix', 'sell', 4, 200], ['Golem', 'buy', 2, 75], ['Golem', 'sell', 3, 60]])], ["Golem lost 15."],
   lambda: [dict(Trade=[]), dict(Trade=[["A", "buy", 1, 5], ["A", "sell", 2, 5]])] + many(lambda n: dict(Trade=[[c, a, 2 * k + (a == "sell"), r(1, 99)] for c in "ABCDE"[:r(2, 5)] for k in range(n) for a in ("buy", "sell")]), 1, 2, 4, 6))
 
 E("menu-of-the-day", "Menu of the Day", "sql-aggregate", "group-rows", "easy", "group-sold-products-by-the-date",
@@ -245,7 +245,7 @@ E("menu-of-the-day", "Menu of the Day", "sql-aggregate", "group-rows", "easy", "
   "SELECT day, COUNT(*), GROUP_CONCAT(dish, ',') FROM (SELECT DISTINCT day, dish FROM Dish ORDER BY day, dish) GROUP BY day ORDER BY day",
   [(("GROUP_CONCAT(DISTINCT dish ORDER BY dish)", "GROUP_CONCAT(dish ORDER BY dish)"), "wrong_duplicates"), (("COUNT(DISTINCT dish)", "COUNT(dish)"), "wrong_duplicates")],
   ["What should happen if soup was sold twice on one day?", "A group can also be joined into one text.", "Group by day. Count different dishes. `GROUP_CONCAT(DISTINCT dish ORDER BY dish)` joins the different names in order. In PostgreSQL this is `STRING_AGG`."],
-  [dict(Dish=[["2026-05-30", "soup"], ["2026-06-01", "pie"], ["2026-05-30", "bread"], ["2026-05-30", "soup"]])], [""],
+  [dict(Dish=[['2026-07-11', 'rice'], ['2026-07-12', 'salad'], ['2026-07-11', 'curry'], ['2026-07-11', 'rice']])], [""],
   lambda: [dict(Dish=[]), dict(Dish=[[day(1), "pie"]] * 2)] + many(lambda n: dict(Dish=[[day(r(0, 5)), pick("pie", "soup", "bread", "stew", "rice", "fish")] for _ in range(n)]), 8, 20, 40, 60), compare="rows_in_order")
 
 E("share-of-members-in-race", "Share of Members in Each Race", "sql-aggregate", "conditional-counting", "easy", "percentage-of-users-attended-a-contest",
@@ -274,7 +274,7 @@ E("latest-login-this-year", "Latest Login of the Year", "sql-aggregate", "group-
   "SELECT user_id, MAX(at) AS last_login\nFROM Login\nWHERE at >= '2026-01-01' AND at < '2027-01-01'\nGROUP BY user_id;", "SELECT user_id, MAX(at) FROM Login WHERE strftime('%Y', at) = '2026' GROUP BY user_id",
   [("SELECT user_id, MAX(at) FROM Login GROUP BY user_id HAVING MAX(at) LIKE '2026%'", "misread"), (("at < '2027-01-01'", "at <= '2026-12-31'"), "off_by_one")],
   ["A user logged in during 2026 and again in 2027. Which row do you want?", "Remove other years before you group.", "Filter the rows of 2026 with WHERE and then take the largest time per user. Use `< '2027-01-01'`, because `<= '2026-12-31'` would drop everything on the last day after midnight."],
-  [dict(Login=[[6, "2026-06-30 15:06:07"], [6, "2027-04-21 14:06:06"], [8, "2026-02-01 05:10:53"], [8, "2026-12-30 00:46:50"], [2, "2025-01-16 02:49:50"]])], ["User 2 has no login in 2026."],
+  [dict(Login=[[4, '2026-05-12 08:30:00'], [4, '2026-09-03 19:45:10'], [4, '2025-12-31 23:59:59'], [7, '2027-01-02 06:00:00'], [9, '2026-02-14 12:00:00']])], ["User 7 has no login in 2026."],
   lambda: [dict(Login=[]), dict(Login=[[1, "2026-12-31 23:59:59"], [2, "2026-01-01 00:00:00"], [3, "2027-01-01 00:00:00"]])] + many(lambda n: dict(Login=uniq([[r(1, 9), day(r(0, 1000), "2025-06-01") + f" {r(0, 23):02}:{r(0, 59):02}:00"] for _ in range(n)])), 8, 20, 40, 60))
 
 # Joins
@@ -285,7 +285,7 @@ E("average-basket-price", "Average Price Sold", "sql-joins", "left-join", "easy"
   "SELECT DISTINCT fruit_id, COALESCE((SELECT ROUND(1.0 * SUM(s.units * (SELECT q.price FROM Price q WHERE q.fruit_id = s.fruit_id AND s.day >= q.from_day AND s.day <= q.to_day)) / SUM(s.units), 2) FROM Sold s WHERE s.fruit_id = p.fruit_id), 0) FROM Price p",
   [(("LEFT JOIN", "JOIN"), "wrong_join"), (("SUM(p.price * s.units) * 1.0 / SUM(s.units)", "AVG(p.price)"), "misread"), ((" AND s.day BETWEEN p.from_day AND p.to_day", ""), "wrong_join")],
   ["Which price belongs to a sale on a given day?", "Join on the fruit and on the period at the same time.", "The ON part can hold a BETWEEN for the day. Sum price times units and divide by the units. Use LEFT JOIN and COALESCE so that unsold fruits show 0."],
-  [dict(Price=[[1, "2026-02-17", "2026-02-28", 5], [1, "2026-03-01", "2026-03-22", 20], [2, "2026-02-01", "2026-02-20", 15], [3, "2026-02-01", "2026-02-20", 9]], Sold=[[1, "2026-02-25", 100], [1, "2026-03-01", 15], [2, "2026-02-10", 200]])], ["Fruit 1: (100 · 5 + 15 · 20) / 115."],
+  [dict(Price=[[1, '2026-04-01', '2026-04-10', 3], [1, '2026-04-11', '2026-04-30', 6], [2, '2026-04-01', '2026-04-30', 8], [3, '2026-04-05', '2026-04-20', 9]], Sold=[[1, '2026-04-02', 30], [1, '2026-04-15', 10], [2, '2026-04-09', 50]])], ["Fruit 1: (30 · 3 + 10 · 6) / 40."],
   lambda: [dict(Price=[], Sold=[]), dict(Price=[[1, day(0), day(0), 4]], Sold=[[1, day(0), 3], [1, day(0), 3]])] + many(lambda n: dict(Price=[[f, day(30 * k), day(30 * k + 29), r(1, 50)] for f in range(1, n) for k in range(3)], Sold=[[r(1, max(1, n - 2)), day(pick(0, 29, 30, 59, r(0, 89))), r(1, 40)] for _ in range(3 * n)]), 3, 4, 7, 14))
 
 E("rich-piggy-banks", "Rich Piggy Banks", "sql-joins", "inner-join", "easy", "bank-account-summary-ii",
@@ -305,7 +305,7 @@ E("orders-in-the-year", "Orders This Year", "sql-joins", "left-join", "medium", 
   "SELECT id, joined, (SELECT COUNT(*) FROM BookOrder o WHERE o.reader_id = r.id AND substr(o.day, 1, 4) = '2026') FROM Reader r",
   [((" AND o.day BETWEEN '2026-01-01' AND '2026-12-31'\n", "\nWHERE o.day BETWEEN '2026-01-01' AND '2026-12-31'\n"), "wrong_join"), (("COUNT(o.id)", "COUNT(*)"), "missed_null")],
   ["What happens to a reader without orders if you filter with WHERE?", "The condition on the year belongs to the join.", "Use LEFT JOIN with the year inside ON. Then readers without a match stay, with NULL. `COUNT(o.id)` does not count NULL, so it gives 0."],
-  [dict(Reader=[[1, "2025-01-01"], [2, "2025-02-09"], [3, "2026-01-19"]], BookOrder=[[1, "2026-08-01", 1], [2, "2025-08-02", 2], [3, "2026-08-03", 1]])], ["Reader 2 ordered only in 2025."],
+  [dict(Reader=[[3, '2024-05-06'], [5, '2025-11-20'], [8, '2026-03-02']], BookOrder=[[1, '2026-04-01', 8], [2, '2025-12-30', 5], [3, '2026-04-09', 3], [4, '2026-07-15', 8]])], ["Reader 5 ordered only in 2025."],
   lambda: [dict(Reader=[], BookOrder=[]), dict(Reader=[[1, "2026-01-01"]], BookOrder=[]), dict(Reader=[[1, "2026-01-01"]], BookOrder=[[1, "2026-12-31", 1], [2, "2026-01-01", 1], [3, "2027-01-01", 1]])] + many(lambda n: dict(Reader=[[i, day(i)] for i in range(n)], BookOrder=[[k, day(r(0, 900), "2025-06-01"), r(0, n - 1)] for k in range(2 * n)]), 4, 10, 25))
 
 E("longest-hikers", "The Longest Hikers", "sql-joins", "left-join", "easy", "top-travellers",
@@ -325,7 +325,7 @@ E("space-in-the-barn", "Space in the Barn", "sql-joins", "inner-join", "easy", "
   "WITH v AS (SELECT id, width * length * height AS one FROM Crate) SELECT barn, SUM(units * (SELECT one FROM v WHERE id = crate_id)) FROM Stock GROUP BY barn",
   [(("s.units * ", ""), "misread"), (("GROUP BY s.barn", "GROUP BY s.barn, s.crate_id"), "wrong_group")],
   ["What do you need to know about one row of `Stock`?", "Get the size of the crate by a join, then add up per barn.", "Join both tables on the crate. Each row gives units times width times length times height. Sum this for each barn."],
-  [dict(Stock=[["North", 1, 1], ["North", 2, 10], ["South", 1, 4]], Crate=[[1, 5, 50, 4], [2, 5, 5, 5]])], ["North: 1000 + 10 · 125."],
+  [dict(Stock=[['East', 1, 3], ['East', 2, 5], ['West', 2, 8]], Crate=[[1, 2, 6, 10], [2, 4, 5, 3]])], ["East: 360 + 5 · 60."],
   lambda: [dict(Stock=[], Crate=[]), dict(Stock=[["A", 1, 0]], Crate=[[1, 2, 3, 4]])] + many(lambda n: dict(Stock=uniq([[pick("East", "West", "Hill"), r(1, n), r(1, 9)] for _ in range(2 * n)], 0, 1), Crate=[[i, r(1, 9), r(1, 9), r(1, 9)] for i in range(1, n + 1)]), 3, 6, 12, 25))
 
 E("pupils-per-club", "Pupils per Club", "sql-joins", "left-join", "medium", "count-student-number-in-departments",
@@ -335,7 +335,7 @@ E("pupils-per-club", "Pupils per Club", "sql-joins", "left-join", "medium", "cou
   "SELECT title, (SELECT COUNT(*) FROM Pupil WHERE club_id = c.id) AS n FROM Club c ORDER BY n DESC, title",
   [(("COUNT(p.id)", "COUNT(*)"), "missed_null"), (("LEFT JOIN", "JOIN"), "wrong_join")],
   ["Which clubs would a normal JOIN lose?", "Start from the clubs and keep those without pupils.", "LEFT JOIN from Club to Pupil. Count a column of Pupil, because `COUNT(*)` would count the empty row of a club without pupils as 1."],
-  [dict(Club=[[1, "Robots"], [2, "Drama"], [3, "Law"]], Pupil=[[1, "Jo", 1], [2, "Jan", 1], [3, "Mo", 2]])], ["Nobody is in Law."],
+  [dict(Club=[[1, 'Chess'], [2, 'Choir'], [3, 'Sewing']], Pupil=[[1, 'Ida', 2], [2, 'Max', 2], [3, 'Eli', 1], [4, 'Zoe', 2]])], ["Nobody is in Sewing."],
   lambda: [dict(Club=[], Pupil=[]), dict(Club=[[1, "B"], [2, "A"]], Pupil=[])] + many(lambda n: dict(Club=[[i, name(i)] for i in random.sample(range(n), n)], Pupil=[[k, name(k), r(0, n - 1)] for k in range(2 * n)]), 3, 6, 12, 20), compare="rows_in_order")
 
 E("only-sold-in-spring", "Only Sold in Spring", "sql-joins", "anti-join", "easy", "sales-analysis-iii",
@@ -393,7 +393,7 @@ E("february-bestsellers", "February Bestsellers", "sql-dates-text", "date-work",
   "SELECT name, t FROM Plant JOIN (SELECT plant_id, SUM(units) AS t FROM PlantOrder WHERE strftime('%Y-%m', day) = '2026-02' GROUP BY plant_id) ON plant_id = id WHERE t > 99",
   [(("WHERE o.day >= '2026-02-01' AND o.day < '2026-03-01'\n", ""), "misread"), ((">= 100", "> 100"), "off_by_one")],
   ["Which condition is about single orders, and which about the total?", "Filter the month before grouping and the total after it.", "WHERE keeps the orders of February. Use `< '2026-03-01'` so you need not know the last day. Then group by plant and keep totals of at least 100 with HAVING."],
-  [dict(Plant=[[1, "Fern"], [2, "Rose"]], PlantOrder=[[1, "2026-02-05", 60], [1, "2026-02-10", 70], [2, "2026-02-18", 30], [2, "2026-03-01", 90]])], ["The rose reaches only 30 in February."],
+  [dict(Plant=[[1, 'Ivy'], [2, 'Lily']], PlantOrder=[[2, '2026-02-03', 80], [2, '2026-02-21', 45], [1, '2026-02-14', 99], [1, '2026-03-02', 50]])], ["The ivy reaches only 99 in February."],
   lambda: [dict(Plant=[], PlantOrder=[]), dict(Plant=[[1, "A"], [2, "B"]], PlantOrder=[[1, "2026-02-01", 50], [1, "2026-02-28", 50], [2, "2026-01-31", 100], [2, "2025-02-10", 100]])] + many(lambda n: dict(Plant=[[i, name(i)] for i in range(n)], PlantOrder=[[r(0, n - 1), day(r(20, 70)), r(5, 70)] for _ in range(5 * n)]), 3, 6, 12, 18))
 
 E("weather-in-november", "Weather in November", "sql-dates-text", "date-work", "easy", "weather-type-in-each-country",
@@ -403,7 +403,7 @@ E("weather-in-november", "Weather in November", "sql-dates-text", "date-work", "
   "WITH a AS (SELECT valley_id, SUM(degrees) * 1.0 / COUNT(*) AS m FROM Reading WHERE day BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY valley_id) SELECT name, iif(m >= 25, 'Hot', iif(m > 15, 'Warm', 'Cold')) FROM a JOIN Valley ON id = valley_id",
   [(("<= 15", "< 15"), "off_by_one"), (("WHERE r.day LIKE '2026-11-%'\n", ""), "misread")],
   ["Can CASE use an average?", "Group first. CASE then works on the average of each group.", "Join, keep November with WHERE, and group by valley. Put AVG inside CASE and test the limits in order."],
-  [dict(Valley=[[2, "Elm"], [3, "Oak"], [7, "Ash"]], Reading=[[2, "2026-11-01", 15], [2, "2026-10-28", 40], [3, "2026-11-10", 16], [3, "2026-11-12", 20], [7, "2026-12-07", 25]])], ["Ash has no reading in November."],
+  [dict(Valley=[[1, 'Moor'], [2, 'Glen'], [3, 'Peak'], [4, 'Dale']], Reading=[[1, '2026-11-03', 10], [1, '2026-11-20', 20], [2, '2026-11-08', 26], [2, '2026-11-09', 24], [3, '2026-11-15', 18], [4, '2026-10-31', 30]])], ["Dale has no reading in November."],
   lambda: [dict(Valley=[], Reading=[]), dict(Valley=[[1, "A"], [2, "B"]], Reading=[[1, "2026-11-30", 25], [2, "2026-11-01", 14], [2, "2026-11-02", 17]])] + many(lambda n: dict(Valley=[[i, name(i)] for i in range(n)], Reading=uniq([[r(0, n - 1), day(r(0, 45), "2026-10-25"), r(8, 32)] for _ in range(4 * n)], 0, 1)), 4, 8, 15))
 
 E("customers-per-month", "Customers per Month", "sql-dates-text", "date-work", "easy", "unique-orders-and-customers-per-month",
@@ -413,7 +413,7 @@ E("customers-per-month", "Customers per Month", "sql-dates-text", "date-work", "
   "SELECT m, SUM(n), COUNT(*) FROM (SELECT SUBSTR(day, 1, 7) AS m, customer_id, COUNT(*) AS n FROM Parcel WHERE NOT value <= 20 GROUP BY m, customer_id) GROUP BY m",
   [(("'%Y-%m'", "'%m'"), "misread"), (("COUNT(DISTINCT customer_id)", "COUNT(customer_id)"), "wrong_duplicates")],
   ["How do you get the month from a full date?", "Turn each date into its month, then group by that.", "`STRFTIME('%Y-%m', day)` or `SUBSTR(day, 1, 7)` gives the month with the year. Filter the value first. Group by month and count rows and different customers. PostgreSQL uses TO_CHAR or DATE_TRUNC."],
-  [dict(Parcel=[[1, "2026-09-15", 1, 30], [2, "2026-09-17", 2, 90], [3, "2026-10-06", 3, 20], [4, "2026-10-20", 3, 21], [5, "2026-09-18", 1, 35]])], ["The parcel worth exactly 20 does not count."],
+  [dict(Parcel=[[1, '2026-04-03', 7, 50], [2, '2026-04-19', 7, 22], [3, '2026-05-02', 4, 20], [4, '2026-05-11', 9, 45], [5, '2026-05-30', 4, 60]])], ["The parcel worth exactly 20 does not count."],
   lambda: [dict(Parcel=[]), dict(Parcel=[[1, "2025-05-01", 1, 50], [2, "2026-05-01", 1, 50]])] + many(lambda n: dict(Parcel=[[i, day(r(0, 420), "2025-08-01"), r(1, 6), r(5, 60)] for i in range(n)]), 8, 20, 40, 60))
 
 E("last-ride-of-each-bike", "Last Ride of Each Bike", "sql-dates-text", "date-work", "easy", "bikes-last-time-used",
@@ -422,7 +422,7 @@ E("last-ride-of-each-bike", "Last Ride of Each Bike", "sql-dates-text", "date-wo
   "SELECT bike, MAX(ended) AS last_used\nFROM Ride\nGROUP BY bike\nORDER BY last_used DESC, bike;", "SELECT bike, ended FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY bike ORDER BY ended DESC) AS n FROM Ride) WHERE n = 1 ORDER BY ended DESC, bike",
   [(("MAX(ended)", "MAX(started)"), "misread"), ((" DESC, bike", ", bike"), "wrong_order")],
   ["Which of the two times decides?", "Take the latest end time of each bike.", "Times in this form sort correctly as text, so MAX finds the latest. Group by bike and sort by that time from new to old."],
-  [dict(Ride=[[1, "W009", "2026-03-25 11:30:00", "2026-03-25 12:40:00"], [2, "W005", "2026-03-26 15:30:00", "2026-03-27 02:40:00"], [3, "W009", "2026-03-28 02:30:00", "2026-03-28 02:50:00"]])], [""],
+  [dict(Ride=[[1, 'B12', '2026-08-01 09:00:00', '2026-08-01 09:40:00'], [2, 'B07', '2026-08-02 18:10:00', '2026-08-02 19:00:00'], [3, 'B12', '2026-08-02 07:30:00', '2026-08-02 08:05:00']])], [""],
   lambda: [dict(Ride=[]), dict(Ride=[[1, "B", "2026-01-01 00:00:00", "2026-01-01 01:00:00"], [2, "A", "2026-01-01 00:30:00", "2026-01-01 01:00:00"]])] + many(lambda n: dict(Ride=[[i, "W" + str(r(1, 6)), day(k) + " 10:00:00", day(k + r(0, 1)) + f" 1{i % 10}:{i % 60:02}:00"] for i, k in enumerate(random.sample(range(200), n))]), 6, 15, 30, 60), compare="rows_in_order")
 
 E("calls-between-friends", "Calls Between Friends", "sql-aggregate", "group-rows", "medium", "number-of-calls-between-two-persons",
@@ -453,7 +453,7 @@ E("missing-ticket-numbers", "Missing Ticket Numbers", "sql-subqueries", "recursi
   "SELECT n.value AS id FROM (SELECT MAX(id) AS top FROM Ticket) m, generate_series(1, m.top) n EXCEPT SELECT id FROM Ticket ORDER BY 1".replace("generate_series(1, m.top) n", "json_each('[' || substr(replace(hex(zeroblob(m.top)), '00', ',1'), 2) || ']') n").replace("n.value AS id", "n.key + 1 AS id"),
   [("SELECT id + 1 AS id FROM Ticket WHERE id + 1 NOT IN (SELECT id FROM Ticket) AND id < (SELECT MAX(id) FROM Ticket) ORDER BY id", "misread")],
   ["The missing numbers are in no table. Where can they come from?", "A recursive query can count.", "Start with 1 and keep adding 1 while the number is below the largest id. That gives all numbers. Then keep those that are not in the table."],
-  [dict(Ticket=[[1, "Ann"], [4, "Bo"], [5, "Cy"]])], ["2 and 3 are missing."],
+  [dict(Ticket=[[2, 'Ida'], [3, 'Max'], [6, 'Eli']])], ["1, 4 and 5 are missing."],
   lambda: [dict(Ticket=[]), dict(Ticket=[[1, "A"]]), dict(Ticket=[[3, "A"]]), dict(Ticket=[[2, "A"], [1, "B"]])] + many(lambda n: dict(Ticket=[[i, name(i)] for i in random.sample(range(1, 2 * n), n)]), 4, 12, 40), compare="rows_in_order")
 
 E("everyone-under-the-captain", "Everyone Under the Captain", "sql-subqueries", "recursive-query", "medium", "all-people-report-to-the-given-manager",
@@ -463,7 +463,7 @@ E("everyone-under-the-captain", "Everyone Under the Captain", "sql-subqueries", 
   "WITH RECURSIVE Up(start, now) AS (SELECT id, boss_id FROM Sailor UNION SELECT u.start, s.boss_id FROM Up u JOIN Sailor s ON s.id = u.now) SELECT start FROM Up WHERE now = 1 AND start <> 1",
   [("SELECT id FROM Sailor WHERE boss_id = 1 AND id <> 1", "misread"), ("SELECT a.id FROM Sailor a JOIN Sailor b ON a.boss_id = b.id WHERE b.boss_id = 1 AND a.id <> 1", "misread")],
   ["How many joins do you need if you do not know how deep the chain is?", "Let a query build on its own result.", "Start with those directly below the captain. In the recursive part, add everyone whose boss was already found. Leave out the captain at the start, or the query would never end."],
-  [dict(Sailor=[[1, "Boss", 1], [3, "Ann", 3], [2, "Bo", 1], [4, "Dan", 2], [7, "Lu", 4], [8, "Jo", 3], [77, "Ro", 1]])], ["7 reports to 4, 4 to 2 and 2 to the captain."],
+  [dict(Sailor=[[1, 'Cap', 1], [5, 'Ida', 1], [6, 'Max', 5], [9, 'Eli', 6], [10, 'Zoe', 10], [12, 'Pia', 10]])], ["9 reports to 6, 6 to 5 and 5 to the captain."],
   lambda: [dict(Sailor=[[1, "A", 1]]), dict(Sailor=[[1, "A", 1], [2, "B", 2]])] + [dict(Sailor=[[1, "A", 1], [2, "B", 2]] + [[i, name(i), r(1, i - 1)] for i in range(3, n)]) for n in (5, 8, 20, 40)] + [dict(Sailor=[[1, "A", 1]] + [[i, name(i), i - 1] for i in range(2, 30)])])
 
 E("undone-chores", "Undone Chores", "sql-subqueries", "recursive-query", "hard", "find-the-subtasks-that-did-not-execute",
@@ -483,7 +483,7 @@ E("first-year-of-sale", "First Year of Each Toy", "sql-subqueries", "scalar-subq
   "SELECT toy_id, year, units, price FROM (SELECT *, RANK() OVER (PARTITION BY toy_id ORDER BY year) AS n FROM YearSale) WHERE n = 1",
   [("SELECT toy_id, MIN(year), units, price FROM YearSale GROUP BY toy_id", "wrong_group"), (("    WHERE toy_id = s.toy_id\n", ""), "misread")],
   ["Can the first year have more than one row?", "For each row, compare its year with the first year of the same toy.", "A subquery in WHERE can look at the current row outside. It finds the smallest year for this toy. GROUP BY alone would merge rows that you still need."],
-  [dict(YearSale=[[1, 100, 2025, 10, 50], [2, 100, 2026, 12, 50], [7, 200, 2026, 15, 90], [8, 200, 2026, 3, 80]])], ["Toy 200 has two sales in its first year."],
+  [dict(YearSale=[[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]])], ["Toy 30 has two sales in its first year."],
   lambda: [dict(YearSale=[]), dict(YearSale=[[1, 1, 2020, 1, 1]])] + many(lambda n: dict(YearSale=[[i, r(1, 5), r(2020, 2026), r(1, 30), r(5, 90)] for i in range(n)]), 7, 15, 30, 60))
 
 # Windows
@@ -504,7 +504,7 @@ E("team-score-so-far", "Team Score So Far", "sql-windows", "running-totals", "me
   "SELECT a.team, a.day, SUM(b.points) FROM Point a JOIN Point b ON b.team = a.team AND b.day <= a.day GROUP BY a.team, a.day ORDER BY a.team, a.day",
   [(("PARTITION BY team ORDER BY day", "ORDER BY day"), "wrong_group"), ((" ORDER BY day) AS", ") AS"), "misread")],
   ["Which earlier rows belong to the total of a given row?", "A window function adds up without merging the rows.", "`SUM(points) OVER (PARTITION BY team ORDER BY day)` starts again for each team and grows day by day."],
-  [dict(Point=[["Ann", "red", "2026-01-01", 17], ["Bo", "red", "2026-01-07", 23], ["Cy", "blue", "2026-01-02", 2], ["Dee", "blue", "2026-01-31", 23]])], [""],
+  [dict(Point=[['Ida', 'green', '2026-04-03', 8], ['Max', 'green', '2026-04-10', 5], ['Eli', 'amber', '2026-04-05', 12], ['Zoe', 'amber', '2026-04-06', 1]])], [""],
   lambda: [dict(Point=[]), dict(Point=[["A", "x", day(3), 5]])] + many(lambda n: dict(Point=uniq([[name(i), pick("red", "blue", "green"), day(r(0, 40)), r(-3, 20)] for i in range(n)], 1, 2)), 8, 20, 40, 60), compare="rows_in_order")
 
 E("three-latest-letters", "Three Latest Letters", "sql-windows", "top-per-group", "medium", "the-most-recent-three-orders",
@@ -514,7 +514,7 @@ E("three-latest-letters", "Three Latest Letters", "sql-windows", "top-per-group"
   "SELECT f.name, f.id, l.id, l.day FROM Letter l JOIN Friend f ON f.id = l.friend_id WHERE (SELECT COUNT(*) FROM Letter x WHERE x.friend_id = l.friend_id AND x.day > l.day) < 3 ORDER BY 1, 2, 4 DESC",
   [(("place <= 3", "place < 3"), "off_by_one"), (("PARTITION BY friend_id ORDER BY day DESC", "PARTITION BY friend_id ORDER BY day"), "wrong_order")],
   ["How would you number the letters of one friend?", "Give each letter a place within its friend, newest first.", "ROW_NUMBER with PARTITION BY friend and ORDER BY day DESC gives 1, 2, 3 and so on. WHERE cannot see a window function, so number in a first step and filter in the next."],
-  [dict(Friend=[[1, "Win"], [2, "Jon"], [3, "Eva"]], Letter=[[1, "2026-07-31", 1], [2, "2026-07-30", 2], [4, "2026-07-29", 1], [7, "2026-08-01", 1], [9, "2026-08-07", 1]])], ["Win has four letters, so the oldest is left out. Eva has none."],
+  [dict(Friend=[[1, 'Uma'], [2, 'Leo'], [3, 'Kim']], Letter=[[1, '2026-04-02', 1], [2, '2026-04-05', 1], [3, '2026-03-20', 1], [4, '2026-04-09', 1], [5, '2026-04-01', 2]])], ["Uma has four letters, so the oldest is left out. Kim has none."],
   lambda: [dict(Friend=[], Letter=[]), dict(Friend=[[2, "A"], [1, "A"]], Letter=[[5, day(1), 1], [6, day(1), 2]])] + many(lambda n: dict(Friend=[[i, name(i % 4)] for i in range(n)], Letter=[[k, *x] for k, x in enumerate(uniq([[day(r(0, 60)), r(0, n - 1)] for _ in range(5 * n)]))]), 2, 4, 7, 12), compare="rows_in_order")
 
 E("middle-pay", "Middle Pay", "sql-windows", "row-ranking", "hard", "median-employee-salary",
@@ -535,7 +535,7 @@ E("runs-of-page-numbers", "Runs of Page Numbers", "sql-analytics", "gaps-and-isl
   "SELECT a.number, (SELECT MIN(b.number) FROM Page b WHERE b.number >= a.number AND b.number + 1 NOT IN (SELECT number FROM Page)) FROM Page a WHERE a.number - 1 NOT IN (SELECT number FROM Page) ORDER BY 1",
   [("SELECT MIN(number), MAX(number) FROM Page HAVING COUNT(*) > 0", "wrong_group")],
   ["Write the pages 1, 2, 3, 7, 8 and below them 1, 2, 3, 4, 5. What do you notice about the differences?", "Page number minus row number is the same within a run.", "Number the pages in order. In an unbroken run both numbers grow by one, so their difference stays the same and jumps after a gap. Group by this difference and take the smallest and largest page. This trick is called gaps and islands."],
-  [dict(Page=[[1], [2], [3], [7], [8], [10]])], ["The runs are 1 to 3, 7 to 8 and 10."],
+  [dict(Page=[[4], [5], [9], [11], [12], [13]])], ["The runs are 4 to 5, 9 and 11 to 13."],
   lambda: [dict(Page=[]), dict(Page=[[5]]), dict(Page=[[2], [1]])] + many(lambda n: dict(Page=[[i] for i in random.sample(range(1, 2 * n), n)]), 5, 15, 30, 60), compare="rows_in_order")
 
 E("five-day-streaks", "Five Day Streaks", "sql-analytics", "gaps-and-islands", "medium", "active-users",
@@ -545,7 +545,7 @@ E("five-day-streaks", "Five Day Streaks", "sql-analytics", "gaps-and-islands", "
   "SELECT DISTINCT a.id, a.name FROM Account a JOIN Session s ON s.account_id = a.id WHERE (SELECT COUNT(DISTINCT t.day) FROM Session t WHERE t.account_id = a.id AND t.day BETWEEN s.day AND date(s.day, '+4 days')) = 5 ORDER BY a.id",
   [(("SELECT DISTINCT account_id, day", "SELECT account_id, day"), "wrong_duplicates"), ("SELECT a.id, a.name FROM Account a JOIN Session s ON s.account_id = a.id GROUP BY a.id, a.name HAVING COUNT(DISTINCT s.day) >= 5 ORDER BY a.id", "misread")],
   ["Is five different days enough?", "Find runs of days, as in gaps and islands.", "Remove repeated days first. Number the days of each account. The day minus this number stays the same within a streak. Group by account and that value, and keep groups with at least five rows."],
-  [dict(Account=[[1, "Win"], [7, "Jon"]], Session=[[7, "2026-05-30"], [1, "2026-05-30"], [7, "2026-05-31"], [7, "2026-06-01"], [7, "2026-06-02"], [7, "2026-06-02"], [7, "2026-06-03"], [1, "2026-06-07"], [7, "2026-06-10"]])], ["Jon logged in every day from 30 May to 3 June."],
+  [dict(Account=[[2, 'Nora'], [5, 'Emil']], Session=[[5, '2026-03-29'], [2, '2026-03-29'], [5, '2026-03-30'], [5, '2026-03-31'], [5, '2026-03-31'], [2, '2026-03-31'], [5, '2026-04-01'], [5, '2026-04-02']])], ["Emil logged in every day from 29 March to 2 April."],
   lambda: [dict(Account=[], Session=[]), dict(Account=[[1, "A"]], Session=[[1, day(k)] for k in (0, 1, 2, 3)]), dict(Account=[[1, "A"]], Session=[[1, day(k)] for k in (0, 1, 2, 2, 3, 5)]), dict(Account=[[1, "A"], [2, "B"]], Session=[[1, day(k)] for k in (0, 1, 2, 4, 5, 6)] + [[2, day(k)] for k in range(9)])] + many(lambda n: dict(Account=[[i, name(i)] for i in range(n)], Session=[[r(0, n - 1), day(r(0, 11))] for _ in range(11 * n)]), 2, 4, 6), compare="rows_in_order")
 
 E("free-seats-together", "Free Seats Together", "sql-analytics", "gaps-and-islands", "easy", "consecutive-available-seats",
@@ -565,5 +565,5 @@ E("good-and-bad-days", "Good and Bad Days", "sql-analytics", "gaps-and-islands",
   "WITH r AS (SELECT 'failed' AS s, day FROM Failed UNION SELECT 'passed', day FROM Passed), y AS (SELECT * FROM r WHERE day LIKE '2026-%'), m AS (SELECT *, SUM(new) OVER (ORDER BY day) AS g FROM (SELECT *, CASE WHEN LAG(s) OVER (ORDER BY day) = s AND LAG(day) OVER (ORDER BY day) = date(day, '-1 day') THEN 0 ELSE 1 END AS new FROM y)) SELECT s, MIN(day), MAX(day) FROM m GROUP BY g ORDER BY 2",
   [(("GROUP BY state, period", "GROUP BY state"), "wrong_group"), (("    WHERE day BETWEEN '2026-01-01' AND '2026-12-31'\n", ""), "misread")],
   ["How do you recognise that two days belong to the same period?", "Stack both tables with a label, then treat each label as gaps and islands.", "UNION ALL with a fixed text gives one list. Number the days separately for each state. The date minus this number is the same within a period. Group by state and that value."],
-  [dict(Failed=[["2025-12-28"], ["2026-01-04"], ["2026-01-05"]], Passed=[["2025-12-31"], ["2026-01-01"], ["2026-01-02"], ["2026-01-03"], ["2026-01-06"]])], ["Days of 2025 are ignored."],
+  [dict(Failed=[['2025-12-31'], ['2026-01-03']], Passed=[['2026-01-01'], ['2026-01-02'], ['2026-01-04'], ['2026-01-06']])], ["The day in 2025 is ignored. There was no run on January 5, so that ends a period."],
   lambda: [dict(Failed=[], Passed=[]), dict(Failed=[["2026-02-01"], ["2026-02-03"]], Passed=[])] + many(lambda n: (lambda days: dict(Failed=[[d] for d in days if ord(d[-1]) % 3 == 0], Passed=[[d] for d in days if ord(d[-1]) % 3]))([day(k, "2025-12-20") for k in sorted(random.sample(range(2 * n), n))]), 12, 25, 45), compare="rows_in_order")

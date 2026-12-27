@@ -5,7 +5,7 @@
  "method": "rewrite-in-place",
  "order": 110,
  "difficulty": "easy",
- "statement": "A sorted list `labels` holds some labels more than once. Change the list itself so that each label stays exactly once, still sorted, and the list has no extra places at the end. Return nothing.",
+ "statement": "A sorted list `labels` can hold a label more than once. Change the list itself so that each label stays exactly once, still sorted, and the list has no extra places at the end. Return nothing.",
  "examples": [
   {"input": [[1, 1, 2, 4, 4, 4]], "output": [1, 2, 4], "why": ""},
   {"input": [[3]], "output": [3], "why": ""}

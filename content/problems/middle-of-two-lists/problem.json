@@ -4,7 +4,7 @@
  "topic": "binary-search",
  "order": 15,
  "difficulty": "hard",
- "statement": "Two classes are each lined up by height. Imagine one line with everyone, sorted by height. Return the height in the middle of it. With an even number of people, return the average of the two middle heights. One class may be empty. Joining the lists works, but try to do it without.",
+ "statement": "Two classes are each lined up by height. Imagine one line with everyone, sorted by height. Return the height in the middle of it. With an even number of people, return the average of the two middle heights. The first class may be empty. Joining the lists works, but try to do it without.",
  "examples": [
   {"input": [[1, 5], [3]], "output": 3.0, "why": "In one line: 1, 3, 5."},
   {"input": [[2, 4], [1, 9]], "output": 3.0, "why": "1, 2, 4, 9: the average of 2 and 4."}

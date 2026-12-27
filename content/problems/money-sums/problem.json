@@ -4,7 +4,7 @@
  "topic": "dynamic-programming",
  "order": 4,
  "difficulty": "medium",
- "statement": "You have `n` coins with certain values. Your task is to find all money sums you can create using these coins.\n\nReturn all sums in increasing order.",
+ "statement": "You have `n` coins with certain values. Your task is to find all money sums you can create using at least one of these coins.\n\nReturn all sums in increasing order.",
  "examples": [
   {"input": [[4, 2, 5, 2]], "output": [2, 4, 5, 6, 7, 8, 9, 11, 13], "why": ""},
   {"input": [[3]], "output": [3], "why": ""}

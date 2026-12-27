@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A reader goes through a search tree from the smallest to the largest value, but only when asked. `steps` is a list of the words `next` and `more`. `next` gives the next larger value. `more` asks whether there is another one. `next` is only asked when there is. Return all answers in order. The reader should not collect all values at the start.",
  "examples": [
-  {"input": [[7, 3, 15, null, null, 9, 20], ["next", "next", "more", "next"]], "output": [3, 7, true, 9], "why": "3, 7, True, 9."},
+  {"input": [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], "output": [1, true, 2, 6, 9, false], "why": "1, True, 2, 6, 9, False."},
   {"input": [[], ["more"]], "output": [false], "why": ""}
  ],
  "constraints": ["The tree has 0 to 2500 nodes", "All values are different"],
@@ -17,8 +17,8 @@
   {"args": [[], ["more"]], "expected": [false], "visible": true},
   {"args": [[1], ["more", "next", "more"]], "expected": [true, 1, false], "visible": false},
   {"args": [[12, 2], ["next", "next", "more", "more"]], "expected": [2, 12, false, false], "visible": false},
+  {"args": [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], "expected": [1, true, 2, 6, 9, false], "visible": true},
   {"args": [[18, 14, 24], ["next", "next", "next", "more", "more", "more"]], "expected": [14, 18, 24, false, false, false], "visible": false},
-  {"args": [[7, 3, 15, null, null, 9, 20], ["next", "next", "more", "next"]], "expected": [3, 7, true, 9], "visible": true},
   {"args": [[15, null, 31, 20, 38, null, null, null, 43], ["next", "more", "next", "next", "next", "next", "more", "more", "more", "more"]], "expected": [15, true, 20, 31, 38, 43, false, false, false, false], "visible": false},
   {"args": [[7, null, 46, 17, 50, 11, 24, null, null, null, null, 19, 35], ["next", "more", "next", "more", "next", "more", "next", "next", "next", "next", "next", "more", "more", "more", "more", "more"]], "expected": [7, true, 11, true, 17, true, 19, 24, 35, 46, 50, false, false, false, false, false], "visible": false},
   {"args": [[26, 11, 64, 8, null, 53, 72, 6, null, 44, 56, 69, 92, null, null, 28, null, null, null, null, null, null, 116, null, 34], ["more", "next", "next", "next", "next", "next", "next", "more", "next", "next", "more", "next", "next", "next", "next", "next", "next", "more", "more", "more", "more", "more", "more", "more", "more", "more", "more", "more"]], "expected": [true, 6, 8, 11, 26, 28, 34, true, 44, 53, true, 56, 64, 69, 72, 92, 116, false, false, false, false, false, false, false, false, false, false, false], "visible": false},
@@ -38,5 +38,5 @@
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_loop"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-search-tree-iterator/"},
  "kinds": ["tree", null],
- "signs": {"wrong_1.py": {"run": [1, "error", [[7, 3, 15, null, null, 9, 20], ["next", "next", "more", "next"]], null, "8c085cdd121a1250"], "submit": [3, "error", [[18, 14, 24], ["next", "next", "next", "more", "more", "more"]], null, "8577d89e97a9b24c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[7, 3, 15, null, null, 9, 20], ["next", "next", "more", "next"]], [3, 7, true, 3], "8434a0217acc2bcc"], "submit": [2, "wrong_answer", [[12, 2], ["next", "next", "more", "more"]], [2, 12, true, true], "32b446d96e71d0a2"]}}
+ "signs": {"wrong_1.py": {"run": [1, "error", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], null, "8c085cdd121a1250"], "submit": [3, "error", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], null, "8577d89e97a9b24c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], [1, true, 2, 1, 6, true], "8bebf7c0bf1fd754"], "submit": [2, "wrong_answer", [[12, 2], ["next", "next", "more", "more"]], [2, 12, true, true], "127eea62cfc19685"]}}
 }

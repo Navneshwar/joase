@@ -9,7 +9,7 @@
   {"input": [[[1, 1, 0], [1, 1, 1], [0, 1, 1]]], "output": 4, "why": "The square in the top left has side 2."},
   {"input": [[[0]]], "output": 0, "why": "No grass."}
  ],
- "constraints": ["1 <= len(land) <= 90"],
+ "constraints": ["1 <= len(land) <= 90", "1 <= len(land[0]) <= 90"],
  "function": "largest_square",
  "compare": "return",
  "tests": [

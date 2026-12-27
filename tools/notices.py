@@ -42,7 +42,7 @@ def rust():
         seen.add(at)
         # Tools that only help to build are not in the program.
         todo += [d["pkg"] for d in nodes[at]["deps"] if any(k["kind"] is None for k in d["dep_kinds"]) and not any("proc-macro" in t["kind"] for t in packages[d["pkg"]]["targets"])]
-    for p in sorted((packages[i] for i in seen - {data["resolve"]["root"]}), key=lambda p: p["name"]):
+    for p in sorted((packages[i] for i in seen - {data["resolve"]["root"]}), key=lambda p: (p["name"], p["version"])):
         yield f"{p['name']} {p['version']}", p["license"], p["repository"], texts(pathlib.Path(p["manifest_path"]).parent)
 
 

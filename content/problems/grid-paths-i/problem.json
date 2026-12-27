@@ -4,7 +4,7 @@
  "topic": "dynamic-programming",
  "order": 8,
  "difficulty": "medium",
- "statement": "Consider an `n x n` grid whose squares may have traps. It is not allowed to move to a square with a trap.\n\nYour task is to calculate the number of paths from the upper-left square to the lower-right square. You can only move right or down.\n\nThe grid is a list of strings. Return the number of paths, modulo 10^9 + 7.",
+ "statement": "Consider an `n x n` grid whose squares may have traps. It is not allowed to move to a square with a trap.\n\nYour task is to calculate the number of paths from the upper-left square to the lower-right square. You can only move right or down.\n\nThe grid is a list of strings, where `.` is an empty square and `*` is a trap. Return the number of paths, modulo 10^9 + 7.",
  "examples": [
   {"input": [["....", ".*..", "...*", "*..."]], "output": 3, "why": ""},
   {"input": [["*"]], "output": 0, "why": ""}

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "In a village people pin up notes and follow each other. `steps` is a list of actions:\n\n- `[\"post\", person, note]`: the person pins up a note. All notes have different numbers.\n- `[\"follow\", a, b]`: from now on, a sees the notes of b.\n- `[\"unfollow\", a, b]`: a no longer sees them. If a did not follow b, nothing happens.\n- `[\"read\", person]`: the person sees the newest notes of everyone they follow and their own, at most 10, the newest first.\n\nReturn the lists of notes from all `read` steps in order.",
  "examples": [
-  {"input": [[["post", 1, 50], ["read", 1], ["follow", 1, 2], ["post", 2, 60], ["read", 1], ["unfollow", 1, 2], ["read", 1]]], "output": [[50], [60, 50], [50]], "why": "Person 1 sees 60 only while following person 2."},
+  {"input": [[["post", 3, 11], ["follow", 4, 3], ["read", 4], ["post", 4, 12], ["post", 3, 13], ["read", 4], ["unfollow", 4, 3], ["read", 4]]], "output": [[11], [13, 12, 11], [12]], "why": "Person 4 sees the notes of person 3 only while following them."},
   {"input": [[["read", 5]]], "output": [[]], "why": ""}
  ],
  "constraints": ["1 <= len(steps) <= 8000"],
@@ -17,7 +17,7 @@
   {"args": [[["read", 5]]], "expected": [[]], "visible": true},
   {"args": [[["unfollow", 1, 2], ["read", 1]]], "expected": [[]], "visible": false},
   {"args": [[["follow", 1, 1], ["post", 1, 5], ["read", 1]]], "expected": [[5]], "visible": false},
-  {"args": [[["post", 1, 50], ["read", 1], ["follow", 1, 2], ["post", 2, 60], ["read", 1], ["unfollow", 1, 2], ["read", 1]]], "expected": [[50], [60, 50], [50]], "visible": true},
+  {"args": [[["post", 3, 11], ["follow", 4, 3], ["read", 4], ["post", 4, 12], ["post", 3, 13], ["read", 4], ["unfollow", 4, 3], ["read", 4]]], "expected": [[11], [13, 12, 11], [12]], "visible": true},
   {"args": [[["follow", 3, 3], ["read", 3], ["follow", 1, 1], ["unfollow", 2, 4], ["unfollow", 3, 4], ["follow", 4, 4], ["read", 1], ["post", 1, 7], ["read", 3], ["follow", 2, 2]]], "expected": [[], [], []], "visible": false},
   {"args": [[["post", 1, 0], ["post", 1, 1], ["post", 1, 2], ["post", 1, 3], ["post", 1, 4], ["post", 1, 5], ["post", 1, 6], ["post", 1, 7], ["post", 1, 8], ["post", 1, 9], ["post", 1, 10], ["post", 1, 11], ["read", 1]]], "expected": [[11, 10, 9, 8, 7, 6, 5, 4, 3, 2]], "visible": false},
   {"args": [[["unfollow", 3, 2], ["unfollow", 4, 3], ["follow", 4, 1], ["follow", 3, 3], ["follow", 1, 4], ["post", 1, 5], ["unfollow", 2, 3], ["read", 3], ["read", 4], ["follow", 2, 4], ["read", 4], ["follow", 4, 2], ["follow", 3, 4], ["follow", 1, 1], ["unfollow", 1, 3], ["post", 1, 15], ["follow", 2, 2], ["post", 2, 17], ["read", 4], ["follow", 3, 2]]], "expected": [[], [5], [5], [17, 15, 5]], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/design-twitter/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["post", 1, 50], ["read", 1], ["follow", 1, 2], ["post", 2, 60], ["read", 1], ["unfollow", 1, 2], ["read", 1]]], [[], [60], []], "026d1d557169b3b0"], "submit": [5, "wrong_answer", [[["post", 1, 50], ["read", 1], ["follow", 1, 2], ["post", 2, 60], ["read", 1], ["unfollow", 1, 2], ["read", 1]]], [[], [60], []], "bd7ddcaeb9158117"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["post", 1, 0], ["post", 1, 1], ["post", 1, 2], ["post", 1, 3], ["post", 1, 4], ["post", 1, 5], ["post", 1, 6], ["post", 1, 7], ["post", 1, 8], ["post", 1, 9], ["post", 1, 10], ["post", 1, 11], ["read", 1]]], [[11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]], "9a2b0df0d644c774"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["post", 3, 11], ["follow", 4, 3], ["read", 4], ["post", 4, 12], ["post", 3, 13], ["read", 4], ["unfollow", 4, 3], ["read", 4]]], [[11], [13, 11], []], "c6f7c73355bf85dc"], "submit": [5, "wrong_answer", [[["post", 3, 11], ["follow", 4, 3], ["read", 4], ["post", 4, 12], ["post", 3, 13], ["read", 4], ["unfollow", 4, 3], ["read", 4]]], [[11], [13, 11], []], "8a091d4412e2186b"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["post", 1, 0], ["post", 1, 1], ["post", 1, 2], ["post", 1, 3], ["post", 1, 4], ["post", 1, 5], ["post", 1, 6], ["post", 1, 7], ["post", 1, 8], ["post", 1, 9], ["post", 1, 10], ["post", 1, 11], ["read", 1]]], [[11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]], "9a2b0df0d644c774"]}}
 }

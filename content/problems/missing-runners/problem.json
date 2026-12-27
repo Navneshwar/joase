@@ -5,7 +5,7 @@
  "method": "rewrite-in-place",
  "order": 112,
  "difficulty": "easy",
- "statement": "A race had runners 1 to n, where n is the length of `scans`. The finish line scanned n numbers between 1 and n, but some runners were scanned more than once. Return the numbers that were never scanned, from small to large.",
+ "statement": "A race had runners 1 to n, where n is the length of `scans`. The finish line scanned n numbers between 1 and n, but some runners may have been scanned more than once. Return the numbers that were never scanned, from small to large.",
  "examples": [
   {"input": [[4, 3, 2, 4]], "output": [1], "why": "Runner 1 was never scanned."},
   {"input": [[1, 2]], "output": [], "why": "Nobody is missing."}

@@ -6,7 +6,7 @@
  "difficulty": "easy",
  "statement": "Return the number of floors of a binary tree: the number of nodes on the longest way from the root down to a leaf. An empty tree has 0 floors. The tree is written floor by floor, and `None` marks a missing child.",
  "examples": [
-  {"input": [[3, 9, 20, null, null, 15]], "output": 3, "why": "3, 20, 15."},
+  {"input": [[5, 2, 7, null, 6]], "output": 3, "why": "5, 2, 6."},
   {"input": [[]], "output": 0, "why": "No node."}
  ],
  "constraints": ["root has 0 to 300 nodes", "0 <= node values <= 20"],
@@ -17,7 +17,7 @@
   {"args": [[3]], "expected": 1, "visible": false},
   {"args": [[6, 16, 6]], "expected": 2, "visible": false},
   {"args": [[5, null, 14]], "expected": 2, "visible": false},
-  {"args": [[3, 9, 20, null, null, 15]], "expected": 3, "visible": true},
+  {"args": [[5, 2, 7, null, 6]], "expected": 3, "visible": true},
   {"args": [[4, 11, 12, null, null, 9, null, 9]], "expected": 4, "visible": false},
   {"args": [[4, 19, 1, null, 17, 12, null, null, null, 15, 0, 14]], "expected": 5, "visible": false},
   {"args": [[8, 4, 13, 0, null, null, 18, 19, 8, 0, null, 0, 6, 3, null, 0, null, 10, null, null, 17, null, null, null, 1]], "expected": 6, "visible": false},
@@ -34,7 +34,7 @@
  "link": {"title": "Similar on LeetCode: 104. Maximum Depth of Binary Tree", "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"},
  "kinds": ["tree"],
  "nodes_out": false,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 9, 20, null, null, 15]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [[5, null, 14]], 1, "5e0580ca2b2660d2"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 2, 7, null, 6]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [[5, null, 14]], 1, "5e0580ca2b2660d2"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
  "space": "O(height)"

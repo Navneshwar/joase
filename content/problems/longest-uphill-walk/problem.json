@@ -9,7 +9,7 @@
   {"input": [[[5, 9, 9], [4, 8, 6], [1, 3, 2]]], "output": 4, "why": "For example 1, 4, 5, 9."},
   {"input": [[[7, 7]]], "output": 1, "why": "Equal height is not uphill."}
  ],
- "constraints": ["1 <= len(land) <= 70"],
+ "constraints": ["1 <= len(land) <= 70", "1 <= len(land[0]) <= 70"],
  "function": "longest_uphill_walk",
  "compare": "return",
  "tests": [

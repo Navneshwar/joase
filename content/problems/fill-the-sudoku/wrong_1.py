@@ -17,7 +17,7 @@ def fill_the_sudoku(board):
         y, x = field
         empty.remove(field)
         groups = (rows[y], columns[x], boxes[y // 3 * 3 + x // 3])
-        for digit in options(field):
+        for digit in sorted(options(field)):
             grid[y][x] = digit
             for group in groups:
                 group.add(digit)

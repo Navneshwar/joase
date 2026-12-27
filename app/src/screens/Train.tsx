@@ -217,7 +217,7 @@ function Computer({ id, go, say }: Props) {
   )
 }
 
-interface Costed { right: boolean; time: string; space: string | null; title: string; measured: { size: number; steps: number | null }[] }
+interface Costed { right: boolean; time: string; space: string | null; title: string; measured: { size: number; number: boolean; steps: number | null }[] }
 
 function Cost({ go, say }: Props) {
   const [picked, setPicked] = useState(''), [v, setV] = useState<Costed | null>(null)
@@ -234,7 +234,7 @@ function Cost({ go, say }: Props) {
       {picked && !v && <p className="soft">Measuring it.</p>}
       {v && <div role="status">
         <p><strong>{v.right ? 'Right.' : `It is ${v.time}.`}</strong> This solves {v.title}{v.space && <>, with <code>{v.space}</code> extra memory</>}.</p>
-        {rows.length > 1 && <><h3>Measured on this device</h3><ul className="race">{rows.map(r => <li key={r.size}><span>{r.size.toLocaleString()} values</span><span className="meter"><i style={{ width: `${(r.steps! / top) * 100}%` }} /></span><span>{r.steps!.toLocaleString()} lines run</span></li>)}</ul><p className="soft">Work inside of built-in functions such as sorted() is not counted here. Sorting costs O(n log n). The values of the input matter too, not only how many there are.</p></>}
+        {rows.length > 1 && <><h3>Measured on this device</h3><ul className="race">{rows.map(r => <li key={r.size}><span>{r.number ? `Number ${r.size.toLocaleString()}` : `${r.size.toLocaleString()} values`}</span><span className="meter"><i style={{ width: `${(r.steps! / top) * 100}%` }} /></span><span>{r.steps!.toLocaleString()} lines run</span></li>)}</ul><p className="soft">Work inside of built-in functions such as sorted() is not counted here. Sorting costs O(n log n). The values of the input matter too, not only how many there are.</p></>}
         <div className="row"><button className="main" onClick={() => next()}>Next</button><button onClick={() => go({ screen: 'solve', problem: q.problem, review: false })}>Open this question</button></div>
       </div>}
     </section>

@@ -559,8 +559,8 @@ problem("arrows-to-depot","reorder-routes-to-make-all-paths-lead-to-the-city-zer
                 depth[b] = depth[a]+1
                 stack.append(b)
     return sum(depth[a] < depth[b] for a,b in lanes)""",
-("total += reverse","total += 1 - reverse","misread"), [[4,[[1,0],[1,2],[3,2]]],[2,[[0,1]]]],
-["Only the lane from 1 to 2 points away from the depot.","Junction 1 needs the lane reversed."],
+("total += reverse","total += 1 - reverse","misread"), [[5, [[0, 1], [2, 1], [1, 3], [4, 3]]],[2,[[0,1]]]],
+["The lanes from 0 to 1 and from 1 to 3 point away from the depot.","Junction 1 needs the lane reversed."],
 lambda: [[1,[]]] + [[n,[pair[::random.choice((-1,1))] for pair in tree(n)]] for n in (2,3,4,6,7,12,80,3000)],
 ["How many undirected paths lead from each junction to the depot?", "Traverse the tree outward from junction zero.", "Mark which way each lane points relative to that traversal. Count lanes that point from parent to child."],
 "1 to 3000 junctions.","O(n)","O(n)")
@@ -727,7 +727,7 @@ problem("market-script","alien-dictionary","topological-sort","hard","words",
 [[["mu","ma","su"]],[["tea","te"]]], ["The clues put u before a and m before s. The smallest valid string is msua.","An extension cannot come before its prefix."],
 lambda: [[[]],[[""]],[["z"]],[["bb","bb"]],[["a","b","a"]],[["ca","cb","da","db"]],[["","yx"]],[["zz","aa"]],[["ax","ba"]],[["x","y","z"]],[["a"*2000+"b","a"*2000+"c"]]],
 ["Which pair of letters decides the order of two neighboring words?", "Build precedence rules and topologically sort the letters.", "Use only the first mismatch, checking prefixes when there is none. Always take the smallest available letter and reject cycles."],
-"Up to 2500 lowercase English letters across at most 2500 words, except that total length may reach 5000.","O(total letters + words + alphabet²)","O(alphabet²)")
+"at most 5000 lowercase English letters in all words together","O(total letters + words + alphabet²)","O(alphabet²)")
 
 
 problem("irreplaceable-footpaths","critical-connections-in-a-network","graph-depth-first","hard","n, paths",
@@ -926,8 +926,8 @@ problem("silent-referee","find-the-town-judge","counting","easy","n, votes",
         if b not in outgoing and all((a,b) in pairs for a in range(1,n+1) if a != b):
             return b
     return -1""",
-("score[a] -= 1","score[a] -= 0","misread"), [[3,[[1,3],[2,3],[1,2]]],[2,[[1,2],[2,1]]]],
-["Member 3 received both other nominations and gave none.","Both members nominated someone."],
+("score[a] -= 1","score[a] -= 0","misread"), [[4, [[1, 2], [3, 2], [4, 2], [4, 1]]],[2,[[1,2],[2,1]]]],
+["Member 2 received a nomination from everyone else and gave none.","Both members nominated someone."],
 lambda: [[1,[]],[3,[]],[3000,[[i,3000] for i in range(1,3000)]]] + [[n,[[a+1,b+1] for a,b in arcs(n,35)]] for n in range(2,10)],
 ["How many nominations must the referee receive and give?", "Track incoming nominations minus outgoing ones.", "A member can receive at most n minus one nominations. Only a member with all of them and no outgoing nomination can reach that score."],
 "1 to 3000 members, at most 8000 nominations.","O(n + votes)","O(n)")

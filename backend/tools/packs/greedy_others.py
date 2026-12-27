@@ -203,7 +203,7 @@ def biggest_house_number(plates):
     return str(int("".join(texts)))''',
   [(("sorted(map(str, plates), key=cmp_to_key(compare))", "sorted(map(str, plates), reverse=True)"), "misread"), (('"0" if texts[0] == "0" else ', ""), "missed_empty")],
   ["Which comes first, 3 or 30?", "Compare two plates by trying both orders.", "Put a before b if the text a + b is larger than b + a. Sort all plates with this rule and join them. If the first one is 0, all are."],
-  [[[10, 2]], [[7, 72, 70, 4]]], ["210 is more than 102.", ""], lambda: [[[0, 0]], [[1]], [[0]], [[12, 121]], [[8308, 830]], [[432, 43243]]] + [[ints(n, 0, 120)] for n in (4, 5, 6, 7)] + [[ints(500, 0, 9999)]], ["1 <= len(plates) <= 500", "0 <= plates[i]"], "O(n log n)", "O(n)")
+  [[[10, 2]], [[7, 72, 70, 4]]], ["210 is more than 102.", ""], lambda: [[[0, 0]], [[1]], [[0]], [[12, 121]], [[8308, 830]], [[432, 43243]]] + [[ints(n, 0, 120)] for n in (4, 5, 6, 7)] + [[ints(500, 0, 9999)]], ["1 <= len(plates) <= 500", "0 <= plates[i] <= 100000"], "O(n log n)", "O(n)")
 
 E("mix-the-paint", "Mix the Paint", "greedy", "farthest-reach", "medium", "merge-triplets-to-form-target-triplet",
   "A paint is written as `[red, yellow, blue]`. When you mix two paints, you get the larger red, the larger yellow and the larger blue of both. You may mix as often as you like, starting from the `paints` you own. Return True if you can get exactly the paint `wanted`.",
@@ -273,7 +273,7 @@ def coins_for_stars(tokens, energy):
     return best''',
   [(("return best", "return stars"), "wrong_return"), (("    tokens = sorted(tokens)\n", ""), "misread")],
   ["Which token do you pay for, and which one do you sell a star for?", "Buy the cheapest, sell for the dearest.", "Sort the tokens. While you can pay the cheapest one left, do so. When you cannot, give back a star for the dearest one. Remember the best number of stars, because the last sale may not pay off."],
-  [[[150, 250, 300, 450], 300], [[100], 50]], ["Buy 150, sell for 450, buy 250 and 300.", ""], lambda: [[[], 5], [[5], 5], [[1, 1, 1], 2], [[71, 55, 82], 54]] + [[ints(n, 1, 60), r(5, 70)] for n in (3, 4, 5, 6, 7, 8)] + [[ints(15000, 1, 9000), 5000]], ["0 <= len(tokens) <= 15000"], "O(n log n)", "O(n)")
+  [[[150, 250, 300, 450], 300], [[100], 50]], ["Buy 150, sell for 450, buy 250 and 300.", ""], lambda: [[[], 5], [[5], 5], [[1, 1, 1], 2], [[71, 55, 82], 54]] + [[ints(n, 1, 60), r(5, 70)] for n in (3, 4, 5, 6, 7, 8)] + [[ints(15000, 1, 9000), 5000]], ["0 <= len(tokens) <= 15000", "0 <= tokens[i]", "0 <= energy"], "O(n log n)", "O(n)")
 
 E("no-equal-crowds", "No Equal Crowds", "greedy", "sort-then-pick", "medium", "minimum-deletions-to-make-character-frequencies-unique",
   "Take letters out of `text` until no two different letters appear the same number of times. A letter that is completely gone does not count. Return the smallest number of letters you must take out.",
@@ -834,7 +834,7 @@ def small_backpack(size, steps):
     return out''',
   [(("            backpack[key] = backpack.pop(key)\n", ""), "misread"), (("            backpack.pop(key, None)\n", ""), "misread"), (("if len(backpack) > size:", "if len(backpack) >= size:"), "off_by_one")],
   ["What must happen in memory when you only read a value?", "You need fast lookup by key, and the order of last use.", "A Python dictionary remembers insertion order. When a key is used, remove it and insert it again, so it moves to the end. The first key is then the one not used for the longest time. In other languages, combine a hash map with a doubly linked list."],
-  [[2, [["put", 1, 1], ["put", 2, 2], ["get", 1], ["put", 3, 3], ["get", 2], ["get", 3]]], [1, [["get", 5]]]], ["Reading 1 makes 2 the oldest, so 3 pushes 2 out.", ""],
+  [[2, [['put', 5, 10], ['put', 6, 20], ['put', 5, 11], ['put', 7, 30], ['get', 6], ['get', 5]]], [1, [["get", 5]]]], ["Storing 5 again makes 6 the oldest, so 7 pushes 6 out.", ""],
   lambda: [[1, [["put", 1, 5], ["put", 1, 6], ["get", 1]]], [2, [["put", 1, 1], ["put", 2, 2], ["put", 1, 9], ["put", 3, 3], ["get", 1], ["get", 2]]]] + [[s, [["put", r(1, k), r(1, 99)] if random.random() < .5 else ["get", r(1, k)] for _ in range(n)]] for s, k, n in ((1, 2, 8), (2, 4, 12), (3, 6, 30), (4, 6, 60), (3, 4, 90), (20, 30, 90), (500, 900, 9000))], ["1 <= size <= 500", "1 <= len(steps) <= 9000"], "O(1) per step", "O(size)")
 
 E("cheque-in-words", "Cheque in Words", "others", "simulation", "hard", "integer-to-english-words",
@@ -913,7 +913,7 @@ def newspaper_column(words, width):
     return out''',
   [(("gaps = max(1, len(line) - 1)", "gaps = len(line)"), "off_by_one"), (("> width:", ">= width:"), "off_by_one"), ((".ljust(width)", ""), "misread")],
   ["How do you know that a word does not fit on the line any more?", "First collect the words of a line, then share out the spaces.", "Add words while their letters and one space each still fit. When a line is full, hand out the missing spaces one at a time to the gaps from left to right, again and again. Treat the last line on its own."],
-  [[["This", "is", "an", "example", "of", "text", "layout."], 16], [["a", "bc"], 4]], ["", "The last line gets its spaces at the end."],
+  [[['Rain', 'falls', 'on', 'the', 'old', 'red', 'roof'], 14], [["a", "bc"], 4]], ["", "The last line gets its spaces at the end."],
   lambda: [[["x"], 1], [["x"], 5], [["ab", "cd"], 2], [["a", "b", "c", "d"], 3], [["what", "must", "be", "acknowledgment", "shall", "be"], 16]] + [[[word(r(1, 6)) for _ in range(n)], w] for n, w in ((5, 8), (9, 12), (20, 15), (40, 30), (60, 7))] + [[[word(r(1, 9)) for _ in range(5000)], 60]], ["1 <= len(words) <= 5000", "No word is longer than width"], "O(total letters)", "O(total letters)")
 
 E("dial-one-step", "Dial One Step at a Time", "others", "bit-tricks", "medium", "gray-code",

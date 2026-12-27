@@ -9,7 +9,7 @@
   {"input": ["58"], "output": ["jt", "ju", "jv", "kt", "ku", "kv", "lt", "lu", "lv"], "why": "3 x 3 texts."},
   {"input": [""], "output": [], "why": "No digits, no texts."}
  ],
- "constraints": ["0 <= len(digits) <= 6"],
+ "constraints": ["0 <= len(digits) <= 6", "every digit is 2 to 9"],
  "function": "phone_words",
  "compare": "return_unordered",
  "tests": [

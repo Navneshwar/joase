@@ -77,7 +77,7 @@ def conveyor_turn(boxes, k):
     k %= len(boxes)
     boxes = boxes[-k:] + boxes[:-k]''', "wrong_return")],
   ["Where does the first box stand after the move?", "Moving by the full length changes nothing, so only the remainder matters.", "Take k modulo the length. Reverse the whole list, then reverse the first k boxes and the rest separately. No second list is needed."],
-  [[[1, 2, 3, 4, 5], 2], [[7, 8], 3]], ["4 and 5 leave the end and come back in front.", "Three moves with two boxes are the same as one."],
+  [[[6, 1, 8, 3], 1], [[7, 8], 3]], ["3 leaves the end and comes back in front.", "Three moves with two boxes are the same as one."],
   lambda: [[[5], 9], [[1, 2, 3], 0], [[1, 2, 3], 3]] + [[ints(n, -9, 99), r(0, 3 * n)] for n in (2, 4, 6, 9, 20, 77)] + [[ints(20000, 0, 999), 12345]],
   ["1 <= len(boxes) <= 20000", "0 <= k"], "O(n)", "O(1)", compare="mutated_first_arg")
 
@@ -157,7 +157,7 @@ def dimmer_switches(n, turns):
     return lamps''',
   [(("step[last] -= change", "step[last - 1] -= change"), "off_by_one")],
   ["If lamps 2 to 5 get 3 brighter, where does the brightness jump when you walk along?", "Write down only the jumps, not every lamp.", "Add the change at the first lamp and subtract it just after the last one. A running total over these jumps gives every lamp."],
-  [[5, [[1, 2, 10], [2, 4, 5]]], [2, []]], ["Lamp 2 gets both changes: 15.", ""],
+  [[5, [[2, 3, 4], [3, 5, 1]]], [2, []]], ["Lamp 3 gets both changes: 5.", ""],
   lambda: [[1, [[1, 1, 4]]], [3, [[1, 3, 2], [3, 3, -5]]]] + [[n, [[*sorted(ints(2, 1, n)), r(-9, 9)] for _ in range(m)]] for n, m in ((4, 3), (6, 6), (10, 9), (20, 30), (60, 50), (100, 5))] + [[20000, [[r(1, 100), r(19000, 20000), r(1, 9)] for _ in range(8000)]]],
   ["1 <= n <= 20000", "0 <= len(turns) <= 8000"], "O(n + turns)", "O(n)")
 
@@ -254,7 +254,7 @@ def mop_the_floor(floor):
   lambda: [[[[8]]], [[[1, 2, 3, 4]]], [[[1], [2], [3]]]] + [[grid(h, w, 0, 99)] for h, w in ((2, 2), (2, 5), (5, 3), (4, 4), (7, 9), (120, 130))], ["1 <= rows, columns <= 130"], "O(rows · columns)", "O(rows · columns)")
 
 E("one-of-each-label", "One of Each Label", "arrays", "rewrite-in-place", "easy", "remove-duplicates-from-sorted-array",
-  "A sorted list `labels` holds some labels more than once. Change the list itself so that each label stays exactly once, still sorted, and the list has no extra places at the end. Return nothing.",
+  "A sorted list `labels` can hold a label more than once. Change the list itself so that each label stays exactly once, still sorted, and the list has no extra places at the end. Return nothing.",
   '''
 def one_of_each_label(labels):
     keep = 0
@@ -306,7 +306,7 @@ def locker_twice(keys):
   ["2 <= len(keys) <= 20001", "1 <= keys[i] <= len(keys) - 1"], "O(n)", "O(1)")
 
 E("missing-runners", "Missing Runners", "arrays", "rewrite-in-place", "easy", "find-all-numbers-disappeared-in-an-array",
-  "A race had runners 1 to n, where n is the length of `scans`. The finish line scanned n numbers between 1 and n, but some runners were scanned more than once. Return the numbers that were never scanned, from small to large.",
+  "A race had runners 1 to n, where n is the length of `scans`. The finish line scanned n numbers between 1 and n, but some runners may have been scanned more than once. Return the numbers that were never scanned, from small to large.",
   '''
 def missing_runners(scans):
     marks = scans[:]
@@ -777,7 +777,7 @@ def saw_line(wall):
     return best''',
   [(("for plank in row[:-1]:", "for plank in row:"), "off_by_one"), (("max(gaps.values(), default=0)", "max(gaps.values())"), "missed_empty")],
   ["Instead of planks you cut, what could you count?", "The best cut goes through the most gaps.", "For each row add up the widths to get the place of every gap. Count how many rows have a gap at each place. The answer is the number of rows minus the highest count."],
-  [[[[1, 2, 2], [3, 2], [1, 4]]], [[[4], [4]]]], ["At width 1 or 3, two rows have a gap, so one plank is cut.", "There are no gaps."],
+  [[[[2, 1, 3], [3, 3], [2, 4]]], [[[4], [4]]]], ["At width 2 or 3, two rows have a gap, so one plank is cut.", "There are no gaps."],
   lambda: [[[[1, 1]]], [[[5]]]] + [[[(lambda m: [b - a for a, b in zip([0, *m], [*m, w])])(sorted(random.sample(range(1, w), r(0, min(4, w - 1))))) for _ in range(h)]] for h, w in ((2, 4), (3, 6), (4, 8), (6, 10), (9, 12), (20, 25), (40, 9))] + [[[[1] * 60 for _ in range(400)]]], ["1 <= len(wall) <= 400"], "O(number of planks)", "O(width)")
 
 E("longest-mirror-from-letters", "Mirror From Loose Letters", "hashing", "counting", "easy", "longest-palindrome",

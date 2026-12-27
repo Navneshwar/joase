@@ -9,7 +9,7 @@
   {"input": ["425317", 3], "output": "217", "why": "4, 5 and 3 go."},
   {"input": ["10", 1], "output": "0", "why": "0 is smaller than 1."}
  ],
- "constraints": ["1 <= len(number) <= 9000", "1 <= k <= 4000"],
+ "constraints": ["1 <= len(number) <= 9000", "1 <= k <= len(number)"],
  "function": "drop_some_digits",
  "compare": "return",
  "tests": [

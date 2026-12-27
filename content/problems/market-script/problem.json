@@ -10,7 +10,7 @@
   {"input": [["mu", "ma", "su"]], "output": "msua", "why": "The clues put u before a and m before s. The smallest valid string is msua."},
   {"input": [["tea", "te"]], "output": "", "why": "An extension cannot come before its prefix."}
  ],
- "constraints": ["Up to 2500 lowercase English letters across at most 2500 words, except that total length may reach 5000."],
+ "constraints": ["at most 5000 lowercase English letters in all words together"],
  "function": "market_script",
  "compare": "return",
  "tests": [

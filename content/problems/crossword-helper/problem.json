@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A helper for crosswords gets `steps`, a list of actions:\n\n- `[\"add\", word]` puts a word into the collection.\n- `[\"find\", pattern]` asks whether a word in the collection fits the pattern. A dot in the pattern fits any one letter, all other letters fit only themselves, and the whole word must fit.\n\nReturn the answers of all `find` steps in order, as True or False.",
  "examples": [
-  {"input": [[["add", "bad"], ["add", "dad"], ["find", "pad"], ["find", ".ad"], ["find", "b.."], ["find", "ba"]]], "output": [false, true, true, false], "why": "ba is only the beginning of a word."},
+  {"input": [[["add", "sun"], ["add", "fan"], ["find", "fun"], ["find", "f.n"], ["find", "..n"], ["find", "su"]]], "output": [false, true, true, false], "why": "su is only the beginning of a word."},
   {"input": [[["find", "a"]]], "output": [false], "why": "The collection is empty."}
  ],
  "constraints": ["1 <= len(steps) <= 8000", "Words have 1 to 12 small letters"],
@@ -18,7 +18,7 @@
   {"args": [[["add", "ab"], ["find", "a"], ["add", "a"], ["find", "a"]]], "expected": [false, true], "visible": false},
   {"args": [[["add", "a"], ["find", "."], ["find", ".."], ["find", "a"]]], "expected": [true, false, true], "visible": false},
   {"args": [[["add", "abc"], ["find", "..d"], ["find", "c.."], ["find", "..."]]], "expected": [false, false, true], "visible": false},
-  {"args": [[["add", "bad"], ["add", "dad"], ["find", "pad"], ["find", ".ad"], ["find", "b.."], ["find", "ba"]]], "expected": [false, true, true, false], "visible": true},
+  {"args": [[["add", "sun"], ["add", "fan"], ["find", "fun"], ["find", "f.n"], ["find", "..n"], ["find", "su"]]], "expected": [false, true, true, false], "visible": true},
   {"args": [[["add", "c"], ["add", "aaba"], ["add", "bbb"], ["add", "a"], ["add", "aabc"], ["find", "aca"], ["add", "b"], ["find", "a"]]], "expected": [false, true], "visible": false},
   {"args": [[["find", "b"], ["find", "aba"], ["find", "c."], ["add", "cca"], ["find", "."], ["add", "aacb"], ["find", "cca"], ["find", "bc."], ["add", "cbb"], ["add", "bc"], ["find", "cbc"], ["find", "b"]]], "expected": [false, false, false, false, true, false, false, false], "visible": false},
   {"args": [[["find", "..ab"], ["add", "c"], ["add", "ca"], ["add", "caa"], ["add", "bbaa"], ["find", "cab"], ["add", "acab"], ["add", "cbab"], ["add", "cb"], ["add", "bab"], ["find", "ab"], ["add", "b"], ["find", "bc.a"], ["add", "c"], ["find", "abbb"], ["add", "cbc"], ["find", "caca"], ["add", "bcab"], ["add", "ba"], ["add", "a"]]], "expected": [false, false, false, false, false, false], "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["add", "bad"], ["add", "dad"], ["find", "pad"], ["find", ".ad"], ["find", "b.."], ["find", "ba"]]], [false, true, true, true], "660205975239badc"], "submit": [6, "wrong_answer", [[["add", "ab"], ["find", "a"], ["add", "a"], ["find", "a"]]], [true, true], "930bcf07ce66497e"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["add", "a"], ["find", "."], ["find", ".."], ["find", "a"]]], [true, true, true], "63e89a336091c7d8"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["add", "sun"], ["add", "fan"], ["find", "fun"], ["find", "f.n"], ["find", "..n"], ["find", "su"]]], [false, true, true, true], "660205975239badc"], "submit": [6, "wrong_answer", [[["add", "ab"], ["find", "a"], ["add", "a"], ["find", "a"]]], [true, true], "930bcf07ce66497e"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["add", "a"], ["find", "."], ["find", ".."], ["find", "a"]]], [true, true, true], "63e89a336091c7d8"]}}
 }

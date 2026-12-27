@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "At a kitchen window, plates can only be put on top of a pile or taken from its top. With two piles you can still serve them in the order they came. `steps` is a list of actions:\n\n- `[\"push\", plate]` puts a plate into the queue.\n- `[\"pop\"]` takes out the plate that has waited longest.\n- `[\"peek\"]` only looks at that plate.\n- `[\"empty\"]` asks whether no plate is waiting.\n\nReturn the answers of all `pop`, `peek` and `empty` steps in order. `pop` and `peek` come only when a plate is waiting. Use two lists, and only `append`, `pop` and the last item.",
  "examples": [
-  {"input": [[["push", 1], ["push", 2], ["peek"], ["pop"], ["empty"]]], "output": [1, 1, false], "why": "1 is served first. 2 still waits."},
+  {"input": [[["push", 4], ["push", 8], ["pop"], ["push", 6], ["peek"], ["empty"]]], "output": [4, 8, false], "why": "4 is served first. Then 8 is next, before 6."},
   {"input": [[["empty"]]], "output": [true], "why": ""}
  ],
  "constraints": ["1 <= len(steps) <= 8000"],
@@ -16,8 +16,8 @@
  "tests": [
   {"args": [[["empty"]]], "expected": [true], "visible": true},
   {"args": [[["push", 5], ["pop"], ["empty"]]], "expected": [5, true], "visible": false},
-  {"args": [[["push", 1], ["push", 2], ["peek"], ["pop"], ["empty"]]], "expected": [1, 1, false], "visible": true},
   {"args": [[["push", 1], ["push", 2], ["pop"], ["push", 3], ["pop"], ["pop"]]], "expected": [1, 2, 3], "visible": false},
+  {"args": [[["push", 4], ["push", 8], ["pop"], ["push", 6], ["peek"], ["empty"]]], "expected": [4, 8, false], "visible": true},
   {"args": [[["push", 56], ["peek"], ["push", 98], ["push", 51], ["push", 18], ["push", 90]]], "expected": [56], "visible": false},
   {"args": [[["empty"], ["push", 78], ["empty"], ["push", 62], ["empty"], ["push", 36], ["pop"], ["push", 42], ["push", 65]]], "expected": [true, false, false, 78], "visible": false},
   {"args": [[["push", 46], ["push", 98], ["push", 38], ["peek"], ["peek"], ["push", 1], ["empty"], ["push", 60], ["pop"], ["empty"], ["push", 23], ["pop"], ["empty"], ["pop"]]], "expected": [46, 46, false, 46, false, 98, false, 38], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/implement-queue-using-stacks/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[["push", 1], ["push", 2], ["pop"], ["push", 3], ["pop"], ["pop"]]], [1, 3, 2], "30e904ae2376b68c"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["empty"], ["push", 78], ["empty"], ["push", 62], ["empty"], ["push", 36], ["pop"], ["push", 42], ["push", 65]]], [true, true, true, 78], "c88e5e76c0acf79f"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["push", 4], ["push", 8], ["pop"], ["push", 6], ["peek"], ["empty"]]], [4, 6, false], "8abe3d4b57c15c50"], "submit": [5, "wrong_answer", [[["push", 1], ["push", 2], ["pop"], ["push", 3], ["pop"], ["pop"]]], [1, 3, 2], "d0bfe0b19d955759"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["empty"], ["push", 78], ["empty"], ["push", 62], ["empty"], ["push", 36], ["pop"], ["push", 42], ["push", 65]]], [true, true, true, 78], "c88e5e76c0acf79f"]}}
 }

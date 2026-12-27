@@ -9,7 +9,7 @@
   {"input": [["CAT", "XRS", "TAX"], "CARS"], "output": true, "why": "C, A, R, S."},
   {"input": [["AB"], "ABA"], "output": false, "why": "The first A is used already."}
  ],
- "constraints": ["1 <= len(grid) <= 6", "1 <= len(word) <= 13"],
+ "constraints": ["1 <= len(grid) <= 6", "1 <= len(grid[0]) <= 6", "1 <= len(word) <= 13"],
  "function": "hidden_word",
  "compare": "return",
  "tests": [

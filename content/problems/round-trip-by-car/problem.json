@@ -6,10 +6,10 @@
  "difficulty": "medium",
  "statement": "Petrol stations lie on a circular road. At station `i` you can take `fuel[i]` litres, and the drive to the next station needs `cost[i]` litres. You start with an empty tank at one station and want to drive around once. Return the number of the station to start from, or -1 if none works. There is never more than one answer.",
  "examples": [
-  {"input": [[1, 4, 2], [2, 3, 2]], "output": 1, "why": "From station 1 the tank never runs dry."},
+  {"input": [[1, 4, 2], [2, 3, 2]], "output": 1, "why": "From station 1 the fuel always lasts to the next station."},
   {"input": [[2], [3]], "output": -1, "why": "Not enough fuel."}
  ],
- "constraints": ["1 <= len(fuel) <= 9100", "0 <= fuel[i] <= 9500", "1 <= len(cost) <= 9100", "0 <= cost[i] <= 9"],
+ "constraints": ["1 <= len(fuel) <= 9100", "len(cost) = len(fuel)", "0 <= fuel[i] <= 9500", "0 <= cost[i] <= 9"],
  "function": "round_trip_by_car",
  "compare": "return",
  "tests": [

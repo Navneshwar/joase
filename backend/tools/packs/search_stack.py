@@ -51,7 +51,7 @@ def ferry_in_time(crates, days):
     return best(0, days)''',
   [(("low, high = max(crates), sum(crates)", "low, high = 1, sum(crates)"), "wrong_start"), (("low = middle + 1", "low = middle"), "wrong_loop")],
   ["If a limit of 20 is enough, is 21 enough as well?", "Search for the limit, not for a crate.", "Every limit from the answer upward works, every one below fails. Start between the heaviest crate and the total weight. Test the middle by loading ferries greedily, and keep the half with the border."],
-  [[[1, 2, 3, 4, 5], 3], [[7], 4]], ["1 2 3, then 4, then 5: the limit is 6.", ""],
+  [[[3, 1, 4, 1, 5], 3], [[7], 4]], ["3 1, then 4 1, then 5: the limit is 5.", ""],
   lambda: [[[3, 3], 1], [[3, 3], 2], [[1, 9, 1], 3], [[1, 9, 1], 2]] + [[ints(n, 1, 20), r(1, n)] for n in (4, 6, 9, 14, 25)] + [[ints(20000, 1, 500), 90]], ["1 <= len(crates) <= 20000", "1 <= days"], "O(n log(total weight))", "O(1)")
 
 E("carousel-with-twins", "Carousel With Twins", "binary-search", "binary-search", "medium", "search-in-rotated-sorted-array-ii",
@@ -108,7 +108,7 @@ def any_hill(trail):
 def any_hill(trail):
     return trail.index(max(trail))''', "misread"), (("right = middle", "right = middle - 1"), "off_by_one")],
   ["You stand on a slope. In which direction is there certainly a hill?", "Half of the path can be dropped with one comparison.", "Compare the middle with the next place. If the path goes up, a hill lies to the right. If it goes down, the middle itself or something on its left is a hill. Repeat until one place is left."],
-  [[[4, 6, 9, 7]], [[1, 5, 1, 7, 2, 9, 3]]], ["Place 2 is higher than both sides.", "The middle is place 3, and 7 is a hill."],
+  [[[4, 6, 9, 7]], [[1, 5, 1, 7, 2, 9, 3]]], ["Place 2 is higher than both sides.", "The search looks at places 3, 1 and 0, and ends at place 1."],
   lambda: [[[4]], [[1, 2]], [[2, 1]], [[3, 2, 1]], [[1, 2, 3, 4]], [[5, 1, 2, 1, 0, 9]]] + [[random.sample(range(3 * n), n)] for n in (5, 9, 20, 60)] + [[random.sample(range(99999), 20000)]], ["1 <= len(trail) <= 20000"], "O(log n)", "O(1)")
 
 E("lonely-glove", "Lonely Glove", "binary-search", "binary-search", "medium", "single-element-in-a-sorted-array",
@@ -214,7 +214,7 @@ def bouquet_orders(opens, bouquets, size):
   [(("                run = 0\n", ""), "misread"), (("    if bouquets * size > len(opens):\n        return -1\n", ""), "missed_empty")],
   ["If you can deliver on day 10, can you deliver on day 11?", "Guess a day and check it in one walk.", "For a given day walk along the row and count open neighbours. Each full run of the right size gives a bouquet and starts again. Search for the first day that gives enough."],
   [[[2, 9, 4, 9, 1], 3, 1], [[1, 10, 3], 2, 2]], ["Flowers 1, 3 and 5 are open on day 4.", "Four flowers are needed."],
-  lambda: [[[5], 1, 1], [[5, 5], 1, 2], [[7, 7, 7, 7, 12, 7, 7], 2, 3], [[1, 2, 3, 4], 2, 2]] + [[ints(n, 1, 40), b, s] for n, b, s in ((5, 2, 2), (8, 2, 3), (12, 5, 2), (30, 4, 5), (80, 9, 4))] + [[ints(20000, 1, 10**6), 2000, 5]], ["1 <= len(opens) <= 20000"], "O(n log(days))", "O(1)")
+  lambda: [[[5], 1, 1], [[5, 5], 1, 2], [[7, 7, 7, 7, 12, 7, 7], 2, 3], [[1, 2, 3, 4], 2, 2]] + [[ints(n, 1, 40), b, s] for n, b, s in ((5, 2, 2), (8, 2, 3), (12, 5, 2), (30, 4, 5), (80, 9, 4))] + [[ints(20000, 1, 10**6), 2000, 5]], ["1 <= len(opens) <= 20000", "1 <= bouquets", "1 <= size"], "O(n log(days))", "O(1)")
 
 E("strong-tea-pairs", "Strong Tea", "binary-search", "binary-search", "medium", "successful-pairs-of-spells-and-potions",
   "The strength of a tea is the strength of the leaves times the heat of the water. For each kind of leaves in `leaves`, count the kettles in `kettles` that give a tea of at least `goal`. Return the counts in the order of `leaves`. All numbers are positive.",
@@ -306,7 +306,7 @@ def tidy_spice_rack(rack, jar):
             return jar in row
     return False''', "misread"), (("col >= 0", "col > 0"), "off_by_one")],
   ["Which corner tells you something whether it is too large or too small?", "Start at the top right corner.", "At the top right, everything to the left is smaller and everything below is larger. If the number there is too large, drop the column. If it is too small, drop the row."],
-  [[[[1, 4, 7], [2, 5, 8], [3, 6, 9]], 6], [[[1, 3], [2, 5]], 4]], ["", ""],
+  [[[[2, 5, 9], [4, 8, 11], [6, 10, 15]], 8], [[[1, 3], [2, 5]], 4]], ["", ""],
   lambda: [[[[5]], 5], [[[5]], 1], [[[1, 2, 3]], 1], [[[1], [2]], 2]] + [[[[3 * a + 2 * b + a * b for b in range(w)] for a in range(h)], x] for h, w, x in ((3, 4, 13), (5, 5, 14), (6, 9, 31), (9, 6, 1), (20, 20, 219))] + [[[[2 * a + 2 * b for b in range(130)] for a in range(130)], 301]], ["1 <= rows, columns <= 130"], "O(rows + columns)", "O(1)")
 
 E("missing-seat-number", "Missing Seat Number", "binary-search", "binary-search", "easy", "kth-missing-positive-number",
@@ -452,7 +452,7 @@ def biggest_billboard(houses):
   [[[3, 1, 4, 6, 5, 2]], [[2, 4]]], ["Height 4 across three houses.", "2 by 2, or 4 by 1."], lambda: [[[]], [[3]], [[0, 0]], [[2, 2, 2]], [[1, 2, 3, 4]], [[4, 3, 2, 1]]] + [[ints(n, 0, 12)] for n in (6, 10, 25, 90)] + [[list(range(1, 15000))]], ["0 <= len(houses) <= 15000"], "O(n)", "O(n)")
 
 E("till-receipt", "Till Receipt", "stack", "matching-stack", "hard", "basic-calculator",
-  "A till prints sums as text, for example `(1+(4+5)-3)+6`. The text holds whole numbers, `+`, `-`, brackets and spaces. A minus can also stand in front of a number or a bracket, as in `-(2+3)`. Work out the value without `eval`. The text is always a correct sum.",
+  "A till prints sums as text, for example `8-(2+(5-1))`. The text holds whole numbers, `+`, `-`, brackets and spaces. A minus can also stand in front of a number or a bracket, as in `-(2+3)`. Work out the value without `eval`. The text is always a correct sum.",
   '''
 def till_receipt(text):
     total, sign, number = 0, 1, 0
@@ -478,10 +478,10 @@ def till_receipt(text):
     return eval(text)''',
   [(("number = number * 10 + int(c)", "number = int(c)"), "misread"), (("total = before + sign_before * total", "total = before + total"), "misread")],
   ["What must you remember when a bracket opens?", "The work outside pauses until the bracket closes. Put it on a stack.", "Keep a running total, the last sign and the number being read. At an opening bracket, push the total and the sign and start afresh. At a closing one, finish the inner total, multiply it by the saved sign and add the saved total."],
-  [["(1+(4+5)-3)+6"], ["2 - (3 - 10)"]], ["", ""], lambda: [["7"], ["-5"], ["12+30"], ["-(2+3)"], ["(((9)))"], ["10-(2-(3-4))"], ["1-(     5)"], ["0"], ["1-2-3"], ["-(-(4))"], ["+".join(["(12-3)"] * 1500)]], ["1 <= len(text) <= 20000"], "O(n)", "O(n)")
+  [['8-(2+(5-1))'], ["2 - (3 - 10)"]], ["", ""], lambda: [["7"], ["-5"], ["12+30"], ["-(2+3)"], ["(((9)))"], ["10-(2-(3-4))"], ["1-(     5)"], ["0"], ["1-2-3"], ["-(-(4))"], ["+".join(["(12-3)"] * 1500)]], ["1 <= len(text) <= 20000"], "O(n)", "O(n)")
 
 E("shopping-sum", "Shopping Sum", "stack", "matching-stack", "medium", "basic-calculator-ii",
-  "Work out a sum given as `text`, for example `3+2*2`. It holds whole numbers without a sign, `+`, `-`, `*`, `/` and spaces, but no brackets. Multiplying and dividing come first. Division drops everything after the point, toward zero, so 7/2 is 3. Do not use `eval`.",
+  "Work out a sum given as `text`, for example `7-2*3`. It holds whole numbers without a sign, `+`, `-`, `*`, `/` and spaces, but no brackets. Multiplying and dividing come first. Division drops everything after the point, toward zero, so 7/2 is 3. Do not use `eval`.",
   '''
 def shopping_sum(text):
     parts = []
@@ -797,7 +797,7 @@ def popping_row(row, k):
     return row''',
   [('''
 def popping_row(row, k):
-    for c in set(row):
+    for c in sorted(set(row)):
         row = row.replace(c * k, "")
     return row''', "misread"), (("== k:", "> k:"), "off_by_one")],
   ["After 'aabbba' loses its b's, what stands together?", "A stack of groups remembers how many equal bubbles are at the end.", "Store each letter with its count on a stack. Add a bubble to the top group or start a new one. When the count reaches k, remove the group. The next bubble then meets the group before it."],
@@ -833,5 +833,5 @@ def largest_lit_window(tower):
     return best''',
   [(("h + 1 if lit else 0", "h + lit"), "misread"), (("enumerate(heights + [0])", "enumerate(heights)"), "missed_empty")],
   ["Look at one row as the ground. What do the lit windows above it look like?", "Each row gives a row of towers. Find the largest rectangle in it.", "For each row, count how many lit windows stand on top of each other up to there. Then solve the billboard problem for these heights with a stack. The best result of all rows is the answer."],
-  [[[[1, 0, 1, 1], [1, 1, 1, 1], [0, 1, 1, 1]]], [[[0]]]], ["The two right columns are lit in all three rows, and 2 by 3 at the bottom right is as large.", ""],
+  [[[[0, 1, 1, 0], [1, 1, 1, 0], [1, 1, 1, 1]]], [[[0]]]], ["The two middle columns are lit in all three rows, and 2 by 3 at the bottom left is as large.", ""],
   lambda: [[[[1]]], [[[1, 1, 1]]], [[[1], [1], [0]]]] + [[[[int(random.random() < q) for _ in range(w)] for _ in range(h)]] for h, w, q in ((3, 4, .6), (4, 4, .7), (6, 5, .7), (8, 9, .8), (20, 20, .8), (150, 150, .95))] + [[[[1] * 100 for _ in range(100)]]], ["1 <= rows, columns <= 150"], "O(rows · columns)", "O(columns)")

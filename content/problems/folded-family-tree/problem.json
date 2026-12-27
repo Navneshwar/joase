@@ -8,7 +8,7 @@
  "statement": "A binary tree was written as text. Each node is written before its children: first its number, then everything on its left, then everything on its right. A missing child is written as `#`. The parts are joined by commas. So a node 5 with only a left child 2 becomes `5,2,#,#,#`. Rebuild the tree from `text` and return its root. The text `#` is an empty tree.",
  "examples": [
   {"input": ["5,2,#,#,#"], "output": [5, 2], "why": ""},
-  {"input": ["3,9,#,#,20,15,#,#,7,#,#"], "output": [3, 9, 20, null, null, 15, 7], "why": ""}
+  {"input": ["8,4,#,6,#,#,9,#,#"], "output": [8, 4, 9, null, 6], "why": ""}
  ],
  "constraints": ["The tree has 0 to 4095 nodes and at most 100 levels", "The text is always correct"],
  "function": "folded_family_tree",
@@ -19,9 +19,9 @@
   {"args": ["5,2,#,#,#"], "expected": [5, 2], "visible": true},
   {"args": ["1,#,2,#,#"], "expected": [1, null, 2], "visible": false},
   {"args": ["-12,3,#,#,-4,#,#"], "expected": [-12, 3, -4], "visible": false},
+  {"args": ["8,4,#,6,#,#,9,#,#"], "expected": [8, 4, 9, null, 6], "visible": true},
   {"args": ["68,#,-53,#,96,#,#"], "expected": [68, null, -53, null, 96], "visible": false},
   {"args": ["71,11,#,#,58,-97,#,#,#"], "expected": [71, 11, 58, null, null, -97], "visible": false},
-  {"args": ["3,9,#,#,20,15,#,#,7,#,#"], "expected": [3, 9, 20, null, null, 15, 7], "visible": true},
   {"args": ["-17,85,#,-23,16,#,#,-52,#,#,-23,#,#"], "expected": [-17, 85, -23, null, -23, null, null, 16, -52], "visible": false},
   {"args": ["78,99,-31,#,45,#,#,63,#,36,#,#,35,7,#,8,#,#,#"], "expected": [78, 99, 35, -31, 63, 7, null, null, 45, null, 36, null, 8], "visible": false},
   {"args": ["81,72,-63,#,-22,47,#,#,30,-34,#,#,91,#,#,1,#,#,88,-41,#,-48,35,#,#,81,67,#,#,#,#"], "expected": [81, 72, 88, -63, 1, -41, null, null, -22, null, null, null, -48, 47, 30, 35, 81, null, null, -34, 91, null, null, 67], "visible": false},
@@ -41,5 +41,5 @@
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"},
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["5,2,#,#,#"], [5, null, 2], "3ec0dcff63b9b80c"], "submit": [2, "wrong_answer", ["5,2,#,#,#"], [5, null, 2], "6008a51875a67b18"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["3,9,#,#,20,15,#,#,7,#,#"], [3, 9, 2, null, null, 1, 7], "93d43573be511a54"], "submit": [5, "error", ["-12,3,#,#,-4,#,#"], null, "757f85007f7783c9"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["5,2,#,#,#"], [5, null, 2], "e3d244c07ccdf3c5"], "submit": [2, "wrong_answer", ["5,2,#,#,#"], [5, null, 2], "81925947062686b9"]}, "wrong_2.py": {"run": null, "submit": [6, "error", ["-12,3,#,#,-4,#,#"], null, "51c2c3469b4314ed"]}}
 }

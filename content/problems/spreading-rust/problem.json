@@ -9,7 +9,7 @@
   {"input": [[[2, 1, 1], [0, 1, 1]]], "output": 3, "why": "The last plate is 3 steps away."},
   {"input": [[[2, 0, 1]]], "output": -1, "why": "The gap stops the rust."}
  ],
- "constraints": ["1 <= len(plates) <= 70"],
+ "constraints": ["1 <= len(plates) <= 70", "1 <= len(plates[0]) <= 70"],
  "function": "spreading_rust",
  "compare": "return",
  "tests": [

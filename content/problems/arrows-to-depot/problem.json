@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A depot stands at junction 0. The `n` junctions are numbered from 0, and ignoring directions the lanes form a tree. Each [a, b] in `lanes` currently permits travel only from a to b. Return the fewest lanes whose directions must be reversed so that every junction can reach the depot.",
  "examples": [
-  {"input": [4, [[1, 0], [1, 2], [3, 2]]], "output": 1, "why": "Only the lane from 1 to 2 points away from the depot."},
+  {"input": [5, [[0, 1], [2, 1], [1, 3], [4, 3]]], "output": 2, "why": "The lanes from 0 to 1 and from 1 to 3 point away from the depot."},
   {"input": [2, [[0, 1]]], "output": 1, "why": "Junction 1 needs the lane reversed."}
  ],
  "constraints": ["1 to 3000 junctions."],
@@ -18,8 +18,8 @@
   {"args": [2, [[0, 1]]], "expected": 1, "visible": true},
   {"args": [2, [[1, 0]]], "expected": 0, "visible": false},
   {"args": [3, [[1, 0], [2, 1]]], "expected": 0, "visible": false},
-  {"args": [4, [[1, 0], [1, 2], [3, 2]]], "expected": 1, "visible": true},
   {"args": [4, [[0, 1], [2, 1], [3, 1]]], "expected": 1, "visible": false},
+  {"args": [5, [[0, 1], [2, 1], [1, 3], [4, 3]]], "expected": 2, "visible": true},
   {"args": [6, [[0, 1], [0, 2], [3, 0], [4, 2], [4, 5]]], "expected": 3, "visible": false},
   {"args": [7, [[1, 0], [2, 1], [3, 0], [4, 1], [2, 5], [6, 1]]], "expected": 1, "visible": false},
   {"args": [12, [[1, 0], [2, 0], [0, 3], [4, 1], [1, 5], [1, 6], [7, 5], [2, 8], [0, 9], [10, 2], [7, 11]]], "expected": 6, "visible": false},
@@ -36,5 +36,5 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [2, [[0, 1]]], 0, "32f7bc7f55d2e72b"], "submit": [1, "wrong_answer", [2, [[0, 1]]], 0, "bd56a60b569ad1e0"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, [[0, 1]]], 0, "32fdbaeb1dd712a6"], "submit": [2, "wrong_answer", [2, [[0, 1]]], 0, "d69057eed24396a7"]}}
 }

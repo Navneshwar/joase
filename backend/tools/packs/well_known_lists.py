@@ -98,7 +98,7 @@ def folded_family_tree(text):
     return stack[0]''',
   [(("        node.left = build()\n        node.right = build()", "        node.right = build()\n        node.left = build()"), "misread"), (("int(part)", "int(part[0])"), "misread")],
   ["The first number is the root. Where in the text does its right child begin?", "You do not have to find it. Read the parts one after another, and each call takes exactly what belongs to it.", "Write a function that reads one part. If it is #, it returns nothing. Otherwise it makes a node, calls itself for the left side and then for the right side. When the left call is done, the reading position is exactly at the start of the right side."],
-  [["5,2,#,#,#"], ["3,9,#,#,20,15,#,#,7,#,#"]], ["", ""],
+  [["5,2,#,#,#"], ['8,4,#,6,#,#,9,#,#']], ["", ""],
   lambda: [["#"], ["1,#,#"], ["1,#,2,#,#"], ["-12,3,#,#,-4,#,#"]] + [[(lambda f: f(f, n))(lambda f, m: "#" if m <= 0 else (lambda left: f"{r(-99, 99)},{f(f, left)},{f(f, m - 1 - left)}")(r(0, m - 1)))] for n in (3, 4, 6, 9, 15, 30, 60, 90)] + [[(lambda f: f(f, 12))(lambda f, d: "#" if d == 0 else f"{r(0, 9)},{f(f, d - 1)},{f(f, d - 1)}")]],
   ["The tree has 0 to 4095 nodes and at most 100 levels", "The text is always correct"], "O(n)", "O(n)", nodes_out=True)
 
@@ -136,7 +136,7 @@ def crossword_helper(steps):
     return answers''',
   [(('return "end" in node', "return True"), "misread"), (("return any(", "return all("), "misread")],
   ["How would you look up a word without dots, letter by letter?", "Store the words in a tree of letters. A dot means: go into every branch.", "Each node is a dictionary from a letter to the next node, with a mark where a word ends. To search, follow the letters. At a dot, try all branches and answer True if one of them works. At the end of the pattern the mark must be there."],
-  [[[["add", "bad"], ["add", "dad"], ["find", "pad"], ["find", ".ad"], ["find", "b.."], ["find", "ba"]]], [[["find", "a"]]]], ["ba is only the beginning of a word.", "The collection is empty."],
+  [[[['add', 'sun'], ['add', 'fan'], ['find', 'fun'], ['find', 'f.n'], ['find', '..n'], ['find', 'su']]], [[["find", "a"]]]], ["su is only the beginning of a word.", "The collection is empty."],
   lambda: [[[["add", "a"], ["find", "."], ["find", ".."], ["find", "a"]]], [[["add", "ab"], ["find", "a"], ["add", "a"], ["find", "a"]]], [[["add", "abc"], ["find", "..d"], ["find", "c.."], ["find", "..."]]]] + [[[["add", word(r(1, 4))] if random.random() < .5 else ["find", word(r(1, 4), "abc.")] for _ in range(n)]] for n in (8, 12, 20, 40, 90, 200, 400)] + [[[["add", word(12, "abcdefgh")] for _ in range(4000)] + [["find", word(8, "abcdefgh") + "...."] for _ in range(4000)]]],
   ["1 <= len(steps) <= 8000", "Words have 1 to 12 small letters"], "O(length) without dots", "O(all letters)")
 
@@ -365,7 +365,7 @@ def top_score_board(k, start, added):
     return [sorted(start + added[:i + 1])[-k] for i in range(len(added))]''',
   [(("while len(board) > k:", "if len(board) > k:"), "wrong_loop"), (("while len(board) > k:", "while len(board) >= k and len(board) > 1:"), "off_by_one")],
   ["Do you ever need a score that is not among the best k?", "Keep only the k best scores. The one you want is the smallest of them.", "Use a heap, which always shows its smallest value. Push each new score and remove the smallest while there are more than k. The top is then the k-th largest."],
-  [[3, [4, 5, 8, 2], [3, 5, 10, 9, 4]], [1, [], [7, 2]]], ["After 3 the scores are 8 5 4 3 2, and the third is 4.", ""],
+  [[2, [6, 3], [7, 1, 9]], [1, [], [7, 2]]], ["After 7 the scores are 7 6 3, and the second is 6.", ""],
   lambda: [[2, [1], [1, 1]], [1, [9], [1, 10]], [4, [1, 2, 3], [0]]] + [[k, ints(k - 1 + r(0, n), -20, 60), ints(n, -20, 60)] for k, n in ((2, 4), (3, 6), (5, 9), (4, 20), (10, 50), (30, 80))] + [[500, ints(9000, 0, 10**6), ints(9000, 0, 10**6)]],
   ["1 <= k <= 500", "0 <= len(start), len(added) <= 9000"], "O((n + m) log n)", "O(n)")
 
@@ -414,7 +414,7 @@ def village_notice_board(steps):
     return seen''',
   [(("follows[person] | {person}", "follows[person]"), "misread"), (("len(page) < 10", "len(page) <= 10"), "off_by_one")],
   ["Do you need all notes of everyone to find the newest 10?", "Each person's notes are already in order. Merge the ends of these lists.", "Store the notes per person with the time. To read, put the newest note of each followed person in a heap. Take out the newest one, and put in the note before it from the same person. Stop after 10."],
-  [[[["post", 1, 50], ["read", 1], ["follow", 1, 2], ["post", 2, 60], ["read", 1], ["unfollow", 1, 2], ["read", 1]]], [[["read", 5]]]], ["Person 1 sees 60 only while following person 2.", ""],
+  [[[['post', 3, 11], ['follow', 4, 3], ['read', 4], ['post', 4, 12], ['post', 3, 13], ['read', 4], ['unfollow', 4, 3], ['read', 4]]], [[["read", 5]]]], ["Person 4 sees the notes of person 3 only while following them.", ""],
   lambda: [[[["unfollow", 1, 2], ["read", 1]]], [[["follow", 1, 1], ["post", 1, 5], ["read", 1]]], [[["post", 1, i] for i in range(12)] + [["read", 1]]]] + [[[random.choice([["post", r(1, 4), i], ["post", r(1, 4), i], ["read", r(1, 4)], ["follow", r(1, 4), r(1, 4)], ["follow", r(1, 4), r(1, 4)], ["unfollow", r(1, 4), r(1, 4)]]) for i in range(n)]] for n in (10, 20, 40, 60, 90, 200)] + [[[["follow", 0, p] for p in range(1, 60)] + [["post", r(0, 59), i] if i % 3 else ["read", 0] for i in range(7000)]]],
   ["1 <= len(steps) <= 8000"], "O(followed people) per read", "O(notes)")
 
@@ -448,7 +448,7 @@ def way_to_the_exit(plan):
     return [[-1 if plan[y][x] == -1 else -2 if far[y][x] == inf else far[y][x] for x in range(w)] for y in range(h)]''',
   [(("queue.popleft()", "queue.pop()"), "wrong_structure"), (("steps[a][b] == -2", "steps[a][b] < 0"), "misread")],
   ["What is slow about starting a search from every room?", "Turn it round: start at the exits.", "Put all exits in one queue. The wave reaches every room first from its nearest exit, so the first number written is the right one. Rooms the wave never reaches keep the mark."],
-  [[[[1, -1, 0, 1], [1, 1, 1, -1], [1, -1, 1, -1], [0, -1, 1, 1]]], [[[1, -1, 0]]]], ["", "The wall blocks the only way."],
+  [[[[0, 1, 1], [-1, -1, 1], [1, 1, 1]]], [[[1, -1, 0]]]], ["", "The wall blocks the only way."],
   lambda: [[[[0]]], [[[1]]], [[[-1]]], [[[0, 1, 1, 1, 0]]]] + [[[[random.choice([-1, 1, 1, 1, 1, 0] if r(0, 2) == 0 else [-1, 1, 1, 1]) for _ in range(w)] for _ in range(h)]] for h, w in ((2, 3), (3, 3), (4, 5), (6, 6), (9, 12), (20, 20))] + [[[[0 if y == x == 0 else 1 for x in range(130)] for y in range(130)]]],
   ["1 <= rows, columns <= 130"], "O(rows · columns)", "O(rows · columns)")
 
@@ -510,6 +510,6 @@ def four_lamp_posts(steps):
     return answers''',
   [(("if a != x and abs", "if abs"), "missed_empty"), (("total += copies * posts[a, y] * posts[x, b]", "total += posts[a, y] * posts[x, b] > 0"), "wrong_duplicates")],
   ["You know one corner and guess the opposite one. Where are the other two?", "Count the posts at each point, and go through all possible opposite corners.", "A post is an opposite corner if it is equally far away in x and in y, and not at distance 0. The other two corners are then fixed. Multiply the numbers of posts at all three points."],
-  [[[["add", 3, 10], ["add", 11, 2], ["add", 3, 2], ["count", 11, 10], ["count", 14, 8], ["add", 11, 2], ["count", 11, 10]]], [[["count", 0, 0]]]], ["With a second post at (11, 2) there are two ways.", ""],
+  [[[['add', 1, 1], ['add', 1, 4], ['add', 4, 1], ['count', 4, 4], ['count', 2, 3], ['add', 4, 1], ['count', 4, 4]]], [[["count", 0, 0]]]], ["With a second post at (4, 1) there are two ways.", ""],
   lambda: [[[["add", 1, 1], ["add", 1, 1], ["add", 1, 1], ["count", 1, 1]]], [[["add", 0, 1], ["add", 1, 0], ["add", 1, 1], ["count", 0, 0], ["count", 1, 1]]]] + [[[["add", r(0, m), r(0, m)] if random.random() < .7 else ["count", r(0, m), r(0, m)] for _ in range(n)]] for n, m in ((10, 2), (20, 2), (30, 3), (60, 4), (90, 5), (150, 6))] + [[[["add", r(0, 40), r(0, 40)] if i % 2 else ["count", r(0, 40), r(0, 40)] for i in range(3000)]]] + [[[["add", 2, 2], ["add", 0, 2], ["add", 2, 0], ["add", 4, 2], ["add", 4, 0], ["count", 0, 0], ["count", 2, 0]]]],
   ["1 <= len(steps) <= 3000"], "O(different points) per count", "O(different points)")

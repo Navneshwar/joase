@@ -9,7 +9,7 @@
   {"input": [4, [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 3, 9]], 0, 3, 1], "output": 9, "why": "The trip for 3 needs two stops."},
   {"input": [2, [], 0, 1, 0], "output": -1, "why": "No flights."}
  ],
- "constraints": ["2 <= n <= 80", "0 <= len(flights) <= 900", "start = 0", "1 <= goal <= 79", "0 <= k <= 4"],
+ "constraints": ["2 <= n <= 80", "0 <= len(flights) <= 900", "start = 0", "1 <= goal < n", "0 <= k <= 4"],
  "function": "few_stops",
  "compare": "return",
  "tests": [

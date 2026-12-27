@@ -4,8 +4,8 @@ An app for practising coding interviews in Python and SQL, with a knight who rem
 
 JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge)](https://github.com/Navneshwar/joase/releases/download/v0.6.1/JOASE_0.6.1_x64-setup.exe)
-[![Download for Android](https://img.shields.io/badge/Download-Android-34A853?style=for-the-badge)](https://github.com/Navneshwar/joase/releases/download/v0.6.1/JOASE-0.6.1.apk)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge)](https://github.com/Navneshwar/joase/releases/download/v0.6.2/JOASE_0.6.2_x64-setup.exe)
+[![Download for Android](https://img.shields.io/badge/Download-Android-34A853?style=for-the-badge)](https://github.com/Navneshwar/joase/releases/download/v0.6.2/JOASE-0.6.2.apk)
 
 **Website:** https://navneshwar.github.io/joase/
 
@@ -32,10 +32,10 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 - **Help**: 58 pages, and a question box answered by the AI on your device.
 
 ## Install it on a phone
-Download `JOASE-0.6.1.apk` from the [releases](../../releases) on the phone, tap it, and allow the installation when Android asks. It needs Android 10 or newer. The app brings Python and all lessons. At the first start it offers to download the AI (1.1 GB, Qwen2.5-Coder 1.5B), and works without it too.
+Download `JOASE-0.6.2.apk` from the [releases](../../releases) on the phone, tap it, and allow the installation when Android asks. It needs Android 10 or newer. The app brings Python and all lessons. At the first start it offers to download the AI (1.1 GB, Qwen2.5-Coder 1.5B), and works without it too.
 
 ## Install it on a PC
-Run `JOASE_0.6.1_x64-setup.exe` from the [releases](../../releases). It needs no administrator rights and no internet, and brings its own Python and all lessons. A PC without WebView2 (Windows 11 has it) fetches that once.
+Run `JOASE_0.6.2_x64-setup.exe` from the [releases](../../releases). It needs no administrator rights and no internet, and brings its own Python and all lessons. A PC without WebView2 (Windows 11 has it) fetches that once.
 
 Your progress is kept apart in `%APPDATA%\app.joase.desktop`, so installing a newer version keeps it.
 
