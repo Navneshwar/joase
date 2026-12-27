@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A long ribbon has letters printed on it. Someone looks for every place where the letters of `tag` stand next to each other in any order. Return all start positions in `ribbon`, counted from 0, from left to right.",
  "examples": [
-  {"input": ["cbaebabacd", "abc"], "output": [0, 6], "why": "cba at 0 and bac at 6."},
+  {"input": ["tabxbatt", "bat"], "output": [0, 4], "why": "tab at 0 and bat at 4."},
   {"input": ["aaaa", "aa"], "output": [0, 1, 2], "why": "The places may overlap."}
  ],
  "constraints": ["0 <= len(ribbon) <= 15000", "1 <= len(tag)"],
@@ -20,7 +20,7 @@
   {"args": ["aaaa", "aa"], "expected": [0, 1, 2], "visible": true},
   {"args": ["abab", "ab"], "expected": [0, 1, 2], "visible": false},
   {"args": ["cabcbc", "bc"], "expected": [2, 3, 4], "visible": false},
-  {"args": ["cbaebabacd", "abc"], "expected": [0, 6], "visible": true},
+  {"args": ["tabxbatt", "bat"], "expected": [0, 4], "visible": true},
   {"args": ["babbbaabacac", "bba"], "expected": [0, 1, 3], "visible": false},
   {"args": ["bacbccbababccabbccacbcaacaaaca", "aba"], "expected": [7], "visible": false},
   {"args": ["cabacbaaabbacabbaacacacaacaccaaabbcbcccbabaacaaabbaaaababbaabbccbcbaacbccaccbbbb", "accc"], "expected": [25, 71, 72], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aaaa", "aa"], [-1, 0, 1], "4ca7105d2fe6822a"], "submit": [2, "wrong_answer", ["a", "a"], [-1], "9900d91cdba988a5"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["aaaa", "aa"], [0], "79315b1178c52aa4"], "submit": [3, "wrong_answer", ["aaaa", "aa"], [0], "4a463983fb18621c"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aaaa", "aa"], [-1, 0, 1], "5debb8703bfa1dd5"], "submit": [2, "wrong_answer", ["a", "a"], [-1], "5ebab0e4ba7fecc3"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["aaaa", "aa"], [0], "79315b1178c52aa4"], "submit": [3, "wrong_answer", ["aaaa", "aa"], [0], "4a463983fb18621c"]}}
 }

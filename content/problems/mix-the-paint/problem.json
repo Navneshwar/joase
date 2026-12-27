@@ -7,8 +7,8 @@
  "difficulty": "medium",
  "statement": "A paint is written as `[red, yellow, blue]`. When you mix two paints, you get the larger red, the larger yellow and the larger blue of both. You may mix as often as you like, starting from the `paints` you own. Return True if you can get exactly the paint `wanted`.",
  "examples": [
-  {"input": [[[2, 5, 3], [1, 8, 4], [1, 7, 5]], [2, 7, 5]], "output": true, "why": "Mix the first and the last."},
-  {"input": [[[3, 4, 5], [4, 5, 6]], [3, 2, 5]], "output": false, "why": "No paint has so little yellow."}
+  {"input": [[[4, 1, 2], [2, 6, 3], [4, 3, 7]], [4, 6, 3]], "output": true, "why": "Mix the first two."},
+  {"input": [[[5, 6, 2], [3, 4, 8]], [3, 1, 8]], "output": false, "why": "No paint has so little yellow."}
  ],
  "constraints": ["1 <= len(paints) <= 15000"],
  "function": "mix_the_paint",
@@ -16,8 +16,8 @@
  "tests": [
   {"args": [[[1, 1, 1]], [1, 1, 1]], "expected": true, "visible": false},
   {"args": [[[1, 2, 3]], [3, 2, 1]], "expected": false, "visible": false},
-  {"args": [[[3, 4, 5], [4, 5, 6]], [3, 2, 5]], "expected": false, "visible": true},
-  {"args": [[[2, 5, 3], [1, 8, 4], [1, 7, 5]], [2, 7, 5]], "expected": true, "visible": true},
+  {"args": [[[5, 6, 2], [3, 4, 8]], [3, 1, 8]], "expected": false, "visible": true},
+  {"args": [[[4, 1, 2], [2, 6, 3], [4, 3, 7]], [4, 6, 3]], "expected": true, "visible": true},
   {"args": [[[5, 1, 1], [1, 5, 9], [1, 1, 5]], [5, 5, 5]], "expected": false, "visible": false},
   {"args": [[[5, 1, 1], [1, 5, 1], [1, 1, 5]], [5, 5, 5]], "expected": true, "visible": false},
   {"args": [[[1, 1, 4], [3, 4, 4], [2, 2, 5]], [3, 5, 3]], "expected": false, "visible": false},

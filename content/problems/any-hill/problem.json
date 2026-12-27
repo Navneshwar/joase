@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "`trail` lists heights along a path. Two neighbours are never equal. The ground before the first and after the last place counts as very deep. Look for a hill, a place higher than both its neighbours, in this way: look at the middle place `(left + right) // 2`, and keep the right part if the next place is higher, otherwise the left part with the middle. Return the index you end at.",
  "examples": [
-  {"input": [[1, 2, 3, 1]], "output": 2, "why": "Place 2 is higher than both sides."},
+  {"input": [[4, 6, 9, 7]], "output": 2, "why": "Place 2 is higher than both sides."},
   {"input": [[1, 5, 1, 7, 2, 9, 3]], "output": 1, "why": "The middle is place 3, and 7 is a hill."}
  ],
  "constraints": ["1 <= len(trail) <= 20000"],
@@ -18,7 +18,7 @@
   {"args": [[1, 2]], "expected": 1, "visible": false},
   {"args": [[2, 1]], "expected": 0, "visible": false},
   {"args": [[3, 2, 1]], "expected": 0, "visible": false},
-  {"args": [[1, 2, 3, 1]], "expected": 2, "visible": true},
+  {"args": [[4, 6, 9, 7]], "expected": 2, "visible": true},
   {"args": [[1, 2, 3, 4]], "expected": 3, "visible": false},
   {"args": [[13, 3, 12, 5, 4]], "expected": 2, "visible": false},
   {"args": [[5, 1, 2, 1, 0, 9]], "expected": 2, "visible": false},

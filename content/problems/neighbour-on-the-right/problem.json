@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "In a family photo, every level of a binary tree stands in one row. Everyone puts a hand on the shoulder of the next person to the right in the same row, also if they have different parents. Return a list of rows from top to bottom. A row holds one pair `[value, neighbour]` for each node from left to right, where `neighbour` is the value of the next node, or None for the last one.",
  "examples": [
-  {"input": [[1, 2, 3, 4, 5, null, 7]], "output": [[[1, null]], [[2, 3], [3, null]], [[4, 5], [5, 7], [7, null]]], "why": "5 has 7 as its neighbour."},
+  {"input": [[6, 1, 8, 3, 5, null, 9]], "output": [[[6, null]], [[1, 8], [8, null]], [[3, 5], [5, 9], [9, null]]], "why": "5 has 9 as its neighbour."},
   {"input": [[]], "output": [], "why": ""}
  ],
  "constraints": ["The tree has 0 to 3000 nodes"],
@@ -18,7 +18,7 @@
   {"args": [[1]], "expected": [[[1, null]]], "visible": false},
   {"args": [[1, 2]], "expected": [[[1, null]], [[2, null]]], "visible": false},
   {"args": [[1, null, 3]], "expected": [[[1, null]], [[3, null]]], "visible": false},
-  {"args": [[1, 2, 3, 4, 5, null, 7]], "expected": [[[1, null]], [[2, 3], [3, null]], [[4, 5], [5, 7], [7, null]]], "visible": true},
+  {"args": [[6, 1, 8, 3, 5, null, 9]], "expected": [[[6, null]], [[1, 8], [8, null]], [[3, 5], [5, 9], [9, null]]], "visible": true},
   {"args": [[8, 16, 12, null, 0, null, 5]], "expected": [[[8, null]], [[16, 12], [12, null]], [[0, 5], [5, null]]], "visible": false},
   {"args": [[12, null, 0, 18, null, null, 14]], "expected": [[[12, null]], [[0, null]], [[18, null]], [[14, null]]], "visible": false},
   {"args": [[16, 15, 6, null, null, 12, 3, null, null, 19, 17, null, 16]], "expected": [[[16, null]], [[15, 6], [6, null]], [[12, 3], [3, null]], [[19, 17], [17, null]], [[16, null]]], "visible": false},
@@ -39,5 +39,5 @@
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_order"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/"},
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3, 4, 5, null, 7]], [[], [[2, 3]], [[4, 5], [5, 7]]], "05243b1e02ac5510"], "submit": [1, "wrong_answer", [[1]], [[]], "e7cf0d4e1344346d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2, 3, 4, 5, null, 7]], [[[1, null]], [[3, 2], [2, null]], [[7, 5], [5, 4], [4, null]]], "2b9503267517cf5b"], "submit": [5, "wrong_answer", [[1, 2, 3, 4, 5, null, 7]], [[[1, null]], [[3, 2], [2, null]], [[7, 5], [5, 4], [4, null]]], "c68fec81eaacb091"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 1, 8, 3, 5, null, 9]], [[], [[1, 8]], [[3, 5], [5, 9]]], "80fd476634ae90aa"], "submit": [1, "wrong_answer", [[1]], [[]], "364f547e576f69bd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 1, 8, 3, 5, null, 9]], [[[6, null]], [[8, 1], [1, null]], [[9, 5], [5, 3], [3, null]]], "24394518fcfd1484"], "submit": [5, "wrong_answer", [[6, 1, 8, 3, 5, null, 9]], [[[6, null]], [[8, 1], [1, null]], [[9, 5], [5, 3], [3, null]]], "a6a3a9e7b6d5ec4c"]}}
 }

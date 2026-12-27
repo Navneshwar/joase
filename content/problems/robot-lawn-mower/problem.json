@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A mower stands on an endless lawn and faces north. It repeats its `program` for ever: `G` drives one metre ahead, `L` turns left on the spot by 90 degrees and `R` turns right by 90 degrees. Return True if it always stays within some circle, and False if it gets further and further away.",
  "examples": [
-  {"input": ["GGLLGG"], "output": true, "why": "It comes back to the start."},
+  {"input": ["GLLG"], "output": true, "why": "It comes back to the start."},
   {"input": ["GG"], "output": false, "why": ""}
  ],
  "constraints": ["1 <= len(program) <= 16000"],
@@ -18,11 +18,11 @@
   {"args": ["L"], "expected": true, "visible": false},
   {"args": ["GG"], "expected": false, "visible": true},
   {"args": ["GL"], "expected": true, "visible": false},
+  {"args": ["GLLG"], "expected": true, "visible": true},
   {"args": ["GLRG"], "expected": false, "visible": false},
   {"args": ["RRGG"], "expected": true, "visible": false},
   {"args": ["GRGL"], "expected": false, "visible": false},
   {"args": ["LLGRL"], "expected": true, "visible": false},
-  {"args": ["GGLLGG"], "expected": true, "visible": true},
   {"args": ["GRRGRR"], "expected": true, "visible": false},
   {"args": ["GRLGGG"], "expected": false, "visible": false},
   {"args": ["GLGLGGLGL"], "expected": false, "visible": false},
@@ -40,5 +40,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/robot-bounded-in-circle/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["GL"], false, "a7d6a9b3e452d2b2"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", ["GRRGRR"], false, "b110fce29f8803bf"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["GL"], false, "43baf48a0baecfcd"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", ["GRRGRR"], false, "b110fce29f8803bf"]}}
 }

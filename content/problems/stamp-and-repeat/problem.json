@@ -7,8 +7,8 @@
  "difficulty": "easy",
  "statement": "A border was printed with one stamp, used at least two times in a row without gaps. Return True if `border` can be made this way from a shorter text, otherwise False.",
  "examples": [
-  {"input": ["abab"], "output": true, "why": "The stamp is ab."},
-  {"input": ["aba"], "output": false, "why": ""}
+  {"input": ["toto"], "output": true, "why": "The stamp is to."},
+  {"input": ["tot"], "output": false, "why": ""}
  ],
  "constraints": ["1 <= len(border) <= 16000"],
  "function": "stamp_and_repeat",
@@ -17,9 +17,9 @@
   {"args": ["a"], "expected": false, "visible": false},
   {"args": ["aa"], "expected": true, "visible": false},
   {"args": ["ab"], "expected": false, "visible": false},
-  {"args": ["aba"], "expected": false, "visible": true},
+  {"args": ["tot"], "expected": false, "visible": true},
   {"args": ["aaa"], "expected": true, "visible": false},
-  {"args": ["abab"], "expected": true, "visible": true},
+  {"args": ["toto"], "expected": true, "visible": true},
   {"args": ["abac"], "expected": false, "visible": false},
   {"args": ["aabaaba"], "expected": false, "visible": false},
   {"args": ["abaababaab"], "expected": true, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/repeated-substring-pattern/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aba"], true, "73ac9bc040000cf2"], "submit": [6, "wrong_answer", ["a"], true, "2ce3d7a12bd2ec2a"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["aaa"], false, "a966f92e6773c562"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["tot"], true, "73ac9bc040000cf2"], "submit": [6, "wrong_answer", ["a"], true, "2ce3d7a12bd2ec2a"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["aaa"], false, "a966f92e6773c562"]}}
 }

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "`houses` is a sorted list of house numbers on one street. A postman at number `here` wants the `count` houses nearest to him. If two houses are equally far, he prefers the smaller number. Return the chosen numbers from small to large.",
  "examples": [
-  {"input": [[1, 2, 3, 4, 5], 4, 3], "output": [1, 2, 3, 4], "why": "1 and 5 are equally far, so 1 is taken."},
+  {"input": [[2, 4, 6, 8, 10], 2, 6], "output": [4, 6], "why": "4 and 8 are equally far, so 4 is taken."},
   {"input": [[1, 4, 9], 1, 20], "output": [9], "why": ""}
  ],
  "constraints": ["1 <= count <= len(houses) <= 15000"],
@@ -20,7 +20,7 @@
   {"args": [[1, 4, 9], 1, 20], "expected": [9], "visible": true},
   {"args": [[1, 3, 5, 7], 2, 4], "expected": [3, 5], "visible": false},
   {"args": [[4, 7, 9, 12], 3, 1], "expected": [4, 7, 9], "visible": false},
-  {"args": [[1, 2, 3, 4, 5], 4, 3], "expected": [1, 2, 3, 4], "visible": true},
+  {"args": [[2, 4, 6, 8, 10], 2, 6], "expected": [4, 6], "visible": true},
   {"args": [[4, 14, 15, 17, 19, 23, 26], 3, 21], "expected": [17, 19, 23], "visible": false},
   {"args": [[1, 5, 6, 7, 11, 12, 17, 18, 24, 29, 44, 46], 11, 11], "expected": [1, 5, 6, 7, 11, 12, 17, 18, 24, 29, 44], "visible": false},
   {"args": [[0, 1, 3, 5, 19, 20, 21, 25, 27, 30, 43, 46, 50, 52, 55, 58, 60, 61, 62, 63, 65, 70, 80, 83, 88, 103, 112, 113, 115, 119], 15, 68], "expected": [43, 46, 50, 52, 55, 58, 60, 61, 62, 63, 65, 70, 80, 83, 88], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-k-closest-elements/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3, 4, 5], 4, 3], [2, 3, 4, 5], "c9974f09f7ef786b"], "submit": [10, "wrong_answer", [[1, 3], 1, 2], [3], "44025739cb79d1fd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 4, 9], 1, 20], [4], "6945ee80117c93dd"], "submit": [11, "wrong_answer", [[1, 4, 9], 1, 20], [4], "2ce2ff0b9a528a3c"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 4, 6, 8, 10], 2, 6], [6, 8], "fb4f7c8b625e574e"], "submit": [10, "wrong_answer", [[1, 3], 1, 2], [3], "30d01b0e02161361"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 4, 9], 1, 20], [4], "6945ee80117c93dd"], "submit": [11, "wrong_answer", [[1, 4, 9], 1, 20], [4], "2ce2ff0b9a528a3c"]}}
 }

@@ -6,7 +6,7 @@
  "difficulty": "hard",
  "statement": "Lockers are numbered 1, 2, 3 and so on without end. You get a list of taken numbers in any order. It may hold repeats, zeros and negative numbers from typing mistakes. Return the lowest locker number that is not in the list. Try to do it in linear time without a second list.",
  "examples": [
-  {"input": [[3, 4, -1, 1]], "output": 2, "why": "1 is taken, 2 is not."},
+  {"input": [[2, 5, 1, -2]], "output": 3, "why": "1 and 2 are taken, 3 is not."},
   {"input": [[1, 2, 3]], "output": 4, "why": "The first three are taken."}
  ],
  "constraints": ["0 <= len(taken) <= 20000", "-2 <= taken[i] <= 20000"],
@@ -19,7 +19,7 @@
   {"args": [[0, 2]], "expected": 1, "visible": false},
   {"args": [[2, -1]], "expected": 1, "visible": false},
   {"args": [[1, 2, 3]], "expected": 4, "visible": true},
-  {"args": [[3, 4, -1, 1]], "expected": 2, "visible": true},
+  {"args": [[2, 5, 1, -2]], "expected": 3, "visible": true},
   {"args": [[-2, 1, -1, -1]], "expected": 2, "visible": false},
   {"args": [[1, 6, 2, -2, -1, 5]], "expected": 3, "visible": false},
   {"args": [[4, 1, 1, -2, 8, 7, 4, 5, 8]], "expected": 2, "visible": false},

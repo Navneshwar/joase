@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "In a drawer every sock number in `socks` appears exactly twice, except two different numbers that appear once. Return these two, the smaller one first.",
  "examples": [
-  {"input": [[1, 2, 1, 3, 2, 5]], "output": [3, 5], "why": ""},
+  {"input": [[4, 9, 4, 6, 9, 8]], "output": [6, 8], "why": ""},
   {"input": [[0, 1]], "output": [0, 1], "why": ""}
  ],
  "constraints": ["2 <= len(socks) <= 20000", "0 <= socks[i]"],
@@ -19,7 +19,7 @@
   {"args": [[4, 6]], "expected": [4, 6], "visible": false},
   {"args": [[8, 2, 2, 12]], "expected": [8, 12], "visible": false},
   {"args": [[9, 9, 23, 3]], "expected": [3, 23], "visible": false},
-  {"args": [[1, 2, 1, 3, 2, 5]], "expected": [3, 5], "visible": true},
+  {"args": [[4, 9, 4, 6, 9, 8]], "expected": [6, 8], "visible": true},
   {"args": [[27, 25, 15, 25, 27, 32]], "expected": [15, 32], "visible": false},
   {"args": [[31, 42, 37, 4, 23, 42, 31, 4, 37, 13]], "expected": [13, 23], "visible": false},
   {"args": [[63, 96, 6, 48, 48, 63, 99, 96, 83, 49, 62, 9, 68, 49, 30, 0, 99, 30, 9, 62, 68, 6]], "expected": [0, 83], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/single-number-iii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 1]], [1, 0], "e148c7e15c6766bc"], "submit": [3, "wrong_answer", [[0, 1]], [1, 0], "b745be7991bbbe67"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2, 1, 3, 2, 5]], [0, 6], "5cf54a737d92b0a3"], "submit": [4, "wrong_answer", [[7, 3]], [0, 4], "f3e2306be49d85f4"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 1]], [1, 0], "e148c7e15c6766bc"], "submit": [3, "wrong_answer", [[0, 1]], [1, 0], "b745be7991bbbe67"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 9, 4, 6, 9, 8]], [0, 14], "6dd9a7428e553608"], "submit": [4, "wrong_answer", [[7, 3]], [0, 4], "ef1509b324ede5d6"]}}
 }

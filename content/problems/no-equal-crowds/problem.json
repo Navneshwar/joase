@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Take letters out of `text` until no two different letters appear the same number of times. A letter that is completely gone does not count. Return the smallest number of letters you must take out.",
  "examples": [
-  {"input": ["aaabbbcc"], "output": 2, "why": "Make the counts 3, 2 and 1."},
+  {"input": ["xxyyzz"], "output": 3, "why": "Make the counts 2, 1 and 0."},
   {"input": ["aab"], "output": 0, "why": "2 and 1 already differ."}
  ],
  "constraints": ["0 <= len(text) <= 20000"],
@@ -19,7 +19,7 @@
   {"args": ["ab"], "expected": 1, "visible": false},
   {"args": ["aab"], "expected": 0, "visible": true},
   {"args": ["abc"], "expected": 2, "visible": false},
-  {"args": ["aaabbbcc"], "expected": 2, "visible": true},
+  {"args": ["xxyyzz"], "expected": 3, "visible": true},
   {"args": ["ceabaacb"], "expected": 2, "visible": false},
   {"args": ["cdbddbacd"], "expected": 2, "visible": false},
   {"args": ["ecfbfeaebaaeafebfbfb"], "expected": 5, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["abc"], 3, "62eab551d973b08b"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aaabbbcc"], 1, "1dc9faa8827ee02c"], "submit": [5, "wrong_answer", ["aaabbbcc"], 1, "dd66fae9bf6df5c0"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["abc"], 3, "62eab551d973b08b"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["xxyyzz"], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", ["xxyyzz"], 2, "71b0681b9db4c4c9"]}}
 }

@@ -7,8 +7,8 @@
  "difficulty": "easy",
  "statement": "A huge cinema names its rows A, B, ... Z, then AA, AB, ... AZ, BA and so on. Given the `name` of a row, return its number, counted from 1.",
  "examples": [
-  {"input": ["AB"], "output": 28, "why": "26 + 2."},
-  {"input": ["ZY"], "output": 701, "why": "26 · 26 + 25."}
+  {"input": ["AF"], "output": 32, "why": "26 + 6."},
+  {"input": ["CD"], "output": 82, "why": "3 × 26 + 4."}
  ],
  "constraints": ["1 <= len(name) <= 7"],
  "function": "cinema_row_numbers",
@@ -16,8 +16,8 @@
  "tests": [
   {"args": ["A"], "expected": 1, "visible": false},
   {"args": ["Z"], "expected": 26, "visible": false},
-  {"args": ["AB"], "expected": 28, "visible": true},
-  {"args": ["ZY"], "expected": 701, "visible": true},
+  {"args": ["AF"], "expected": 32, "visible": true},
+  {"args": ["CD"], "expected": 82, "visible": true},
   {"args": ["AA"], "expected": 27, "visible": false},
   {"args": ["AZ"], "expected": 52, "visible": false},
   {"args": ["BA"], "expected": 53, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/excel-sheet-column-number/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["AB"], 1, "62a584917da23fa1"], "submit": [0, "wrong_answer", ["A"], 0, "dddbbf1a5110b960"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["AB"], 12, "853df8f0a443c3d6"], "submit": [2, "wrong_answer", ["AB"], 12, "e57499d116a2decf"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["AF"], 5, "f3a9160a08d7bd71"], "submit": [0, "wrong_answer", ["A"], 0, "154a1446ee095f41"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["AF"], 16, "27899eb96142a06e"], "submit": [2, "wrong_answer", ["AF"], 16, "a83305fafde17c18"]}}
 }

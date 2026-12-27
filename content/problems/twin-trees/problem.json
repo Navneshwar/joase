@@ -6,8 +6,8 @@
  "difficulty": "easy",
  "statement": "Return `True` if two trees have the same shape and the same values at every place.",
  "examples": [
-  {"input": [[1, 2, 3], [1, 2, 3]], "output": true, "why": "Every node has its twin."},
-  {"input": [[1, 2], [1, null, 2]], "output": false, "why": "2 hangs on different sides."}
+  {"input": [[4, 6, 9], [4, 6, 9]], "output": true, "why": "Every node has its twin."},
+  {"input": [[3, 8], [3, null, 8]], "output": false, "why": "8 hangs on different sides."}
  ],
  "constraints": ["first has 0 to 60 nodes", "1 <= node values <= 20", "second has 0 to 60 nodes", "1 <= node values <= 20"],
  "function": "twin_trees",
@@ -15,8 +15,8 @@
  "tests": [
   {"args": [[], []], "expected": true, "visible": false},
   {"args": [[1], []], "expected": false, "visible": false},
-  {"args": [[1, 2, 3], [1, 2, 3]], "expected": true, "visible": true},
-  {"args": [[1, 2], [1, null, 2]], "expected": false, "visible": true},
+  {"args": [[4, 6, 9], [4, 6, 9]], "expected": true, "visible": true},
+  {"args": [[3, 8], [3, null, 8]], "expected": false, "visible": true},
   {"args": [[1, 2, 1], [1, 1, 2]], "expected": false, "visible": false},
   {"args": [[12, null, 12, null, 20], [12, null, 12, null, 20]], "expected": true, "visible": false},
   {"args": [[1, 1, 1, 1, null, 1, 1, null, null, null, null, 1, 1, null, 1], [1, 1, 1, null, null, null, 1, 1, 1, null, null, 1, null, null, 1, 1]], "expected": false, "visible": false},
@@ -35,7 +35,7 @@
  "link": {"title": "Similar on LeetCode: 100. Same Tree", "url": "https://leetcode.com/problems/same-tree/"},
  "kinds": ["tree", "tree"],
  "nodes_out": false,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2], [1, null, 2]], true, "f1483dae6407968a"], "submit": [6, "wrong_answer", [[1], []], true, "906be6a428e48c18"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 8], [3, null, 8]], true, "f1483dae6407968a"], "submit": [6, "wrong_answer", [[1], []], true, "906be6a428e48c18"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
  "space": "O(height)"

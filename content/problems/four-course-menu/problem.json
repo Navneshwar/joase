@@ -7,8 +7,8 @@
  "difficulty": "medium",
  "statement": "Each number in `dishes` says how far a dish is above or below your budget per course. Find all menus of four dishes that add up to exactly `target`. Each dish in the list can be used once, but the list may hold equal numbers. Write each menu from small to large, and do not repeat a menu with the same four numbers. Any order of the menus is fine.",
  "examples": [
-  {"input": [[1, 0, -1, 0, -2, 2], 0], "output": [[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]], "why": "[-2, -1, 1, 2], [-2, 0, 0, 2] and [-1, 0, 0, 1]."},
-  {"input": [[2, 2, 2, 2, 2], 8], "output": [[2, 2, 2, 2]], "why": "The same menu is listed once."}
+  {"input": [[3, -1, 0, -2, 0, -3], 0], "output": [[-3, 0, 0, 3], [-2, -1, 0, 3]], "why": "[-3, 0, 0, 3] and [-2, -1, 0, 3]."},
+  {"input": [[3, 3, 3, 3, 3], 12], "output": [[3, 3, 3, 3]], "why": "The same menu is listed once."}
  ],
  "constraints": ["0 <= len(dishes) <= 110"],
  "function": "four_course_menu",
@@ -18,9 +18,9 @@
   {"args": [[1, 2, 3], 6], "expected": [], "visible": false},
   {"args": [[1, 2, 3, 4], 10], "expected": [[1, 2, 3, 4]], "visible": false},
   {"args": [[1, 2, 3, 4], 11], "expected": [], "visible": false},
-  {"args": [[2, 2, 2, 2, 2], 8], "expected": [[2, 2, 2, 2]], "visible": true},
+  {"args": [[3, 3, 3, 3, 3], 12], "expected": [[3, 3, 3, 3]], "visible": true},
   {"args": [[2, -1, 6, 2, 3], -2], "expected": [], "visible": false},
-  {"args": [[1, 0, -1, 0, -2, 2], 0], "expected": [[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]], "visible": true},
+  {"args": [[3, -1, 0, -2, 0, -3], 0], "expected": [[-3, 0, 0, 3], [-2, -1, 0, 3]], "visible": true},
   {"args": [[-5, 6, -5, 2, -5, -6], -3], "expected": [[-6, -5, 2, 6]], "visible": false},
   {"args": [[0, 0, 0, 0, 0, 0, 0, 0, 0], 0], "expected": [[0, 0, 0, 0]], "visible": false},
   {"args": [[1, 5, -2, 2, -3, -3, -1, -3], 1], "expected": [[-3, -3, 2, 5], [-3, -2, 1, 5]], "visible": false},
@@ -39,5 +39,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/4sum/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 2, 2, 2, 2], 8], [[2, 2, 2, 2], [2, 2, 2, 2]], "319de4f836332c44"], "submit": [6, "wrong_answer", [[2, 2, 2, 2, 2], 8], [[2, 2, 2, 2], [2, 2, 2, 2]], "2335556027ce71c6"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 2, 2, 2, 2], 8], [], "e44db17941061375"], "submit": [8, "wrong_answer", [[2, 2, 2, 2, 2], 8], [], "9a976312e3fc9503"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 3, 3, 3], 12], [[3, 3, 3, 3], [3, 3, 3, 3]], "1e6192b8cde33f1c"], "submit": [6, "wrong_answer", [[3, 3, 3, 3, 3], 12], [[3, 3, 3, 3], [3, 3, 3, 3]], "c2f4dff3e0a356e3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3, 3, 3, 3], 12], [], "e44db17941061375"], "submit": [8, "wrong_answer", [[3, 3, 3, 3, 3], 12], [], "9a976312e3fc9503"]}}
 }

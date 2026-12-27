@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A singer picks `k` neighbouring letters of the text `song`. Vowels (a, e, i, o, u) are easy to sing. Return the largest number of vowels in any piece of exactly `k` letters. All letters are lower case.",
  "examples": [
-  {"input": ["abciiidef", 3], "output": 3, "why": "iii"},
+  {"input": ["queueing", 4], "output": 4, "why": "ueue"},
   {"input": ["rhythm", 4], "output": 0, "why": "No vowels at all."}
  ],
  "constraints": ["1 <= k <= len(song) <= 20000"],
@@ -21,7 +21,7 @@
   {"args": ["aab", 3], "expected": 2, "visible": false},
   {"args": ["rhythm", 4], "expected": 0, "visible": true},
   {"args": ["acdbbee", 3], "expected": 2, "visible": false},
-  {"args": ["abciiidef", 3], "expected": 3, "visible": true},
+  {"args": ["queueing", 4], "expected": 4, "visible": true},
   {"args": ["eaedadceaadb", 5], "expected": 4, "visible": false},
   {"args": ["cbceadedbceccbcbdcbccddbdebdbd", 30], "expected": 5, "visible": false},
   {"args": ["aeabedacaeacadaadbcebedbaceeaaebdebccecabdbbbecdeabbecaedcdc", 7], "expected": 6, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", ["a", 1], 0, "804e79bbad51b40c"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["acdbbee", 3], 3, "9eeb03db0db53ff3"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", ["a", 1], 0, "804e79bbad51b40c"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["queueing", 4], 3, "468e3586580d700f"], "submit": [10, "wrong_answer", ["acdbbee", 3], 3, "a95a628080e66477"]}}
 }

@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "In a search tree everything on the left of a node is smaller and everything on the right is larger. Find the node with the value `wanted` and return it together with everything below it. Return an empty tree if there is no such node.",
  "examples": [
-  {"input": [[4, 2, 7, 1, 3], 2], "output": [2, 1, 3], "why": ""},
+  {"input": [[8, 3, 10, 1, 6], 3], "output": [3, 1, 6], "why": ""},
   {"input": [[4, 2, 7], 5], "output": [], "why": "5 is not in the tree."}
  ],
  "constraints": ["The tree has 0 to 3000 nodes", "All values are different"],
@@ -18,7 +18,7 @@
   {"args": [[1], 1], "expected": [1], "visible": false},
   {"args": [[1], 2], "expected": [], "visible": false},
   {"args": [[4, 2, 7], 5], "expected": [], "visible": true},
-  {"args": [[4, 2, 7, 1, 3], 2], "expected": [2, 1, 3], "visible": true},
+  {"args": [[8, 3, 10, 1, 6], 3], "expected": [3, 1, 6], "visible": true},
   {"args": [[9, null, 29, 14], 29], "expected": [29, 14], "visible": false},
   {"args": [[76, 3, 81, null, 74, null, 87], 4], "expected": [], "visible": false},
   {"args": [[80, 25, 88, 4, 28, null, null, 3, null, null, 38, null, null, null, 72, 46], 78], "expected": [], "visible": false},
@@ -39,5 +39,5 @@
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/"},
  "kinds": ["tree", null],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 2, 7, 1, 3], 2], [], "2062bea92c598ed6"], "submit": [6, "wrong_answer", [[4, 2, 7, 1, 3], 2], [], "b5ba4b16ead30ac6"]}, "wrong_2.py": {"run": [1, "error", [[4, 2, 7], 5], null, "3f83d95d43356758"], "submit": [7, "error", [[], 1], null, "d866ee210094588b"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 10, 1, 6], 3], [], "2062bea92c598ed6"], "submit": [6, "wrong_answer", [[8, 3, 10, 1, 6], 3], [], "b5ba4b16ead30ac6"]}, "wrong_2.py": {"run": [1, "error", [[4, 2, 7], 5], null, "3f83d95d43356758"], "submit": [7, "error", [[], 1], null, "d866ee210094588b"]}}
 }

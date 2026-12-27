@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "Names were typed with mixed letters, such as `aLICE`. Return `id` and `name` with only the first letter as a capital and the rest small. Sort by `id`.",
  "examples": [
-  {"input": [{"Card": [[2, "bOB"], [1, "aLICE"]]}], "output": [[1, "Alice"], [2, "Bob"]], "why": ""}
+  {"input": [{"Card": [[7, "mIA"], [3, "tOM"]]}], "output": [[3, "Tom"], [7, "Mia"]], "why": ""}
  ],
  "constraints": [],
  "function": "query",
@@ -15,7 +15,7 @@
  "tests": [
   {"args": [{"Card": []}], "expected": [], "visible": false},
   {"args": [{"Card": [[1, "x"]]}], "expected": [[1, "X"]], "visible": false},
-  {"args": [{"Card": [[2, "bOB"], [1, "aLICE"]]}], "expected": [[1, "Alice"], [2, "Bob"]], "visible": true},
+  {"args": [{"Card": [[7, "mIA"], [3, "tOM"]]}], "expected": [[3, "Tom"], [7, "Mia"]], "visible": true},
   {"args": [{"Card": [[2, "cy"], [1, "bo"], [3, "dEE"], [0, "ann"]]}], "expected": [[0, "Ann"], [1, "Bo"], [2, "Cy"], [3, "Dee"]], "visible": false},
   {"args": [{"Card": [[3, "DEe"], [9, "JO"], [6, "Gus"], [5, "fAY"], [2, "CY"], [4, "eli"], [10, "KIM"], [11, "Leo"], [1, "bO"], [7, "HAL"], [8, "ivY"], [0, "anN"]]}], "expected": [[0, "Ann"], [1, "Bo"], [2, "Cy"], [3, "Dee"], [4, "Eli"], [5, "Fay"], [6, "Gus"], [7, "Hal"], [8, "Ivy"], [9, "Jo"], [10, "Kim"], [11, "Leo"]], "visible": false},
   {"args": [{"Card": [[17, "RAY"], [16, "qUIN"], [14, "oz"], [0, "aNn"], [8, "ivy"], [21, "ViC"], [12, "MIA"], [2, "cy"], [22, "WeS"], [25, "ZeD"], [24, "yAN"], [3, "DEE"], [11, "LeO"], [5, "FAy"], [7, "HAl"], [18, "sue"], [4, "elI"], [19, "tOm"], [13, "NED"], [20, "UmA"], [9, "Jo"], [10, "KIM"], [15, "piA"], [23, "xIA"], [1, "Bo"], [6, "gUS"]]}], "expected": [[0, "Ann"], [1, "Bo"], [2, "Cy"], [3, "Dee"], [4, "Eli"], [5, "Fay"], [6, "Gus"], [7, "Hal"], [8, "Ivy"], [9, "Jo"], [10, "Kim"], [11, "Leo"], [12, "Mia"], [13, "Ned"], [14, "Oz"], [15, "Pia"], [16, "Quin"], [17, "Ray"], [18, "Sue"], [19, "Tom"], [20, "Uma"], [21, "Vic"], [22, "Wes"], [23, "Xia"], [24, "Yan"], [25, "Zed"]], "visible": false},
@@ -33,5 +33,5 @@
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/fix-names-in-a-table/"},
  "tables": [{"name": "Card", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique. Names hold only letters and have at least one."}],
  "columns": ["id", "name"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Card": [[2, "bOB"], [1, "aLICE"]]}], [[1, "Aalice"], [2, "Bbob"]], "3a00aabf90789172"], "submit": [1, "wrong_answer", [{"Card": [[1, "x"]]}], [[1, "Xx"]], "f5e123ae6dbd092f"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Card": [[2, "bOB"], [1, "aLICE"]]}], [[1, "ALICE"], [2, "BOB"]], "328904b5dd19dc23"], "submit": [2, "wrong_answer", [{"Card": [[2, "bOB"], [1, "aLICE"]]}], [[1, "ALICE"], [2, "BOB"]], "2ae0a54d40336cf8"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "Ttom"], [7, "Mmia"]], "25ddf98a162439c2"], "submit": [1, "wrong_answer", [{"Card": [[1, "x"]]}], [[1, "Xx"]], "a7efd458db2efdcb"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "TOM"], [7, "MIA"]], "66cc653d5243295a"], "submit": [2, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "TOM"], [7, "MIA"]], "58cc4665a5248362"]}}
 }

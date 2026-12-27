@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "Trees stand in a row, and you know how many apples each has. You may never pick from two trees next to each other. Return the most apples you can get.",
  "examples": [
-  {"input": [[2, 7, 9, 3, 1]], "output": 12, "why": "2 + 9 + 1."},
+  {"input": [[4, 9, 3, 5, 8]], "output": 17, "why": "9 + 8."},
   {"input": [[5]], "output": 5, "why": "One tree."}
  ],
  "constraints": ["0 <= len(apples) <= 20000", "0 <= apples[i] <= 1000"],
@@ -19,7 +19,7 @@
   {"args": [[0, 7, 6]], "expected": 7, "visible": false},
   {"args": [[0, 6, 5, 9]], "expected": 15, "visible": false},
   {"args": [[9, 1, 1, 9]], "expected": 18, "visible": false},
-  {"args": [[2, 7, 9, 3, 1]], "expected": 12, "visible": true},
+  {"args": [[4, 9, 3, 5, 8]], "expected": 17, "visible": true},
   {"args": [[0, 6, 8, 3, 1, 7]], "expected": 16, "visible": false},
   {"args": [[15, 11, 6, 4, 16, 14, 7, 0, 17]], "expected": 61, "visible": false},
   {"args": [[32, 28, 9, 22, 18, 27, 14, 47, 29, 46, 15, 26, 37, 48, 26, 15, 29, 45, 10, 10]], "expected": 318, "visible": false},
@@ -34,7 +34,7 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode: 198. House Robber", "url": "https://leetcode.com/problems/house-robber/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[9, 1, 1, 9]], 10, "a58511f4aef4e554"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 9, 3, 5, 8]], 15, "31ff19947c53b27f"], "submit": [7, "wrong_answer", [[9, 1, 1, 9]], 10, "e4994fe14943b7ca"]}},
  "method": "linear-dp",
  "time": "O(n)",
  "space": "O(1)"

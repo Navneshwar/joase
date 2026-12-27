@@ -8,7 +8,7 @@
  "statement": "`heights` is the height of a drone at every second. A stretch of flight is steady if its highest and lowest points differ by at most `limit`. Return the length of the longest steady stretch.",
  "examples": [
   {"input": [[8, 2, 4, 7], 4], "output": 2, "why": "2 4 or 4 7."},
-  {"input": [[10, 1, 2, 4, 7, 2], 5], "output": 4, "why": "2 4 7 2"}
+  {"input": [[8, 3, 5, 4, 9, 1], 3], "output": 3, "why": "3 5 4"}
  ],
  "constraints": ["1 <= len(heights) <= 18000", "0 <= limit"],
  "function": "steady_drone_flight",
@@ -19,7 +19,7 @@
   {"args": [[1, 1, 1], 0], "expected": 3, "visible": false},
   {"args": [[8, 2, 4, 7], 4], "expected": 2, "visible": true},
   {"args": [[16, 4, 9, 4, 1], 6], "expected": 3, "visible": false},
-  {"args": [[10, 1, 2, 4, 7, 2], 5], "expected": 4, "visible": true},
+  {"args": [[8, 3, 5, 4, 9, 1], 3], "expected": 3, "visible": true},
   {"args": [[17, 17, 11, 12, 14, 12, 1, 8, 8], 10], "expected": 6, "visible": false},
   {"args": [[0, 6, 4, 4, 11, 12, 0, 5, 6, 0, 8, 11, 5, 17, 12, 4, 13, 3, 17, 13], 8], "expected": 5, "visible": false},
   {"args": [[1, 4, 15, 16, 2, 10, 20, 5, 17, 5, 13, 17, 10, 1, 17, 19, 12, 16, 4, 0, 10, 12, 17, 6, 14, 8, 1, 6, 12, 19, 7, 12, 7, 11, 4, 10, 12, 13, 4, 14, 5, 4, 4, 2, 20, 5, 13, 10, 16, 9, 10, 1, 3, 9, 18, 12, 5, 11, 12, 5], 15], "expected": 16, "visible": false},
@@ -36,5 +36,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[10, 1, 2, 4, 7, 2], 5], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[1, 1, 1], 0], 1, "b12e7eb87a6df3c4"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[8, 2, 4, 7], 4], 3, "12c4ef6592026436"], "submit": [5, "wrong_answer", [[8, 2, 4, 7], 4], 3, "b0e33eb689858ee9"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[1, 1, 1], 0], 1, "1af4e768d7e2ee6e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[8, 2, 4, 7], 4], 3, "17986914b3b458f6"], "submit": [6, "wrong_answer", [[8, 2, 4, 7], 4], 3, "021adc20b2265abc"]}}
 }

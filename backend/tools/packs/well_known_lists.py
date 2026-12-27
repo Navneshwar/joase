@@ -208,7 +208,7 @@ def island_ferries(n, ferries):
 def island_ferries(n, ferries):
     return n - len(ferries)''', "misread"), (("leader[first] = second", "leader[a] = b"), "misread")],
   ["At first every island is alone. What does each useful ferry do to the number of groups?", "A ferry between two different groups makes one of them. A ferry inside a group changes nothing.", "Give each group a leader. For each ferry find the leaders of both ends. If they differ, let one follow the other and count one group less."],
-  [[5, [[0, 1], [1, 2], [3, 4]]], [3, []]], ["0 1 2 and 3 4.", ""],
+  [[5, [[0, 3], [3, 4], [1, 2]]], [3, []]], ["0 3 4 and 1 2.", ""],
   lambda: [[1, []], [2, [[0, 1]]], [4, [[0, 1], [1, 0], [2, 3]]], [4, [[0, 1], [2, 3], [1, 2], [0, 3]]]] + [[n, [random.sample(range(n), 2) for _ in range(m)]] for n, m in ((5, 3), (7, 5), (10, 8), (20, 15), (60, 40), (90, 100))] + [[9000, [[i, i + 1] for i in range(0, 8999) if i % 7]]],
   ["1 <= n <= 9000"], "almost O(n + ferries)", "O(n)")
 
@@ -253,7 +253,7 @@ def garden_hoses(n, hoses):
 def garden_hoses(n, hoses):
     return len(hoses) == n - 1''', "misread"), (("    if len(hoses) != n - 1:\n        return False\n", ""), "misread")],
   ["How many hoses do you need for 5 taps, at least?", "With exactly n - 1 hoses, being connected and having no ring are the same thing.", "Check the number of hoses first. Then join groups one hose at a time. If both ends already belong to the same group, the hose closes a ring."],
-  [[5, [[0, 1], [0, 2], [0, 3], [1, 4]]], [4, [[0, 1], [1, 2], [2, 0]]]], ["", "The hoses form a ring, and tap 3 is left out."],
+  [[5, [[0, 2], [2, 1], [2, 4], [3, 4]]], [4, [[0, 1], [1, 2], [2, 0]]]], ["", "The hoses form a ring, and tap 3 is left out."],
   lambda: [[1, []], [2, []], [2, [[1, 0]]], [3, [[0, 1]]], [5, [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]], [4, [[0, 1], [2, 3]]]] + [[n, [[r(0, i - 1), i] for i in range(1, n)]] for n in (4, 6, 12, 40)] + [[n, (lambda t: t[:-1] + [[0, 2]] if [0, 2] not in t else t[:-1])([[i - 1, i] for i in range(1, n)])] for n in (5, 9, 30)] + [[9000, [[i // 2, i] for i in range(1, 9000)]]],
   ["1 <= n <= 9000"], "almost O(n)", "O(n)")
 
@@ -474,7 +474,7 @@ def shortest_tour(tours, days):
     return [min((b - a + 1 for a, b in tours if a <= d <= b), default=-1) for d in days]''',
   [(("last - first + 1", "last - first"), "off_by_one"), (("while running and running[0][1] < day:", "if running and running[0][1] < day:"), "wrong_loop")],
   ["If you go through the days in order, which tours do you have to add, and which can you forget?", "Sort tours and days. Keep the running tours in a heap, the shortest on top.", "For each day push all tours that have begun, with their length and last day. Then remove tours from the top while they are over. The top is the shortest one still running. Store the answer per day, because the days were not in order."],
-  [[[[1, 4], [2, 4], [3, 6], [4, 4]], [2, 3, 4, 5]], [[[5, 6]], [1]]], ["On day 4 the tour of a single day fits.", ""],
+  [[[[2, 3], [1, 6], [5, 5], [5, 8]], [2, 5, 7, 9]], [[[5, 6]], [1]]], ["On day 5 the tour of a single day fits.", ""],
   lambda: [[[], [3]], [[[1, 1]], [1, 1, 2]], [[[1, 9], [2, 3], [4, 5]], [6, 3, 5]]] + [[[(lambda a: [a, a + r(0, 8)])(r(0, 4 * n)) for _ in range(n)], ints(m, 0, 4 * n + 8)] for n, m in ((3, 5), (5, 8), (9, 12), (20, 30), (60, 80), (90, 90))] + [[[(lambda a: [a, a + r(0, 900)])(r(0, 10**6)) for _ in range(6000)], ints(6000, 0, 10**6)]],
   ["0 <= len(tours) <= 6000", "1 <= len(days) <= 6000"], "O((n + m) log n)", "O(n)")
 

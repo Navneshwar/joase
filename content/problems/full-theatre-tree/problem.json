@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "In this binary tree every level is full, except perhaps the last one, and the nodes of the last level stand as far left as possible. Return the number of nodes. Try to look at far fewer nodes than there are.",
  "examples": [
-  {"input": [[1, 2, 3, 4, 5, 6]], "output": 6, "why": ""},
+  {"input": [[7, 3, 9, 1, 4, 8, 12, 5]], "output": 8, "why": ""},
   {"input": [[]], "output": 0, "why": ""}
  ],
  "constraints": ["The tree has 0 to 5000 nodes"],
@@ -19,8 +19,8 @@
   {"args": [[81, 4]], "expected": 2, "visible": false},
   {"args": [[27, 87, 71]], "expected": 3, "visible": false},
   {"args": [[14, 42, 31, 96]], "expected": 4, "visible": false},
-  {"args": [[1, 2, 3, 4, 5, 6]], "expected": 6, "visible": true},
   {"args": [[90, 35, 43, 72, 99]], "expected": 5, "visible": false},
+  {"args": [[7, 3, 9, 1, 4, 8, 12, 5]], "expected": 8, "visible": true},
   {"args": [[82, 56, 63, 67, 22, 17, 72]], "expected": 7, "visible": false},
   {"args": [[91, 90, 46, 40, 12, 73, 97, 39]], "expected": 8, "visible": false},
   {"args": [[57, 17, 36, 39, 12, 81, 65, 13, 62, 48, 26]], "expected": 11, "visible": false},
@@ -43,5 +43,5 @@
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-complete-tree-nodes/"},
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3, 4, 5, 6]], 7, "527bae6fa94b0316"], "submit": [1, "wrong_answer", [[33]], 2, "ce22a6f969eea2d7"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2, 3, 4, 5, 6]], 5, "b640b2a698579644"], "submit": [12, "wrong_answer", [[1, 2, 3, 4, 5, 6]], 5, "60a0a4e29891f493"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 3, 9, 1, 4, 8, 12, 5]], 9, "a3bc2816bb41810f"], "submit": [1, "wrong_answer", [[33]], 2, "1f5a02cf0bfa7aef"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [[19, 1, 29, 30, 48, 41, 96, 74, 39, 40, 1, 84]], 11, "a185ccb0edd99156"]}}
 }

@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "Matryoshka dolls are written as brackets: `(()())` is a doll that holds two small ones. `text` lists several complete dolls next to each other. Remove the outer shell of each one, that is its first and its last bracket, and return what is left.",
  "examples": [
-  {"input": ["(()())(())"], "output": "()()()", "why": "()() is left from the first doll and () from the second."},
+  {"input": ["(())(()())"], "output": "()()()", "why": "() is left from the first doll and ()() from the second."},
   {"input": ["()()"], "output": "", "why": "Both dolls are empty."}
  ],
  "constraints": ["0 <= len(text) <= 20000"],
@@ -19,7 +19,7 @@
   {"args": ["()()"], "expected": "", "visible": true},
   {"args": ["(())"], "expected": "()", "visible": false},
   {"args": ["((()))()"], "expected": "(())", "visible": false},
-  {"args": ["(()())(())"], "expected": "()()()", "visible": true},
+  {"args": ["(())(()())"], "expected": "()()()", "visible": true},
   {"args": ["()()(()())"], "expected": "()()", "visible": false},
   {"args": ["((()()))(())"], "expected": "(()())()", "visible": false},
   {"args": ["(((())))(())((()))((((()))))(((())))"], "expected": "((()))()(())(((())))((()))", "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-outermost-parentheses/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["()()"], ")(", "62fd5730ccb2ad5d"], "submit": [3, "wrong_answer", ["()()"], ")(", "389b77a67e2aa091"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["()()"], ")(", "f0d22ed3d63942c0"], "submit": [3, "wrong_answer", ["()()"], ")(", "4c13c42fb865c186"]}}
 }

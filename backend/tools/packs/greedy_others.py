@@ -31,7 +31,7 @@ def hungry_cats(cats, fish):
     return happy''',
   [(("size >= cats[happy]", "size > cats[happy]"), "off_by_one"), (("    cats = sorted(cats)\n", ""), "misread")],
   ["Which cat is the easiest to please?", "Sort both lists and start with the smallest.", "Take the fish from small to large. If the current one satisfies the most modest cat that is still hungry, that cat is done and you go to the next. Otherwise the fish is too small for everyone left."],
-  [[[1, 2, 3], [1, 1]], [[1, 2], [1, 2, 3]]], ["Only the first cat accepts size 1.", ""], lambda: [[[], [1]], [[1], []], [[5], [4]], [[5], [5]]] + [[ints(n, 1, 9), ints(m, 1, 9)] for n, m in ((3, 4), (6, 5), (12, 12), (40, 30), (90, 99))] + [[ints(15000, 1, 9999), ints(15000, 1, 9999)]], ["0 <= len(cats), len(fish) <= 15000"], "O(n log n)", "O(n)")
+  [[[2, 4, 5], [2, 3]], [[1, 3], [2, 3, 4]]], ["Only the first cat accepts size 2 or 3.", ""], lambda: [[[], [1]], [[1], []], [[5], [4]], [[5], [5]]] + [[ints(n, 1, 9), ints(m, 1, 9)] for n, m in ((3, 4), (6, 5), (12, 12), (40, 30), (90, 99))] + [[ints(15000, 1, 9999), ints(15000, 1, 9999)]], ["0 <= len(cats), len(fish) <= 15000"], "O(n log n)", "O(n)")
 
 E("one-projector", "One Projector", "greedy", "sort-then-pick", "medium", "non-overlapping-intervals",
   "A school has one projector. Each entry of `lessons` is `[start, end]`. Two lessons collide if they share more than one moment, so a lesson may start exactly when another ends. Return the smallest number of lessons you must cancel so that no two collide.",
@@ -53,7 +53,7 @@ def one_projector(lessons):
     return len(s) - max(best, default=0)''',
   [(("sorted(lessons, key=lambda lesson: lesson[1])", "sorted(lessons)"), "misread"), (("if start >= free_from:", "if start > free_from:"), "off_by_one")],
   ["Cancelling as few as possible is the same as keeping as many as possible. Which lesson do you keep first?", "Keep the lesson that ends first.", "Sort by end time. Keep a lesson if it starts no earlier than the last kept one ended. The rest are cancelled."],
-  [[[[1, 2], [2, 3], [3, 4], [1, 3]]], [[[1, 2], [1, 2]]]], ["Cancel [1, 3].", ""], lambda: [[[]], [[[1, 5]]], [[[1, 9], [2, 3], [4, 5]]]] + [[pairs(n, 3 * n)] for n in (4, 7, 12, 30, 90)] + [[[[1, 2], [2, 4], [1, 4]]], [pairs(9000, 10**6)]], ["0 <= len(lessons) <= 9000", "start < end"], "O(n log n)", "O(n)")
+  [[[[1, 4], [4, 6], [2, 3], [6, 9]]], [[[1, 2], [1, 2]]]], ["Cancel [1, 4].", ""], lambda: [[[]], [[[1, 5]]], [[[1, 9], [2, 3], [4, 5]]]] + [[pairs(n, 3 * n)] for n in (4, 7, 12, 30, 90)] + [[[[1, 2], [2, 4], [1, 4]]], [pairs(9000, 10**6)]], ["0 <= len(lessons) <= 9000", "start < end"], "O(n log n)", "O(n)")
 
 E("balloon-arrows", "Arrow Through Balloons", "greedy", "sort-then-pick", "medium", "minimum-number-of-arrows-to-burst-balloons",
   "Balloons float in front of a wall. Balloon i covers the wall from `balloons[i][0]` to `balloons[i][1]`, both ends included. An arrow shot straight up at position x bursts every balloon that covers x. Return the smallest number of arrows that bursts all balloons.",
@@ -76,7 +76,7 @@ def balloon_arrows(balloons):
     return count''',
   [(("if left > last_arrow:", "if left >= last_arrow:"), "off_by_one"), (("key=lambda balloon: balloon[1]", "key=lambda balloon: balloon[0]"), "misread")],
   ["The balloon that ends first must be hit by some arrow. Where would you aim?", "Aim at the right end of the balloon that ends first.", "Sort by right end. If the last arrow already hit the balloon, go on. If not, shoot a new arrow at its right end."],
-  [[[[10, 16], [2, 8], [1, 6], [7, 12]]], [[[1, 2], [2, 3]]]], ["Shoot at 6 and at 12.", "Both contain 2."], lambda: [[[]], [[[1, 1]]], [[[1, 2], [3, 4]]], [[[1, 9], [2, 3], [5, 6]]]] + [[pairs(n, 3 * n)] for n in (4, 7, 12, 30, 90)] + [[pairs(9000, 10**6)]], ["0 <= len(balloons) <= 9000"], "O(n log n)", "O(n)")
+  [[[[3, 9], [1, 4], [11, 15], [8, 12]]], [[[1, 2], [2, 3]]]], ["Shoot at 4 and at 12.", "Both contain 2."], lambda: [[[]], [[[1, 1]]], [[[1, 2], [3, 4]]], [[[1, 9], [2, 3], [5, 6]]]] + [[pairs(n, 3 * n)] for n in (4, 7, 12, 30, 90)] + [[pairs(9000, 10**6)]], ["0 <= len(balloons) <= 9000"], "O(n log n)", "O(n)")
 
 E("joker-brackets", "Joker Brackets", "greedy", "farthest-reach", "medium", "valid-parenthesis-string",
   "A text holds `(`, `)` and `*`. Each star is a joker: it can stand for `(`, for `)` or for nothing. Return True if the stars can be chosen so that every bracket has its partner in the right order.",
@@ -124,7 +124,7 @@ def two_offices(fares):
 def two_offices(fares):
     return sum(min(f) for f in fares)''', "misread")],
   ["Send everyone to B first. Whom would you then move to A?", "What counts is the difference between the two fares.", "Sort by cost to A minus cost to B. The first half goes to A, because they save the most there or lose the least. The others go to B."],
-  [[[[10, 20], [30, 200], [400, 50], [30, 20]]], [[[1, 9], [1, 2]]]], ["The first two go to A: 10 + 30 + 50 + 20.", ""], lambda: [[[[5, 5], [5, 5]]], [[[9, 1], [8, 1]]]] + [[[ints(2, 1, 99) for _ in range(2 * n)]] for n in (2, 3, 4, 6, 10, 30, 45)] + [[[ints(2, 1, 1000) for _ in range(14000)]]], ["2 <= len(fares) <= 14000, even"], "O(n log n)", "O(n)")
+  [[[[20, 50], [40, 10], [60, 30], [15, 45]]], [[[1, 9], [1, 2]]]], ["The first and the last go to A: 20 + 10 + 30 + 15.", ""], lambda: [[[[5, 5], [5, 5]]], [[[9, 1], [8, 1]]]] + [[[ints(2, 1, 99) for _ in range(2 * n)]] for n in (2, 3, 4, 6, 10, 30, 45)] + [[[ints(2, 1, 1000) for _ in range(14000)]]], ["2 <= len(fares) <= 14000, even"], "O(n log n)", "O(n)")
 
 E("moving-van", "Moving Van", "greedy", "sort-then-pick", "easy", "maximum-units-on-a-truck",
   "A van has room for `room` boxes. `kinds[i]` is `[number of boxes, books per box]` for one kind of box. You may load any number of boxes of each kind. Return the largest number of books you can take.",
@@ -141,7 +141,7 @@ def moving_van(kinds, room):
     return sum(every[:room])''',
   [(("key=lambda kind: -kind[1]", "key=lambda kind: -kind[0] * kind[1]"), "misread"), (("take = min(boxes, room)", "take = boxes if boxes <= room else 0"), "misread")],
   ["Every box takes the same room. Which one do you load first?", "Always take the box with the most books.", "Sort the kinds by books per box, largest first. Load as many of each as there are and as fit."],
-  [[[[1, 3], [2, 2], [3, 1]], 4], [[[5, 10]], 3]], ["3 + 2 + 2 + 1.", ""], lambda: [[[[1, 1]], 0], [[[2, 5], [2, 5]], 10], [[[1, 4]], 1]] + [[[ints(2, 1, 12) for _ in range(n)], r(1, 6 * n)] for n in (2, 4, 7, 15, 40, 80)] + [[[ints(2, 1, 500) for _ in range(9000)], 900000]], ["1 <= len(kinds) <= 9000", "0 <= room"], "O(n log n)", "O(n)")
+  [[[[2, 5], [4, 3], [1, 6]], 4], [[[5, 10]], 3]], ["6 + 5 + 5 + 3.", ""], lambda: [[[[1, 1]], 0], [[[2, 5], [2, 5]], 10], [[[1, 4]], 1]] + [[[ints(2, 1, 12) for _ in range(n)], r(1, 6 * n)] for n in (2, 4, 7, 15, 40, 80)] + [[[ints(2, 1, 500) for _ in range(9000)], 900000]], ["1 <= len(kinds) <= 9000", "0 <= room"], "O(n log n)", "O(n)")
 
 E("rose-beds", "Room for Roses", "greedy", "sort-then-pick", "easy", "can-place-flowers",
   "Pots stand in a row. In `pots`, 1 is a pot with a rose and 0 an empty one. Roses need space: no two roses may stand in neighbouring pots, and that is true now. Return True if you can plant `more` further roses.",
@@ -158,7 +158,7 @@ def room_for_roses(pots, more):
     return sum(max(0, (len(g) - 1) // 2) for g in gaps) >= more''',
   [(("            pots[i] = 1\n", ""), "misread"), (("pots = [0] + pots + [0]", "pots = pots[:]"), "missed_empty")],
   ["Can a rose stand in the very first pot?", "Plant in the first pot that is possible. Waiting never helps.", "Go from left to right. If a pot and both its neighbours are empty, plant there. Outside the row counts as empty. Compare the number planted with the number wanted."],
-  [[[1, 0, 0, 0, 1], 1], [[1, 0, 0, 0, 1], 2]], ["", ""], lambda: [[[0], 1], [[1], 1], [[1], 0], [[0, 0], 1], [[0, 0], 2], [[0, 0, 0], 2], [[0, 0, 1, 0, 0], 2], [[0, 1, 0], 1], [[1, 0, 0, 0, 0, 0, 1], 2], [[0] * 15000, 7501], [[0] * 15001, 7501]], ["1 <= len(pots) <= 20000", "0 <= more"], "O(n)", "O(n)")
+  [[[0, 0, 1, 0, 0], 2], [[0, 1, 0, 0, 0], 2]], ["", ""], lambda: [[[0], 1], [[1], 1], [[1], 0], [[0, 0], 1], [[0, 0], 2], [[0, 0, 0], 2], [[0, 0, 1, 0, 0], 2], [[0, 1, 0], 1], [[1, 0, 0, 0, 0, 0, 1], 2], [[0] * 15000, 7501], [[0] * 15001, 7501]], ["1 <= len(pots) <= 20000", "0 <= more"], "O(n)", "O(n)")
 
 E("up-and-down-road", "Up and Down Road", "greedy", "farthest-reach", "medium", "wiggle-subsequence",
   "You want the longest zigzag from a list of `heights`: go up, then down, then up and so on, or start with down. You may leave out heights, but keep the order. Equal heights next to each other do not count as up or down. Return the length of the longest zigzag. One height alone has length 1.",
@@ -184,7 +184,7 @@ def up_and_down_road(heights):
     return max(up + down)''',
   [(("up = down + 1", "up += 1"), "misread"), (("elif now < before:", "else:"), "off_by_one")],
   ["In 1, 5, 7, 9, 2, how many of the climbing heights do you need?", "Only the turning points matter.", "Keep two lengths: the best zigzag that ends with a step up, and one that ends with a step down. A rise extends the one that ended down, a fall extends the one that ended up."],
-  [[[1, 7, 4, 9, 2, 5]], [[1, 2, 3, 4]]], ["Every step changes direction.", "Only one step counts."], lambda: [[[5]], [[5, 5]], [[5, 5, 6]], [[3, 1]], [[1, 1, 2, 2, 1, 1]]] + [[ints(n, 0, 9)] for n in (5, 9, 20, 60, 120)] + [[ints(18000, 0, 999)]], ["1 <= len(heights) <= 18000"], "O(n)", "O(1)")
+  [[[3, 8, 5, 6, 1, 4]], [[1, 2, 3, 4]]], ["Every step changes direction.", "Only one step counts."], lambda: [[[5]], [[5, 5]], [[5, 5, 6]], [[3, 1]], [[1, 1, 2, 2, 1, 1]]] + [[ints(n, 0, 9)] for n in (5, 9, 20, 60, 120)] + [[ints(18000, 0, 999)]], ["1 <= len(heights) <= 18000"], "O(n)", "O(1)")
 
 E("biggest-house-number", "Biggest House Number", "greedy", "sort-then-pick", "medium", "largest-number",
   "You have number plates in `plates` and hang them side by side in any order, all of them. Return the largest number you can form, as text. If the result is only zeros, return `\"0\"`.",
@@ -203,7 +203,7 @@ def biggest_house_number(plates):
     return str(int("".join(texts)))''',
   [(("sorted(map(str, plates), key=cmp_to_key(compare))", "sorted(map(str, plates), reverse=True)"), "misread"), (('"0" if texts[0] == "0" else ', ""), "missed_empty")],
   ["Which comes first, 3 or 30?", "Compare two plates by trying both orders.", "Put a before b if the text a + b is larger than b + a. Sort all plates with this rule and join them. If the first one is 0, all are."],
-  [[[10, 2]], [[3, 30, 34, 5, 9]]], ["210 is more than 102.", ""], lambda: [[[0, 0]], [[1]], [[0]], [[12, 121]], [[8308, 830]], [[432, 43243]]] + [[ints(n, 0, 120)] for n in (4, 5, 6, 7)] + [[ints(500, 0, 9999)]], ["1 <= len(plates) <= 500", "0 <= plates[i]"], "O(n log n)", "O(n)")
+  [[[10, 2]], [[7, 72, 70, 4]]], ["210 is more than 102.", ""], lambda: [[[0, 0]], [[1]], [[0]], [[12, 121]], [[8308, 830]], [[432, 43243]]] + [[ints(n, 0, 120)] for n in (4, 5, 6, 7)] + [[ints(500, 0, 9999)]], ["1 <= len(plates) <= 500", "0 <= plates[i]"], "O(n log n)", "O(n)")
 
 E("mix-the-paint", "Mix the Paint", "greedy", "farthest-reach", "medium", "merge-triplets-to-form-target-triplet",
   "A paint is written as `[red, yellow, blue]`. When you mix two paints, you get the larger red, the larger yellow and the larger blue of both. You may mix as often as you like, starting from the `paints` you own. Return True if you can get exactly the paint `wanted`.",
@@ -231,7 +231,7 @@ def mix_the_paint(paints, wanted):
 def mix_the_paint(paints, wanted):
     return all(any(p[i] == wanted[i] for p in paints) for i in range(3))''', "misread")],
   ["Which paints can never be part of the mix?", "Sort out the paints that have too much of something.", "Ignore every paint with a value above the wanted one. Mix all the others: this cannot go too far. Check whether each of the three values is reached."],
-  [[[[2, 5, 3], [1, 8, 4], [1, 7, 5]], [2, 7, 5]], [[[3, 4, 5], [4, 5, 6]], [3, 2, 5]]], ["Mix the first and the last.", "No paint has so little yellow."], lambda: [[[[1, 1, 1]], [1, 1, 1]], [[[1, 2, 3]], [3, 2, 1]], [[[5, 1, 1], [1, 5, 9], [1, 1, 5]], [5, 5, 5]], [[[5, 1, 1], [1, 5, 1], [1, 1, 5]], [5, 5, 5]]] + [[[ints(3, 1, 5) for _ in range(n)], ints(3, 2, 5)] for n in (3, 5, 6, 8, 10, 12, 14)] + [[[ints(3, 1, 900) for _ in range(15000)], [850, 860, 870]]], ["1 <= len(paints) <= 15000"], "O(n)", "O(1)")
+  [[[[4, 1, 2], [2, 6, 3], [4, 3, 7]], [4, 6, 3]], [[[5, 6, 2], [3, 4, 8]], [3, 1, 8]]], ["Mix the first two.", "No paint has so little yellow."], lambda: [[[[1, 1, 1]], [1, 1, 1]], [[[1, 2, 3]], [3, 2, 1]], [[[5, 1, 1], [1, 5, 9], [1, 1, 5]], [5, 5, 5]], [[[5, 1, 1], [1, 5, 1], [1, 1, 5]], [5, 5, 5]]] + [[[ints(3, 1, 5) for _ in range(n)], ints(3, 2, 5)] for n in (3, 5, 6, 8, 10, 12, 14)] + [[[ints(3, 1, 900) for _ in range(15000)], [850, 860, 870]]], ["1 <= len(paints) <= 15000"], "O(n)", "O(1)")
 
 E("coins-for-stars", "Coins for Stars", "greedy", "sort-then-pick", "medium", "bag-of-tokens",
   "In a game each token has a value. You start with `energy` and 0 stars. Each token can be used once, in one of two ways:\n\n- Pay its value in energy and get 1 star. You need enough energy.\n- Give back 1 star and get its value as energy.\n\nReturn the largest number of stars you can hold at any moment.",
@@ -273,7 +273,7 @@ def coins_for_stars(tokens, energy):
     return best''',
   [(("return best", "return stars"), "wrong_return"), (("    tokens = sorted(tokens)\n", ""), "misread")],
   ["Which token do you pay for, and which one do you sell a star for?", "Buy the cheapest, sell for the dearest.", "Sort the tokens. While you can pay the cheapest one left, do so. When you cannot, give back a star for the dearest one. Remember the best number of stars, because the last sale may not pay off."],
-  [[[100, 200, 300, 400], 200], [[100], 50]], ["Buy 100, sell for 400, buy 200 and 300.", ""], lambda: [[[], 5], [[5], 5], [[1, 1, 1], 2], [[71, 55, 82], 54]] + [[ints(n, 1, 60), r(5, 70)] for n in (3, 4, 5, 6, 7, 8)] + [[ints(15000, 1, 9000), 5000]], ["0 <= len(tokens) <= 15000"], "O(n log n)", "O(n)")
+  [[[150, 250, 300, 450], 300], [[100], 50]], ["Buy 150, sell for 450, buy 250 and 300.", ""], lambda: [[[], 5], [[5], 5], [[1, 1, 1], 2], [[71, 55, 82], 54]] + [[ints(n, 1, 60), r(5, 70)] for n in (3, 4, 5, 6, 7, 8)] + [[ints(15000, 1, 9000), 5000]], ["0 <= len(tokens) <= 15000"], "O(n log n)", "O(n)")
 
 E("no-equal-crowds", "No Equal Crowds", "greedy", "sort-then-pick", "medium", "minimum-deletions-to-make-character-frequencies-unique",
   "Take letters out of `text` until no two different letters appear the same number of times. A letter that is completely gone does not count. Return the smallest number of letters you must take out.",
@@ -297,7 +297,7 @@ def no_equal_crowds(text):
     return removed''',
   [(("max(0, min(count, allowed))", "min(count, allowed)"), "missed_empty"), (("allowed = keep - 1", "allowed = count - 1"), "misread")],
   ["Three letters appear 3, 3 and 2 times. What do you do?", "Only the counts matter. Handle the largest first.", "Sort the counts from large to small. Each may be at most one less than the count kept before it, but never below 0. Add up what has to go."],
-  [["aaabbbcc"], ["aab"]], ["Make the counts 3, 2 and 1.", "2 and 1 already differ."], lambda: [[""], ["a"], ["ab"], ["abc"], ["ceabaacb"]] + [[word(n, l)] for n, l in ((9, "abcd"), (20, "abcdef"), (60, "abcdefgh"), (150, "abcdefghijkl"), (20000, "abcdefghijklmnopqrstuvwxyz"))], ["0 <= len(text) <= 20000"], "O(n)", "O(alphabet)")
+  [['xxyyzz'], ["aab"]], ["Make the counts 2, 1 and 0.", "2 and 1 already differ."], lambda: [[""], ["a"], ["ab"], ["abc"], ["ceabaacb"]] + [[word(n, l)] for n, l in ((9, "abcd"), (20, "abcdef"), (60, "abcdefgh"), (150, "abcdefghijkl"), (20000, "abcdefghijklmnopqrstuvwxyz"))], ["0 <= len(text) <= 20000"], "O(n)", "O(alphabet)")
 
 E("fewest-shelves-of-letters", "Fewest Pieces", "greedy", "farthest-reach", "medium", "optimal-partition-of-string",
   "Cut a ribbon of letters `ribbon` into pieces so that no piece holds the same letter twice. Every letter belongs to exactly one piece. Return the smallest possible number of pieces.",
@@ -324,7 +324,7 @@ def fewest_pieces(ribbon):
     return best[-1]''',
   [(("pieces = 1", "pieces = 0"), "wrong_start"), (("            seen = set()\n", ""), "misread")],
   ["Is it ever good to cut earlier than you must?", "Make every piece as long as possible.", "Collect the letters of the current piece in a set. When a letter is already in it, cut there and start a new set with this letter."],
-  [["abacaba"], ["ssss"]], ["ab, ac, ab, a.", ""], lambda: [["a"], ["ab"], ["aa"], ["abcabc"]] + [[word(n, l)] for n, l in ((6, "abc"), (12, "abcd"), (30, "abcdef"), (90, "abcdefgh"), (300, "ab"), (20000, "abcdefghijklmnopqrstuvwxyz"))], ["1 <= len(ribbon) <= 20000"], "O(n)", "O(alphabet)")
+  [['balloon'], ["ssss"]], ["bal, lo, on.", ""], lambda: [["a"], ["ab"], ["aa"], ["abcabc"]] + [[word(n, l)] for n, l in ((6, "abc"), (12, "abcd"), (30, "abcdef"), (90, "abcdefgh"), (300, "ab"), (20000, "abcdefghijklmnopqrstuvwxyz"))], ["1 <= len(ribbon) <= 20000"], "O(n)", "O(alphabet)")
 
 # Others
 E("lamps-switched-on", "Lamps Switched On", "others", "bit-tricks", "easy", "number-of-1-bits",
@@ -363,7 +363,7 @@ def mirror_the_panel(panel):
     return int(format(panel, "032b")[::-1], 2)''',
   [(("for _ in range(32):", "while panel:"), "wrong_loop"), (("range(32)", "range(31)"), "off_by_one")],
   ["What happens to the zeros in front?", "Take digits from the right end of one number and add them to the right end of another.", "Repeat 32 times: double the result, add the last binary digit of the input, and halve the input."],
-  [[1], [43261596]], ["The single 1 moves to the front: 2³¹.", ""], lambda: [[n] for n in (0, 2, 3, 4294967295, 4294967293, 2147483648, 65536, 12345678, 255, 1431655765)], ["0 <= panel < 2³²"], "O(1)", "O(1)")
+  [[1], [1234]], ["The single 1 moves to the front: 2³¹.", ""], lambda: [[n] for n in (0, 2, 3, 4294967295, 4294967293, 2147483648, 65536, 12345678, 255, 1431655765)], ["0 <= panel < 2³²"], "O(1)", "O(1)")
 
 E("three-copies-and-one", "Three Copies and One", "others", "bit-tricks", "medium", "single-number-ii",
   "Every number in `stamps` appears exactly three times, except one that appears once. Numbers can be negative. Return the single one. Try it without a dictionary.",
@@ -384,7 +384,7 @@ def three_copies_and_one(stamps):
         result ^= stamp
     return result''', "misread")],
   ["Write the numbers in binary below each other. What do the column sums tell you?", "Count each binary digit modulo 3.", "Digits from numbers that come three times add up to a multiple of 3 in every column. What is left belongs to the single number. Two helper numbers can keep these counts for all columns at once."],
-  [[[2, 2, 3, 2]], [[0, 1, 0, 1, 0, 1, 99]]], ["", ""], lambda: [[[7]], [[-1, -1, 5, -1]], [[4, 4, 4, -9]]] + [(lambda a: [random.sample(a[1:] * 3 + a[:1], 3 * n - 2)])(random.sample(range(-5 * n, 5 * n), n)) for n in (2, 3, 5, 9, 20, 60)] + [[[x for x in range(1, 5000) for _ in range(3)] + [0]]], ["1 <= len(stamps) <= 20000"], "O(n)", "O(1)")
+  [[[5, 8, 5, 5]], [[4, 7, 4, 7, 4, 7, 30]]], ["", ""], lambda: [[[7]], [[-1, -1, 5, -1]], [[4, 4, 4, -9]]] + [(lambda a: [random.sample(a[1:] * 3 + a[:1], 3 * n - 2)])(random.sample(range(-5 * n, 5 * n), n)) for n in (2, 3, 5, 9, 20, 60)] + [[[x for x in range(1, 5000) for _ in range(3)] + [0]]], ["1 <= len(stamps) <= 20000"], "O(n)", "O(1)")
 
 E("two-odd-socks", "Two Odd Socks", "others", "bit-tricks", "medium", "single-number-iii",
   "In a drawer every sock number in `socks` appears exactly twice, except two different numbers that appear once. Return these two, the smaller one first.",
@@ -404,7 +404,7 @@ def two_odd_socks(socks):
     return sorted(s for s, n in Counter(socks).items() if n == 1)''',
   [(("return sorted([first, both ^ first])", "return [first, both ^ first]"), "wrong_order"), (("split = both & -both", "split = 1"), "misread")],
   ["What is left when you combine all numbers with xor?", "It is the xor of the two odd ones. A 1 in it is a place where they differ.", "Pick any binary digit where the two differ and split the socks into two heaps by it. Pairs stay together, and each heap holds one odd sock. The xor of a heap gives its odd sock."],
-  [[[1, 2, 1, 3, 2, 5]], [[0, 1]]], ["", ""], lambda: [[[7, 3]], [[4, 6]], [[8, 2, 2, 12]]] + [(lambda a: [random.sample(a[2:] * 2 + a[:2], 2 * n - 2)])(random.sample(range(9 * n), n)) for n in (3, 4, 6, 12, 40, 90)] + [[[x for x in range(8000) for _ in range(2)] + [9001, 9500]]], ["2 <= len(socks) <= 20000", "0 <= socks[i]"], "O(n)", "O(1)")
+  [[[4, 9, 4, 6, 9, 8]], [[0, 1]]], ["", ""], lambda: [[[7, 3]], [[4, 6]], [[8, 2, 2, 12]]] + [(lambda a: [random.sample(a[2:] * 2 + a[:2], 2 * n - 2)])(random.sample(range(9 * n), n)) for n in (3, 4, 6, 12, 40, 90)] + [[[x for x in range(8000) for _ in range(2)] + [9001, 9500]]], ["2 <= len(socks) <= 20000", "0 <= socks[i]"], "O(n)", "O(1)")
 
 E("different-switches", "Different Switches", "others", "bit-tricks", "easy", "hamming-distance",
   "Two machines store their switches as whole numbers `a` and `b`. Compare their binary forms digit by digit, with zeros added in front of the shorter one. Return at how many places they differ.",
@@ -442,7 +442,7 @@ def shared_by_the_range(low, high):
 def shared_by_the_range(low, high):
     return low & high''', "misread")],
   ["When you count from 5 to 7, which binary digits change at least once?", "Only the digits at the front that both ends share survive.", "Drop the last digit of both numbers until they are equal. That is the shared front part. Put as many zeros behind it as you dropped digits."],
-  [[5, 7], [1, 2147483647]], ["101 & 110 & 111 = 100.", ""], lambda: [[0, 0], [9, 9], [0, 1], [6, 7], [12, 15], [10, 20], [1000, 1023], [1024, 1100], [2147483646, 2147483647], [26, 30]], ["0 <= low <= high < 2³¹"], "O(number of digits)", "O(1)")
+  [[5, 7], [3, 1000000]], ["101 & 110 & 111 = 100.", ""], lambda: [[0, 0], [9, 9], [0, 1], [6, 7], [12, 15], [10, 20], [1000, 1023], [1024, 1100], [2147483646, 2147483647], [26, 30]], ["0 <= low <= high < 2³¹"], "O(number of digits)", "O(1)")
 
 E("prime-lockers", "Prime Lockers", "others", "number-theory", "medium", "count-primes",
   "Lockers are numbered from 1. A locker is special if its number is prime: larger than 1 and divisible only by 1 and itself. Return how many special lockers have a number smaller than `n`.",
@@ -480,7 +480,7 @@ def repeating_wallpaper(first, second):
     return ""''',
   [(('    if first + second != second + first:\n        return ""\n', ""), "misread"), (("gcd(len(first), len(second))", "min(len(first), len(second))"), "misread")],
   ["Which lengths can the pattern have at all?", "Its length divides both lengths.", "If a shared pattern exists, joining the strips in either order gives the same text. Then the pattern's length is the greatest common divisor of both lengths."],
-  [["ABCABC", "ABC"], ["LEET", "CODE"]], ["", ""], lambda: [["A", "A"], ["A", "B"], ["AB", "ABA"], ["AAAA", "AA"]] + [[p * a, p * b] for p, a, b in (("AB", 6, 4), ("ABA", 2, 3), ("XYZX", 9, 6), ("AAB", 4000, 2500))] + [["AB" * 5 + "A", "AB" * 5], ["ABAB", "AB" * 3 + "BA"]], ["1 <= len(first), len(second) <= 20000"], "O(n + m)", "O(n + m)")
+  [['XYXYXY', 'XYXY'], ['MOON', 'STAR']], ["", ""], lambda: [["A", "A"], ["A", "B"], ["AB", "ABA"], ["AAAA", "AA"]] + [[p * a, p * b] for p, a, b in (("AB", 6, 4), ("ABA", 2, 3), ("XYZX", 9, 6), ("AAB", 4000, 2500))] + [["AB" * 5 + "A", "AB" * 5], ["ABAB", "AB" * 3 + "BA"]], ["1 <= len(first), len(second) <= 20000"], "O(n + m)", "O(n + m)")
 
 E("same-both-ways", "Same Both Ways", "others", "simulation", "easy", "palindrome-number",
   "Return True if the whole number `n` reads the same from left to right and from right to left. A negative number never does, because of its minus sign. Try it without turning the number into text.",
@@ -539,7 +539,7 @@ def add_in_binary(a, b):
     return bin(int(a, 2) + int(b, 2))[2:]''',
   [(("while i >= 0 or j >= 0 or carry:", "while i >= 0 or j >= 0:"), "wrong_loop"), (('"".join(reversed(digits))', '"".join(digits)'), "wrong_order")],
   ["What is 1 + 1 in binary, and what do you carry?", "Add from the right with a carry.", "Go through both texts from the end. Add the two digits and the carry. Write the remainder by 2 and carry the rest. Continue while there are digits or a carry. Turn the result round."],
-  [["11", "1"], ["1010", "1011"]], ["", ""], lambda: [["0", "0"], ["1", "1"], ["1111", "1"], ["1", "111"], ["100", "110010"]] + [["1" + word(n, "01"), "1" + word(m, "01")] for n, m in ((5, 3), (9, 12), (30, 30), (90, 40), (9000, 9000))], ["1 <= len(a), len(b) <= 10000", "No zeros in front, except for 0 itself"], "O(n + m)", "O(n + m)")
+  [["11", "1"], ['1101', '111']], ["", ""], lambda: [["0", "0"], ["1", "1"], ["1111", "1"], ["1", "111"], ["100", "110010"]] + [["1" + word(n, "01"), "1" + word(m, "01")] for n, m in ((5, 3), (9, 12), (30, 30), (90, 40), (9000, 9000))], ["1 <= len(a), len(b) <= 10000", "No zeros in front, except for 0 itself"], "O(n + m)", "O(n + m)")
 
 E("cinema-row-names", "Cinema Row Names", "others", "number-theory", "easy", "excel-sheet-column-title",
   "A huge cinema names its rows A, B, ... Z, then AA, AB, ... AZ, BA and so on. Return the name of row number `row`, counted from 1.",
@@ -580,7 +580,7 @@ def cinema_row_numbers(name):
     return sum(("ABCDEFGHIJKLMNOPQRSTUVWXYZ".index(c) + 1) * 26 ** i for i, c in enumerate(reversed(name)))''',
   [((' - ord("A") + 1', ' - ord("A")'), "off_by_one"), (("number * 26", "number * 10"), "misread")],
   ["What is the row after Z? And after AZ?", "Read it like a number with 26 different digits, worth 1 to 26.", "Go from left to right. Multiply what you have by 26 and add the value of the next letter, with A = 1."],
-  [["AB"], ["ZY"]], ["26 + 2.", "26 · 26 + 25."], lambda: [[n] for n in ("A", "Z", "AA", "AZ", "BA", "ZZ", "AAA", "ABC", "FXSHRXW", "QQ")], ["1 <= len(name) <= 7"], "O(length)", "O(1)")
+  [['AF'], ['CD']], ["26 + 6.", "3 × 26 + 4."], lambda: [[n] for n in ("A", "Z", "AA", "AZ", "BA", "ZZ", "AAA", "ABC", "FXSHRXW", "QQ")], ["1 <= len(name) <= 7"], "O(length)", "O(1)")
 
 E("clap-and-stomp", "Clap and Stomp", "others", "simulation", "easy", "fizz-buzz",
   "Children count from 1 to `n`. For a multiple of 3 they say `Clap`, for a multiple of 5 `Stomp`, and for a multiple of both `ClapStomp`. For all others they say the number. Return everything they say as a list of texts.",
@@ -653,7 +653,7 @@ def last_word_spoken(speech):
 def last_word_spoken(speech):
     return len(speech.split(" ")[-1])''', "missed_empty"), (("return end - start", "return end - start - 1"), "off_by_one")],
   ["What stands at the very end of the text?", "Start from the end.", "Skip the spaces at the end. Then count letters until the next space or the start of the text."],
-  [["Hello World"], ["  fly me   to the moon  "]], ["", "moon"], lambda: [["a"], ["a "], [" ab"], ["day"], ["x y z"], ["one   three "], ["luffy is still joyboy"], ["word " * 3000 + "end" + " " * 900], ["b" * 12000]], ["1 <= len(speech) <= 20000"], "O(n)", "O(1)")
+  [['Good morning'], ['  we sail   at  dawn  ']], ["", "dawn"], lambda: [["a"], ["a "], [" ab"], ["day"], ["x y z"], ["one   three "], ["luffy is still joyboy"], ["word " * 3000 + "end" + " " * 900], ["b" * 12000]], ["1 <= len(speech) <= 20000"], "O(n)", "O(1)")
 
 E("stamp-and-repeat", "Stamp and Repeat", "others", "text-matching", "easy", "repeated-substring-pattern",
   "A border was printed with one stamp, used at least two times in a row without gaps. Return True if `border` can be made this way from a shorter text, otherwise False.",
@@ -669,7 +669,7 @@ def stamp_and_repeat(border):
     half = len(border) // 2
     return border[:half] == border[half:]''', "misread")],
   ["How long can the stamp be?", "Its length divides the length of the border.", "Try every length that divides the whole length and check whether the first part, repeated, gives the border. Shorter: double the text, cut off the first and last letter, and look for the original in it."],
-  [["abab"], ["aba"]], ["The stamp is ab.", ""], lambda: [["a"], ["aa"], ["ab"], ["aaa"], ["abcabcabcabc"], ["abaababaab"], ["abac"], ["aabaaba"]] + [["abcd" * 4000], ["ab" * 5000 + "a"]], ["1 <= len(border) <= 16000"], "O(n)", "O(n)")
+  [['toto'], ['tot']], ["The stamp is to.", ""], lambda: [["a"], ["aa"], ["ab"], ["aaa"], ["abcabcabcabc"], ["abaababaab"], ["abac"], ["aabaaba"]] + [["abcd" * 4000], ["ab" * 5000 + "a"]], ["1 <= len(border) <= 16000"], "O(n)", "O(n)")
 
 E("shorten-the-words", "Shorten the Words", "others", "prefix-tree", "medium", "replace-words",
   "A secretary shortens notes. `roots` is a list of short words. Every word in the `note` that begins with a root is replaced by that root. If several roots fit, the shortest one is used. Other words stay. Words are separated by single spaces. Return the new note.",
@@ -703,7 +703,7 @@ def shorten_the_words(roots, note):
         out.append(next((root for root in roots if word.startswith(root)), word))
     return " ".join(out)''', "misread")],
   ["For the word 'cattle', which letters do you need to read to find the root 'cat'?", "Store the roots letter by letter in a tree, so all are checked at once.", "Build a prefix tree of the roots and mark where one ends. For each word, walk down the tree letter by letter. At the first mark, cut the word there. If there is no branch, keep the word."],
-  [[["cat", "bat", "rat"], "the cattle was rattled by the battery"], [["catt", "cat"], "cattle"]], ["", "The shorter root wins."],
+  [[['sun', 'rain'], 'the sunny day had rainy hours'], [["catt", "cat"], "cattle"]], ["", "The shorter root wins."],
   lambda: [[["a"], "a"], [["b"], "a"], [["abc"], "ab"], [["a", "aa", "aaa"], "aaaa b aab"]] + [[[word(r(1, 3), "abc") for _ in range(k)], " ".join(word(r(1, 6), "abc") for _ in range(n))] for k, n in ((2, 4), (3, 8), (4, 15), (6, 40), (2, 90))] + [[[word(9, "abcd") for _ in range(900)], " ".join(word(12, "abcd") for _ in range(3000))]], ["1 <= len(roots) <= 900", "1 <= number of words <= 3000"], "O(total letters)", "O(letters in roots)")
 
 E("search-box-tips", "Search Box Tips", "others", "prefix-tree", "medium", "search-suggestions-system",
@@ -723,7 +723,7 @@ def search_box_tips(goods, typed):
     return [sorted(g for g in goods if g.startswith(typed[:i + 1]))[:3] for i in range(len(typed))]''',
   [(("    goods = sorted(goods)\n", ""), "wrong_order"), (("[name for name in goods[start:start + 3] if name.startswith(prefix)]", "goods[start:start + 3]"), "misread")],
   ["Where do all names that begin with 'mo' stand in a sorted list?", "Sort once. Each new letter only narrows the range.", "Sort the names. For every beginning, find the first name that is not before it with a binary search. The next three names are the tips, as long as they have this beginning. A prefix tree with stored tips works too."],
-  [[["mobile", "mouse", "moneypot", "monitor", "mousepad"], "mouse"], [["havana"], "tati"]], ["After m: mobile, moneypot, monitor.", "Nothing ever fits."],
+  [[['car', 'card', 'care', 'cat', 'cup'], 'care'], [["havana"], "tati"]], ["After c: car, card, care.", "Nothing ever fits."],
   lambda: [[["a"], "a"], [["ab", "a", "abc", "abcd"], "abx"]] + [[sorted({word(r(1, 5), "ab") for _ in range(n)}, key=lambda _: random.random()), word(m, "ab")] for n, m in ((4, 3), (8, 3), (12, 5), (25, 4), (40, 6), (60, 5))] + [[sorted({word(8, "abcde") for _ in range(9000)}, key=lambda w: w[::-1]), "abcdeabc"]], ["1 <= len(goods) <= 9000", "1 <= len(typed) <= 1000"], "O(n log n + letters · log n)", "O(n)")
 
 E("word-built-by-letters", "Word Built Letter by Letter", "others", "prefix-tree", "medium", "longest-word-in-dictionary",
@@ -746,7 +746,7 @@ def word_built_by_letters(words):
 def word_built_by_letters(words):
     return max(sorted(words), key=len, default="")''', "misread")],
   ["When you check 'world', what must you know about 'worl'?", "Check short words before long ones.", "Sort the words, so each beginning comes before its longer words. A word can be built if the word without its last letter could be built. Keep the longest one. Sorting also puts equal lengths in dictionary order."],
-  [[["w", "wo", "wor", "worl", "world"]], [["a", "banana", "app", "appl", "ap", "apply", "apple"]]], ["", "apply and apple are both possible."],
+  [[['s', 'st', 'sto', 'ston', 'stone']], [['p', 'pl', 'pla', 'plan', 'plant', 'plane', 'tree']]], ["", "plant and plane are both possible."],
   lambda: [[["ab"]], [["a", "b"]], [["b", "ba", "a", "ab"]], [[]]] + [[sorted({word(r(1, 5), "ab") for _ in range(n)})] for n in (5, 9, 15, 30, 60)] + [[[("ab" * 20)[:k] for k in range(1, 39, 1)] + [word(9, "abcd") for _ in range(6000)]]], ["0 <= len(words) <= 7000"], "O(total letters · log n)", "O(total letters)")
 
 E("loudest-pair", "Loudest Pair", "others", "bit-tricks", "medium", "maximum-xor-of-two-numbers-in-an-array",
@@ -769,7 +769,7 @@ def loudest_pair(waves):
 def loudest_pair(waves):
     return max(waves) ^ min(waves)''', "misread")],
   ["Which binary digit of the result matters most?", "Decide the result digit by digit, from the front.", "Look only at the front digits of all numbers. Suppose the next digit of the result can be 1, and check with a set whether two fronts give this result: for a front f, look for f xor wish. Keep the digit if it works."],
-  [[[3, 10, 5, 25, 2, 8]], [[7]]], ["5 ^ 25 = 28.", ""], lambda: [[[0]], [[2, 4]], [[1, 1]], [[8, 10, 2]], [[14, 70, 53, 83, 49]]] + [[ints(n, 0, t)] for n, t in ((4, 15), (9, 99), (30, 999), (90, 10**6))] + [[ints(18000, 0, 2**31 - 1)]], ["1 <= len(waves) <= 18000", "0 <= waves[i] < 2³¹"], "O(31 · n)", "O(n)")
+  [[[4, 12, 7, 19]], [[7]]], ["12 ^ 19 = 31.", ""], lambda: [[[0]], [[2, 4]], [[1, 1]], [[8, 10, 2]], [[14, 70, 53, 83, 49]]] + [[ints(n, 0, t)] for n, t in ((4, 15), (9, 99), (30, 999), (90, 10**6))] + [[ints(18000, 0, 2**31 - 1)]], ["1 <= len(waves) <= 18000", "0 <= waves[i] < 2³¹"], "O(31 · n)", "O(n)")
 
 E("robot-lawn-mower", "Robot Lawn Mower", "others", "simulation", "medium", "robot-bounded-in-circle",
   "A mower stands on an endless lawn and faces north. It repeats its `program` for ever: `G` drives one metre ahead, `L` turns left on the spot by 90 degrees and `R` turns right by 90 degrees. Return True if it always stays within some circle, and False if it gets further and further away.",
@@ -796,7 +796,7 @@ def robot_lawn_mower(program):
     return p == 0''',
   [((" or (dx, dy) != (0, 1)", ""), "misread"), (("(x, y) == (0, 0) or ", ""), "misread")],
   ["The mower ends the first round somewhere else but faces east. What happens after four rounds?", "Look only at the end of the first round: where it is and where it faces.", "Play one round. If it is back at the start, it stays near. If it faces another direction than north, the moves of up to four rounds cancel out. Only a move away while facing north goes on for ever."],
-  [["GGLLGG"], ["GG"]], ["It comes back to the start.", ""], lambda: [["G"], ["L"], ["GL"], ["GLRG"], ["GLGLGGLGL"], ["RRGG"], ["GRRGRR"], ["GRGL"], ["LLGRL"]] + [[word(n, "GLR")] for n in (6, 9, 30)] + [["GLGR" * 4000]], ["1 <= len(program) <= 16000"], "O(n)", "O(1)")
+  [['GLLG'], ["GG"]], ["It comes back to the start.", ""], lambda: [["G"], ["L"], ["GL"], ["GLRG"], ["GLGLGGLGL"], ["RRGG"], ["GRRGRR"], ["GRGL"], ["LLGRL"]] + [[word(n, "GLR")] for n in (6, 9, 30)] + [["GLGR" * 4000]], ["1 <= len(program) <= 16000"], "O(n)", "O(1)")
 
 E("small-backpack-cache", "Small Backpack", "others", "simulation", "medium", "lru-cache",
   "A backpack holds at most `size` things, each with a key and a value. `steps` is a list of actions:\n\n- `[\"put\", key, value]` stores the value under the key, or replaces the old value. If the backpack is then too full, the thing that was not used for the longest time falls out.\n- `[\"get\", key]` reads the value, or -1 if the key is not there.\n\nBoth putting and a successful reading count as using. Return the results of all `get` steps in order.",

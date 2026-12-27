@@ -346,7 +346,7 @@ FROM n LEFT JOIN (SELECT CAST(SUBSTR(day, 6, 2) AS INT) AS mm, km, minutes FROM 
 
 E("Pages Your Friends Like", "anti-join", "page-recommendations-ii", [T("Friend", "one two", "Each friendship appears once, in either direction."), T("Likes", "member page", "Each pair is unique.")], "member page friends",
   "Suggest a page to a member if at least one friend likes it and the member does not like it yet. Return `member`, `page` and the number of `friends` who like it.",
-  [[[[1, 2], [3, 1]], [[2, 88], [3, 88], [3, 77], [1, 77]]]], "Friends 2 and 3 of member 1 like page 88. Member 1 likes page 77, so it is suggested only to member 2 if a friend of 2 likes it: friend 1 does.",
+  [[[[4, 5], [6, 4]], [[5, 30], [6, 30], [6, 12], [4, 12]]]], "Friends 5 and 6 of member 4 like page 30. Page 12 is suggested to member 5, because friend 4 likes it. Member 4 already likes it.",
   lambda n: (lambda m: [[list(pick([(a, b), (b, a)])) for a, b in some(n, [(a, b) for a in range(1, m) for b in range(a + 1, m + 1)])], [list(x) for x in some(n, [(a, p) for a in range(1, m + 1) for p in (71, 72, 73, 74)])]])(max(2, n // 3 + 2)), """
 WITH pairs AS (
     SELECT one AS member, two AS friend FROM Friend
@@ -493,7 +493,7 @@ SELECT DISTINCT customer FROM t AS a WHERE NOT EXISTS (
 
 E("Known by How Many", "funnel-and-share", "popularity-percentage", [T("Friend", "one two", "Each pair is unique, and a friendship appears in one direction only.")], "member percentage",
   "A member is anybody who appears in the table. Return for each `member` the share of friends among all members as `percentage`: the number of friends, divided by the number of members, times 100, rounded to two decimals.",
-  [[[[2, 1], [1, 3], [4, 1]]]], "There are four members. Member 1 has three friends, which is 75 percent.",
+  [[[[1, 5], [5, 2], [5, 3], [1, 2]]]], "There are four members. Member 5 has three friends, which is 75 percent.",
   lambda n: [[list(pick([(a, b), (b, a)])) for a, b in some(n, [(a, b) for a in range(1, 10) for b in range(a + 1, 11)])]], """
 WITH pairs AS (
     SELECT one AS member, two AS friend FROM Friend

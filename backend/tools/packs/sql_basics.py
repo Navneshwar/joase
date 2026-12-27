@@ -83,7 +83,7 @@ E("plank-triangles", "Plank Triangles", "sql-select", "case-labels", "easy", "tr
   "SELECT x, y, z, iif(2 * max(x, y, z) < x + y + z, 'Yes', 'No') FROM Plank",
   [((" AND x + z > y AND y + z > x", ""), "misread"), (("x + y > z", "x + y >= z"), "off_by_one")],
   ["How many pairs of sides must you check?", "Three comparisons decide between two words.", "Write the three conditions joined with AND inside CASE WHEN, and give the two texts. Equal is not enough, because the triangle would be flat."],
-  [dict(Plank=[[13, 15, 30], [10, 20, 15]])], ["13 + 15 is less than 30."],
+  [dict(Plank=[[3, 4, 9], [6, 7, 8]])], ["3 + 4 is less than 9."],
   lambda: [dict(Plank=[]), dict(Plank=[[1, 2, 3], [3, 1, 2], [2, 3, 1]]), dict(Plank=[[5, 1, 1], [1, 5, 1], [1, 1, 5], [2, 2, 2]])] + many(lambda n: dict(Plank=uniq([[r(1, 12), r(1, 12), r(1, 12)] for _ in range(n)])), 6, 20, 60))
 
 E("half-filled-forms", "Half-filled Forms", "sql-select", "set-operations", "easy", "employees-with-missing-information",
@@ -103,7 +103,7 @@ E("one-price-per-line", "One Price per Line", "sql-select", "set-operations", "e
   "WITH s(shop) AS (VALUES ('market'), ('kiosk'), ('online')), a AS (SELECT id, shop, CASE shop WHEN 'market' THEN market WHEN 'kiosk' THEN kiosk ELSE online END AS price FROM Flower CROSS JOIN s) SELECT * FROM a WHERE price IS NOT NULL",
   [((" WHERE online IS NOT NULL", ""), "missed_null"), (("SELECT id, 'online', online", "SELECT id, 'online', kiosk"), "misread")],
   ["How many rows can one flower have in the answer?", "Write one small query for each shop.", "Each query picks one price column, adds the name of the shop as fixed text and drops NULL. Stack the three results with UNION ALL."],
-  [dict(Flower=[[0, 95, 100, 105], [1, 70, None, 80]])], ["Flower 1 is not sold at the kiosk."],
+  [dict(Flower=[[3, 40, None, 55], [8, 60, 65, None]])], ["Flower 3 is not sold at the kiosk, and flower 8 is not sold online."],
   lambda: [dict(Flower=[]), dict(Flower=[[3, None, None, None]]), dict(Flower=[[3, 0, 0, None]])] + many(lambda n: dict(Flower=[[i, *[pick(None, r(1, 99), r(1, 99)) for _ in range(3)]] for i in range(n)]), 5, 20, 40))
 
 E("tea-and-honey-no-milk", "Tea and Honey, No Milk", "sql-select", "set-operations", "medium", "customers-who-bought-products-a-and-b-but-not-c",
@@ -123,7 +123,7 @@ E("true-or-false-quiz", "True or False Quiz", "sql-select", "case-labels", "medi
   "SELECT left_name, sign, right_name, CASE WHEN sign = substr('<=>', 2 + (d > 0) - (d < 0), 1) THEN 'true' ELSE 'false' END FROM (SELECT *, (SELECT value FROM Thing WHERE name = left_name) - (SELECT value FROM Thing WHERE name = right_name) AS d FROM Claim)",
   [(("b.name = c.right_name", "b.name = c.left_name"), "wrong_join")],
   ["Where do you find the two numbers to compare?", "Join the table of values twice, once for each side.", "Give the two copies different short names. Then use CASE: for each sign, check the matching comparison. Everything else is false."],
-  [dict(Thing=[["x", 66], ["y", 77]], Claim=[["x", ">", "y"], ["x", "<", "y"], ["x", "=", "x"]])], [""],
+  [dict(Thing=[['a', 12], ['b', 30]], Claim=[['a', '>', 'b'], ['a', '<', 'b'], ['b', '=', 'b']])], [""],
   lambda: [dict(Thing=[["x", 1]], Claim=[]), dict(Thing=[["x", 1], ["y", 1]], Claim=[["x", "=", "y"], ["y", "<", "x"]])] + many(lambda n: dict(Thing=[[name(i), r(1, 4)] for i in range(n)], Claim=uniq([[name(r(0, n - 1)), pick("<", ">", "="), name(r(0, n - 1))] for _ in range(4 * n)])), 3, 6, 12, 20))
 
 E("weak-riddles", "Weak Riddles", "sql-select", "filter-rows", "easy", "low-quality-problems",
@@ -142,7 +142,7 @@ E("subjects-per-tutor", "Subjects per Tutor", "sql-aggregate", "group-rows", "ea
   "SELECT tutor_id, COUNT(DISTINCT subject_id) AS subjects\nFROM Lesson\nGROUP BY tutor_id;", "SELECT tutor_id, COUNT(*) FROM (SELECT DISTINCT tutor_id, subject_id FROM Lesson) GROUP BY tutor_id",
   [(("DISTINCT ", ""), "wrong_duplicates")],
   ["If someone teaches maths in two rooms, is that one subject or two?", "Make one group per tutor and count each subject once.", "GROUP BY collects the rows of a tutor. `COUNT(DISTINCT ...)` ignores repeats inside a group."],
-  [dict(Lesson=[[1, 2, 3], [1, 2, 4], [1, 3, 3], [2, 1, 1]])], ["Tutor 1 teaches subjects 2 and 3."],
+  [dict(Lesson=[[4, 7, 1], [4, 7, 2], [4, 9, 1], [6, 8, 3]])], ["Tutor 4 teaches subjects 7 and 9."],
   lambda: [dict(Lesson=[]), dict(Lesson=[[5, 1, 1]])] + many(lambda n: dict(Lesson=uniq([[r(1, 5), r(1, 6), r(1, 30)] for _ in range(n)], 1, 2)), 8, 20, 50, 60))
 
 E("busy-courses", "Busy Courses", "sql-aggregate", "filter-groups", "easy", "classes-more-than-5-students",
@@ -160,7 +160,7 @@ E("fans-of-each-band", "Fans of Each Band", "sql-aggregate", "group-rows", "easy
   "SELECT band_id, COUNT(*) AS fans\nFROM Fan\nGROUP BY band_id\nORDER BY band_id;", "SELECT DISTINCT band_id, COUNT(*) OVER (PARTITION BY band_id) FROM Fan ORDER BY 1",
   [(("\nORDER BY band_id", "\nORDER BY fans, band_id DESC"), "wrong_order"), (("COUNT(*)", "SUM(person_id)"), "misread")],
   ["How many rows should each band have in the answer?", "One group per band, and count its rows.", "GROUP BY makes one row per band, COUNT(*) counts the rows in it. Sort by the band."],
-  [dict(Fan=[[0, 1], [2, 0], [2, 1], [1, 0]])], [""],
+  [dict(Fan=[[3, 1], [3, 2], [5, 3], [3, 5]])], [""],
   lambda: [dict(Fan=[]), dict(Fan=[[3, 3]])] + many(lambda n: dict(Fan=uniq([[r(0, 7), r(0, 30)] for _ in range(n)])), 6, 20, 40, 60), compare="rows_in_order")
 
 E("shared-phone-numbers", "Shared Phone Numbers", "sql-aggregate", "filter-groups", "easy", "duplicate-emails",
@@ -196,7 +196,7 @@ E("top-orderer", "The Keenest Customer", "sql-aggregate", "group-rows", "easy", 
   "SELECT guest_id\nFROM Meal\nGROUP BY guest_id\nORDER BY COUNT(*) DESC\nLIMIT 1;", "WITH c AS (SELECT guest_id, COUNT(*) AS n FROM Meal GROUP BY guest_id) SELECT guest_id FROM c WHERE n = (SELECT MAX(n) FROM c)",
   [((" DESC", ""), "wrong_order"), ("SELECT MAX(guest_id) FROM Meal", "misread")],
   ["What do you have to count?", "Sort the groups by their size.", "Group by guest, sort by the number of rows from large to small, and keep the first row with LIMIT 1."],
-  [dict(Meal=[[1, 1], [2, 2], [3, 3], [4, 3]])], ["Guest 3 has two orders."],
+  [dict(Meal=[[1, 4], [2, 6], [3, 4], [4, 9]])], ["Guest 4 has two orders."],
   lambda: [dict(Meal=[[1, 9]])] + many(lambda n: (lambda rows: dict(Meal=rows + [[len(rows) + i, 4] for i in range(1, n)]))([[i, pick(1, 2, 3, 4, 5, 6)] for i in range(1, n)]), 4, 8, 15, 25, 40))
 
 E("daily-stall-report", "Daily Stall Report", "sql-aggregate", "group-rows", "easy", "daily-leads-and-partners",
@@ -255,7 +255,7 @@ E("share-of-members-in-race", "Share of Members in Each Race", "sql-aggregate", 
   "WITH m AS (SELECT COUNT(*) AS total FROM Member) SELECT race_id, ROUND(100.0 * COUNT(member_id) / MAX(total), 2) AS p FROM Entry CROSS JOIN m GROUP BY race_id ORDER BY p DESC, race_id ASC",
   [(("* 100.0", "* 100"), "python_slip"), ((", race_id;", ", race_id DESC;"), "wrong_order")],
   ["Which number is the same for all races?", "Divide the size of each group by the number of all members.", "Count the rows per race. A small query in brackets gives the number of members. Multiply by 100.0, not 100, so the digits after the point survive. Sort by two columns."],
-  [dict(Member=[[6, "Ann"], [2, "Bo"], [7, "Cy"]], Entry=[[215, 6], [209, 2], [208, 2], [210, 6], [208, 6], [209, 7], [208, 7]])], ["Race 208 has all three members."],
+  [dict(Member=[[1, 'Ann'], [4, 'Bo'], [9, 'Cy']], Entry=[[31, 1], [31, 4], [32, 9], [33, 1], [33, 4], [33, 9]])], ["Race 33 has all three members."],
   lambda: [dict(Member=[[1, "A"]], Entry=[]), dict(Member=[[1, "A"], [2, "B"]], Entry=[[5, 1], [4, 2]])] + many(lambda n: dict(Member=[[i, name(i)] for i in range(n)], Entry=uniq([[r(1, 6), r(0, n - 1)] for _ in range(3 * n)])), 3, 6, 9, 17), compare="rows_in_order")
 
 E("largest-choirs", "The Largest Projects", "sql-aggregate", "filter-groups", "easy", "project-employees-ii",
@@ -265,7 +265,7 @@ E("largest-choirs", "The Largest Projects", "sql-aggregate", "filter-groups", "e
   "SELECT project_id FROM (SELECT project_id, RANK() OVER (ORDER BY COUNT(*) DESC) AS place FROM Helper GROUP BY project_id) WHERE place = 1",
   [("SELECT project_id FROM Helper GROUP BY project_id ORDER BY COUNT(*) DESC, project_id LIMIT 1", "wrong_order")],
   ["Is LIMIT 1 enough if two projects are equally large?", "Find the largest size first, then all projects of that size.", "One query finds the highest count. The main query groups again and keeps, with HAVING, every group whose count equals it."],
-  [dict(Helper=[[1, 1], [1, 2], [2, 1], [3, 1], [3, 4]])], ["Projects 1 and 3 have two helpers each."],
+  [dict(Helper=[[1, 3], [2, 1], [2, 3], [4, 2], [4, 5]])], ["Projects 2 and 4 have two helpers each."],
   lambda: [dict(Helper=[]), dict(Helper=[[5, 5]]), dict(Helper=[[1, 1], [2, 2]])] + many(lambda n: dict(Helper=uniq([[r(1, 5), r(1, 7)] for _ in range(n)])), 6, 15, 30, 60))
 
 E("latest-login-this-year", "Latest Login of the Year", "sql-aggregate", "group-rows", "easy", "the-latest-login-in-2020",
@@ -364,7 +364,7 @@ E("tidy-name-cards", "Tidy Name Cards", "sql-dates-text", "text-work", "easy", "
   "SELECT id, UPPER(SUBSTR(name, 1, 1)) || LOWER(SUBSTR(name, 2)) AS name\nFROM Card\nORDER BY id;", "SELECT id, REPLACE(UPPER(SUBSTR(name, 1, 1)) || ' ' || LOWER(SUBSTR(name, 2, 100)), ' ', '') FROM Card ORDER BY id",
   [(("SUBSTR(name, 2)", "SUBSTR(name, 1)"), "off_by_one"), (("LOWER(SUBSTR(name, 2))", "SUBSTR(name, 2)"), "misread")],
   ["Which two parts of the name do you treat differently?", "Cut the name after its first letter and join it again.", "`SUBSTR(name, 1, 1)` is the first letter and `SUBSTR(name, 2)` the rest, because counting starts at 1. Change each part and join them with `||`. MySQL uses CONCAT instead."],
-  [dict(Card=[[2, "bOB"], [1, "aLICE"]])], [""],
+  [dict(Card=[[7, 'mIA'], [3, 'tOM']])], [""],
   lambda: [dict(Card=[]), dict(Card=[[1, "x"]])] + many(lambda n: dict(Card=[[i, "".join(pick(c.upper(), c.lower()) for c in NAMES[i % 26])] for i in random.sample(range(n), n)]), 4, 12, 26, 50), compare="rows_in_order")
 
 E("nut-warning", "Nut Warning", "sql-dates-text", "text-work", "easy", "patients-with-a-condition",
@@ -432,7 +432,7 @@ E("calls-between-friends", "Calls Between Friends", "sql-aggregate", "group-rows
   "SELECT a, b, COUNT(*), SUM(s) FROM (SELECT from_id AS a, to_id AS b, seconds AS s FROM Call WHERE from_id < to_id UNION ALL SELECT to_id, from_id, seconds FROM Call WHERE from_id > to_id) GROUP BY a, b",
   [("SELECT from_id, to_id, COUNT(*), SUM(seconds) FROM Call GROUP BY from_id, to_id", "wrong_group")],
   ["Are a call from 1 to 2 and one from 2 to 1 the same pair?", "Give every pair one fixed order before grouping.", "Put the smaller id first and the larger second. In SQLite, MIN and MAX with two arguments do this. Elsewhere use LEAST and GREATEST, or CASE. Then group by both."],
-  [dict(Call=[[1, 2, 59], [2, 1, 11], [1, 3, 20], [3, 4, 100], [3, 4, 200]])], ["1 and 2 had two calls with 70 seconds."],
+  [dict(Call=[[1, 2, 30], [2, 1, 45], [2, 3, 15], [4, 1, 60], [1, 4, 25]])], ["1 and 2 had two calls with 75 seconds."],
   lambda: [dict(Call=[]), dict(Call=[[9, 1, 5]])] + many(lambda n: dict(Call=[[*random.sample(range(1, 6), 2), r(1, 300)] for _ in range(n)]), 8, 20, 40, 60))
 
 # Subqueries and steps
@@ -443,7 +443,7 @@ E("above-average-orders", "Orders Above Every Average", "sql-subqueries", "named
   "SELECT order_id FROM OrderLine o GROUP BY order_id HAVING NOT EXISTS (SELECT 1 FROM OrderLine x GROUP BY x.order_id HAVING AVG(x.units) >= (SELECT MAX(units) FROM OrderLine y WHERE y.order_id = o.order_id))",
   [("SELECT order_id FROM OrderLine GROUP BY order_id HAVING MAX(units) > AVG(units)", "misread"), (("largest > (", "largest >= ("), "off_by_one")],
   ["If a number is above every average, above which single one is it surely?", "First make a small table with the largest line and the average of each order.", "Use WITH to name that small table. Then compare each largest line with the highest average in it. One named step can be used twice."],
-  [dict(OrderLine=[[1, 1, 12], [1, 2, 10], [1, 3, 15], [2, 1, 8], [2, 4, 4], [3, 3, 5], [3, 4, 18]])], ["The averages are 12.33, 6 and 11.5. The largest lines are 15, 8 and 18."],
+  [dict(OrderLine=[[1, 1, 4], [1, 2, 10], [2, 1, 6], [2, 3, 7], [3, 2, 20], [3, 3, 2], [3, 4, 5]])], ["The averages are 7, 6.5 and 9. The largest lines are 10, 7 and 20."],
   lambda: [dict(OrderLine=[]), dict(OrderLine=[[1, 1, 5]]), dict(OrderLine=[[1, 1, 5], [2, 1, 5], [2, 2, 4]])] + many(lambda n: dict(OrderLine=uniq([[r(1, 6), r(1, 9), r(1, 20)] for _ in range(n)], 0, 1)), 8, 15, 30, 50))
 
 E("missing-ticket-numbers", "Missing Ticket Numbers", "sql-subqueries", "recursive-query", "medium", "find-the-missing-ids",
@@ -473,7 +473,7 @@ E("undone-chores", "Undone Chores", "sql-subqueries", "recursive-query", "hard",
   "WITH d(x) AS (VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20)) SELECT id, x FROM Chore JOIN d ON x <= parts EXCEPT SELECT chore_id, part FROM Done",
   [(("part > 1", "part > 2"), "off_by_one"), (("d.chore_id = e.chore_id AND ", ""), "wrong_join")],
   ["First you need a list of all parts. Which table has it?", "None has it. Build it with a recursive query that counts down.", "Start each chore with its number of parts, then count down to 1. That gives every part. Join the done ones with LEFT JOIN and keep the rows without a partner."],
-  [dict(Chore=[[1, 3], [2, 2], [3, 4]], Done=[[1, 2], [3, 1], [3, 2], [3, 3], [3, 4]])], ["Chore 3 is finished, nothing of chore 2 is."],
+  [dict(Chore=[[5, 2], [6, 3], [8, 2]], Done=[[5, 1], [5, 2], [6, 3]])], ["Chore 5 is finished, nothing of chore 8 is."],
   lambda: [dict(Chore=[], Done=[]), dict(Chore=[[1, 1]], Done=[]), dict(Chore=[[1, 1]], Done=[[1, 1]])] + many(lambda n: (lambda c: dict(Chore=c, Done=[[i, k] for i, p in c for k in range(1, p + 1) if random.random() < .6]))([[i, r(1, 8)] for i in range(1, n)]), 4, 7, 12))
 
 E("first-year-of-sale", "First Year of Each Toy", "sql-subqueries", "scalar-subquery", "medium", "product-sales-analysis-iii",
@@ -494,7 +494,7 @@ E("three-month-savings", "Three Month Savings", "sql-windows", "running-totals",
   "SELECT a.person_id, a.month, SUM(b.amount) FROM Saving a JOIN Saving b ON a.person_id = b.person_id AND b.month BETWEEN a.month - 2 AND a.month WHERE a.month <> (SELECT MAX(month) FROM Saving WHERE person_id = a.person_id) GROUP BY a.person_id, a.month ORDER BY 1, 2 DESC",
   [(("RANGE BETWEEN", "ROWS BETWEEN"), "misread"), (("WHERE month < latest\n", ""), "misread")],
   ["If May is missing, which rows count for June?", "A window can look at a range of values, not only at a number of rows.", "Use SUM as a window function per person, ordered by month, with `RANGE BETWEEN 2 PRECEDING AND CURRENT ROW`. ROWS would jump over gaps. A second window finds the latest month, which you filter out in an outer query."],
-  [dict(Saving=[[1, 1, 20], [1, 2, 30], [1, 3, 40], [1, 7, 90], [1, 8, 90], [2, 1, 20], [2, 2, 30]])], ["In month 7 there is nothing from months 5 and 6. Month 8 is the latest."],
+  [dict(Saving=[[1, 2, 10], [1, 3, 25], [1, 4, 15], [1, 8, 60], [1, 9, 70], [2, 5, 40], [2, 6, 5]])], ["In month 8 there is nothing from months 6 and 7. Month 9 is the latest."],
   lambda: [dict(Saving=[]), dict(Saving=[[1, 5, 10]]), dict(Saving=[[1, 1, 5], [1, 4, 5], [1, 6, 5], [1, 12, 1]])] + many(lambda n: dict(Saving=uniq([[r(1, 5), r(1, 12), r(5, 99)] for _ in range(n)], 0, 1)), 10, 25, 45), compare="rows_in_order")
 
 E("team-score-so-far", "Team Score So Far", "sql-windows", "running-totals", "medium", "running-total-for-different-genders",
@@ -524,7 +524,7 @@ E("middle-pay", "Middle Pay", "sql-windows", "row-ranking", "hard", "median-empl
   "WITH a AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY firm ORDER BY pay, id) AS up, ROW_NUMBER() OVER (PARTITION BY firm ORDER BY pay DESC, id DESC) AS down FROM Worker) SELECT id, firm, pay FROM a WHERE abs(up - down) <= 1",
   [(("IN ((size + 1) / 2, size / 2 + 1)", "= (size + 1) / 2"), "misread"), (("ORDER BY pay, id)", "ORDER BY id)"), "misread")],
   ["Which places are in the middle of 5 rows? And of 6?", "Number the rows of each firm and also count them.", "For 5 rows it is place 3, for 6 rows places 3 and 4. With whole-number division, `(size + 1) / 2` and `size / 2 + 1` give both cases. Number with ROW_NUMBER and count with a window."],
-  [dict(Worker=[[1, "A", 2341], [2, "A", 341], [3, "A", 15], [4, "A", 15314], [5, "B", 45], [6, "B", 7], [7, "B", 45]])], ["A has four workers, so two are in the middle. In B, 5 comes before 7."],
+  [dict(Worker=[[1, 'A', 50], [2, 'A', 20], [3, 'A', 35], [4, 'A', 90], [5, 'B', 30], [6, 'B', 30], [7, 'B', 10]])], ["A has four workers, so two are in the middle. In B, 5 comes before 6."],
   lambda: [dict(Worker=[]), dict(Worker=[[1, "A", 5]]), dict(Worker=[[2, "A", 5], [1, "A", 5]]), dict(Worker=[[3, "A", 5], [2, "A", 5], [1, "A", 5]])] + many(lambda n: dict(Worker=[[i, pick("A", "B", "C"), r(1, 12)] for i in random.sample(range(99), n)]), 8, 20, 45))
 
 # Interview cases
@@ -555,7 +555,7 @@ E("free-seats-together", "Free Seats Together", "sql-analytics", "gaps-and-islan
   "SELECT id FROM (SELECT id, free, LAG(free, 1, 0) OVER (ORDER BY id) AS before, LEAD(free, 1, 0) OVER (ORDER BY id) AS after FROM Seat) WHERE free = 1 AND (before = 1 OR after = 1) ORDER BY id",
   [(("DISTINCT ", ""), "wrong_duplicates"), (("ABS(a.id - b.id) = 1", "a.id = b.id - 1"), "wrong_join")],
   ["How can a query see the neighbour of a seat?", "Join the table with itself, or look at the row before and after.", "Pair each seat with those whose id differs by 1, and keep pairs where both are free. A seat between two free ones appears twice, so use DISTINCT. LAG and LEAD do the same without a join."],
-  [dict(Seat=[[1, 1], [2, 0], [3, 1], [4, 1], [5, 1]])], ["Seat 1 has no free neighbour."],
+  [dict(Seat=[[1, 1], [2, 1], [3, 0], [4, 1], [5, 0], [6, 1], [7, 1]])], ["Seat 4 has no free neighbour."],
   lambda: [dict(Seat=[]), dict(Seat=[[1, 1]]), dict(Seat=[[1, 1], [2, 1]])] + many(lambda n: dict(Seat=[[i, pick(0, 1, 1)] for i in range(1, n)]), 6, 15, 30, 60), compare="rows_in_order")
 
 E("good-and-bad-days", "Good and Bad Days", "sql-analytics", "gaps-and-islands", "hard", "report-contiguous-dates",

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A shop sign shows the letters `first`. You can change it with two kinds of moves, as often as you like:\n\n- Swap any two letters of the sign.\n- Pick two different letters that are both on the sign, and turn every copy of the one into the other and the other way round.\n\nReturn True if the sign can be made to show `second`.",
  "examples": [
-  {"input": ["abbccc", "caabbb"], "output": true, "why": "Counts 1, 2 and 3 in both."},
+  {"input": ["aabccc", "bbcaaa"], "output": true, "why": "Counts 1, 2 and 3 in both."},
   {"input": ["ab", "aa"], "output": false, "why": "b cannot become a while a becomes b."}
  ],
  "constraints": ["1 <= len(first), len(second) <= 20000"],
@@ -21,7 +21,7 @@
   {"args": ["aabb", "ab"], "expected": false, "visible": false},
   {"args": ["uuv", "vvw"], "expected": false, "visible": false},
   {"args": ["aabb", "bbcc"], "expected": false, "visible": false},
-  {"args": ["abbccc", "caabbb"], "expected": true, "visible": true},
+  {"args": ["aabccc", "bbcaaa"], "expected": true, "visible": true},
   {"args": ["cbdaacb", "bacabcd"], "expected": true, "visible": false},
   {"args": ["ccccccbbc", "bbcbbaaac"], "expected": false, "visible": false},
   {"args": ["acabbcabb", "caaaaccaa"], "expected": false, "visible": false},
@@ -42,5 +42,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/determine-if-two-strings-are-close/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", ["a", "b"], true, "f19e2420d2df1295"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["abbccc", "caabbb"], false, "680a8168a4d5faaf"], "submit": [12, "wrong_answer", ["aab", "abb"], false, "1e53c7142826a1a2"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", ["a", "b"], true, "f19e2420d2df1295"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabccc", "bbcaaa"], false, "680a8168a4d5faaf"], "submit": [12, "wrong_answer", ["aab", "abb"], false, "1e53c7142826a1a2"]}}
 }

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "For every run of neighbouring values in `levels`, take the smallest value in it. Return the sum of all these smallest values.",
  "examples": [
-  {"input": [[3, 1, 2, 4]], "output": 17, "why": "3 1 2 4 + 1 1 2 + 1 1 + 1 = 17."},
+  {"input": [[6, 2, 4]], "output": 18, "why": "6 2 4 + 2 2 + 2 = 18."},
   {"input": [[5]], "output": 5, "why": ""}
  ],
  "constraints": ["0 <= len(levels) <= 15000", "0 <= levels[i]"],
@@ -18,9 +18,9 @@
   {"args": [[5]], "expected": 5, "visible": true},
   {"args": [[2, 2]], "expected": 6, "visible": false},
   {"args": [[0, 7]], "expected": 7, "visible": false},
+  {"args": [[6, 2, 4]], "expected": 18, "visible": true},
   {"args": [[1, 2, 3]], "expected": 10, "visible": false},
   {"args": [[3, 2, 1]], "expected": 10, "visible": false},
-  {"args": [[3, 1, 2, 4]], "expected": 17, "visible": true},
   {"args": [[18, 19, 20, 15, 2]], "expected": 182, "visible": false},
   {"args": [[15, 3, 20, 17, 16, 15, 9, 5]], "expected": 294, "visible": false},
   {"args": [[6, 17, 3, 2, 11, 11, 19, 2, 7, 6, 5, 18, 16, 7]], "expected": 406, "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-subarray-minimums/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 2, 4]], 14, "6c61fbafb1da901e"], "submit": [5, "wrong_answer", [[2, 2]], 4, "a8ea33992f6a9e95"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 1, 2, 4]], 26, "bf2b00ecaf54539c"], "submit": [5, "wrong_answer", [[2, 2]], 8, "b95eb1e805b296c1"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 4]], 14, "6c61fbafb1da901e"], "submit": [5, "wrong_answer", [[2, 2]], 4, "46fe7efb53afe86d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 4]], 30, "432b263aac0a9a1e"], "submit": [5, "wrong_answer", [[2, 2]], 8, "be01cd5bfd56007f"]}}
 }

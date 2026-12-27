@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "Seats in a hall are numbered 1, 2, 3 and so on without end. `taken` is a sorted list of different seats that are taken. Return the number of the `k`-th free seat.",
  "examples": [
-  {"input": [[2, 3, 4, 7, 11], 5], "output": 9, "why": "Free are 1, 5, 6, 8, 9."},
+  {"input": [[1, 4, 6, 7], 3], "output": 5, "why": "Free are 2, 3 and 5."},
   {"input": [[1, 2], 1], "output": 3, "why": ""}
  ],
  "constraints": ["0 <= len(taken) <= 20000", "1 <= k"],
@@ -21,7 +21,7 @@
   {"args": [[5], 5], "expected": 6, "visible": false},
   {"args": [[1, 2], 1], "expected": 3, "visible": true},
   {"args": [[3, 4, 6], 4], "expected": 7, "visible": false},
-  {"args": [[2, 3, 4, 7, 11], 5], "expected": 9, "visible": true},
+  {"args": [[1, 4, 6, 7], 3], "expected": 5, "visible": true},
   {"args": [[10, 11, 16, 18, 21, 22], 3], "expected": 3, "visible": false},
   {"args": [[4, 5, 8, 16, 18, 21, 22, 23, 37, 41, 45, 47], 9], "expected": 12, "visible": false},
   {"args": [[2, 7, 9, 11, 20, 23, 25, 27, 28, 34, 36, 37, 40, 45, 47, 51, 58, 62, 63, 64, 67, 75, 84, 85, 86, 87, 97, 100, 103, 105, 106, 107, 109, 113, 116, 118, 128, 129, 144, 150], 71], "expected": 98, "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/kth-missing-positive-number/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[2], 1], 2, "2090bd83fc05de18"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2], 1], 1, "b49b8574f3ed26bd"], "submit": [8, "wrong_answer", [[1], 1], 1, "5c098b3487972a37"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 4, 6, 7], 3], 7, "527bae6fa94b0316"], "submit": [10, "wrong_answer", [[2], 1], 2, "704f6da249de5239"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2], 1], 1, "c4eb0e407269c6cb"], "submit": [7, "wrong_answer", [[1], 1], 1, "d58441c28552f612"]}}
 }

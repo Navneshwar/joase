@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "There are `n` islands, numbered from 0. Each entry `[a, b]` in `ferries` is a ferry that runs both ways between two islands. Islands belong to one group if you can travel between them, with changes if needed. Return the number of groups. An island without a ferry is a group of its own.",
  "examples": [
-  {"input": [5, [[0, 1], [1, 2], [3, 4]]], "output": 2, "why": "0 1 2 and 3 4."},
+  {"input": [5, [[0, 3], [3, 4], [1, 2]]], "output": 2, "why": "0 3 4 and 1 2."},
   {"input": [3, []], "output": 3, "why": ""}
  ],
  "constraints": ["1 <= n <= 9000"],
@@ -17,7 +17,7 @@
   {"args": [3, []], "expected": 3, "visible": true},
   {"args": [1, []], "expected": 1, "visible": false},
   {"args": [2, [[0, 1]]], "expected": 1, "visible": false},
-  {"args": [5, [[0, 1], [1, 2], [3, 4]]], "expected": 2, "visible": true},
+  {"args": [5, [[0, 3], [3, 4], [1, 2]]], "expected": 2, "visible": true},
   {"args": [4, [[0, 1], [1, 0], [2, 3]]], "expected": 2, "visible": false},
   {"args": [5, [[3, 4], [3, 2], [1, 4]]], "expected": 2, "visible": false},
   {"args": [4, [[0, 1], [2, 3], [1, 2], [0, 3]]], "expected": 1, "visible": false},

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A sorted list `stamps` holds many copies. Change the list itself so that each stamp stays at most twice, still sorted and without extra places at the end. Return nothing.",
  "examples": [
-  {"input": [[1, 1, 1, 2, 2, 3]], "output": [1, 1, 2, 2, 3], "why": ""},
+  {"input": [[3, 3, 3, 5, 7, 7]], "output": [3, 3, 5, 7, 7], "why": ""},
   {"input": [[7, 7]], "output": [7, 7], "why": ""}
  ],
  "constraints": ["0 <= len(stamps) <= 12000"],
@@ -19,7 +19,7 @@
   {"args": [[7, 7]], "expected": [7, 7], "visible": true},
   {"args": [[5, 5, 5, 5, 5]], "expected": [5, 5], "visible": false},
   {"args": [[0, 0, 0, 1, 1]], "expected": [0, 0, 1, 1], "visible": false},
-  {"args": [[1, 1, 1, 2, 2, 3]], "expected": [1, 1, 2, 2, 3], "visible": true},
+  {"args": [[3, 3, 3, 5, 7, 7]], "expected": [3, 3, 5, 7, 7], "visible": true},
   {"args": [[0, 0, 1, 1, 1, 1, 2, 3, 3]], "expected": [0, 0, 1, 1, 2, 3, 3], "visible": false},
   {"args": [[0, 0, 1, 1, 1, 1, 2, 2, 2]], "expected": [0, 0, 1, 1, 2, 2], "visible": false},
   {"args": [[0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3]], "expected": [0, 0, 1, 1, 2, 2, 3, 3], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 1, 1, 2, 2, 3]], [1, 1, 2, 3], "3a022ea498ce4894"], "submit": [4, "wrong_answer", [[0, 0, 0, 1, 1]], [0, 0, 1], "5da5c1d116700db4"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[7, 7]], [7], "1f6490bd1e6a6a2e"], "submit": [2, "wrong_answer", [[7, 7]], [7], "d26c1e111d17916f"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 3, 5, 7, 7]], [3, 3, 5, 7], "dededc84d2f843f2"], "submit": [4, "wrong_answer", [[0, 0, 0, 1, 1]], [0, 0, 1], "a5b873e9df08c8ab"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[7, 7]], [7], "8e1c36dffccdbdab"], "submit": [2, "wrong_answer", [[7, 7]], [7], "d31263bfb5caa8a4"]}}
 }

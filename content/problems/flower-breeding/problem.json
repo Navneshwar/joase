@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "The colour of a flower is a code of 8 letters, each `A`, `C`, `G` or `T`. In one breeding step exactly one letter changes, and the new code must be in the list `known`. Return the smallest number of steps from the code `start` to the code `goal`, or -1 if it cannot be done. If both are equal, return 0. The start does not have to be in the list.",
  "examples": [
-  {"input": ["AACCGGTT", "AAACGGTA", ["AACCGGTA", "AACCGCTA", "AAACGGTA"]], "output": 2, "why": ""},
+  {"input": ["AAAACCCC", "AAGACCCT", ["AAGACCCC", "AATACCCC", "AAGACCCT"]], "output": 2, "why": ""},
   {"input": ["AACCGGTT", "AACCGGTA", []], "output": -1, "why": ""}
  ],
  "constraints": ["0 <= len(known) <= 1000"],
@@ -18,7 +18,7 @@
   {"args": ["AAAAAAAA", "AAAAAAAA", []], "expected": 0, "visible": false},
   {"args": ["AAAAAAAA", "CCAAAAAA", ["CCAAAAAA"]], "expected": -1, "visible": false},
   {"args": ["AAAAAAAA", "CCAAAAAA", ["CAAAAAAA", "CCAAAAAA"]], "expected": 2, "visible": false},
-  {"args": ["AACCGGTT", "AAACGGTA", ["AACCGGTA", "AACCGCTA", "AAACGGTA"]], "expected": 2, "visible": true},
+  {"args": ["AAAACCCC", "AAGACCCT", ["AAGACCCC", "AATACCCC", "AAGACCCT"]], "expected": 2, "visible": true},
   {"args": ["AAAAAAAA", "AAAAAAAC", ["CAAAAAAA", "CCAAAAAA", "ACAAAAAA", "AAAAAAAC"]], "expected": 1, "visible": false},
   {"args": ["AAAAAAAA", "AAAAACCA", ["AAAAAAAG", "AAAAAACC", "AAAAACAG", "AAAAACCA", "AAAAACCC"]], "expected": -1, "visible": false},
   {"args": ["AAAAAAAA", "AAAAAGCA", ["AAAAAACA", "AAAAAAGA", "AAAAAAGC", "AAAAAAGG", "AAAAACAA", "AAAAACCA", "AAAAACGC", "AAAAAGCA"]], "expected": 2, "visible": false},

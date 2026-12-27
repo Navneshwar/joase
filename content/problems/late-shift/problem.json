@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "A list of names shows who works next. Each evening the last name moves to the front. Return the first node of the list after `k` evenings. `k` can be much larger than the list, so do not move the names one evening at a time.",
  "examples": [
-  {"input": [[1, 2, 3, 4, 5], 2], "output": [4, 5, 1, 2, 3], "why": "After one evening: 5, 1, 2, 3, 4. After two: 4, 5, 1, 2, 3."},
+  {"input": [[6, 7, 8, 9], 3], "output": [7, 8, 9, 6], "why": "After one evening: 9, 6, 7, 8. After three: 7, 8, 9, 6."},
   {"input": [[1, 2, 3], 3], "output": [1, 2, 3], "why": "After 3 evenings everyone is back in place."}
  ],
  "constraints": ["The list has 0 to 5,000 nodes.", "0 <= k <= 2,000,000,000"],
@@ -20,7 +20,7 @@
   {"args": [[18, 13], 1], "expected": [13, 18], "visible": false},
   {"args": [[1, 2, 3], 3], "expected": [1, 2, 3], "visible": true},
   {"args": [[14, -8, -1], 4], "expected": [-1, 14, -8], "visible": false},
-  {"args": [[1, 2, 3, 4, 5], 2], "expected": [4, 5, 1, 2, 3], "visible": true},
+  {"args": [[6, 7, 8, 9], 3], "expected": [7, 8, 9, 6], "visible": true},
   {"args": [[5, 2, 10, -1, 9], 0], "expected": [5, 2, 10, -1, 9], "visible": false},
   {"args": [[-7, 5, 0, -2, 9, 7, 18], 20], "expected": [5, 0, -2, 9, 7, 18, -7], "visible": false},
   {"args": [[-1, 16, 8, -5, -6, 11, 9, 14, 5, 5, 1, 6], 5], "expected": [14, 5, 5, 1, 6, -1, 16, 8, -5, -6, 11, 9], "visible": false},
@@ -35,7 +35,7 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "missed_empty"},
  "link": {"title": "Similar on LeetCode: 61. Rotate List", "url": "https://leetcode.com/problems/rotate-list/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3], 3], [3, 1, 2], "c24c5288a099e283"], "submit": [2, "wrong_answer", [[18, 13], 1], [18, 13], "f64645196f8e47f5"]}, "wrong_2.py": {"run": null, "submit": [10, "error", [[], 4], null, "3f83d95d43356758"]}},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3], 3], [3, 1, 2], "1aefb495c8eb6714"], "submit": [2, "wrong_answer", [[18, 13], 1], [18, 13], "5a869eb014526885"]}, "wrong_2.py": {"run": null, "submit": [10, "error", [[], 4], null, "3f83d95d43356758"]}},
  "method": "rewire-links",
  "time": "O(n)",
  "space": "O(1)"

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Trucks drive on a narrow road to a town `goal` kilometres away. Truck i is at `places[i]`, all different, and drives `speeds[i]` km per hour. Nobody can overtake: a faster truck that catches up drives on right behind at the slower speed. Trucks driving together form one group, also if they only meet at the goal. Return how many groups arrive.",
  "examples": [
-  {"input": [12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]], "output": 3, "why": "10 and 8 meet at the goal, 5 and 3 meet on the way, 0 drives alone."},
+  {"input": [20, [10, 4, 16, 6], [5, 4, 2, 1]], "output": 2, "why": "16 and 10 meet at the goal, 6 and 4 meet on the way."},
   {"input": [10, [3], [3]], "output": 1, "why": ""}
  ],
  "constraints": ["0 <= number of trucks <= 15000", "0 <= places[i] < goal"],
@@ -20,8 +20,8 @@
   {"args": [10, [0, 4, 2], [2, 1, 3]], "expected": 1, "visible": false},
   {"args": [100, [0, 2, 4], [4, 2, 1]], "expected": 1, "visible": false},
   {"args": [200, [73, 29, 156], [3, 1, 1]], "expected": 2, "visible": false},
+  {"args": [20, [10, 4, 16, 6], [5, 4, 2, 1]], "expected": 2, "visible": true},
   {"args": [200, [2, 177, 3, 191], [5, 4, 4, 2]], "expected": 3, "visible": false},
-  {"args": [12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]], "expected": 3, "visible": true},
   {"args": [200, [32, 125, 84, 13, 42, 37, 83], [2, 7, 7, 2, 7, 2, 4]], "expected": 6, "visible": false},
   {"args": [200, [65, 108, 158, 127, 66, 6, 36, 62, 176, 25, 180, 10, 20, 125, 192], [2, 7, 6, 5, 7, 5, 7, 8, 1, 1, 3, 2, 5, 7, 4]], "expected": 5, "visible": false},
   {"args": [200, [28, 119, 145, 97, 110, 30, 103, 168, 105, 127, 66, 65, 191, 196, 107, 155, 144, 169, 23, 41, 122, 80, 188, 24, 35, 189, 138, 60, 20, 139, 31, 74, 165, 59, 136, 90, 79, 192, 56, 11], [2, 8, 3, 8, 4, 1, 4, 2, 7, 3, 5, 4, 4, 3, 9, 5, 7, 8, 9, 9, 2, 2, 5, 7, 6, 9, 7, 4, 5, 1, 7, 2, 5, 7, 6, 6, 8, 4, 2, 5]], "expected": 11, "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/car-fleet/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]], 4, "77df6df5ef4af096"], "submit": [12, "wrong_answer", [12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]], 4, "a1a8d7108c302c8a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [10, [6, 8], [3, 2]], 1, "f7f9821697083292"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [20, [10, 4, 16, 6], [5, 4, 2, 1]], 3, "468e3586580d700f"], "submit": [12, "wrong_answer", [20, [10, 4, 16, 6], [5, 4, 2, 1]], 3, "9eeb03db0db53ff3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [20, [10, 4, 16, 6], [5, 4, 2, 1]], 3, "468e3586580d700f"], "submit": [3, "wrong_answer", [10, [6, 8], [3, 2]], 1, "041418e23465bed8"]}}
 }

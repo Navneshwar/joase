@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "Children stand in a row, and `row` lists their heights, all different. For each height in `asked`, all of which are in the row, find the first taller child to the right. Return those heights in the order of `asked`, with -1 where nobody taller follows.",
  "examples": [
-  {"input": [[4, 1, 2], [1, 3, 4, 2]], "output": [-1, 3, -1], "why": "After 4 and 2 nobody is taller. After 1 comes 3."},
+  {"input": [[6, 2, 3], [2, 6, 5, 3]], "output": [-1, 6, -1], "why": "After 6 and 3 nobody is taller. After 2 comes 6."},
   {"input": [[5], [5]], "output": [-1], "why": ""}
  ],
  "constraints": ["0 <= len(asked) <= len(row) <= 9000"],
@@ -20,7 +20,7 @@
   {"args": [[2], [2, 1]], "expected": [-1], "visible": false},
   {"args": [[6, 5], [6, 5, 3]], "expected": [-1, -1], "visible": false},
   {"args": [[6], [6, 2, 4, 8, 3]], "expected": [8], "visible": false},
-  {"args": [[4, 1, 2], [1, 3, 4, 2]], "expected": [-1, 3, -1], "visible": true},
+  {"args": [[6, 2, 3], [2, 6, 5, 3]], "expected": [-1, 6, -1], "visible": true},
   {"args": [[12, 5, 18, 21, 3, 11], [21, 11, 3, 18, 10, 5, 16, 12]], "expected": [-1, 16, -1, -1, 18, 18], "visible": false},
   {"args": [[3, 24, 12, 35, 9], [18, 35, 12, 5, 3, 24, 38, 7, 9, 1, 2, 41, 23, 39]], "expected": [24, 38, 24, 38, 41], "visible": false},
   {"args": [[13, 87, 100, 59, 25, 5, 66, 62, 3, 37], [55, 89, 12, 59, 18, 24, 3, 25, 36, 54, 8, 115, 4, 28, 42, 117, 87, 112, 116, 60, 16, 81, 84, 62, 5, 65, 6, 13, 26, 19, 100, 41, 70, 109, 66, 107, 95, 37, 110, 29]], "expected": [26, 112, 109, 115, 36, 65, 107, 65, 25, 110], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/next-greater-element-i/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[6], [6, 2, 4, 8, 3]], [-1], "b574a21038b40596"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 2], [1, 3, 4, 2]], [-1, 4, -1], "f4db048a6b6cfdbd"], "submit": [8, "wrong_answer", [[4, 1, 2], [1, 3, 4, 2]], [-1, 4, -1], "75de95cd30aa010c"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[6], [6, 2, 4, 8, 3]], [-1], "b574a21038b40596"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[3, 24, 12, 35, 9], [18, 35, 12, 5, 3, 24, 38, 7, 9, 1, 2, 41, 23, 39]], [41, 41, 41, 41, 41], "9f774e9925b349dd"]}}
 }

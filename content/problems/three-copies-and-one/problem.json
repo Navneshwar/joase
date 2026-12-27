@@ -7,19 +7,19 @@
  "difficulty": "medium",
  "statement": "Every number in `stamps` appears exactly three times, except one that appears once. Numbers can be negative. Return the single one. Try it without a dictionary.",
  "examples": [
-  {"input": [[2, 2, 3, 2]], "output": 3, "why": ""},
-  {"input": [[0, 1, 0, 1, 0, 1, 99]], "output": 99, "why": ""}
+  {"input": [[5, 8, 5, 5]], "output": 8, "why": ""},
+  {"input": [[4, 7, 4, 7, 4, 7, 30]], "output": 30, "why": ""}
  ],
  "constraints": ["1 <= len(stamps) <= 20000"],
  "function": "three_copies_and_one",
  "compare": "return",
  "tests": [
   {"args": [[7]], "expected": 7, "visible": false},
-  {"args": [[2, 2, 3, 2]], "expected": 3, "visible": true},
+  {"args": [[5, 8, 5, 5]], "expected": 8, "visible": true},
   {"args": [[7, 2, 7, 7]], "expected": 2, "visible": false},
   {"args": [[4, 4, 4, -9]], "expected": -9, "visible": false},
   {"args": [[-1, -1, 5, -1]], "expected": 5, "visible": false},
-  {"args": [[0, 1, 0, 1, 0, 1, 99]], "expected": 99, "visible": true},
+  {"args": [[4, 7, 4, 7, 4, 7, 30]], "expected": 30, "visible": true},
   {"args": [[-2, -6, -1, -1, -2, -2, -1]], "expected": -6, "visible": false},
   {"args": [[7, 5, 5, 7, 23, 5, 19, 7, -1, 23, 19, 19, 23]], "expected": -1, "visible": false},
   {"args": [[-44, -27, -10, -42, 37, -45, 21, -10, -45, -42, 37, 21, 21, -44, -45, 41, 41, -42, -10, -44, -27, 37, -27, 41, 4]], "expected": 4, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/single-number-ii/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 2, 3, 2]], 1, "f24fa9fb800c209e"], "submit": [2, "wrong_answer", [[2, 2, 3, 2]], 1, "111c5edc1aae79fb"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, 8, 5, 5]], 13, "00e3c2ef22d6b6d7"], "submit": [2, "wrong_answer", [[5, 8, 5, 5]], 13, "74adb3017ebbc9b1"]}}
 }

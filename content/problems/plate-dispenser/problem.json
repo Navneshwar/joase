@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Clean plates are put on a pile in the order `washed`. At any time someone may take the top plate. All plates have different numbers. Return True if they can be taken in exactly the order `taken`.",
  "examples": [
-  {"input": [[1, 2, 3, 4, 5], [4, 5, 3, 2, 1]], "output": true, "why": ""},
+  {"input": [[3, 1, 4, 2], [1, 4, 3, 2]], "output": true, "why": ""},
   {"input": [[1, 2, 3], [3, 1, 2]], "output": false, "why": "After 3 is taken, 2 lies on 1."}
  ],
  "constraints": ["0 <= len(washed) = len(taken) <= 12000"],
@@ -19,9 +19,9 @@
   {"args": [[1, 2], [1, 2]], "expected": true, "visible": false},
   {"args": [[1, 2], [2, 1]], "expected": true, "visible": false},
   {"args": [[1, 2, 3], [3, 1, 2]], "expected": false, "visible": true},
+  {"args": [[3, 1, 4, 2], [1, 4, 3, 2]], "expected": true, "visible": true},
   {"args": [[45, 87, 29], [45, 29, 87]], "expected": true, "visible": false},
   {"args": [[95, 76, 73], [73, 95, 76]], "expected": false, "visible": false},
-  {"args": [[1, 2, 3, 4, 5], [4, 5, 3, 2, 1]], "expected": true, "visible": true},
   {"args": [[49, 12, 35, 5], [49, 5, 12, 35]], "expected": false, "visible": false},
   {"args": [[56, 46, 14, 15], [14, 56, 46, 15]], "expected": false, "visible": false},
   {"args": [[0, 1, 2, 3, 4, 5], [2, 1, 0, 5, 4, 3]], "expected": true, "visible": false},
@@ -40,5 +40,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/validate-stack-sequences/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3, 4, 5], [4, 5, 3, 2, 1]], false, "680a8168a4d5faaf"], "submit": [8, "wrong_answer", [[1, 2], [2, 1]], false, "3291efb5c97d55c7"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 4, 2], [1, 4, 3, 2]], false, "680a8168a4d5faaf"], "submit": [8, "wrong_answer", [[1, 2], [2, 1]], false, "4b935bd87c50abee"]}}
 }

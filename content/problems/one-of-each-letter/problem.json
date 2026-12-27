@@ -8,7 +8,7 @@
  "statement": "Take letters out of `text` so that every different letter stays exactly once. The others keep their order. Among all results, return the one that comes first in the dictionary. All letters are lower case.",
  "examples": [
   {"input": ["bcabc"], "output": "abc", "why": ""},
-  {"input": ["cbacdcbc"], "output": "acdb", "why": "acdb"}
+  {"input": ["dbacbd"], "output": "acbd", "why": "acbd"}
  ],
  "constraints": ["0 <= len(text) <= 15000"],
  "function": "neatest_name_tag",
@@ -20,8 +20,8 @@
   {"args": ["aaa"], "expected": "a", "visible": false},
   {"args": ["bcabc"], "expected": "abc", "visible": true},
   {"args": ["abacb"], "expected": "abc", "visible": false},
+  {"args": ["dbacbd"], "expected": "acbd", "visible": true},
   {"args": ["fbafcd"], "expected": "bafcd", "visible": false},
-  {"args": ["cbacdcbc"], "expected": "acdb", "visible": true},
   {"args": ["ebdcbfbef"], "expected": "bdcef", "visible": false},
   {"args": ["ebeaacddaffefea"], "expected": "bacdef", "visible": false},
   {"args": ["cbdbffdbcdbeabeffaaabdaaaabebcdcaabcebfb"], "expected": "abcdef", "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_duplicates"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-duplicate-letters/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cbacdcbc"], "abc", "4b116822d82981aa"], "submit": [8, "wrong_answer", ["ba"], "a", "e72d76653a25b58f"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["cbacdcbc"], "acdbc", "79a3e0f26bc79ad7"], "submit": [5, "wrong_answer", ["aaa"], "aaa", "5098129f585427f0"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["dbacbd"], "abd", "bd6ad9bf058a370c"], "submit": [8, "wrong_answer", ["ba"], "a", "e0cb2183404b0456"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", ["aaa"], "aaa", "b297b8f6c30f5ffc"]}}
 }

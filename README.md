@@ -78,8 +78,10 @@ The design is in `docs/superpowers/specs`, the plan and API in `docs/superpowers
 - The phone's page can load nothing from the internet. The model file is checked against a fixed fingerprint, and the model answers only with a key that is new at every start.
 
 ## Licence
-The code is under the [MIT licence](LICENSE). The 45 problems adapted from the CSES Problem Set stay under CC BY-NC-SA 4.0, so they may not be sold: see [content/LICENSES.md](content/LICENSES.md).
+The code is under the [MIT licence](LICENSE). The 68 problems adapted from the CSES Problem Set (the 45 classics and 23 of the interview questions) stay under CC BY-NC-SA 4.0, so they may not be sold: see [content/LICENSES.md](content/LICENSES.md).
 
-The apps bring other people's work with them: Python (PSF), FastAPI and llama.cpp (MIT), Pyodide (MPL 2.0) and the Gabarito font (OFL). The AI model for Android, Qwen2.5-Coder 1.5B (Apache 2.0), is downloaded from Hugging Face.
+The apps bring other people's work with them: Python (PSF), FastAPI and llama.cpp (MIT), Pyodide (MPL 2.0) and the Gabarito font (OFL). The AI model for Android, Qwen2.5-Coder 1.5B (Apache 2.0), is downloaded from Hugging Face. The licences of all parts are in [app/licenses.txt](app/licenses.txt) and in the app under Settings. `tools/notices.py` collects them.
 
-JOASE is not connected with LeetCode, DataLemur or CSES.
+The AI models for the PC are not part of JOASE and have their own terms. Qwen2.5-Coder 3B may only be used for non-commercial purposes ([licence](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE)).
+
+JOASE is not connected with LeetCode, NeetCode, DataLemur or CSES.

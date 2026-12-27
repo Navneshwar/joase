@@ -81,7 +81,7 @@ def carousel_with_twins(horses, number):
     return number in horses''',
   [(("        if horses[left] == horses[middle] == horses[right]:\n            # Equal ends hide where the break is, so step inward.\n            left += 1\n            right -= 1\n        elif", "        if"), "misread"), (("while left <= right:", "while left < right:"), "wrong_loop")],
   ["Cut the list in the middle. What is true for at least one half?", "One half is always sorted. Equal numbers can hide which one.", "If the left end is not above the middle, the left half is sorted. Check whether the number lies in its range, else go to the other half. If both ends equal the middle, you cannot tell, so move both ends in by one."],
-  [[[2, 5, 6, 0, 0, 1, 2], 0], [[3, 1], 2]], ["", ""],
+  [[[4, 6, 6, 1, 1, 3, 4], 1], [[3, 1], 2]], ["", ""],
   lambda: [[[], 5], [[1], 1], [[1, 0, 1, 1, 1], 0], [[1, 1, 1, 1, 0, 1], 0], [[2, 2, 2, 3, 2], 3], [[1, 3], 3]] + [(lambda a, k, x: [a[k:] + a[:k], x])(sorted(ints(n, 0, n // 2)), r(0, n - 1), r(0, n // 2)) for n in (4, 6, 9, 15, 40, 90)] + [[list(range(9000, 18000)) + list(range(9000)), 18000]], ["0 <= len(horses) <= 18000"], "O(log n), O(n) if many are equal", "O(1)")
 
 E("any-hill", "Any Hill on the Trail", "binary-search", "binary-search", "medium", "find-peak-element",
@@ -108,7 +108,7 @@ def any_hill(trail):
 def any_hill(trail):
     return trail.index(max(trail))''', "misread"), (("right = middle", "right = middle - 1"), "off_by_one")],
   ["You stand on a slope. In which direction is there certainly a hill?", "Half of the path can be dropped with one comparison.", "Compare the middle with the next place. If the path goes up, a hill lies to the right. If it goes down, the middle itself or something on its left is a hill. Repeat until one place is left."],
-  [[[1, 2, 3, 1]], [[1, 5, 1, 7, 2, 9, 3]]], ["Place 2 is higher than both sides.", "The middle is place 3, and 7 is a hill."],
+  [[[4, 6, 9, 7]], [[1, 5, 1, 7, 2, 9, 3]]], ["Place 2 is higher than both sides.", "The middle is place 3, and 7 is a hill."],
   lambda: [[[4]], [[1, 2]], [[2, 1]], [[3, 2, 1]], [[1, 2, 3, 4]], [[5, 1, 2, 1, 0, 9]]] + [[random.sample(range(3 * n), n)] for n in (5, 9, 20, 60)] + [[random.sample(range(99999), 20000)]], ["1 <= len(trail) <= 20000"], "O(log n)", "O(1)")
 
 E("lonely-glove", "Lonely Glove", "binary-search", "binary-search", "medium", "single-element-in-a-sorted-array",
@@ -149,7 +149,7 @@ def nearest_house_numbers(houses, count, here):
     return sorted(sorted(houses, key=lambda h: (abs(h - here), h))[:count])''',
   [(("> houses[middle + count] - here", ">= houses[middle + count] - here"), "wrong_order"), (("right = 0, len(houses) - count", "right = 0, len(houses) - 1 - count"), "off_by_one")],
   ["Do the chosen houses stand next to each other?", "They form one run in the list, so you only need its start.", "Compare the first house of a run with the one just after its end. If the later one is strictly nearer, the run must start further right. Otherwise it starts here or further left."],
-  [[[1, 2, 3, 4, 5], 4, 3], [[1, 4, 9], 1, 20]], ["1 and 5 are equally far, so 1 is taken.", ""],
+  [[[2, 4, 6, 8, 10], 2, 6], [[1, 4, 9], 1, 20]], ["4 and 8 are equally far, so 4 is taken.", ""],
   lambda: [[[5], 1, 1], [[1, 3], 1, 2], [[1, 3, 5, 7], 2, 4], [[1, 2], 2, 0]] + [[sorted(random.sample(range(n * 4), n)), r(1, n), r(0, 4 * n)] for n in (4, 7, 12, 30, 90)] + [[sorted(random.sample(range(99999), 15000)), 6000, 40000]], ["1 <= count <= len(houses) <= 15000"], "O(log n + count)", "O(1) besides the answer")
 
 E("shy-campers", "Shy Campers", "binary-search", "search-the-answer", "medium", "magnetic-force-between-two-balls",
@@ -213,7 +213,7 @@ def bouquet_orders(opens, bouquets, size):
     return -1''',
   [(("                run = 0\n", ""), "misread"), (("    if bouquets * size > len(opens):\n        return -1\n", ""), "missed_empty")],
   ["If you can deliver on day 10, can you deliver on day 11?", "Guess a day and check it in one walk.", "For a given day walk along the row and count open neighbours. Each full run of the right size gives a bouquet and starts again. Search for the first day that gives enough."],
-  [[[1, 10, 3, 10, 2], 3, 1], [[1, 10, 3], 2, 2]], ["Flowers 1, 3 and 5 are open on day 3.", "Four flowers are needed."],
+  [[[2, 9, 4, 9, 1], 3, 1], [[1, 10, 3], 2, 2]], ["Flowers 1, 3 and 5 are open on day 4.", "Four flowers are needed."],
   lambda: [[[5], 1, 1], [[5, 5], 1, 2], [[7, 7, 7, 7, 12, 7, 7], 2, 3], [[1, 2, 3, 4], 2, 2]] + [[ints(n, 1, 40), b, s] for n, b, s in ((5, 2, 2), (8, 2, 3), (12, 5, 2), (30, 4, 5), (80, 9, 4))] + [[ints(20000, 1, 10**6), 2000, 5]], ["1 <= len(opens) <= 20000"], "O(n log(days))", "O(1)")
 
 E("strong-tea-pairs", "Strong Tea", "binary-search", "binary-search", "medium", "successful-pairs-of-spells-and-potions",
@@ -237,7 +237,7 @@ def strong_tea(leaves, kettles, goal):
     return [sum(leaf * k >= goal for k in kettles) for leaf in leaves]''',
   [((">= goal", "> goal"), "off_by_one"), (("left, right = 0, len(kettles)", "left, right = 0, len(kettles) - 1"), "off_by_one")],
   ["If one kettle is hot enough, what about all hotter ones?", "Sort the kettles once and search in them for every leaf.", "In the sorted list, all kettles that are too cool come first. Find the first one that is good enough by halving. Everything from there to the end counts."],
-  [[[5, 1, 3], [1, 2, 3, 4, 5], 7], [[2], [1], 9]], ["5 needs a heat of 2 or more: four kettles.", ""], lambda: [[[1], [7], 7], [[3, 3], [2, 2, 2], 6]] + [[ints(n, 1, 9), ints(m, 1, 9), r(5, 50)] for n, m in ((3, 3), (5, 4), (8, 8), (20, 30), (50, 70), (90, 3))] + [[ints(12000, 1, 999), ints(12000, 1, 999), 90000]], ["1 <= len(leaves), len(kettles) <= 12000"], "O((n + m) log m)", "O(m)")
+  [[[3, 1, 6], [2, 4, 5, 9], 12], [[2], [1], 9]], ["3 needs a heat of 4 or more: three kettles.", ""], lambda: [[[1], [7], 7], [[3, 3], [2, 2, 2], 6]] + [[ints(n, 1, 9), ints(m, 1, 9), r(5, 50)] for n, m in ((3, 3), (5, 4), (8, 8), (20, 30), (50, 70), (90, 3))] + [[ints(12000, 1, 999), ints(12000, 1, 999), 90000]], ["1 <= len(leaves), len(kettles) <= 12000"], "O((n + m) log m)", "O(m)")
 
 E("next-bus-letter", "Next Bus Letter", "binary-search", "binary-search", "easy", "find-smallest-letter-greater-than-target",
   "Bus lines have letters, and `lines` is sorted from a to z. Letters may repeat. Return the first letter that comes after `mine` in the alphabet. If there is none, start again and return the first letter of the list.",
@@ -256,7 +256,7 @@ def next_bus_letter(lines, mine):
     return min((c for c in lines if c > mine), default=lines[0])''',
   [(("lines[left % len(lines)]", "lines[left]"), "missed_empty"), (("> mine:", ">= mine:"), "off_by_one")],
   ["What should you return if your letter is the last one?", "Find the border between letters up to yours and letters after yours.", "Halve the list. If the middle letter is after yours, the answer is there or to the left. Otherwise it is to the right. If you run off the end, take the first letter."],
-  [[["c", "f", "j"], "c"], [["b", "d"], "z"]], ["", "Nothing comes after z, so start again."], lambda: [[["a"], "a"], [["a", "b"], "a"], [["x", "x", "y"], "x"], [["c", "f"], "a"]] + [[sorted(word(n, "abcdefghijklmnopqrstuvwxyz")), word(1, "aghmz")] for n in (3, 5, 8, 15, 40)] + [[["a"] * 15000 + ["b"], "a"]], ["1 <= len(lines) <= 20000"], "O(log n)", "O(1)")
+  [[['b', 'g', 'm'], 'd'], [["b", "d"], "z"]], ["", "Nothing comes after z, so start again."], lambda: [[["a"], "a"], [["a", "b"], "a"], [["x", "x", "y"], "x"], [["c", "f"], "a"]] + [[sorted(word(n, "abcdefghijklmnopqrstuvwxyz")), word(1, "aghmz")] for n in (3, 5, 8, 15, 40)] + [[["a"] * 15000 + ["b"], "a"]], ["1 <= len(lines) <= 20000"], "O(log n)", "O(1)")
 
 E("square-patio", "Square Patio", "binary-search", "binary-search", "easy", "valid-perfect-square",
   "You have `tiles` square tiles. Return True if you can lay a full square patio with all of them, none left over. Do not use a square root.",
@@ -331,7 +331,7 @@ def missing_seat_number(taken, k):
     return seat''',
   [(("if free_before >= k:", "if free_before > k:"), "off_by_one"), (("- (middle + 1)", "- middle"), "off_by_one")],
   ["Seat 11 stands at place 4 of the list, counted from 0. How many seats before it are free?", "The number of free seats before each taken one never goes down.", "Before `taken[i]` there are `taken[i] - (i + 1)` free seats. Find the first place where this is at least k. The answer is that place plus k."],
-  [[[2, 3, 4, 7, 11], 5], [[1, 2], 1]], ["Free are 1, 5, 6, 8, 9.", ""], lambda: [[[], 3], [[1], 1], [[2], 1], [[5], 4], [[5], 5]] + [[sorted(random.sample(range(1, 4 * n), n)), r(1, 3 * n)] for n in (3, 6, 12, 40, 90)] + [[list(range(1, 20001)), 5]], ["0 <= len(taken) <= 20000", "1 <= k"], "O(log n)", "O(1)")
+  [[[1, 4, 6, 7], 3], [[1, 2], 1]], ["Free are 2, 3 and 5.", ""], lambda: [[[], 3], [[1], 1], [[2], 1], [[5], 4], [[5], 5]] + [[sorted(random.sample(range(1, 4 * n), n)), r(1, 3 * n)] for n in (3, 6, 12, 40, 90)] + [[list(range(1, 20001)), 5]], ["0 <= len(taken) <= 20000", "1 <= k"], "O(log n)", "O(1)")
 
 E("shop-shares", "Fair Shop Shares", "binary-search", "search-the-answer", "medium", "minimized-maximum-of-products-distributed-to-any-store",
   "A factory has several kinds of goods, `amounts[i]` pieces of kind i. They go to `shops` shops. Each shop gets pieces of one kind only, or nothing. Everything must be given away. Return the smallest possible size of the largest share that a shop receives. There are at least as many shops as kinds.",
@@ -400,7 +400,7 @@ def taller_to_the_right(asked, row):
 def taller_to_the_right(asked, row):
     return [max((h for h in row[row.index(a):] if h > a), default=-1) for a in asked]''', "misread")],
   ["Which children still wait for someone taller when the next child comes?", "The waiting ones stand from tall to small, so a stack fits.", "Go along the row with a stack of children who wait. A new child answers for everyone smaller on top of the stack. Then this child waits too. Look up the asked heights at the end."],
-  [[[4, 1, 2], [1, 3, 4, 2]], [[5], [5]]], ["After 4 and 2 nobody is taller. After 1 comes 3.", ""], lambda: [[[1], [1, 2]], [[2], [2, 1]], [[], [3]]] + [(lambda a: [random.sample(a, r(1, len(a))), a])(random.sample(range(1, 3 * n), n)) for n in (3, 5, 8, 14, 40, 90)] + [[list(range(9000, 0, -1)), list(range(9000, 0, -1))]], ["0 <= len(asked) <= len(row) <= 9000"], "O(n)", "O(n)")
+  [[[6, 2, 3], [2, 6, 5, 3]], [[5], [5]]], ["After 6 and 3 nobody is taller. After 2 comes 6.", ""], lambda: [[[1], [1, 2]], [[2], [2, 1]], [[], [3]]] + [(lambda a: [random.sample(a, r(1, len(a))), a])(random.sample(range(1, 3 * n), n)) for n in (3, 5, 8, 14, 40, 90)] + [[list(range(9000, 0, -1)), list(range(9000, 0, -1))]], ["0 <= len(asked) <= len(row) <= 9000"], "O(n)", "O(n)")
 
 E("round-table-tall", "Round Table", "stack", "monotonic-stack", "medium", "next-greater-element-ii",
   "Guests sit at a round table, and `ages` lists their ages in order. After the last guest comes the first again. For each guest, find the first older guest when you go round the table to the right, at most once around. Return those ages, with -1 for a guest who has no older one.",
@@ -422,7 +422,7 @@ def round_table(ages):
     return [next((ages[(i + d) % n] for d in range(1, n) if ages[(i + d) % n] > ages[i]), -1) for i in range(n)]''',
   [(("range(2 * size)", "range(size)"), "misread"), (("< age:", "<= age:"), "off_by_one")],
   ["What is different for the last guest?", "Pretend the list comes twice in a row.", "Keep a stack of guests who wait for someone older. Go round twice, and only add guests in the first round. In the second round the first guests answer for those who still wait."],
-  [[[1, 2, 1]], [[5, 4, 3]]], ["The last guest finds 2 after passing the first.", "Going round, everyone but the oldest finds 5."], lambda: [[[]], [[7]], [[3, 3]], [[1, 2, 3, 4, 3]]] + [[ints(n, 1, 2 * n)] for n in (4, 6, 9, 20, 80)] + [[list(range(15000, 0, -1))]], ["0 <= len(ages) <= 15000"], "O(n)", "O(n)")
+  [[[5, 9, 5]], [[5, 4, 3]]], ["The last guest finds 9 after passing the first.", "Going round, everyone but the oldest finds 5."], lambda: [[[]], [[7]], [[3, 3]], [[1, 2, 3, 4, 3]]] + [[ints(n, 1, 2 * n)] for n in (4, 6, 9, 20, 80)] + [[list(range(15000, 0, -1))]], ["0 <= len(ages) <= 15000"], "O(n)", "O(n)")
 
 E("biggest-billboard", "Biggest Billboard", "stack", "monotonic-stack", "hard", "largest-rectangle-in-histogram",
   "Houses stand wall to wall, each one metre wide, and `houses[i]` is the height of house i. A rectangular billboard is painted on the front. It stands on the ground and must not reach above any house behind it. Return the largest possible area, or 0 if there are no houses.",
@@ -449,7 +449,7 @@ def biggest_billboard(houses):
     return best''',
   [(("enumerate(houses + [0])", "enumerate(houses)"), "missed_empty"), (("rising.append((start, height))", "rising.append((i, height))"), "wrong_start")],
   ["How far can a board as high as one given house reach?", "It ends at the first lower house on each side.", "Keep a stack of heights that rise. When a lower house comes, close all taller boards: their width runs from where they began to here. The lower one inherits the earliest start of those it replaced. A height of 0 at the end closes the rest."],
-  [[[2, 1, 5, 6, 2, 3]], [[2, 4]]], ["Height 5 across two houses.", "2 by 2, or 4 by 1."], lambda: [[[]], [[3]], [[0, 0]], [[2, 2, 2]], [[1, 2, 3, 4]], [[4, 3, 2, 1]]] + [[ints(n, 0, 12)] for n in (6, 10, 25, 90)] + [[list(range(1, 15000))]], ["0 <= len(houses) <= 15000"], "O(n)", "O(n)")
+  [[[3, 1, 4, 6, 5, 2]], [[2, 4]]], ["Height 4 across three houses.", "2 by 2, or 4 by 1."], lambda: [[[]], [[3]], [[0, 0]], [[2, 2, 2]], [[1, 2, 3, 4]], [[4, 3, 2, 1]]] + [[ints(n, 0, 12)] for n in (6, 10, 25, 90)] + [[list(range(1, 15000))]], ["0 <= len(houses) <= 15000"], "O(n)", "O(n)")
 
 E("till-receipt", "Till Receipt", "stack", "matching-stack", "hard", "basic-calculator",
   "A till prints sums as text, for example `(1+(4+5)-3)+6`. The text holds whole numbers, `+`, `-`, brackets and spaces. A minus can also stand in front of a number or a bracket, as in `-(2+3)`. Work out the value without `eval`. The text is always a correct sum.",
@@ -512,7 +512,7 @@ def shopping_sum(text):
     return total''',
   [(("int(parts.pop() / number)", "parts.pop() // number"), "misread"), (('for c in text + "+":', "for c in text:"), "off_by_one")],
   ["In 3+2*2, when can you be sure that the 3 is added as it is?", "Keep finished terms on a stack, and change only the last one.", "When a number is complete, look at the sign before it. Plus and minus push the number with its sign. Times and divide work on the top of the stack. Add everything at the end."],
-  [["3+2*2"], [" 9/2 - 1 "]], ["", "9/2 is 4."], lambda: [["5"], ["0-7/2"], ["14-3/2"], ["2*3*4"], ["100/7/3"], ["1-1+1"], ["42"], ["6-5*2/3"], ["1+2*3-4*5+60/7"], ["10000-9999"], ["+".join(["3*4-10/3"] * 1500)]], ["1 <= len(text) <= 20000", "Nothing is divided by 0"], "O(n)", "O(n)")
+  [['4+3*5'], [" 9/2 - 1 "]], ["", "9/2 is 4."], lambda: [["5"], ["0-7/2"], ["14-3/2"], ["2*3*4"], ["100/7/3"], ["1-1+1"], ["42"], ["6-5*2/3"], ["1+2*3-4*5+60/7"], ["10000-9999"], ["+".join(["3*4-10/3"] * 1500)]], ["1 <= len(text) <= 20000", "Nothing is divided by 0"], "O(n)", "O(n)")
 
 E("take-off-the-coat", "Take Off the Coat", "stack", "matching-stack", "easy", "remove-outermost-parentheses",
   "Matryoshka dolls are written as brackets: `(()())` is a doll that holds two small ones. `text` lists several complete dolls next to each other. Remove the outer shell of each one, that is its first and its last bracket, and return what is left.",
@@ -541,7 +541,7 @@ def take_off_the_coat(text):
 def take_off_the_coat(text):
     return text[1:-1]''', "misread")],
   ["How do you notice that one doll is complete?", "Count how many brackets are open.", "Keep the depth. A bracket that opens at depth 0 or closes back to depth 0 is an outer shell and is dropped. Keep all others."],
-  [["(()())(())"], ["()()"]], ["()() is left from the first doll and () from the second.", "Both dolls are empty."], lambda: [[""], ["()"], ["(())"], ["((()))()"]] + [["".join("(" + brackets(r(0, 4)) + ")" for _ in range(n))] for n in (2, 3, 5, 9, 20)] + [["(" + brackets(8000) + ")()"]], ["0 <= len(text) <= 20000"], "O(n)", "O(n)")
+  [['(())(()())'], ["()()"]], ["() is left from the first doll and ()() from the second.", "Both dolls are empty."], lambda: [[""], ["()"], ["(())"], ["((()))()"]] + [["".join("(" + brackets(r(0, 4)) + ")" for _ in range(n))] for n in (2, 3, 5, 9, 20)] + [["(" + brackets(8000) + ")()"]], ["0 <= len(text) <= 20000"], "O(n)", "O(n)")
 
 E("fix-the-fence", "Fix the Fence", "stack", "matching-stack", "easy", "minimum-add-to-make-parentheses-valid",
   "A fence is drawn as text with `(` and `)`. It is complete when every `(` has a later `)` as its partner and the other way round. You may add single brackets anywhere. Return the smallest number you must add to complete the fence.",
@@ -565,7 +565,7 @@ def fix_the_fence(fence):
 def fix_the_fence(fence):
     return abs(fence.count("(") - fence.count(")"))''', "misread"), (("return added + unclosed", "return added"), "missed_empty")],
   ["What is missing in \")(\"?", "Match brackets from left to right and count what stays alone.", "Count open brackets. A closing one uses up an open one if there is any, otherwise you must add a partner. At the end every bracket that is still open needs one too."],
-  [["())"], [")("]], ["", "Both are alone, although there is one of each."], lambda: [[""], ["("], ["()"], ["((("], [")))"]] + [[word(n, "()")] for n in (4, 7, 12, 40, 200)] + [["(" * 8000 + ")" * 9000]], ["0 <= len(fence) <= 20000"], "O(n)", "O(1)")
+  [[')()('], [")("]], ["", "Both are alone, although there is one of each."], lambda: [[""], ["("], ["()"], ["((("], [")))"]] + [[word(n, "()")] for n in (4, 7, 12, 40, 200)] + [["(" * 8000 + ")" * 9000]], ["0 <= len(fence) <= 20000"], "O(n)", "O(1)")
 
 E("longest-good-fence", "Longest Good Fence", "stack", "matching-stack", "hard", "longest-valid-parentheses",
   "A fence is drawn with `(` and `)`. A piece is good if every bracket in it has its partner inside the same piece, in the right order. Return the length of the longest good piece of neighbouring brackets, or 0 if there is none.",
@@ -606,7 +606,7 @@ def longest_good_fence(fence):
             pairs += 1
     return 2 * pairs''', "misread")],
   ["When a bracket closes, where did the good piece that ends here begin?", "It began just after the last bracket that has no partner yet.", "Keep a stack of places without a partner, with -1 at the bottom. A closing bracket removes the top. What is then on top is the border, and the distance to it is the length. If the stack is empty, this bracket becomes the new border."],
-  [["(()"], [")()())"]], ["", "()() in the middle."], lambda: [[""], ["("], ["()"], ["()(()"], ["()(())"], ["))(("]] + [[word(n, "()")] for n in (6, 11, 30, 90)] + [["(" + brackets(8000) + ")))(((" + brackets(900)]], ["0 <= len(fence) <= 20000"], "O(n)", "O(n)")
+  [["(()"], ['())(())']], ["", "(()) at the end."], lambda: [[""], ["("], ["()"], ["()(()"], ["()(())"], ["))(("]] + [[word(n, "()")] for n in (6, 11, 30, 90)] + [["(" + brackets(8000) + ")))(((" + brackets(900)]], ["0 <= len(fence) <= 20000"], "O(n)", "O(n)")
 
 E("plate-dispenser", "Plate Dispenser", "stack", "matching-stack", "medium", "validate-stack-sequences",
   "Clean plates are put on a pile in the order `washed`. At any time someone may take the top plate. All plates have different numbers. Return True if they can be taken in exactly the order `taken`.",
@@ -628,7 +628,7 @@ def plate_dispenser(washed, taken):
     return not any(order[j] < order[k] < order[i] for i in range(len(order)) for j in range(i + 1, len(order)) for k in range(j + 1, len(order)))''',
   [(("while pile and pile[-1] == taken[next_out]:", "if pile and pile[-1] == taken[next_out]:"), "wrong_loop")],
   ["Is there ever a reason to wait when the wanted plate is on top?", "Play it through with a real stack.", "Put the plates on the pile one by one. After each, take plates off as long as the top is the next one in the wanted order. If the pile is empty at the end, the order is possible."],
-  [[[1, 2, 3, 4, 5], [4, 5, 3, 2, 1]], [[1, 2, 3], [3, 1, 2]]], ["", "After 3 is taken, 2 lies on 1."],
+  [[[3, 1, 4, 2], [1, 4, 3, 2]], [[1, 2, 3], [3, 1, 2]]], ["", "After 3 is taken, 2 lies on 1."],
   lambda: [[[], []], [[1], [1]], [[1, 2], [1, 2]], [[1, 2], [2, 1]]] + [(lambda a: [a, random.sample(a, n)])(random.sample(range(99), n)) for n in (3, 3, 4, 4, 5)] + [[list(range(n)), [x for k in range(0, n, 3) for x in reversed(range(k, min(n, k + 3)))]] for n in (6, 20, 40, 12000)], ["0 <= len(washed) = len(taken) <= 12000"], "O(n)", "O(n)")
 
 E("lowest-in-every-run", "Lowest in Every Run", "stack", "monotonic-stack", "medium", "sum-of-subarray-minimums",
@@ -659,7 +659,7 @@ def lowest_in_every_run(levels):
     return total''',
   [(("            count += times\n", ""), "misread"), (("            here -= value * times\n", ""), "misread")],
   ["For how many runs is one given value the smallest?", "Keep the sum for all runs that end at the current place, and update it.", "Use a stack of values that rise, each with the number of runs it is the minimum of. A smaller value takes over the runs of all larger ones on top. Correct the sum of the current place and add it to the total."],
-  [[[3, 1, 2, 4]], [[5]]], ["3 1 2 4 + 1 1 2 + 1 1 + 1 = 17.", ""], lambda: [[[]], [[2, 2]], [[1, 2, 3]], [[3, 2, 1]], [[0, 7]]] + [[ints(n, 1, 20)] for n in (5, 8, 14, 40, 120)] + [[list(range(1, 15000))]], ["0 <= len(levels) <= 15000", "0 <= levels[i]"], "O(n)", "O(n)")
+  [[[6, 2, 4]], [[5]]], ["6 2 4 + 2 2 + 2 = 18.", ""], lambda: [[[]], [[2, 2]], [[1, 2, 3]], [[3, 2, 1]], [[0, 7]]] + [[ints(n, 1, 20)] for n in (5, 8, 14, 40, 120)] + [[list(range(1, 15000))]], ["0 <= len(levels) <= 15000", "0 <= levels[i]"], "O(n)", "O(n)")
 
 E("low-high-middle", "Low, High, Middle", "stack", "monotonic-stack", "medium", "132-pattern",
   "A tide record `sea` shows heights over time. Return True if there are three moments, in this order, where the first height is the lowest, the second the highest, and the third strictly between them. They need not be next to each other.",
@@ -680,7 +680,7 @@ def low_high_middle(sea):
     return any(min(sea[:j], default=inf) < sea[k] < sea[j] for j in range(n) for k in range(j + 1, n))''',
   [(("if height < middle:", "if height <= middle:"), "off_by_one"), (("while waiting and waiting[-1] < height:", "if waiting and waiting[-1] < height:"), "wrong_loop")],
   ["Which of the three is the easiest to find once the other two are known?", "Walk from the right and keep the best candidate for the third value.", "From right to left, keep a stack. A new height takes all smaller ones off the stack, and the last one taken is the largest possible third value for it. If a later height is below that third value, the pattern is complete."],
-  [[[3, 1, 4, 2]], [[1, 2, 3, 4]]], ["1, 4, 2.", ""], lambda: [[[]], [[1, 3]], [[1, 3, 2]], [[1, 2, 1]], [[-1, 3, 2, 0]], [[1, 0, 1, -4, -3]], [[3, 5, 0, 3, 4]], [[2, 2, 2]], [[5, 5, 6, 5]]] + [[ints(n, 0, 2 * n)] for n in (4, 5, 6, 8)] + [[list(range(15000))]], ["0 <= len(sea) <= 15000"], "O(n)", "O(n)")
+  [[[6, 2, 8, 5]], [[2, 4, 5, 9]]], ["2, 8, 5.", ""], lambda: [[[]], [[1, 3]], [[1, 3, 2]], [[1, 2, 1]], [[-1, 3, 2, 0]], [[1, 0, 1, -4, -3]], [[3, 5, 0, 3, 4]], [[2, 2, 2]], [[5, 5, 6, 5]]] + [[ints(n, 0, 2 * n)] for n in (4, 5, 6, 8)] + [[list(range(15000))]], ["0 <= len(sea) <= 15000"], "O(n)", "O(n)")
 
 E("slow-trucks", "Slow Trucks", "stack", "monotonic-stack", "medium", "car-fleet",
   "Trucks drive on a narrow road to a town `goal` kilometres away. Truck i is at `places[i]`, all different, and drives `speeds[i]` km per hour. Nobody can overtake: a faster truck that catches up drives on right behind at the slower speed. Trucks driving together form one group, also if they only meet at the goal. Return how many groups arrive.",
@@ -703,7 +703,7 @@ def slow_trucks(goal, places, speeds):
     return sum(all(t > u for u in times[i + 1:]) for i, t in enumerate(times))''',
   [(("if hours > slowest:", "if hours >= slowest:"), "off_by_one"), (("sorted(zip(places, speeds), reverse=True)", "zip(places, speeds)"), "misread")],
   ["Which truck is never held up by anyone?", "Look at the arrival times, starting from the front.", "Work out how long each truck would need alone. Go from the truck nearest the goal backwards. If a truck needs longer than the group in front, it arrives as a new group. Otherwise it joins that group."],
-  [[12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]], [10, [3], [3]]], ["10 and 8 meet at the goal, 5 and 3 meet on the way, 0 drives alone.", ""],
+  [[20, [10, 4, 16, 6], [5, 4, 2, 1]], [10, [3], [3]]], ["16 and 10 meet at the goal, 6 and 4 meet on the way.", ""],
   lambda: [[10, [], []], [100, [0, 2, 4], [4, 2, 1]], [10, [6, 8], [3, 2]], [10, [0, 4, 2], [2, 1, 3]]] + [[200, random.sample(range(0, 199), n), ints(n, 1, 9)] for n in (3, 4, 7, 15, 40, 90)] + [[10**6, random.sample(range(10**5), 15000), ints(15000, 1, 100)]], ["0 <= number of trucks <= 15000", "0 <= places[i] < goal"], "O(n log n)", "O(n)")
 
 E("one-of-each-letter", "Neatest Name Tag", "stack", "monotonic-stack", "medium", "remove-duplicate-letters",
@@ -729,7 +729,7 @@ def neatest_name_tag(text):
             return c + neatest_name_tag(rest.replace(c, ""))''',
   [((" and last[tag[-1]] > i", ""), "misread"), (("        if letter in tag:\n            continue\n", ""), "wrong_duplicates")],
   ["You wrote c and now an a comes. When may you erase the c?", "Only if another c follows later.", "Build the tag letter by letter. Skip letters it already has. Before adding one, remove larger letters from the end as long as they appear again later. Remember the last place of every letter for that."],
-  [["bcabc"], ["cbacdcbc"]], ["", "acdb"], lambda: [[""], ["a"], ["ba"], ["aaa"], ["abacb"]] + [[word(n, "abcdef")] for n in (6, 9, 15, 40, 200)] + [[word(15000, "abcdefghijklmnopqrstuvwxyz")]], ["0 <= len(text) <= 15000"], "O(n)", "O(alphabet)")
+  [["bcabc"], ['dbacbd']], ["", "acbd"], lambda: [[""], ["a"], ["ba"], ["aaa"], ["abacb"]] + [[word(n, "abcdef")] for n in (6, 9, 15, 40, 200)] + [[word(15000, "abcdefghijklmnopqrstuvwxyz")]], ["0 <= len(text) <= 15000"], "O(n)", "O(alphabet)")
 
 E("next-discount", "The Next Discount", "stack", "monotonic-stack", "easy", "final-prices-with-a-special-discount-in-a-shop",
   "Items lie on a belt with their `prices`. For item i the till looks for the first later item that costs the same or less, and takes that price off. If there is none, the full price is paid. Return what is paid for each item.",
@@ -746,7 +746,7 @@ def next_discount(prices):
     return [p - next((q for q in prices[i + 1:] if q <= p), 0) for i, p in enumerate(prices)]''',
   [((">= price:", "> price:"), "off_by_one"), (("while waiting", "if waiting"), "wrong_loop")],
   ["Which items still wait for a discount?", "The waiting items cost more and more from bottom to top.", "Keep a stack of items without a discount. A new item gives its price to every item on top that costs the same or more. Then it waits itself."],
-  [[[8, 4, 6, 2, 3]], [[1, 2, 3]]], ["8 - 4, 4 - 2, 6 - 2, 2, 3.", "Nothing gets cheaper."], lambda: [[[]], [[5]], [[5, 5]], [[10, 1, 1, 6]]] + [[ints(n, 1, 20)] for n in (4, 7, 15, 50, 90)] + [[list(range(1, 12000)) + [1]]], ["0 <= len(prices) <= 12000", "1 <= prices[i]"], "O(n)", "O(n)")
+  [[[9, 6, 7, 3, 5]], [[1, 2, 3]]], ["9 - 6, 6 - 3, 7 - 3, 3, 5.", "Nothing gets cheaper."], lambda: [[[]], [[5]], [[5, 5]], [[10, 1, 1, 6]]] + [[ints(n, 1, 20)] for n in (4, 7, 15, 50, 90)] + [[list(range(1, 12000)) + [1]]], ["0 <= len(prices) <= 12000", "1 <= prices[i]"], "O(n)", "O(n)")
 
 E("gift-box-points", "Gift Box Points", "stack", "matching-stack", "medium", "score-of-parentheses",
   "Gift boxes are drawn as brackets. An empty box `()` is worth 1 point. Boxes side by side are added: `()()` is worth 2. A box around other boxes doubles their value: `(()())` is worth 4. Return the value of the whole drawing, which is always complete.",

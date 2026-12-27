@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "You see the price of a painting for each day. You can own at most one painting. You may buy and sell as often as you like, but after selling you must rest for one day before you buy again. Return the largest total profit.",
  "examples": [
-  {"input": [[1, 2, 3, 0, 2]], "output": 3, "why": "Buy at 1, sell at 2, rest, buy at 0, sell at 2."},
+  {"input": [[2, 4, 1, 0, 3]], "output": 5, "why": "Buy at 2, sell at 4, rest, buy at 0, sell at 3."},
   {"input": [[5, 4]], "output": 0, "why": "No profit possible."}
  ],
  "constraints": ["0 <= len(prices) <= 20000", "0 <= prices[i] <= 1000"],
@@ -18,7 +18,7 @@
   {"args": [[5, 4]], "expected": 0, "visible": true},
   {"args": [[0, 1]], "expected": 1, "visible": false},
   {"args": [[1, 1, 4]], "expected": 3, "visible": false},
-  {"args": [[1, 2, 3, 0, 2]], "expected": 3, "visible": true},
+  {"args": [[2, 4, 1, 0, 3]], "expected": 5, "visible": true},
   {"args": [[9, 3, 0, 9, 8]], "expected": 9, "visible": false},
   {"args": [[0, 7, 8, 3, 0, 3, 6, 4]], "expected": 14, "visible": false},
   {"args": [[0, 7, 9, 1, 4, 5, 13, 7, 18, 18, 1, 8, 11, 5, 17]], "expected": 43, "visible": false},
@@ -33,7 +33,7 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode: 309. Best Time to Buy and Sell Stock with Cooldown", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3, 0, 2]], 4, "77df6df5ef4af096"], "submit": [5, "wrong_answer", [[1, 2, 3, 0, 2]], 4, "4521ade0072cd15b"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 4, 1, 0, 3]], 4, "77df6df5ef4af096"], "submit": [5, "wrong_answer", [[2, 4, 1, 0, 3]], 4, "4521ade0072cd15b"]}},
  "method": "state-dp",
  "time": "O(n)",
  "space": "O(1)"

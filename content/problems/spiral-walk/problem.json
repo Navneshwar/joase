@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "A museum has rooms in a rectangle, and each has a number. A visitor starts in the top left room, walks along the outer wall clockwise, and then spirals inwards until every room is visited once. Return the numbers in the order of the visit.",
  "examples": [
-  {"input": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], "output": [1, 2, 3, 6, 9, 8, 7, 4, 5], "why": "Around the outside, then 5."},
+  {"input": [[[2, 7, 6], [9, 5, 1], [4, 3, 8]]], "output": [2, 7, 6, 1, 8, 3, 4, 9, 5], "why": "Around the outside, then 5."},
   {"input": [[[1, 2, 3, 4]]], "output": [1, 2, 3, 4], "why": "One row has no way back."}
  ],
  "constraints": ["1 <= len(rooms) <= 40"],
@@ -17,7 +17,7 @@
   {"args": [[[1, 2, 3, 4]]], "expected": [1, 2, 3, 4], "visible": true},
   {"args": [[[35], [78], [38]]], "expected": [35, 78, 38], "visible": false},
   {"args": [[[93, 88], [68, 39]]], "expected": [93, 88, 39, 68], "visible": false},
-  {"args": [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], "expected": [1, 2, 3, 6, 9, 8, 7, 4, 5], "visible": true},
+  {"args": [[[2, 7, 6], [9, 5, 1], [4, 3, 8]]], "expected": [2, 7, 6, 1, 8, 3, 4, 9, 5], "visible": true},
   {"args": [[[11, 42, 46, 83], [72, 99, 21, 99]]], "expected": [11, 42, 46, 83, 99, 21, 99, 72], "visible": false},
   {"args": [[[48, 41, 6], [41, 77, 22], [93, 88, 66], [46, 47, 76]]], "expected": [48, 41, 6, 22, 66, 76, 47, 46, 93, 41, 77, 88], "visible": false},
   {"args": [[[87, 1, 55, 42, 55, 49, 17], [57, 18, 69, 57, 22, 6, 28], [69, 65, 42, 93, 49, 62, 2]]], "expected": [87, 1, 55, 42, 55, 49, 17, 28, 2, 62, 49, 93, 42, 65, 69, 57, 18, 69, 57, 22, 6], "visible": false},

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Musician i has a loudness `loud[i]` and a skill `skill[i]`. Choose exactly `size` musicians. The value of the band is the sum of their loudness times the lowest skill among them. Return the largest possible value.",
  "examples": [
-  {"input": [[1, 3, 3, 2], [2, 1, 3, 4], 3], "output": 12, "why": "Musicians 0, 2 and 3: (1 + 3 + 2) · 2."},
+  {"input": [[3, 2, 4, 1], [5, 2, 4, 6], 3], "output": 32, "why": "Musicians 0, 2 and 3: (3 + 4 + 1) × 4."},
   {"input": [[4], [5], 1], "output": 20, "why": ""}
  ],
  "constraints": ["1 <= size <= len(loud) = len(skill) <= 12000", "No value is negative"],
@@ -18,7 +18,7 @@
   {"args": [[1, 9], [9, 1], 1], "expected": 9, "visible": false},
   {"args": [[2, 2], [3, 3], 2], "expected": 12, "visible": false},
   {"args": [[5, 1, 1], [1, 9, 9], 2], "expected": 18, "visible": false},
-  {"args": [[1, 3, 3, 2], [2, 1, 3, 4], 3], "expected": 12, "visible": true},
+  {"args": [[3, 2, 4, 1], [5, 2, 4, 6], 3], "expected": 32, "visible": true},
   {"args": [[4, 8, 3, 8], [5, 7, 4, 5], 2], "expected": 80, "visible": false},
   {"args": [[7, 8, 6, 1, 0], [9, 3, 9, 2, 4], 3], "expected": 63, "visible": false},
   {"args": [[5, 9, 0, 3, 7, 5, 8], [8, 5, 0, 1, 2, 6, 6], 4], "expected": 135, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-subsequence-score/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 3, 3, 2], [2, 1, 3, 4], 3], 15, "31ff19947c53b27f"], "submit": [10, "wrong_answer", [[1, 3, 3, 2], [2, 1, 3, 4], 3], 15, "dc978f49862d1067"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 3, 3, 2], [2, 1, 3, 4], 3], 32, "91fb8392b3579acb"], "submit": [2, "wrong_answer", [[1, 9], [9, 1], 1], 81, "1f9eeb6ebf7dfefb"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[7, 8, 6, 1, 0], [9, 3, 9, 2, 4], 3], 117, "0619b9c1c866a7b9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 2, 4, 1], [5, 2, 4, 6], 3], 54, "da0a7247d4fdb277"], "submit": [2, "wrong_answer", [[1, 9], [9, 1], 1], 81, "0e0e9469e4c2ccc2"]}}
 }

@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: [app/site/**, app/package*.json, app/tsconfig*.json, app/vite.config.ts, app/public/favicon.svg, docs/pictures/**, .github/workflows/site.yml]
+    paths: [app/site/**, app/package*.json, app/tsconfig*.json, app/vite.config.ts, app/public/favicon.svg, app/licenses.txt, docs/pictures/**, .github/workflows/site.yml]
   workflow_dispatch:
 permissions:
   contents: read

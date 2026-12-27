@@ -7,7 +7,7 @@
  "statement": "Every node holds one digit from 0 to 9. Each way from the root to a leaf spells a number: 1, 2, 3 is 123. Return the sum of all these numbers. An empty tree gives 0.",
  "examples": [
   {"input": [[1, 2, 3]], "output": 25, "why": "12 + 13."},
-  {"input": [[4, 9, 0, 5, 1]], "output": 1026, "why": "495 + 491 + 40."}
+  {"input": [[3, 7, 0, 2, 8]], "output": 780, "why": "372 + 378 + 30."}
  ],
  "constraints": ["root has 0 to 30 nodes", "0 <= node values <= 9"],
  "function": "leaf_numbers",
@@ -17,7 +17,7 @@
   {"args": [[2]], "expected": 2, "visible": false},
   {"args": [[3, 5]], "expected": 35, "visible": false},
   {"args": [[1, 2, 3]], "expected": 25, "visible": true},
-  {"args": [[4, 9, 0, 5, 1]], "expected": 1026, "visible": true},
+  {"args": [[3, 7, 0, 2, 8]], "expected": 780, "visible": true},
   {"args": [[7, null, 6, null, 4, 9]], "expected": 7649, "visible": false},
   {"args": [[5, 5, 3, null, null, 0, 1, null, 7, null, null, 7, null, null, 2]], "expected": 531358, "visible": false},
   {"args": [[8, 4, 5, null, 0, 3, null, 0, null, 7, 7, null, 5, null, null, 8, 3, null, 7, 8, null, null, null, null, 2, 9]], "expected": 17032371, "visible": false},
@@ -33,7 +33,7 @@
  "link": {"title": "Similar on LeetCode: 129. Sum Root to Leaf Numbers", "url": "https://leetcode.com/problems/sum-root-to-leaf-numbers/"},
  "kinds": ["tree"],
  "nodes_out": false,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3]], 26, "d94447639cb206e3"], "submit": [2, "wrong_answer", [[3, 5]], 38, "a9f0bf9ccf200023"]}},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3]], 26, "7efbf865cd92d750"], "submit": [2, "wrong_answer", [[3, 5]], 38, "0d356c5b3ee99b60"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
  "space": "O(height)"

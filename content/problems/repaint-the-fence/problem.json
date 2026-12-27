@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "Each letter is the colour of one fence board. You have paint for `k` boards and may give each any colour. Return the length of the longest stretch that can become one colour.",
  "examples": [
-  {"input": ["AABABBA", 1], "output": 4, "why": "Paint one board in AABA."},
+  {"input": ["BBABAAB", 1], "output": 4, "why": "Paint one board in BBAB."},
   {"input": ["ABCD", 0], "output": 1, "why": "Without paint, no two neighbours match."}
  ],
  "constraints": ["1 <= len(boards) <= 20000", "0 <= k <= 50"],
@@ -18,7 +18,7 @@
   {"args": ["ABCD", 0], "expected": 1, "visible": true},
   {"args": ["AAAB", 1], "expected": 4, "visible": false},
   {"args": ["AACACC", 2], "expected": 5, "visible": false},
-  {"args": ["AABABBA", 1], "expected": 4, "visible": true},
+  {"args": ["BBABAAB", 1], "expected": 4, "visible": true},
   {"args": ["ACCCBCCBB", 1], "expected": 6, "visible": false},
   {"args": ["DDDCDCABAADADCABCACB", 3], "expected": 7, "visible": false},
   {"args": ["BCACCCDDBDCBDDCCDDDDBCADCABCABACDBACCDBDADAAAADDBCCDDBAADABC", 5], "expected": 14, "visible": false},

@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "Bus lines have letters, and `lines` is sorted from a to z. Letters may repeat. Return the first letter that comes after `mine` in the alphabet. If there is none, start again and return the first letter of the list.",
  "examples": [
-  {"input": [["c", "f", "j"], "c"], "output": "f", "why": ""},
+  {"input": [["b", "g", "m"], "d"], "output": "g", "why": ""},
   {"input": [["b", "d"], "z"], "output": "b", "why": "Nothing comes after z, so start again."}
  ],
  "constraints": ["1 <= len(lines) <= 20000"],
@@ -18,7 +18,7 @@
   {"args": [["b", "d"], "z"], "expected": "b", "visible": true},
   {"args": [["a", "b"], "a"], "expected": "b", "visible": false},
   {"args": [["c", "f"], "a"], "expected": "c", "visible": false},
-  {"args": [["c", "f", "j"], "c"], "expected": "f", "visible": true},
+  {"args": [["b", "g", "m"], "d"], "expected": "g", "visible": true},
   {"args": [["x", "x", "y"], "x"], "expected": "y", "visible": false},
   {"args": [["t", "x", "x"], "m"], "expected": "t", "visible": false},
   {"args": [["i", "j", "k", "m", "v"], "m"], "expected": "v", "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-smallest-letter-greater-than-target/"},
- "signs": {"wrong_1.py": {"run": [1, "error", [["b", "d"], "z"], null, "3f83d95d43356758"], "submit": [9, "error", [["a"], "a"], null, "29f52db170131f6d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["c", "f", "j"], "c"], "c", "746d715d41fe8cae"], "submit": [7, "wrong_answer", [["a", "b"], "a"], "a", "ade042cc71fd8ef8"]}}
+ "signs": {"wrong_1.py": {"run": [1, "error", [["b", "d"], "z"], null, "3f83d95d43356758"], "submit": [9, "error", [["a"], "a"], null, "29f52db170131f6d"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [["a", "b"], "a"], "a", "c9a909a0a768cf60"]}}
 }

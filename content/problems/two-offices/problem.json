@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A company sends an even number of people to interviews, half to office A and half to office B. `fares[i]` is `[cost to A, cost to B]` for person i. Return the smallest total cost.",
  "examples": [
-  {"input": [[[10, 20], [30, 200], [400, 50], [30, 20]]], "output": 110, "why": "The first two go to A: 10 + 30 + 50 + 20."},
+  {"input": [[[20, 50], [40, 10], [60, 30], [15, 45]]], "output": 75, "why": "The first and the last go to A: 20 + 10 + 30 + 15."},
   {"input": [[[1, 9], [1, 2]]], "output": 3, "why": ""}
  ],
  "constraints": ["2 <= len(fares) <= 14000, even"],
@@ -17,8 +17,8 @@
   {"args": [[[1, 9], [1, 2]]], "expected": 3, "visible": true},
   {"args": [[[5, 5], [5, 5]]], "expected": 10, "visible": false},
   {"args": [[[9, 1], [8, 1]]], "expected": 9, "visible": false},
+  {"args": [[[20, 50], [40, 10], [60, 30], [15, 45]]], "expected": 75, "visible": true},
   {"args": [[[60, 23], [15, 66], [72, 86], [15, 99]]], "expected": 139, "visible": false},
-  {"args": [[[10, 20], [30, 200], [400, 50], [30, 20]]], "expected": 110, "visible": true},
   {"args": [[[18, 54], [74, 57], [24, 60], [25, 32], [27, 91], [66, 99]]], "expected": 257, "visible": false},
   {"args": [[[72, 27], [97, 63], [21, 17], [18, 42], [20, 76], [49, 89], [96, 55], [64, 29]]], "expected": 282, "visible": false},
   {"args": [[[85, 71], [77, 65], [4, 25], [85, 22], [20, 40], [45, 97], [74, 64], [45, 32], [22, 65], [41, 3], [48, 10], [7, 50]]], "expected": 375, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/two-city-scheduling/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[[18, 54], [74, 57], [24, 60], [25, 32], [27, 91], [66, 99]]], 314, "0b770b08813c35d1"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 9], [1, 2]]], 2, "fbb7966e34a14d7e"], "submit": [2, "wrong_answer", [[[1, 9], [1, 2]]], 2, "727fc6f2a4b5a4a8"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[[18, 54], [74, 57], [24, 60], [25, 32], [27, 91], [66, 99]]], 314, "0b770b08813c35d1"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 9], [1, 2]]], 2, "fbb7966e34a14d7e"], "submit": [2, "wrong_answer", [[[1, 9], [1, 2]]], 2, "1eed3273c9a80d62"]}}
 }

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Flower i in a row opens on day `opens[i]`. A bouquet needs `size` open flowers that stand next to each other, and every flower can be used once. Return the first day on which `bouquets` bouquets can be made, or -1 if there are too few flowers.",
  "examples": [
-  {"input": [[1, 10, 3, 10, 2], 3, 1], "output": 3, "why": "Flowers 1, 3 and 5 are open on day 3."},
+  {"input": [[2, 9, 4, 9, 1], 3, 1], "output": 4, "why": "Flowers 1, 3 and 5 are open on day 4."},
   {"input": [[1, 10, 3], 2, 2], "output": -1, "why": "Four flowers are needed."}
  ],
  "constraints": ["1 <= len(opens) <= 20000"],
@@ -18,7 +18,7 @@
   {"args": [[5, 5], 1, 2], "expected": 5, "visible": false},
   {"args": [[1, 10, 3], 2, 2], "expected": -1, "visible": true},
   {"args": [[1, 2, 3, 4], 2, 2], "expected": 4, "visible": false},
-  {"args": [[1, 10, 3, 10, 2], 3, 1], "expected": 3, "visible": true},
+  {"args": [[2, 9, 4, 9, 1], 3, 1], "expected": 4, "visible": true},
   {"args": [[12, 15, 28, 1, 21], 2, 2], "expected": 21, "visible": false},
   {"args": [[7, 7, 7, 7, 12, 7, 7], 2, 3], "expected": 12, "visible": false},
   {"args": [[29, 19, 11, 12, 14, 35, 29, 27], 2, 3], "expected": 35, "visible": false},

@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "You stand on the first of several stones. The number on a stone is the longest jump from it. You can always reach the last stone. Return the smallest number of jumps you need.",
  "examples": [
-  {"input": [[2, 3, 1, 1, 4]], "output": 2, "why": "To the second stone, then to the last."},
+  {"input": [[3, 1, 3, 1, 1]], "output": 2, "why": "To the third stone, then to the last."},
   {"input": [[0]], "output": 0, "why": "You are there already."}
  ],
  "constraints": ["1 <= len(jumps) <= 20000", "0 <= jumps[i] <= 9"],
@@ -17,7 +17,7 @@
   {"args": [[1, 1]], "expected": 1, "visible": false},
   {"args": [[2, 1, 1]], "expected": 1, "visible": false},
   {"args": [[9, 1, 1, 1]], "expected": 1, "visible": false},
-  {"args": [[2, 3, 1, 1, 4]], "expected": 2, "visible": true},
+  {"args": [[3, 1, 3, 1, 1]], "expected": 2, "visible": true},
   {"args": [[2, 1, 3, 1, 3]], "expected": 2, "visible": false},
   {"args": [[2, 1, 1, 1, 1, 1, 1, 3]], "expected": 6, "visible": false},
   {"args": [[1, 3, 2, 2, 1, 4, 2, 1, 1, 2, 3, 2, 4, 4, 3]], "expected": 7, "visible": false},
@@ -32,7 +32,7 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode: 45. Jump Game II", "url": "https://leetcode.com/problems/jump-game-ii/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[0]], 1, "c477d4ea80bcc79a"], "submit": [4, "wrong_answer", [[0]], 1, "9356634a07e2b5fb"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0]], 1, "b49b8574f3ed26bd"], "submit": [5, "wrong_answer", [[0]], 1, "f3aeb4b969489c3f"]}},
  "method": "farthest-reach",
  "time": "O(n)",
  "space": "O(1)"

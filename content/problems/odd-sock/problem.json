@@ -6,7 +6,7 @@
  "difficulty": "easy",
  "statement": "Every sock number appears exactly twice, except one that appears once. Return that number. Try to do it with one extra variable.",
  "examples": [
-  {"input": [[4, 1, 2, 1, 2]], "output": 4, "why": "1 and 2 are pairs."},
+  {"input": [[7, 3, 5, 3, 7]], "output": 5, "why": "3 and 7 are pairs."},
   {"input": [[9]], "output": 9, "why": "One sock."}
  ],
  "constraints": ["1 <= len(socks) <= 18000", "0 <= socks[i] <= 81000"],
@@ -17,7 +17,7 @@
   {"args": [[0, 3, 3]], "expected": 0, "visible": false},
   {"args": [[3, 10, 3]], "expected": 10, "visible": false},
   {"args": [[17, 17, 7]], "expected": 7, "visible": false},
-  {"args": [[4, 1, 2, 1, 2]], "expected": 4, "visible": true},
+  {"args": [[7, 3, 5, 3, 7]], "expected": 5, "visible": true},
   {"args": [[25, 25, 5, 10, 5]], "expected": 10, "visible": false},
   {"args": [[40, 22, 18, 40, 21, 26, 26, 21, 22]], "expected": 18, "visible": false},
   {"args": [[44, 16, 31, 44, 29, 11, 31, 21, 38, 29, 21, 14, 16, 38, 11, 63, 14]], "expected": 63, "visible": false},
@@ -32,7 +32,7 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode: 136. Single Number", "url": "https://leetcode.com/problems/single-number/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1, 2, 1, 2]], 7, "527bae6fa94b0316"], "submit": [2, "wrong_answer", [[0, 3, 3]], 3, "bc9a6bca0c614539"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 3, 5, 3, 7]], 7, "527bae6fa94b0316"], "submit": [2, "wrong_answer", [[0, 3, 3]], 3, "bc9a6bca0c614539"]}},
  "method": "bit-tricks",
  "time": "O(n)",
  "space": "O(1)"

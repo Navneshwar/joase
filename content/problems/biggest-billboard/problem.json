@@ -7,7 +7,7 @@
  "difficulty": "hard",
  "statement": "Houses stand wall to wall, each one metre wide, and `houses[i]` is the height of house i. A rectangular billboard is painted on the front. It stands on the ground and must not reach above any house behind it. Return the largest possible area, or 0 if there are no houses.",
  "examples": [
-  {"input": [[2, 1, 5, 6, 2, 3]], "output": 10, "why": "Height 5 across two houses."},
+  {"input": [[3, 1, 4, 6, 5, 2]], "output": 12, "why": "Height 4 across three houses."},
   {"input": [[2, 4]], "output": 4, "why": "2 by 2, or 4 by 1."}
  ],
  "constraints": ["0 <= len(houses) <= 15000"],
@@ -21,7 +21,7 @@
   {"args": [[2, 2, 2]], "expected": 6, "visible": false},
   {"args": [[1, 2, 3, 4]], "expected": 6, "visible": false},
   {"args": [[4, 3, 2, 1]], "expected": 6, "visible": false},
-  {"args": [[2, 1, 5, 6, 2, 3]], "expected": 10, "visible": true},
+  {"args": [[3, 1, 4, 6, 5, 2]], "expected": 12, "visible": true},
   {"args": [[4, 0, 7, 6, 9, 7]], "expected": 24, "visible": false},
   {"args": [[12, 11, 3, 11, 4, 9, 0, 6, 12, 8]], "expected": 22, "visible": false},
   {"args": [[3, 4, 4, 3, 7, 10, 9, 11, 12, 0, 11, 4, 10, 1, 10, 12, 7, 9, 9, 3, 1, 5, 0, 10, 6]], "expected": 36, "visible": false},

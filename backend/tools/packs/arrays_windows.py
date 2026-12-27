@@ -106,7 +106,7 @@ def one_more_booking(bookings, extra):
     return out''',
   [(("if b < start:", "if b <= start:"), "off_by_one"), (("max(end, b)", "b"), "misread")],
   ["Which bookings are not changed at all by the new one?", "Split the list into three parts: fully before, touching, fully after.", "Copy what ends before the new start. Let everything that touches stretch the new booking. Then add the rest."],
-  [[[[1, 3], [6, 9]], [2, 5]], [[[1, 2], [4, 6]], [6, 8]]], ["[1, 3] and [2, 5] overlap and become [1, 5].", "[4, 6] ends when the new one starts, so they are joined."],
+  [[[[2, 4], [7, 8]], [3, 6]], [[[1, 2], [4, 6]], [6, 8]]], ["[2, 4] and [3, 6] overlap and become [2, 6].", "[4, 6] ends when the new one starts, so they are joined."],
   lambda: [[[], [4, 5]], [[[3, 5]], [1, 2]], [[[3, 5]], [6, 7]], [[[1, 9]], [3, 4]], [[[2, 3], [5, 6]], [1, 9]]] + [[spans(n, 6 * n + 4), sorted(ints(2, 0, 6 * n))] for n in (3, 5, 9, 20, 60)] + [[spans(9000, 90000), [30000, 50000]]],
   ["0 <= len(bookings) <= 9000", "start <= end"], "O(n)", "O(n)")
 
@@ -187,7 +187,7 @@ def garden_ring(joy):
     return best''',
   [(("    if best < 0:\n        return best\n", ""), "missed_empty"), (("return max(best, sum(joy) - worst)", "return best"), "misread")],
   ["A run that crosses the join leaves out some beds. What do those look like?", "The best run is either an ordinary one, or everything except the worst run.", "Find the largest run and the smallest run in one walk. The answer is the larger of the best run and the total minus the worst run. If every value is negative, take the best single bed."],
-  [[[5, -3, 5]], [[-3, -2, -7]]], ["Walk from the last bed to the first: 5 + 5.", "You must pass at least one bed."],
+  [[[4, -6, 3, 2]], [[-3, -2, -7]]], ["Walk over the end of the row: 3 + 2 + 4.", "You must pass at least one bed."],
   lambda: [[[4]], [[-1]], [[0, -2]], [[2, 2, -9, 3]]] + [[ints(n, -9, 9)] for n in (3, 5, 8, 12, 40, 90)] + [[ints(20000, -500, 500)]], ["1 <= len(joy) <= 20000"], "O(n)", "O(1)")
 
 E("every-good-sale", "Every Good Sale", "arrays", "one-pass", "medium", "best-time-to-buy-and-sell-stock-ii",
@@ -250,7 +250,7 @@ def mop_the_floor(floor):
     return [floor[r][c] for r, c in cells]''',
   [(("line if total % 2 else line[::-1]", "line[::-1] if total % 2 else line"), "misread")],
   ["What do row and column add up to along one diagonal?", "Handle one diagonal at a time and turn every second one round.", "For each sum of row and column, collect the tiles on that diagonal from top to bottom. Read the even diagonals backwards."],
-  [[[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], [[[1, 2], [3, 4], [5, 6]]]], ["1, then 2 4, then 7 5 3, then 6 8, then 9.", ""],
+  [[[[4, 8, 1], [7, 2, 9], [3, 6, 5]]], [[[1, 2], [3, 4], [5, 6]]]], ["4, then 8 7, then 3 2 1, then 9 6, then 5.", ""],
   lambda: [[[[8]]], [[[1, 2, 3, 4]]], [[[1], [2], [3]]]] + [[grid(h, w, 0, 99)] for h, w in ((2, 2), (2, 5), (5, 3), (4, 4), (7, 9), (120, 130))], ["1 <= rows, columns <= 130"], "O(rows · columns)", "O(rows · columns)")
 
 E("one-of-each-label", "One of Each Label", "arrays", "rewrite-in-place", "easy", "remove-duplicates-from-sorted-array",
@@ -527,7 +527,7 @@ def poster_from_magazine(poster, magazine):
 def poster_from_magazine(poster, magazine):
     return all(letter in magazine for letter in poster)''', "misread")],
   ["The poster needs two e's. What do you check?", "Count what you have before you start cutting.", "Count each letter in the magazine. For every letter of the poster take one away. If none is left, the answer is False."],
-  [["hello", "halloweenshelf"], ["aa", "ab"]], ["", "There is only one a."],
+  [["hello", "halloweenshelf"], ['oo', 'on']], ["", "There is only one o."],
   lambda: [["", ""], ["", "abc"], ["a", ""], ["a", "b"]] + [[word(n, "abcd"), word(m, "abcd")] for n, m in ((2, 5), (4, 9), (6, 14), (9, 20), (20, 40), (50, 210), (5000, 20000))], ["0 <= len(poster), len(magazine) <= 20000"], "O(n + m)", "O(1) for a fixed alphabet")
 
 E("shared-hobbies", "Shared Hobbies", "hashing", "hash-lookup", "easy", "intersection-of-two-arrays",
@@ -638,7 +638,7 @@ def treasure_code_clues(code, guess):
     misplaced = sum(a != b and b in code for a, b in zip(code, guess))
     return [right, misplaced]''', "wrong_duplicates")],
   ["The code is 1122 and the guess is 1111. How many are misplaced?", "Take out the exact hits first.", "Count the hits. For all other places count the digits of the code and of the guess separately. For each digit the smaller count is the number of misplaced ones."],
-  [["1807", "7810"], ["1122", "1111"]], ["8 is right. 7, 1 and 0 are in the wrong place.", "The other two 1s have no partner."],
+  [['2743', '3729'], ["1122", "1111"]], ["7 is right. 3 and 2 are in the wrong place.", "The other two 1s have no partner."],
   lambda: [["1", "1"], ["1", "2"], ["12", "21"], ["1123", "0111"]] + [[word(n, d), word(n, d)] for n, d in ((3, "123"), (4, "1234"), (6, "123"), (8, "0123456789"), (20, "012"), (9000, "0123456789"))], ["1 <= len(code) = len(guess) <= 9000"], "O(n)", "O(1)")
 
 E("same-tune-other-key", "Same Tune, Other Key", "hashing", "group-by-key", "medium", "group-shifted-strings",
@@ -687,7 +687,7 @@ def four_dice_bags(a, b, c, d):
                 count += last[-(x + y + z)]
     return count''', "too_slow")],
   ["If two dice add up to 5, what must the other two add up to?", "Split four bags into two pairs of bags.", "Count every sum of a die from a and one from b. Then for every sum from c and d, look up how often its opposite was counted."],
-  [[[1, 2], [-2, -1], [-1, 2], [0, 2]], [[0], [0], [0], [1]]], ["1 - 2 - 1 + 2 and 2 - 1 - 1 + 0.", ""],
+  [[[3, 1], [-4, 0], [2, -1], [0, 1]], [[0], [0], [0], [1]]], ["1 + 0 - 1 + 0 and 1 - 4 + 2 + 1.", ""],
   lambda: [[[0], [0], [0], [0]], [[0, 0], [0, 0], [0, 0], [0, 0]], [[], [1], [1], [1]]] + [[ints(n, -9, 9) for _ in range(4)] for n in (1, 2, 3, 5, 8, 14)] + [[ints(400, -9999, 9999) for _ in range(4)]], ["0 <= size of each bag <= 400"], "O(n²)", "O(n²)")
 
 E("same-number-of-votes", "No Two Tied", "hashing", "counting", "easy", "unique-number-of-occurrences",
@@ -705,7 +705,7 @@ def no_two_tied(votes):
     return all(a != b for a, b in zip(totals, totals[1:]))''',
   [(("return len(set(totals)) == len(totals)", "return len(set(totals)) == len(votes)"), "misread")],
   ["What do you need to know about each candidate?", "Count first, then compare the counts.", "Count the votes per candidate. Put the totals in a set. If the set is smaller than the number of candidates, two totals were equal."],
-  [[[1, 2, 2, 1, 1, 3]], [[1, 2]]], ["3, 2 and 1 votes.", "One vote each is a tie."], lambda: [[[]], [[5]], [[5, 5]], [[1, 1, 2, 2]]] + [[ints(n, 0, k)] for n, k in ((5, 2), (7, 2), (12, 3), (20, 4), (60, 5), (20000, 150))] + [[[1] * 4 + [2] * 3 + [9] * 6]], ["0 <= len(votes) <= 20000"], "O(n)", "O(n)")
+  [[[4, 4, 4, 7, 9, 9]], [[1, 2]]], ["3, 1 and 2 votes.", "One vote each is a tie."], lambda: [[[]], [[5]], [[5, 5]], [[1, 1, 2, 2]]] + [[ints(n, 0, k)] for n, k in ((5, 2), (7, 2), (12, 3), (20, 4), (60, 5), (20000, 150))] + [[[1] * 4 + [2] * 3 + [9] * 6]], ["0 <= len(votes) <= 20000"], "O(n)", "O(n)")
 
 E("matching-weights", "Matching Weights", "hashing", "hash-lookup", "medium", "max-number-of-k-sum-pairs",
   "A gym pairs up weight plates so that each bar carries exactly `target` kilos. Each plate in `plates` can be used once. Return the largest number of pairs.",
@@ -748,7 +748,7 @@ def rows_like_columns(quilt):
     return sum(all(quilt[r][i] == quilt[i][c] for i in range(n)) for r in range(n) for c in range(n))''',
   [(("Counter(tuple(row) for row in quilt)", "Counter({tuple(row) for row in quilt})"), "wrong_duplicates"), (("sum(rows[column] for column in zip(*quilt))", "sum(rows[tuple(row)] for row in quilt)"), "misread")],
   ["How many comparisons does checking every row with every column take?", "A whole row can be the key of a dictionary.", "Count how often each row appears, as a tuple. Then build each column as a tuple and add up how often it is among the rows."],
-  [[[[3, 2, 1], [1, 7, 6], [2, 7, 7]]], [[[1, 1], [1, 1]]]], ["Row 2 (2, 7, 7) equals column 1.", "Both rows match both columns."],
+  [[[[1, 4, 2], [4, 6, 5], [3, 5, 7]]], [[[1, 1], [1, 1]]]], ["Row 1 (4, 6, 5) equals column 1.", "Both rows match both columns."],
   lambda: [[[[4]]], [[[1, 2], [2, 1]]], [[[1, 2], [3, 4]]]] + [[grid(n, n, 0, 1)] for n in (2, 3, 3, 4, 5, 8)] + [[[[7] * 90] * 90], [grid(110, 110, 0, 1)]], ["1 <= n <= 110"], "O(n²)", "O(n²)")
 
 E("saw-line", "The Saw Line", "hashing", "counting", "medium", "brick-wall",
@@ -798,7 +798,7 @@ def mirror_from_letters(letters):
     return pairs + (pairs < len(letters))''',
   [(("len(letters) - max(0, len(odd) - 1)", "len(letters) - len(odd)"), "off_by_one")],
   ["Which letters can stand on both sides?", "Letters come in pairs, except perhaps one.", "Count how many letters have no partner. All pairs can be used, and one single letter may stand in the middle."],
-  [["abccccdd"], ["Aa"]], ["For example dccaccd uses 7.", "A and a are different."], lambda: [[""], ["a"], ["bb"], ["ccc"], ["abc"]] + [[word(n, "abAB")] for n in (4, 7, 12, 31)] + [[word(20000, "abcdefghijk")]], ["0 <= len(letters) <= 20000"], "O(n)", "O(1) for a fixed alphabet")
+  [['seesaw'], ["Aa"]], ["For example sewes uses 5.", "A and a are different."], lambda: [[""], ["a"], ["bb"], ["ccc"], ["abc"]] + [[word(n, "abAB")] for n in (4, 7, 12, 31)] + [[word(20000, "abcdefghijk")]], ["0 <= len(letters) <= 20000"], "O(n)", "O(1) for a fixed alphabet")
 
 # Two pointers
 E("sorted-price-pair", "Sorted Price Pair", "two-pointers", "opposite-ends", "medium", "two-sum-ii-input-array-is-sorted",
@@ -852,7 +852,7 @@ def closest_trio(weights, target):
     return min((sum(t) for t in combinations(weights, 3)), key=lambda s: (abs(s - target), s))''',
   [(("best = sum(weights[:3])", "best = 0"), "wrong_start"), (("left, right = i + 1, len(weights) - 1", "left, right = 0, len(weights) - 1"), "misread")],
   ["If one person is fixed, which simpler problem is left?", "Sort first. Then walk inward from both ends for the other two.", "For each first person, put a finger just after them and one at the end. If the total is too small move the left finger, otherwise the right one. Keep the best total seen."],
-  [[[-1, 2, 1, -4], 1], [[1, 1, 1], 9]], ["-1 + 2 + 1 = 2 is one away.", ""],
+  [[[5, -2, 0, 3], 4], [[1, 1, 1], 9]], ["5 - 2 + 0 = 3 is one away.", ""],
   lambda: [[[0, 0, 0], 1], [[0, 1, 2, 3], 4]] + [[ints(n, -20, 20), r(-30, 30)] for n in (4, 5, 6, 8, 12, 25, 40)] + [[[0, 0, 0, 2], 1], [ints(700, -9999, 9999), 1234567 % 9000]], ["3 <= len(weights) <= 700"], "O(n²)", "O(n)")
 
 E("four-course-menu", "Four Course Menu", "two-pointers", "opposite-ends", "medium", "4sum",
@@ -886,7 +886,7 @@ def four_course_menu(dishes, target):
     return [list(m) for m in {tuple(sorted(c)) for c in combinations(dishes, 4)} if sum(m) == target]''',
   [(("            if b > a + 1 and dishes[b] == dishes[b - 1]:\n                continue\n", ""), "wrong_duplicates"), (("if b > a + 1 and", "if b > 0 and"), "misread")],
   ["You can find two numbers with a given sum in a sorted list. How do you get from two to four?", "Fix two dishes with loops, find the other two from both ends.", "Sort. Choose the first and second dish with two loops and skip values equal to the one just tried. Move two fingers inward for the rest, and skip equal values after every hit."],
-  [[[1, 0, -1, 0, -2, 2], 0], [[2, 2, 2, 2, 2], 8]], ["[-2, -1, 1, 2], [-2, 0, 0, 2] and [-1, 0, 0, 1].", "The same menu is listed once."],
+  [[[3, -1, 0, -2, 0, -3], 0], [[3, 3, 3, 3, 3], 12]], ["[-3, 0, 0, 3] and [-2, -1, 0, 3].", "The same menu is listed once."],
   lambda: [[[], 0], [[1, 2, 3], 6], [[1, 2, 3, 4], 10], [[1, 2, 3, 4], 11], [[0] * 9, 0]] + [[ints(n, -6, 6), r(-4, 6)] for n in (5, 6, 8, 11, 16, 24)] + [[ints(110, -500, 500), 7]], ["0 <= len(dishes) <= 110"], "O(n³)", "O(n)", compare="return_unordered")
 
 E("turn-the-beads", "Turn the Beads", "two-pointers", "opposite-ends", "easy", "reverse-string",
@@ -975,7 +975,7 @@ def sticky_keyboard(name, typed):
             i += 1
     return i == len(name)''', "misread")],
   ["The name is 'anna'. Is 'annna' fine? Is 'ana' fine?", "Compare both texts from left to right with a finger in each.", "If the letters match, move both fingers. If not, the typed letter must repeat the one before it. At the end the whole name must be used up."],
-  [["alex", "aaleex"], ["anna", "ana"]], ["", "One n is missing."],
+  [['emma', 'eemmma'], ["anna", "ana"]], ["", "One n is missing."],
   lambda: [["a", "a"], ["a", "b"], ["a", "aab"], ["ab", "a"], ["aa", "aaaa"], ["ab", "aba"]] + [(lambda w: [w, "".join(c * r(1, 3) for c in w)])(word(n, "ab")) for n in (4, 7, 20, 5000)] + [[word(6, "ab"), word(8, "ab")]], ["1 <= len(name), len(typed) <= 15000"], "O(n + m)", "O(1)")
 
 E("three-sticks", "Three Sticks", "two-pointers", "opposite-ends", "medium", "valid-triangle-number",
@@ -998,7 +998,7 @@ def three_sticks(sticks):
     return sum(a + b > c and a + c > b and b + c > a for a, b, c in combinations(sticks, 3))''',
   [(("> sticks[longest]", ">= sticks[longest]"), "off_by_one"), (("count += right - left", "count += 1"), "misread")],
   ["If the sticks are sorted, which of the three conditions is the only one to check?", "Fix the longest stick and look for pairs from both ends.", "Sort. For each longest stick put fingers on the smallest and the next largest. If they are long enough together, so is every pair with the right finger and something between. Count them all at once."],
-  [[[2, 2, 3, 4]], [[1, 2, 3]]], ["2 3 4 twice and 2 2 3 once.", "1 + 2 is not longer than 3."], lambda: [[[]], [[3, 3]], [[3, 3, 3]], [[0, 1, 1]]] + [[ints(n, 0, 12)] for n in (4, 6, 9, 14, 30, 50)] + [[ints(900, 1, 1000)]], ["0 <= len(sticks) <= 900", "0 <= sticks[i]"], "O(n²)", "O(n)")
+  [[[3, 3, 4, 6]], [[1, 2, 3]]], ["3 4 6 twice and 3 3 4 once.", "1 + 2 is not longer than 3."], lambda: [[[]], [[3, 3]], [[3, 3, 3]], [[0, 1, 1]]] + [[ints(n, 0, 12)] for n in (4, 6, 9, 14, 30, 50)] + [[ints(900, 1, 1000)]], ["0 <= len(sticks) <= 900", "0 <= sticks[i]"], "O(n²)", "O(n)")
 
 E("tidy-one-stretch", "Tidy One Stretch", "two-pointers", "same-direction", "medium", "shortest-unsorted-continuous-subarray",
   "`shelf` lists book heights. You may take out one run of neighbouring books, sort just that run and put it back. Return the length of the shortest run that leaves the whole shelf sorted from low to high. Return 0 if the shelf is already sorted.",
@@ -1022,7 +1022,7 @@ def tidy_one_stretch(shelf):
     return off[-1] - off[0] + 1 if off else 0''',
   [(("start, end = 0, -1", "start, end = 0, 0"), "wrong_start"), (("if height < highest:", "if height <= highest:"), "off_by_one")],
   ["Which books are certainly in the wrong place?", "A book must move if a higher one stands before it, or a lower one after it.", "Walk from the left with the highest book so far: the last book below it is the end of the run. Walk from the right with the lowest so far: the last book above it is the start."],
-  [[[2, 6, 4, 8, 10, 9, 15]], [[1, 2, 2]]], ["Sort 6 4 8 10 9.", "Already sorted."], lambda: [[[5]], [[2, 1]], [[1, 1]], [[]], [[1, 3, 2, 2, 2]], [[3, 1, 2]]] + [[ints(n, 0, n)] for n in (4, 6, 9, 30)] + [[sorted(ints(9000, 0, 9999)) + [5] + sorted(ints(9000, 10000, 20000))]], ["0 <= len(shelf) <= 20000"], "O(n)", "O(1)")
+  [[[1, 5, 3, 7, 4, 8, 9]], [[1, 2, 2]]], ["Sort 5 3 7 4.", "Already sorted."], lambda: [[[5]], [[2, 1]], [[1, 1]], [[]], [[1, 3, 2, 2, 2]], [[3, 1, 2]]] + [[ints(n, 0, n)] for n in (4, 6, 9, 30)] + [[sorted(ints(9000, 0, 9999)) + [5] + sorted(ints(9000, 10000, 20000))]], ["0 <= len(shelf) <= 20000"], "O(n)", "O(1)")
 
 # Sliding window
 E("no-repeated-stickers", "No Repeated Stickers", "sliding-window", "stretching-window", "medium", "longest-substring-without-repeating-characters",
@@ -1052,7 +1052,7 @@ def no_repeated_stickers(strip):
 def no_repeated_stickers(strip):
     return len(set(strip))''', "misread")],
   ["The piece 'abca' has two a's. Where must a new piece start?", "Keep a window without repeats and move its right end step by step.", "Remember the last place of every sticker. If the next one is already inside the window, move the start just past its earlier copy. The start never moves back."],
-  [["abcabcbb"], ["pwwkew"]], ["abc", "wke"], lambda: [[""], ["a"], ["aa"], ["abba"], ["dvdf"], ["tmmzuxt"]] + [[word(n, "abcdef")] for n in (7, 15, 40)] + [[word(20000, "abcdefghijklmnopqrstuvwxyz0123456789")]], ["0 <= len(strip) <= 20000"], "O(n)", "O(alphabet)")
+  [['tartan'], ['banana']], ["rtan", "ban"], lambda: [[""], ["a"], ["aa"], ["abba"], ["dvdf"], ["tmmzuxt"]] + [[word(n, "abcdef")] for n in (7, 15, 40)] + [[word(20000, "abcdefghijklmnopqrstuvwxyz0123456789")]], ["0 <= len(strip) <= 20000"], "O(n)", "O(alphabet)")
 
 E("all-shuffled-tags", "All Shuffled Tags", "sliding-window", "fixed-window", "medium", "find-all-anagrams-in-a-string",
   "A long ribbon has letters printed on it. Someone looks for every place where the letters of `tag` stand next to each other in any order. Return all start positions in `ribbon`, counted from 0, from left to right.",
@@ -1075,7 +1075,7 @@ def all_shuffled_tags(ribbon, tag):
     return [i for i in range(len(ribbon) - len(tag) + 1) if sorted(ribbon[i:i + len(tag)]) == want]''',
   [(("starts.append(i - size + 1)", "starts.append(i - size)"), "off_by_one"), (("if i >= size:", "if i > size:"), "off_by_one")],
   ["What do all shuffles of the tag have in common?", "Compare letter counts, not orders.", "Slide a window as long as the tag. Add the letter that enters, remove the one that leaves, and compare the counts with those of the tag."],
-  [["cbaebabacd", "abc"], ["aaaa", "aa"]], ["cba at 0 and bac at 6.", "The places may overlap."], lambda: [["", "a"], ["a", "a"], ["a", "ab"], ["abab", "ab"]] + [[word(n, "abc"), word(m, "abc")] for n, m in ((6, 2), (12, 3), (30, 3), (80, 4), (200, 2))] + [[word(15000, "ab"), word(700, "ab")]], ["0 <= len(ribbon) <= 15000", "1 <= len(tag)"], "O(n)", "O(alphabet)")
+  [['tabxbatt', 'bat'], ["aaaa", "aa"]], ["tab at 0 and bat at 4.", "The places may overlap."], lambda: [["", "a"], ["a", "a"], ["a", "ab"], ["abab", "ab"]] + [[word(n, "abc"), word(m, "abc")] for n, m in ((6, 2), (12, 3), (30, 3), (80, 4), (200, 2))] + [[word(15000, "ab"), word(700, "ab")]], ["0 <= len(ribbon) <= 15000", "1 <= len(tag)"], "O(n)", "O(alphabet)")
 
 E("song-of-vowels", "Song of Vowels", "sliding-window", "fixed-window", "medium", "maximum-number-of-vowels-in-a-substring-of-given-length",
   "A singer picks `k` neighbouring letters of the text `song`. Vowels (a, e, i, o, u) are easy to sing. Return the largest number of vowels in any piece of exactly `k` letters. All letters are lower case.",
@@ -1091,7 +1091,7 @@ def song_of_vowels(song, k):
     return max(sum(c in "aeiou" for c in song[i:i + k]) for i in range(len(song) - k + 1))''',
   [(("best = now\n", "best = 0\n"), "wrong_start"), (("song[i - k]", "song[i - k + 1]"), "off_by_one")],
   ["When the piece moves one letter to the right, which letters change?", "Do not count the whole piece again.", "Count the vowels in the first k letters. For each step add the letter that comes in and subtract the one that goes out. Keep the largest count."],
-  [["abciiidef", 3], ["rhythm", 4]], ["iii", "No vowels at all."], lambda: [["a", 1], ["b", 1], ["ab", 2], ["aeb", 1], ["aab", 3]] + [[word(n, "abcde"), k] for n, k in ((7, 3), (12, 5), (30, 30), (60, 7), (20000, 9000))], ["1 <= k <= len(song) <= 20000"], "O(n)", "O(1)")
+  [['queueing', 4], ["rhythm", 4]], ["ueue", "No vowels at all."], lambda: [["a", 1], ["b", 1], ["ab", 2], ["aeb", 1], ["aab", 3]] + [[word(n, "abcde"), k] for n, k in ((7, 3), (12, 5), (30, 30), (60, 7), (20000, 9000))], ["1 <= k <= len(song) <= 20000"], "O(n)", "O(1)")
 
 E("spare-bulbs", "Spare Bulbs", "sliding-window", "stretching-window", "medium", "max-consecutive-ones-iii",
   "A string of lights is a list of 1 (works) and 0 (broken). You have `spare` new bulbs and can replace that many broken ones. Return the length of the longest run of working lights you can get.",
@@ -1173,7 +1173,7 @@ def pull_one_card(cards):
     return best''',
   [(("best = max(best, end - start)", "best = max(best, end - start + 1)"), "off_by_one"), (("while zeros > 1:", "while zeros > 0:"), "misread")],
   ["Which card is worth pulling out?", "A run of 1s after the pull was a run with at most one 0 before it.", "Slide a window that holds at most one 0. Its length minus one is what is left after pulling a card. That is also right when there is no 0, because you must pull one."],
-  [[[1, 1, 0, 1]], [[1, 1, 1]]], ["Pull the 0.", "You must pull a 1."], lambda: [[[0]], [[1]], [[0, 0]], [[0, 1, 0]], [[1, 0, 0, 1]]] + [[ints(n, 0, 1)] for n in (6, 9, 20, 60, 120)] + [[[1] * 9000 + [0] + [1] * 9000]], ["1 <= len(cards) <= 20000"], "O(n)", "O(1)")
+  [[[1, 0, 1, 1, 0]], [[1, 1, 1]]], ["Pull the first 0.", "You must pull a 1."], lambda: [[[0]], [[1]], [[0, 0]], [[0, 1, 0]], [[1, 0, 0, 1]]] + [[ints(n, 0, 1)] for n in (6, 9, 20, 60, 120)] + [[[1] * 9000 + [0] + [1] * 9000]], ["1 <= len(cards) <= 20000"], "O(n)", "O(1)")
 
 E("odd-house-parades", "Odd House Parades", "sliding-window", "stretching-window", "medium", "count-number-of-nice-subarrays",
   "A parade passes a run of neighbouring houses. `houses` lists the house numbers in the order they stand. The mayor wants exactly `k` odd numbers along the way. Return how many different runs are possible.",
@@ -1212,7 +1212,7 @@ def odd_house_parades(houses, k):
         runs += odd == k
     return runs''', "misread")],
   ["How many runs end at a given house and have at most k odd numbers?", "'Exactly k' is 'at most k' without 'at most k - 1'.", "With a sliding window it is easy to count runs with at most a given number of odd houses: each end adds the length of its window. Count for k and for k - 1 and subtract."],
-  [[[1, 1, 2, 1, 1], 3], [[2, 4, 6], 1]], ["The first four houses and the last four.", ""], lambda: [[[], 1], [[1], 1], [[2, 2], 0], [[2, 1, 2], 1]] + [[ints(n, 1, 9), k] for n, k in ((5, 1), (8, 2), (15, 3), (40, 5), (90, 0), (20000, 700))], ["0 <= len(houses) <= 20000", "0 <= k"], "O(n)", "O(1)")
+  [[[3, 2, 5, 7, 4], 3], [[2, 4, 6], 1]], ["The first four houses and all five.", ""], lambda: [[[], 1], [[1], 1], [[2, 2], 0], [[2, 1, 2], 1]] + [[ints(n, 1, 9), k] for n, k in ((5, 1), (8, 2), (15, 3), (40, 5), (90, 0), (20000, 700))], ["0 <= len(houses) <= 20000", "0 <= k"], "O(n)", "O(1)")
 
 E("raise-to-match", "Raise to Match", "sliding-window", "stretching-window", "medium", "frequency-of-the-most-frequent-element",
   "`heights` lists the heights of plant pots. You have `soil` handfuls of soil, and each handful raises one pot by 1. Pots can only be raised. Return the largest number of pots that can end up at the same height.",
@@ -1284,7 +1284,7 @@ def steady_drone_flight(heights, limit):
         best = max(best, end - start + 1)
     return best''', "misread")],
   ["When a stretch is not steady, does it help to make it longer?", "Stretch a window and always know its highest and lowest value.", "Keep two queues of places: one with falling heights, one with rising heights. Their fronts are the highest and the lowest point. While these differ too much, move the start and drop places that leave the window."],
-  [[[8, 2, 4, 7], 4], [[10, 1, 2, 4, 7, 2], 5]], ["2 4 or 4 7.", "2 4 7 2"], lambda: [[[5], 0], [[1, 1, 1], 0], [[1, 5], 3]] + [[ints(n, 0, 20), k] for n, k in ((5, 6), (9, 10), (20, 8), (60, 15), (90, 19))] + [[[i % 7 for i in range(18000)], 6]], ["1 <= len(heights) <= 18000", "0 <= limit"], "O(n)", "O(n)")
+  [[[8, 2, 4, 7], 4], [[8, 3, 5, 4, 9, 1], 3]], ["2 4 or 4 7.", "3 5 4"], lambda: [[[5], 0], [[1, 1, 1], 0], [[1, 5], 3]] + [[ints(n, 0, 20), k] for n, k in ((5, 6), (9, 10), (20, 8), (60, 15), (90, 19))] + [[[i % 7 for i in range(18000)], 6]], ["1 <= len(heights) <= 18000", "0 <= limit"], "O(n)", "O(n)")
 
 E("exactly-k-flavours", "Exactly K Flavours", "sliding-window", "stretching-window", "hard", "subarrays-with-k-different-integers",
   "Sweets lie in a row, and `sweets[i]` is the flavour of sweet i. A box is filled with a run of neighbouring sweets. Return how many different runs hold exactly `k` different flavours. Two runs are different if they start or end at different places.",
@@ -1315,5 +1315,5 @@ def exactly_k_flavours(sweets, k):
     return count''',
   [(("return at_most(k) - at_most(k - 1)", "return at_most(k)"), "misread"), (("at_most(k) - at_most(k - 1)", "at_most(k) - at_most(k + 1)"), "off_by_one")],
   ["Why is one window not enough when you need exactly k?", "Counting runs with at most k flavours is easy. How does that help?", "For every end, a window with at most k flavours gives as many runs as it has sweets. Do this for k and for k - 1. The difference is the number of runs with exactly k."],
-  [[[1, 2, 1, 2, 3], 2], [[1, 1], 1]], ["12, 21, 12, 23, 121, 212 and 1212.", "Each sweet alone, and both together."],
+  [[[3, 3, 1, 2], 2], [[1, 1], 1]], ["331, 31 and 12.", "Each sweet alone, and both together."],
   lambda: [[[4], 1], [[4], 2], [[1, 2, 3], 3]] + [[ints(n, 1, m), k] for n, m, k in ((5, 3, 2), (8, 3, 3), (12, 4, 2), (30, 5, 3), (80, 9, 4), (15000, 50, 20))] + [[[1, 2, 1, 3, 4], 3]], ["1 <= len(sweets) <= 15000", "1 <= k"], "O(n)", "O(k)")

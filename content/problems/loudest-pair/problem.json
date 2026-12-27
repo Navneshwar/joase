@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Two sound waves with numbers a and b give a volume of `a ^ b` (xor). Return the largest volume you can get from two entries of `waves`. The same entry may be used for both, which gives 0.",
  "examples": [
-  {"input": [[3, 10, 5, 25, 2, 8]], "output": 28, "why": "5 ^ 25 = 28."},
+  {"input": [[4, 12, 7, 19]], "output": 31, "why": "12 ^ 19 = 31."},
   {"input": [[7]], "output": 0, "why": ""}
  ],
  "constraints": ["1 <= len(waves) <= 18000", "0 <= waves[i] < 2³¹"],
@@ -20,7 +20,7 @@
   {"args": [[1, 1]], "expected": 0, "visible": false},
   {"args": [[8, 10, 2]], "expected": 10, "visible": false},
   {"args": [[2, 4, 0, 4]], "expected": 6, "visible": false},
-  {"args": [[3, 10, 5, 25, 2, 8]], "expected": 28, "visible": true},
+  {"args": [[4, 12, 7, 19]], "expected": 31, "visible": true},
   {"args": [[14, 70, 53, 83, 49]], "expected": 119, "visible": false},
   {"args": [[42, 35, 97, 85, 52, 62, 93, 94, 78]], "expected": 127, "visible": false},
   {"args": [[750, 524, 358, 283, 148, 687, 441, 597, 55, 884, 345, 632, 485, 753, 796, 722, 990, 227, 876, 768, 558, 550, 471, 789, 125, 962, 900, 816, 949, 71]], "expected": 1023, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 10, 5, 25, 2, 8]], 14, "6c61fbafb1da901e"], "submit": [3, "wrong_answer", [[2, 4]], 3, "f24039e2c7bf9bcd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 10, 5, 25, 2, 8]], 27, "ea0b3cdcac8c1a4b"], "submit": [4, "wrong_answer", [[8, 10, 2]], 8, "bec89da62829a3bf"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 12, 7, 19]], 15, "31ff19947c53b27f"], "submit": [3, "wrong_answer", [[2, 4]], 3, "0d7ecc09cf15d856"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 12, 7, 19]], 23, "be658bc5a3e7b859"], "submit": [4, "wrong_answer", [[8, 10, 2]], 8, "2a82b2c4d32b988b"]}}
 }

@@ -7,8 +7,8 @@
  "difficulty": "medium",
  "statement": "A word can be built if you can write it one letter at a time, adding at the end, and every step on the way is also in `words`. The first step is a single letter. Return the longest word that can be built. If several are equally long, return the one that comes first in the dictionary. Return an empty text if none can be built.",
  "examples": [
-  {"input": [["w", "wo", "wor", "worl", "world"]], "output": "world", "why": ""},
-  {"input": [["a", "banana", "app", "appl", "ap", "apply", "apple"]], "output": "apple", "why": "apply and apple are both possible."}
+  {"input": [["s", "st", "sto", "ston", "stone"]], "output": "stone", "why": ""},
+  {"input": [["p", "pl", "pla", "plan", "plant", "plane", "tree"]], "output": "plane", "why": "plant and plane are both possible."}
  ],
  "constraints": ["0 <= len(words) <= 7000"],
  "function": "word_built_by_letters",
@@ -19,8 +19,8 @@
   {"args": [["a", "b"]], "expected": "a", "visible": false},
   {"args": [["b", "ba", "a", "ab"]], "expected": "ab", "visible": false},
   {"args": [["a", "aba", "abbbb", "b", "bbab"]], "expected": "a", "visible": false},
-  {"args": [["w", "wo", "wor", "worl", "world"]], "expected": "world", "visible": true},
-  {"args": [["a", "banana", "app", "appl", "ap", "apply", "apple"]], "expected": "apple", "visible": true},
+  {"args": [["s", "st", "sto", "ston", "stone"]], "expected": "stone", "visible": true},
+  {"args": [["p", "pl", "pla", "plan", "plant", "plane", "tree"]], "expected": "plane", "visible": true},
   {"args": [["aaa", "ab", "abbbb", "b", "ba", "baa", "baaa", "bbb"]], "expected": "baaa", "visible": false},
   {"args": [["a", "aa", "aab", "ab", "abba", "b", "ba", "baba", "babba", "bb", "bbab", "bbbba"]], "expected": "aab", "visible": false},
   {"args": [["aa", "aaa", "aaaa", "aaaaa", "aab", "ab", "aba", "abaaa", "abaab", "abab", "ababb", "abb", "abba", "b", "ba", "baa", "baaab", "baab", "bab", "babb", "bb", "bbaba", "bbabb", "bbb", "bbbaa"]], "expected": "baab", "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread", "wrong_3.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-word-in-dictionary/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["a", "banana", "app", "appl", "ap", "apply", "apple"]], "apply", "48b1dd376e969d70"], "submit": [6, "wrong_answer", [["a", "b"]], "b", "7701c69551a33037"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["w", "wo", "wor", "worl", "world"]], "w", "ae114b119380ec0b"], "submit": [4, "wrong_answer", [["b", "ba", "a", "ab"]], "a", "2daa686f17153ae6"]}, "wrong_3.py": {"run": [1, "wrong_answer", [["a", "banana", "app", "appl", "ap", "apply", "apple"]], "banana", "52c9b6691785546b"], "submit": [6, "wrong_answer", [["ab"]], "ab", "1b481e8d7a87334f"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["p", "pl", "pla", "plan", "plant", "plane", "tree"]], "plant", "3f7fc323766d790e"], "submit": [6, "wrong_answer", [["a", "b"]], "b", "f6028c41e6b68e65"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["s", "st", "sto", "ston", "stone"]], "s", "b055bcc06fce2641"], "submit": [4, "wrong_answer", [["b", "ba", "a", "ab"]], "a", "02bceb30287c1e78"]}, "wrong_3.py": {"run": null, "submit": [7, "wrong_answer", [["ab"]], "ab", "1649c946cb7245c9"]}}
 }

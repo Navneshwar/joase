@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "Items lie on a belt with their `prices`. For item i the till looks for the first later item that costs the same or less, and takes that price off. If there is none, the full price is paid. Return what is paid for each item.",
  "examples": [
-  {"input": [[8, 4, 6, 2, 3]], "output": [4, 2, 4, 2, 3], "why": "8 - 4, 4 - 2, 6 - 2, 2, 3."},
+  {"input": [[9, 6, 7, 3, 5]], "output": [3, 3, 4, 3, 5], "why": "9 - 6, 6 - 3, 7 - 3, 3, 5."},
   {"input": [[1, 2, 3]], "output": [1, 2, 3], "why": "Nothing gets cheaper."}
  ],
  "constraints": ["0 <= len(prices) <= 12000", "1 <= prices[i]"],
@@ -19,7 +19,7 @@
   {"args": [[5, 5]], "expected": [0, 5], "visible": false},
   {"args": [[1, 2, 3]], "expected": [1, 2, 3], "visible": true},
   {"args": [[10, 1, 1, 6]], "expected": [9, 0, 1, 6], "visible": false},
-  {"args": [[8, 4, 6, 2, 3]], "expected": [4, 2, 4, 2, 3], "visible": true},
+  {"args": [[9, 6, 7, 3, 5]], "expected": [3, 3, 4, 3, 5], "visible": true},
   {"args": [[13, 18, 14, 7]], "expected": [6, 4, 7, 7], "visible": false},
   {"args": [[15, 15, 8, 2, 14, 14, 18]], "expected": [0, 7, 6, 2, 0, 14, 18], "visible": false},
   {"args": [[18, 8, 8, 5, 1, 8, 4, 4, 2, 13, 19, 8, 8, 5, 11]], "expected": [10, 0, 3, 4, 1, 4, 0, 2, 2, 5, 11, 0, 3, 5, 11], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_loop"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[5, 5]], [5, 5], "fed70f92dc163483"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[8, 4, 6, 2, 3]], [4, 4, 4, 2, 3], "b5b11b620ed62e70"], "submit": [6, "wrong_answer", [[8, 4, 6, 2, 3]], [4, 4, 4, 2, 3], "8cf5495aa5b5d12a"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[5, 5]], [5, 5], "fed70f92dc163483"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 6, 7, 3, 5]], [3, 6, 4, 3, 5], "3c276f8ba7a0d450"], "submit": [6, "wrong_answer", [[9, 6, 7, 3, 5]], [3, 6, 4, 3, 5], "baa3acfe2d55808e"]}}
 }

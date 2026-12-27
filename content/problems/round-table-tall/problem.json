@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Guests sit at a round table, and `ages` lists their ages in order. After the last guest comes the first again. For each guest, find the first older guest when you go round the table to the right, at most once around. Return those ages, with -1 for a guest who has no older one.",
  "examples": [
-  {"input": [[1, 2, 1]], "output": [2, -1, 2], "why": "The last guest finds 2 after passing the first."},
+  {"input": [[5, 9, 5]], "output": [9, -1, 9], "why": "The last guest finds 9 after passing the first."},
   {"input": [[5, 4, 3]], "output": [-1, 5, 5], "why": "Going round, everyone but the oldest finds 5."}
  ],
  "constraints": ["0 <= len(ages) <= 15000"],
@@ -17,7 +17,7 @@
   {"args": [[]], "expected": [], "visible": false},
   {"args": [[7]], "expected": [-1], "visible": false},
   {"args": [[3, 3]], "expected": [-1, -1], "visible": false},
-  {"args": [[1, 2, 1]], "expected": [2, -1, 2], "visible": true},
+  {"args": [[5, 9, 5]], "expected": [9, -1, 9], "visible": true},
   {"args": [[5, 4, 3]], "expected": [-1, 5, 5], "visible": true},
   {"args": [[6, 2, 8, 5]], "expected": [8, 8, -1, 6], "visible": false},
   {"args": [[1, 2, 3, 4, 3]], "expected": [2, 3, 4, -1, 4], "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/next-greater-element-ii/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 1]], [2, -1, -1], "80ecfe7371462422"], "submit": [3, "wrong_answer", [[1, 2, 1]], [2, -1, -1], "7844a73f188babe8"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2, 1]], [2, 2, 1], "e29c3d361672fc94"], "submit": [1, "wrong_answer", [[7]], [7], "eef7e2e9eacdca12"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, 9, 5]], [9, -1, -1], "e14d7527d81a559f"], "submit": [3, "wrong_answer", [[5, 9, 5]], [9, -1, -1], "e812ba6f47cb063c"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 9, 5]], [9, 9, 5], "751bf82bef5880bc"], "submit": [1, "wrong_answer", [[7]], [7], "b8677fb6bcbea30c"]}}
 }

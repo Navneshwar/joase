@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A secretary shortens notes. `roots` is a list of short words. Every word in the `note` that begins with a root is replaced by that root. If several roots fit, the shortest one is used. Other words stay. Words are separated by single spaces. Return the new note.",
  "examples": [
-  {"input": [["cat", "bat", "rat"], "the cattle was rattled by the battery"], "output": "the cat was rat by the bat", "why": ""},
+  {"input": [["sun", "rain"], "the sunny day had rainy hours"], "output": "the sun day had rain hours", "why": ""},
   {"input": [["catt", "cat"], "cattle"], "output": "cat", "why": "The shorter root wins."}
  ],
  "constraints": ["1 <= len(roots) <= 900", "1 <= number of words <= 3000"],
@@ -20,8 +20,8 @@
   {"args": [["catt", "cat"], "cattle"], "expected": "cat", "visible": true},
   {"args": [["a", "aa", "aaa"], "aaaa b aab"], "expected": "a b a", "visible": false},
   {"args": [["b", "ba"], "acbbb abbabc ac bbcc"], "expected": "acbbb abbabc ac b", "visible": false},
+  {"args": [["sun", "rain"], "the sunny day had rainy hours"], "expected": "the sun day had rain hours", "visible": true},
   {"args": [["baa", "aa", "cac"], "ccbbaa ca c c abbab ccaca bca bbb"], "expected": "ccbbaa ca c c abbab ccaca bca bbb", "visible": false},
-  {"args": [["cat", "bat", "rat"], "the cattle was rattled by the battery"], "expected": "the cat was rat by the bat", "visible": true},
   {"args": [["aa", "ac", "bac", "ac"], "aacb aabca bbbac acaaa b b bcbabc bba babca bbacca a ba c bac cbbbb"], "expected": "aa aa bbbac ac b b bcbabc bba babca bbacca a ba c bac cbbbb", "visible": false},
   {"args": [["b", "bc", "cb", "b", "b", "cc"], "ccb ca aa aca acab ccccc bbcabc acb bb aaacbc cc aacacb bbbaca abbcac ac b baabc a bab bab cc cbacaa a c b abaabb babbab cbbc aba bbb cbb cc cbb ccbca c cba aaabb bb bbacc cab"], "expected": "cc ca aa aca acab cc b acb b aaacbc cc aacacb b abbcac ac b b a b b cc cb a c b abaabb b cb aba b cb cc cb cc c cb aaabb b b cab", "visible": false},
   {"args": [["a", "ab"], "abcaaa aacab acab aab cbcb bb aa cbbabb bc acb b aaabca baa b abaac cba c bc b a a bcabb ab c caacba bb cabc cc cc babc bcaac caca aca ba a a c ab acca abbacc baa aac ccaac b babc bca acc bbcbc ba cb cabacb cacac c cbccb ba a ca bbacab cbbab acbbb abac abccb cbaccc cc accb ccaaaa bbca caa cacaa b aaaacc ba babc acbabc ca bac babab aba cabcba bab cccbba abcba babcbb b aaccbb cabba cbcba cbc cccca baca"], "expected": "a a a a cbcb bb a cbbabb bc a b a baa b a cba c bc b a a bcabb a c caacba bb cabc cc cc babc bcaac caca a ba a a c a a a baa a ccaac b babc bca a bbcbc ba cb cabacb cacac c cbccb ba a ca bbacab cbbab a a a cbaccc cc a ccaaaa bbca caa cacaa b a ba babc a ca bac babab a cabcba bab cccbba a babcbb b a cabba cbcba cbc cccca baca", "visible": false},

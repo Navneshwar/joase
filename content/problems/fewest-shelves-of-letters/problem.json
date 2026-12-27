@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Cut a ribbon of letters `ribbon` into pieces so that no piece holds the same letter twice. Every letter belongs to exactly one piece. Return the smallest possible number of pieces.",
  "examples": [
-  {"input": ["abacaba"], "output": 4, "why": "ab, ac, ab, a."},
+  {"input": ["balloon"], "output": 3, "why": "bal, lo, on."},
   {"input": ["ssss"], "output": 4, "why": ""}
  ],
  "constraints": ["1 <= len(ribbon) <= 20000"],
@@ -20,7 +20,7 @@
   {"args": ["ssss"], "expected": 4, "visible": true},
   {"args": ["abcabc"], "expected": 2, "visible": false},
   {"args": ["caabaa"], "expected": 4, "visible": false},
-  {"args": ["abacaba"], "expected": 4, "visible": true},
+  {"args": ["balloon"], "expected": 3, "visible": true},
   {"args": ["acbccddbabda"], "expected": 5, "visible": false},
   {"args": ["ccaecdbebaafcaceebebcaceebedbf"], "expected": 11, "visible": false},
   {"args": ["gccfbbdcccdgcdchadbabcggbdefcchhabbgeeggfdaffafcdcfhbgdfbcceeecfhhhhbhgagabedadefhhdeebheg"], "expected": 31, "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/optimal-partition-of-string/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["ssss"], 3, "717c56f7af7984ea"], "submit": [0, "wrong_answer", ["a"], 0, "7edc29c84ece44e3"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["abacaba"], 5, "b640b2a698579644"], "submit": [5, "wrong_answer", ["abcabc"], 4, "9b367263c6971a51"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["ssss"], 3, "90a0c760cabe9ca0"], "submit": [0, "wrong_answer", ["a"], 0, "873e037596b00e14"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", ["abcabc"], 4, "5a12b9226c747b80"]}}
 }

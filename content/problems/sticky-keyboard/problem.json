@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "Your keyboard is old: a key may be pressed once and give the same letter several times in a row. You wanted to type `name`, and the screen shows `typed`. Return True if this can happen when you type the name correctly.",
  "examples": [
-  {"input": ["alex", "aaleex"], "output": true, "why": ""},
+  {"input": ["emma", "eemmma"], "output": true, "why": ""},
   {"input": ["anna", "ana"], "output": false, "why": "One n is missing."}
  ],
  "constraints": ["1 <= len(name), len(typed) <= 15000"],
@@ -21,7 +21,7 @@
   {"args": ["ab", "aba"], "expected": false, "visible": false},
   {"args": ["aa", "aaaa"], "expected": true, "visible": false},
   {"args": ["anna", "ana"], "expected": false, "visible": true},
-  {"args": ["alex", "aaleex"], "expected": true, "visible": true},
+  {"args": ["emma", "eemmma"], "expected": true, "visible": true},
   {"args": ["baaa", "baaaaaaa"], "expected": true, "visible": false},
   {"args": ["babbaa", "abaabaab"], "expected": false, "visible": false},
   {"args": ["bbbabbb", "bbbbbbaaabbbbbbb"], "expected": true, "visible": false},

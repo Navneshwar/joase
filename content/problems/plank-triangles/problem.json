@@ -7,14 +7,14 @@
  "difficulty": "easy",
  "statement": "Each row holds three plank lengths. Add a column `triangle` that says `Yes` if the planks can form a triangle and `No` if not. In a triangle any two sides together are longer than the third. Return `x`, `y`, `z` and `triangle`.",
  "examples": [
-  {"input": [{"Plank": [[13, 15, 30], [10, 20, 15]]}], "output": [[13, 15, 30, "No"], [10, 20, 15, "Yes"]], "why": "13 + 15 is less than 30."}
+  {"input": [{"Plank": [[3, 4, 9], [6, 7, 8]]}], "output": [[3, 4, 9, "No"], [6, 7, 8, "Yes"]], "why": "3 + 4 is less than 9."}
  ],
  "constraints": [],
  "function": "query",
  "compare": "rows",
  "tests": [
   {"args": [{"Plank": []}], "expected": [], "visible": false},
-  {"args": [{"Plank": [[13, 15, 30], [10, 20, 15]]}], "expected": [[13, 15, 30, "No"], [10, 20, 15, "Yes"]], "visible": true},
+  {"args": [{"Plank": [[3, 4, 9], [6, 7, 8]]}], "expected": [[3, 4, 9, "No"], [6, 7, 8, "Yes"]], "visible": true},
   {"args": [{"Plank": [[1, 2, 3], [3, 1, 2], [2, 3, 1]]}], "expected": [[1, 2, 3, "No"], [3, 1, 2, "No"], [2, 3, 1, "No"]], "visible": false},
   {"args": [{"Plank": [[5, 1, 1], [1, 5, 1], [1, 1, 5], [2, 2, 2]]}], "expected": [[5, 1, 1, "No"], [1, 5, 1, "No"], [1, 1, 5, "No"], [2, 2, 2, "Yes"]], "visible": false},
   {"args": [{"Plank": [[2, 2, 4], [8, 11, 9], [12, 2, 9], [9, 11, 8], [5, 1, 5], [3, 9, 4]]}], "expected": [[2, 2, 4, "No"], [8, 11, 9, "Yes"], [12, 2, 9, "No"], [9, 11, 8, "Yes"], [5, 1, 5, "Yes"], [3, 9, 4, "No"]], "visible": false},

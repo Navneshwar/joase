@@ -7,8 +7,8 @@
  "difficulty": "easy",
  "statement": "Find the first place in the text `song` where the text `line` begins. Return its position, counted from 0, or -1 if the line does not appear. Try it without `find` or `index`.",
  "examples": [
-  {"input": ["sadbutsad", "sad"], "output": 0, "why": ""},
-  {"input": ["leetcode", "leeto"], "output": -1, "why": ""}
+  {"input": ["lalaland", "land"], "output": 4, "why": ""},
+  {"input": ["sunrise", "sunset"], "output": -1, "why": ""}
  ],
  "constraints": ["1 <= len(song) <= 20001", "1 <= len(line)"],
  "function": "first_refrain",
@@ -18,8 +18,8 @@
   {"args": ["a", "b"], "expected": -1, "visible": false},
   {"args": ["ab", "abc"], "expected": -1, "visible": false},
   {"args": ["abaaaaaa", "aaa"], "expected": 2, "visible": false},
-  {"args": ["sadbutsad", "sad"], "expected": 0, "visible": true},
-  {"args": ["leetcode", "leeto"], "expected": -1, "visible": true},
+  {"args": ["lalaland", "land"], "expected": 4, "visible": true},
+  {"args": ["sunrise", "sunset"], "expected": -1, "visible": true},
   {"args": ["mississippi", "issip"], "expected": 4, "visible": false},
   {"args": ["aabaaabaaac", "aabaaac"], "expected": 4, "visible": false},
   {"args": ["bbabaaaabbababb", "bbab"], "expected": 0, "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["sadbutsad", "sad"], -1, "a2fbfb917413c3a1"], "submit": [6, "wrong_answer", ["a", "a"], -1, "84e8229e9b156dc2"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", ["mississippi", "issip"], -1, "ed6e14e364d7f940"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["lalaland", "land"], 3, "17986914b3b458f6"], "submit": [6, "wrong_answer", ["a", "a"], -1, "2479dd28e1115d99"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", ["mississippi", "issip"], -1, "ed6e14e364d7f940"]}}
 }

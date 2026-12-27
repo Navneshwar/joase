@@ -8,7 +8,7 @@
  "statement": "You want to glue a `poster` text from letters cut out of a `magazine`. Each letter in the magazine can be used once. Return True if the magazine has enough letters. All letters are lower case, and there are no spaces.",
  "examples": [
   {"input": ["hello", "halloweenshelf"], "output": true, "why": ""},
-  {"input": ["aa", "ab"], "output": false, "why": "There is only one a."}
+  {"input": ["oo", "on"], "output": false, "why": "There is only one o."}
  ],
  "constraints": ["0 <= len(poster), len(magazine) <= 20000"],
  "function": "poster_from_magazine",
@@ -18,7 +18,7 @@
   {"args": ["a", ""], "expected": false, "visible": false},
   {"args": ["a", "b"], "expected": false, "visible": false},
   {"args": ["", "abc"], "expected": true, "visible": false},
-  {"args": ["aa", "ab"], "expected": false, "visible": true},
+  {"args": ["oo", "on"], "expected": false, "visible": true},
   {"args": ["ac", "aaabd"], "expected": false, "visible": false},
   {"args": ["abaa", "cababdbad"], "expected": true, "visible": false},
   {"args": ["hello", "halloweenshelf"], "expected": true, "visible": true},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/ransom-note/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aa", "ab"], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", ["aa", "ab"], true, "912a1a5a57080d9e"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["oo", "on"], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", ["oo", "on"], true, "912a1a5a57080d9e"]}}
 }

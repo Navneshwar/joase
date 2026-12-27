@@ -16,7 +16,7 @@ const AI = {
 }
 
 export function SettingsPage({ state, say, change, refresh }: { state: State; say: Say; change: (part: Partial<Settings>) => void; refresh: () => void }) {
-  const s = state.settings, [sure, setSure] = useState(false)
+  const s = state.settings, [sure, setSure] = useState(false), [licences, setLicences] = useState('')
   const save = async () => {
     try {
       download(JSON.stringify({ ...(await api<object>('/export')), ...typed() }, null, 2), 'application/json', 'joase-my-data.json')
@@ -71,6 +71,12 @@ export function SettingsPage({ state, say, change, refresh }: { state: State; sa
         </div>
         {copy && <div role="alert" className="row"><p>Load {copy.name}? It replaces everything you have now. {PHONE ? "Save a copy of the present state first, if you still need it." : "JOASE keeps a safety copy of the present state in its data folder."}</p><button className="danger" onClick={restore}>Yes, replace it</button><button onClick={() => setCopy(null)}>Cancel</button></div>}
         <p className="soft">The notebook holds every question you solved, with your code and your notes. A copy holds everything and can be loaded again, also on another device: the phone app and the PC app read the same copy.</p>
+      </fieldset>
+      <fieldset><legend>Licences</legend>
+        <p>JOASE is free and open source, under the MIT licence. The 68 questions adapted from the CSES Problem Set by Antti Laaksonen and others are under CC BY-NC-SA 4.0, so they may not be sold.</p>
+        {licences
+          ? <pre tabIndex={0} aria-label="Licences of the software in JOASE" style={{ maxHeight: 360 }}>{licences}</pre>
+          : <div className="row"><button onClick={() => import('../../licenses.txt?raw').then(m => setLicences(m.default)).catch(e => say(null, e.message))}>Show the licences of the software in JOASE</button></div>}
       </fieldset>
     </div>
   )

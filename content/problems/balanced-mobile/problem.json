@@ -6,7 +6,7 @@
  "difficulty": "easy",
  "statement": "A mobile hangs well if, at every node, the number of floors on the left and on the right differs by at most one. Return `True` if the whole tree hangs well.",
  "examples": [
-  {"input": [[3, 9, 20, null, null, 15, 7]], "output": true, "why": "The sides have 1 and 2 floors."},
+  {"input": [[8, 4, 11, null, null, 10, 13]], "output": true, "why": "The sides have 1 and 2 floors."},
   {"input": [[1, 2, null, 3]], "output": false, "why": "Two floors on the left, none on the right."}
  ],
  "constraints": ["root has 0 to 60 nodes", "0 <= node values <= 20"],
@@ -19,7 +19,7 @@
   {"args": [[2, 7, null, 7, 10]], "expected": false, "visible": false},
   {"args": [[1, 2, 3, 4, null, null, 5]], "expected": true, "visible": false},
   {"args": [[1, 2, 3, 4, 5, 6, null, 8]], "expected": true, "visible": false},
-  {"args": [[3, 9, 20, null, null, 15, 7]], "expected": true, "visible": true},
+  {"args": [[8, 4, 11, null, null, 10, 13]], "expected": true, "visible": true},
   {"args": [[8, null, 9, 3, null, 11, null, 9, null, 5]], "expected": false, "visible": false},
   {"args": [[1, 2, 2, 3, null, null, 3, 4, null, null, 4]], "expected": false, "visible": false},
   {"args": [[4, 1, 0, null, null, 11, 6, 20, 15, null, null, 19, 2, null, null, null, 7, 6, null, 16, null, 17, null, null, 8, null, null, 17]], "expected": false, "visible": false},

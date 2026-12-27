@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "People sit at a round table. A 1 is a club member, a 0 is a guest. In one swap any two people change places. Return the fewest swaps needed so that all members sit next to each other. The last seat is beside the first.",
  "examples": [
-  {"input": [[0, 1, 0, 1, 1, 0, 0]], "output": 1, "why": "Swap the guest at seat 2 with the member at seat 1."},
+  {"input": [[1, 0, 0, 1, 1, 0]], "output": 1, "why": "Swap the member at seat 0 with the guest at seat 5."},
   {"input": [[1, 0, 0, 1]], "output": 0, "why": "The first and last seat are neighbours."}
  ],
  "constraints": ["1 <= len(table) <= 20000", "0 <= table[i] <= 1"],
@@ -18,7 +18,7 @@
   {"args": [[0, 0, 1]], "expected": 0, "visible": false},
   {"args": [[1, 0, 0, 1]], "expected": 0, "visible": true},
   {"args": [[1, 0, 1, 0, 1]], "expected": 1, "visible": false},
-  {"args": [[0, 1, 0, 1, 1, 0, 0]], "expected": 1, "visible": true},
+  {"args": [[1, 0, 0, 1, 1, 0]], "expected": 1, "visible": true},
   {"args": [[1, 0, 0, 0, 1, 1, 1, 0]], "expected": 1, "visible": false},
   {"args": [[0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1]], "expected": 2, "visible": false},
   {"args": [[0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1]], "expected": 5, "visible": false},

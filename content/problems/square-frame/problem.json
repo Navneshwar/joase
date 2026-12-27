@@ -6,8 +6,8 @@
  "difficulty": "medium",
  "statement": "You have wooden sticks of the given lengths. Return `True` if you can lay a square with all of them. You may not break a stick, and every stick must be used once.",
  "examples": [
-  {"input": [[1, 1, 2, 2, 2]], "output": true, "why": "The two sticks of length 1 form one side."},
-  {"input": [[3, 3, 3, 3, 4]], "output": false, "why": "16 / 4 = 4, but no side with a 3 can be completed."}
+  {"input": [[1, 3, 4, 4, 4]], "output": true, "why": "The sticks 1 and 3 form one side."},
+  {"input": [[5, 5, 5, 5, 4]], "output": false, "why": "24 / 4 = 6, but no side with a 5 can be completed."}
  ],
  "constraints": ["1 <= len(sticks) <= 13", "1 <= sticks[i] <= 12"],
  "function": "square_frame",
@@ -16,8 +16,8 @@
   {"args": [[1]], "expected": false, "visible": false},
   {"args": [[1, 2, 3]], "expected": false, "visible": false},
   {"args": [[2, 2, 2, 2]], "expected": true, "visible": false},
-  {"args": [[1, 1, 2, 2, 2]], "expected": true, "visible": true},
-  {"args": [[3, 3, 3, 3, 4]], "expected": false, "visible": true},
+  {"args": [[1, 3, 4, 4, 4]], "expected": true, "visible": true},
+  {"args": [[5, 5, 5, 5, 4]], "expected": false, "visible": true},
   {"args": [[4, 4, 4, 2, 2]], "expected": true, "visible": false},
   {"args": [[3, 3, 3, 3, 3, 3, 2]], "expected": false, "visible": false},
   {"args": [[6, 5, 5, 5, 5, 4, 3, 3, 2, 2]], "expected": true, "visible": false},
@@ -33,7 +33,7 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode: 473. Matchsticks to Square", "url": "https://leetcode.com/problems/matchsticks-to-square/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 3, 3, 4]], true, "f1483dae6407968a"], "submit": [9, "wrong_answer", [[3, 3, 3, 3, 4]], true, "6059da8b26fde8ad"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5, 5, 5, 4]], true, "f1483dae6407968a"], "submit": [9, "wrong_answer", [[5, 5, 5, 5, 4]], true, "6059da8b26fde8ad"]}},
  "method": "constraint-search",
  "time": "O(4ⁿ)",
  "space": "O(n)"

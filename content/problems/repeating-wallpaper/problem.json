@@ -7,8 +7,8 @@
  "difficulty": "easy",
  "statement": "A pattern fits a strip of wallpaper if the strip is that pattern written one or more times in a row. Given two strips `first` and `second`, return the longest pattern that fits both, or an empty text if there is none.",
  "examples": [
-  {"input": ["ABCABC", "ABC"], "output": "ABC", "why": ""},
-  {"input": ["LEET", "CODE"], "output": "", "why": ""}
+  {"input": ["XYXYXY", "XYXY"], "output": "XY", "why": ""},
+  {"input": ["MOON", "STAR"], "output": "", "why": ""}
  ],
  "constraints": ["1 <= len(first), len(second) <= 20000"],
  "function": "repeating_wallpaper",
@@ -18,8 +18,8 @@
   {"args": ["A", "B"], "expected": "", "visible": false},
   {"args": ["AB", "ABA"], "expected": "", "visible": false},
   {"args": ["AAAA", "AA"], "expected": "AA", "visible": false},
-  {"args": ["LEET", "CODE"], "expected": "", "visible": true},
-  {"args": ["ABCABC", "ABC"], "expected": "ABC", "visible": true},
+  {"args": ["MOON", "STAR"], "expected": "", "visible": true},
+  {"args": ["XYXYXY", "XYXY"], "expected": "XY", "visible": true},
   {"args": ["ABAB", "ABABABBA"], "expected": "", "visible": false},
   {"args": ["ABAABA", "ABAABAABA"], "expected": "ABA", "visible": false},
   {"args": ["ABABABABABAB", "ABABABAB"], "expected": "ABAB", "visible": false},
@@ -37,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/greatest-common-divisor-of-strings/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["LEET", "CODE"], "LEET", "9552b59160e31483"], "submit": [7, "wrong_answer", ["A", "B"], "A", "cb2f495b82b32d71"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", ["ABAABA", "ABAABAABA"], "ABAABA", "1fbdef1fbb345d47"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["MOON", "STAR"], "MOON", "46e0e7b9e46b3c0c"], "submit": [7, "wrong_answer", ["A", "B"], "A", "0772a7c08e1616af"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["XYXYXY", "XYXY"], "XYXY", "835849aa597b55a9"], "submit": [7, "wrong_answer", ["XYXYXY", "XYXY"], "XYXY", "a61f2b6e54ccb903"]}}
 }

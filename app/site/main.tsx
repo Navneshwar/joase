@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import pc from '../../docs/pictures/pc.webp'
 import phone from '../../docs/pictures/phone.webp'
 import replay from '../../docs/pictures/replay.webp'
+import licences from '../licenses.txt?url'
 import logo from '../public/favicon.svg'
 import './site.css'
 
@@ -106,9 +107,9 @@ function Site() {
         </section>
       </main>
       <footer className="wide">
-        <p>JOASE is open source under the <a href={`${REPO}/blob/main/LICENSE`}>MIT licence</a>. The 45 problems adapted from CSES have <a href={`${REPO}/blob/main/content/LICENSES.md`}>their own licence</a>.</p>
+        <p>JOASE is open source under the <a href={`${REPO}/blob/main/LICENSE`}>MIT licence</a>. The 68 problems adapted from the CSES Problem Set by Antti Laaksonen and others are under <a href={`${REPO}/blob/main/content/LICENSES.md`}>CC BY-NC-SA 4.0</a>. JOASE also uses <a href={licences}>software by other people</a>.</p>
         <p>Found a problem or have an idea? <a href={`${REPO}/issues`}>Tell me on GitHub</a>.</p>
-        <p>JOASE is not connected with LeetCode, DataLemur or CSES.</p>
+        <p>JOASE is not connected with LeetCode, NeetCode, DataLemur or CSES.</p>
       </footer>
     </>
   )

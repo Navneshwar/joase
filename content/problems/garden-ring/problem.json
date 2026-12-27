@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Flower beds stand in a closed ring. `joy[i]` is how much bed i lifts your mood, and it can be negative. You walk past a run of neighbouring beds: at least one bed, and no bed twice. The run may pass from the last bed to the first. Return the largest total you can get.",
  "examples": [
-  {"input": [[5, -3, 5]], "output": 10, "why": "Walk from the last bed to the first: 5 + 5."},
+  {"input": [[4, -6, 3, 2]], "output": 9, "why": "Walk over the end of the row: 3 + 2 + 4."},
   {"input": [[-3, -2, -7]], "output": -2, "why": "You must pass at least one bed."}
  ],
  "constraints": ["1 <= len(joy) <= 20000"],
@@ -17,9 +17,9 @@
   {"args": [[4]], "expected": 4, "visible": false},
   {"args": [[-1]], "expected": -1, "visible": false},
   {"args": [[0, -2]], "expected": 0, "visible": false},
-  {"args": [[5, -3, 5]], "expected": 10, "visible": true},
   {"args": [[-2, 0, -6]], "expected": 0, "visible": false},
   {"args": [[-3, -2, -7]], "expected": -2, "visible": true},
+  {"args": [[4, -6, 3, 2]], "expected": 9, "visible": true},
   {"args": [[2, 2, -9, 3]], "expected": 7, "visible": false},
   {"args": [[-3, -5, 6, 9, 2]], "expected": 17, "visible": false},
   {"args": [[9, 6, 9, 8, -3, 4, -6, 2]], "expected": 35, "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-3, -2, -7]], 0, "d501047485906ffa"], "submit": [11, "wrong_answer", [[-1]], 0, "2b7070d218749714"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5, -3, 5]], 7, "8b8e55e51d9be064"], "submit": [8, "wrong_answer", [[5, -3, 5]], 7, "29814ef46fcae725"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-3, -2, -7]], 0, "32fdbaeb1dd712a6"], "submit": [11, "wrong_answer", [[-1]], 0, "8d0aa78d47e52547"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, -6, 3, 2]], 5, "b640b2a698579644"], "submit": [8, "wrong_answer", [[4, -6, 3, 2]], 5, "f17f977ad9949ed8"]}}
 }

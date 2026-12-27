@@ -7,7 +7,7 @@
  "difficulty": "hard",
  "statement": "All texts in `flags` have the same length of at least 1, and a text can appear more than once. Find every place in `rope` where all flags hang directly one after another, in any order, each used exactly as often as it is in the list. Return the start positions, counted from 0, from small to large.",
  "examples": [
-  {"input": ["barfoothefoobarman", ["foo", "bar"]], "output": [0, 9], "why": "barfoo at 0 and foobar at 9."},
+  {"input": ["sunskyaskysun", ["sun", "sky"]], "output": [0, 7], "why": "sunsky at 0 and skysun at 7."},
   {"input": ["aaaa", ["a", "a"]], "output": [0, 1, 2], "why": ""}
  ],
  "constraints": ["0 <= len(rope) <= 16000", "1 <= len(flags) <= 1500"],
@@ -19,8 +19,8 @@
   {"args": ["aaaa", ["a", "a"]], "expected": [0, 1, 2], "visible": true},
   {"args": ["abab", ["ab", "ab"]], "expected": [0], "visible": false},
   {"args": ["abbbababab", ["b", "a", "a"]], "expected": [4, 6], "visible": false},
+  {"args": ["sunskyaskysun", ["sun", "sky"]], "expected": [0, 7], "visible": true},
   {"args": ["aababbabbbbbbbb", ["bb", "aa"]], "expected": [], "visible": false},
-  {"args": ["barfoothefoobarman", ["foo", "bar"]], "expected": [0, 9], "visible": true},
   {"args": ["aaaaabbbbaababaaaaaaaaaabaabba", ["ab", "ba", "bb"]], "expected": [4, 6], "visible": false},
   {"args": ["wordgoodgoodgoodbestword", ["word", "good", "best", "good"]], "expected": [8], "visible": false},
   {"args": ["baabbabbaaabaabbbbbaaababbaaabaabbbbabbbabbabbbbbabbaabbabaa", ["bbb", "aba"]], "expected": [], "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order", "wrong_3.py": "wrong_duplicates"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["aaaaaabaabaabbbaabbaaabbaabbbaaaaabbbaabaabaababbaabbbabaabaaabababbbaaaabbbabbaaaabababaabaabaabaaabbaaabbabbabababaaaa", ["ba", "ab", "aa", "bb"]], [6, 8, 10, 16, 32, 34, 52, 66, 68, 74, 100, 102], "6618607c814e2621"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", ["aaaaaabaabaabbbaabbaaabbaabbbaaaaabbbaabaabaababbaabbbabaabaaabababbbaaaabbbabbaaaabababaabaabaabaaabbaaabbabbabababaaaa", ["ba", "ab", "aa", "bb"]], [6, 8, 10, 16, 32, 34, 52, 66, 68, 74, 100, 102, 7, 9, 17, 23, 33, 35, 41, 99, 101, 103], "76731f703c86223c"]}, "wrong_3.py": {"run": [1, "wrong_answer", ["aaaa", ["a", "a"]], [], "e44db17941061375"], "submit": [8, "wrong_answer", ["aaaa", ["a", "a"]], [], "f4b1752cd5f67b9c"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["sunskyaskysun", ["sun", "sky"]], [0], "49ff7cfc464c23e2"], "submit": [11, "wrong_answer", ["sunskyaskysun", ["sun", "sky"]], [0], "d8bf231ca546bb59"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", ["aaaaaabaabaabbbaabbaaabbaabbbaaaaabbbaabaabaababbaabbbabaabaaabababbbaaaabbbabbaaaabababaabaabaabaaabbaaabbabbabababaaaa", ["ba", "ab", "aa", "bb"]], [6, 8, 10, 16, 32, 34, 52, 66, 68, 74, 100, 102, 7, 9, 17, 23, 33, 35, 41, 99, 101, 103], "76731f703c86223c"]}, "wrong_3.py": {"run": [1, "wrong_answer", ["aaaa", ["a", "a"]], [], "e44db17941061375"], "submit": [8, "wrong_answer", ["aaaa", ["a", "a"]], [], "f4b1752cd5f67b9c"]}}
 }

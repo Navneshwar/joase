@@ -6,7 +6,7 @@
  "difficulty": "hard",
  "statement": "A path in a tree goes from node to node along the links and visits no node twice. It may begin and end anywhere and does not need to pass the root. Values can be negative. Return the largest sum of a path with at least one node. The tree has at least one node.",
  "examples": [
-  {"input": [[-10, 9, 20, null, null, 15, 7]], "output": 42, "why": "15, 20, 7."},
+  {"input": [[-4, 6, 11, null, null, 8, 3]], "output": 22, "why": "8, 11, 3."},
   {"input": [[-3]], "output": -3, "why": "At least one node must be used."}
  ],
  "constraints": ["root has 1 to 300 nodes", "-10 <= node values <= 20"],
@@ -18,7 +18,7 @@
   {"args": [[8, 1]], "expected": 9, "visible": false},
   {"args": [[-8, 2, -4]], "expected": 2, "visible": false},
   {"args": [[2, -1, -2]], "expected": 2, "visible": false},
-  {"args": [[-10, 9, 20, null, null, 15, 7]], "expected": 42, "visible": true},
+  {"args": [[-4, 6, 11, null, null, 8, 3]], "expected": 22, "visible": true},
   {"args": [[-1, -6, -9, null, null, -5, 9]], "expected": 9, "visible": false},
   {"args": [[6, -4, null, -2, -2, null, 9, 8, null, -5, null, null, null, null, 7]], "expected": 11, "visible": false},
   {"args": [[-1, -7, 2, -2, 5, null, -2, 3, null, null, 2, -3, -2, null, null, -6, 8, null, null, null, -7, null, null, -9, -6]], "expected": 15, "visible": false},
@@ -35,7 +35,7 @@
  "link": {"title": "Similar on LeetCode: 124. Binary Tree Maximum Path Sum", "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"},
  "kinds": ["tree"],
  "nodes_out": false,
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[6, -4, null, -2, -2, null, 9, 8, null, -5, null, null, null, null, 7]], 17, "b06b18bf803ff8e9"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-4, 6, 11, null, null, 8, 3]], 24, "e174fe783dc789fb"], "submit": [7, "wrong_answer", [[-4, 6, 11, null, null, 8, 3]], 24, "1ae339bd59d75706"]}},
  "method": "tree-dp",
  "time": "O(n)",
  "space": "O(height)"

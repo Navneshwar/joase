@@ -6,7 +6,7 @@
  "difficulty": "easy",
  "statement": "Each step of a staircase has a toll. After paying it, you may climb one or two steps. You may start on step 0 or step 1. Return the lowest total toll to get above the last step. There are at least two steps.",
  "examples": [
-  {"input": [[10, 15, 20]], "output": 15, "why": "Start on step 1, pay 15 and climb two."},
+  {"input": [[12, 20, 9]], "output": 20, "why": "Start on step 1, pay 20 and climb two."},
   {"input": [[1, 9]], "output": 1, "why": "Start on step 0 and climb two."}
  ],
  "constraints": ["2 <= len(toll) <= 20000", "0 <= toll[i] <= 1000"],
@@ -16,7 +16,7 @@
   {"args": [[1, 9]], "expected": 1, "visible": true},
   {"args": [[4, 7]], "expected": 4, "visible": false},
   {"args": [[1, 9, 2]], "expected": 3, "visible": false},
-  {"args": [[10, 15, 20]], "expected": 15, "visible": true},
+  {"args": [[12, 20, 9]], "expected": 20, "visible": true},
   {"args": [[6, 6, 7, 2]], "expected": 8, "visible": false},
   {"args": [[9, 0, 1, 3, 3, 5]], "expected": 4, "visible": false},
   {"args": [[9, 20, 8, 6, 11, 19, 1, 12, 9]], "expected": 38, "visible": false},
@@ -32,7 +32,7 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode: 746. Min Cost Climbing Stairs", "url": "https://leetcode.com/problems/min-cost-climbing-stairs/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 9]], 0, "3ea96368c3b96d0b"], "submit": [1, "wrong_answer", [[1, 9]], 0, "da64f46911b0dbbe"]}},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 9]], 0, "5e2fa1ff13d03237"], "submit": [1, "wrong_answer", [[1, 9]], 0, "470753241f48716c"]}},
  "method": "linear-dp",
  "time": "O(n)",
  "space": "O(1)"

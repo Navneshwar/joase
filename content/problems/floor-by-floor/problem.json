@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "Return the values of a tree floor by floor, as one list per floor. Begin at the root and read each floor from left to right.",
  "examples": [
-  {"input": [[3, 9, 20, null, null, 15, 7]], "output": [[3], [9, 20], [15, 7]], "why": "Three floors."},
+  {"input": [[6, 2, 9, null, null, 7, 12]], "output": [[6], [2, 9], [7, 12]], "why": "Three floors."},
   {"input": [[]], "output": [], "why": "No floors."}
  ],
  "constraints": ["root has 0 to 300 nodes", "0 <= node values <= 20"],
@@ -17,7 +17,7 @@
   {"args": [[2]], "expected": [[2]], "visible": false},
   {"args": [[17, 7]], "expected": [[17], [7]], "visible": false},
   {"args": [[20, 5, 11]], "expected": [[20], [5, 11]], "visible": false},
-  {"args": [[3, 9, 20, null, null, 15, 7]], "expected": [[3], [9, 20], [15, 7]], "visible": true},
+  {"args": [[6, 2, 9, null, null, 7, 12]], "expected": [[6], [2, 9], [7, 12]], "visible": true},
   {"args": [[19, 4, 9, 1, null, null, null, null, 4]], "expected": [[19], [4, 9], [1], [4]], "visible": false},
   {"args": [[7, 20, 2, null, 17, 2, null, 13, 11, null, null, null, 13]], "expected": [[7], [20, 2], [17, 2], [13, 11], [13]], "visible": false},
   {"args": [[0, 15, 6, null, null, 15, 13, null, null, 12, 9, 7, 14, null, null, 20, null, 14, 3, null, null, null, 19, null, 0, null, 14]], "expected": [[0], [15, 6], [15, 13], [12, 9], [7, 14], [20, 14, 3], [19, 0], [14]], "visible": false},

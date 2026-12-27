@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "The strength of a tea is the strength of the leaves times the heat of the water. For each kind of leaves in `leaves`, count the kettles in `kettles` that give a tea of at least `goal`. Return the counts in the order of `leaves`. All numbers are positive.",
  "examples": [
-  {"input": [[5, 1, 3], [1, 2, 3, 4, 5], 7], "output": [4, 0, 3], "why": "5 needs a heat of 2 or more: four kettles."},
+  {"input": [[3, 1, 6], [2, 4, 5, 9], 12], "output": [3, 0, 4], "why": "3 needs a heat of 4 or more: three kettles."},
   {"input": [[2], [1], 9], "output": [0], "why": ""}
  ],
  "constraints": ["1 <= len(leaves), len(kettles) <= 12000"],
@@ -18,7 +18,7 @@
   {"args": [[1], [7], 7], "expected": [1], "visible": false},
   {"args": [[3, 3], [2, 2, 2], 6], "expected": [3, 3], "visible": false},
   {"args": [[4, 1, 5], [3, 8, 1], 17], "expected": [1, 0, 1], "visible": false},
-  {"args": [[5, 1, 3], [1, 2, 3, 4, 5], 7], "expected": [4, 0, 3], "visible": true},
+  {"args": [[3, 1, 6], [2, 4, 5, 9], 12], "expected": [3, 0, 4], "visible": true},
   {"args": [[7, 7, 3, 7, 9], [7, 7, 1, 5], 13], "expected": [3, 3, 3, 3, 3], "visible": false},
   {"args": [[1, 2, 7, 4, 9, 1, 4, 8], [3, 6, 1, 2, 3, 3, 7, 5], 44], "expected": [0, 0, 1, 0, 3, 0, 0, 2], "visible": false},
   {"args": [[7, 2, 2, 5, 7, 4, 7, 6, 1, 2, 5, 4, 9, 8, 4, 8, 4, 6, 4, 8], [7, 6, 8, 8, 1, 2, 1, 5, 7, 3, 4, 4, 2, 8, 2, 5, 4, 1, 1, 8, 8, 5, 9, 6, 7, 4, 8, 7, 3, 3], 34], "expected": [16, 0, 0, 11, 16, 1, 16, 13, 0, 0, 11, 1, 20, 16, 1, 16, 1, 13, 1, 16], "visible": false},
@@ -36,5 +36,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/successful-pairs-of-spells-and-potions/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[1], [7], 7], [0], "73927ef99ef4237a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2], [1], 9], [1], "1db67ac65e3dcbb4"], "submit": [3, "wrong_answer", [[2], [1], 9], [1], "a98906091540e360"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 6], [2, 4, 5, 9], 12], [2, 0, 3], "b34709791f2acdf1"], "submit": [7, "wrong_answer", [[1], [7], 7], [0], "498b41cf68751d6f"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2], [1], 9], [1], "bc59d1c1c2d59b73"], "submit": [3, "wrong_answer", [[2], [1], 9], [1], "83a6ffc73618cf7a"]}}
 }

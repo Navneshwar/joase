@@ -6,8 +6,8 @@
  "difficulty": "medium",
  "statement": "In a secret message, A is written as 1, B as 2, up to Z as 26, without gaps. So `12` can mean AB or L. Return the number of ways to read the digits. A code never starts with 0. If there is no way, return 0.",
  "examples": [
-  {"input": ["226"], "output": 3, "why": "BZ, VF and BBF."},
-  {"input": ["06"], "output": 0, "why": "No code starts with 0."}
+  {"input": ["1215"], "output": 5, "why": "ABAE, AUE, LAE, ABO and LO."},
+  {"input": ["07"], "output": 0, "why": "No code starts with 0."}
  ],
  "constraints": ["1 <= len(digits) <= 40"],
  "function": "letter_codes",
@@ -15,11 +15,11 @@
  "tests": [
   {"args": ["0"], "expected": 0, "visible": false},
   {"args": ["9"], "expected": 1, "visible": false},
-  {"args": ["06"], "expected": 0, "visible": true},
+  {"args": ["07"], "expected": 0, "visible": true},
   {"args": ["10"], "expected": 1, "visible": false},
   {"args": ["27"], "expected": 1, "visible": false},
   {"args": ["30"], "expected": 0, "visible": false},
-  {"args": ["226"], "expected": 3, "visible": true},
+  {"args": ["1215"], "expected": 5, "visible": true},
   {"args": ["100"], "expected": 0, "visible": false},
   {"args": ["1111"], "expected": 5, "visible": false},
   {"args": ["2101"], "expected": 1, "visible": false},
@@ -34,7 +34,7 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode: 91. Decode Ways", "url": "https://leetcode.com/problems/decode-ways/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["06"], 1, "b49b8574f3ed26bd"], "submit": [5, "wrong_answer", ["0"], 1, "77ca9e43ba758e78"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["07"], 1, "b49b8574f3ed26bd"], "submit": [5, "wrong_answer", ["0"], 1, "77ca9e43ba758e78"]}},
  "method": "linear-dp",
  "time": "O(n)",
  "space": "O(1)"

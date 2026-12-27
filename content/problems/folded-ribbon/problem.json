@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "A ribbon has numbers printed along it. You fold it in the middle and read across: the first number, the last, the second, the second to last, and so on. Relink the nodes into this order and return the first one. Change the links, not the values.",
  "examples": [
-  {"input": [[1, 2, 3, 4, 5]], "output": [1, 5, 2, 4, 3], "why": "First, last, second, second to last, then the middle."},
+  {"input": [[4, 8, 1, 6, 9]], "output": [4, 9, 8, 6, 1], "why": "First, last, second, second to last, then the middle."},
   {"input": [[1, 2]], "output": [1, 2], "why": "With two numbers nothing changes."}
  ],
  "constraints": ["The list has 0 to 5,000 nodes."],
@@ -19,7 +19,7 @@
   {"args": [[5]], "expected": [5], "visible": false},
   {"args": [[1, 2]], "expected": [1, 2], "visible": true},
   {"args": [[-8, 0, 6]], "expected": [-8, 6, 0], "visible": false},
-  {"args": [[1, 2, 3, 4, 5]], "expected": [1, 5, 2, 4, 3], "visible": true},
+  {"args": [[4, 8, 1, 6, 9]], "expected": [4, 9, 8, 6, 1], "visible": true},
   {"args": [[-2, 12, 9, -5]], "expected": [-2, -5, 12, 9], "visible": false},
   {"args": [[16, 17, -5, 15, -8, 18]], "expected": [16, 18, 17, -8, -5, 15], "visible": false},
   {"args": [[7, -6, -3, 12, 14, 11, 14]], "expected": [7, 14, -6, 11, -3, 14, 12], "visible": false},
@@ -35,7 +35,7 @@
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "pointer_not_moved"},
  "link": {"title": "Similar on LeetCode: 143. Reorder List", "url": "https://leetcode.com/problems/reorder-list/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [10, "error", [[]], null, "3f83d95d43356758"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2]], [1, 2, "loop"], "ac03cd0ad33eb077"], "submit": [2, "wrong_answer", [[1, 2]], [1, 2, "loop"], "559292c1db647aa4"]}},
+ "signs": {"wrong_1.py": {"run": null, "submit": [10, "error", [[]], null, "3f83d95d43356758"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2]], [1, 2, "loop"], "a7f58cbd8299d9c5"], "submit": [2, "wrong_answer", [[1, 2]], [1, 2, "loop"], "295d643bc29ec14b"]}},
  "method": "fast-and-slow",
  "time": "O(n)",
  "space": "O(1)"

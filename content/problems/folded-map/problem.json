@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A square map has a side length that is a power of two, and each field is 0 or 1. Fold it into a short form: if all fields are equal, the form is just that number. Otherwise cut the square into four equal squares, and the form is a list of their forms: top left, top right, bottom left, bottom right. Return the form of `field`.",
  "examples": [
-  {"input": [[[0, 1], [1, 0]]], "output": [0, 1, 1, 0], "why": ""},
+  {"input": [[[1, 1], [0, 1]]], "output": [1, 1, 0, 1], "why": ""},
   {"input": [[[1, 1], [1, 1]]], "output": 1, "why": ""}
  ],
  "constraints": ["1 <= len(field) <= 128, a power of two"],
@@ -16,7 +16,7 @@
  "tests": [
   {"args": [[[0]]], "expected": 0, "visible": false},
   {"args": [[[1]]], "expected": 1, "visible": false},
-  {"args": [[[0, 1], [1, 0]]], "expected": [0, 1, 1, 0], "visible": true},
+  {"args": [[[1, 1], [0, 1]]], "expected": [1, 1, 0, 1], "visible": true},
   {"args": [[[1, 1], [1, 1]]], "expected": 1, "visible": true},
   {"args": [[[0, 0], [0, 1]]], "expected": [0, 0, 0, 1], "visible": false},
   {"args": [[[1, 0], [1, 1]]], "expected": [1, 0, 1, 1], "visible": false},
@@ -38,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/construct-quad-tree/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[[1, 0], [1, 1]]], [1, 1, 0, 1], "f15c87c65c4e6b7d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 1], [1, 1]]], [1, 1, 1, 1], "4496b305e6148ca0"], "submit": [7, "wrong_answer", [[[1, 1], [1, 1]]], [1, 1, 1, 1], "c30677c5e821c309"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [0, 1]]], [1, 0, 1, 1], "1d98df27001ee1e0"], "submit": [4, "wrong_answer", [[[1, 1], [0, 1]]], [1, 0, 1, 1], "e0cfe261443ac9a9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 1], [1, 1]]], [1, 1, 1, 1], "4496b305e6148ca0"], "submit": [7, "wrong_answer", [[[1, 1], [1, 1]]], [1, 1, 1, 1], "c30677c5e821c309"]}}
 }

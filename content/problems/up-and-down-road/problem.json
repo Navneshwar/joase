@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "You want the longest zigzag from a list of `heights`: go up, then down, then up and so on, or start with down. You may leave out heights, but keep the order. Equal heights next to each other do not count as up or down. Return the length of the longest zigzag. One height alone has length 1.",
  "examples": [
-  {"input": [[1, 7, 4, 9, 2, 5]], "output": 6, "why": "Every step changes direction."},
+  {"input": [[3, 8, 5, 6, 1, 4]], "output": 6, "why": "Every step changes direction."},
   {"input": [[1, 2, 3, 4]], "output": 2, "why": "Only one step counts."}
  ],
  "constraints": ["1 <= len(heights) <= 18000"],
@@ -20,7 +20,7 @@
   {"args": [[5, 5, 6]], "expected": 2, "visible": false},
   {"args": [[1, 2, 3, 4]], "expected": 2, "visible": true},
   {"args": [[1, 5, 1, 5, 5]], "expected": 4, "visible": false},
-  {"args": [[1, 7, 4, 9, 2, 5]], "expected": 6, "visible": true},
+  {"args": [[3, 8, 5, 6, 1, 4]], "expected": 6, "visible": true},
   {"args": [[1, 1, 2, 2, 1, 1]], "expected": 3, "visible": false},
   {"args": [[0, 3, 4, 2, 9, 6, 7, 8, 1]], "expected": 7, "visible": false},
   {"args": [[8, 2, 7, 1, 0, 6, 9, 8, 0, 2, 7, 6, 8, 8, 6, 4, 3, 0, 7, 0]], "expected": 12, "visible": false},

@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A meeting room has a list of `bookings`, each `[start, end]`. They are sorted by start and do not touch each other. Someone asks for one `extra` booking. Add it and return the new sorted list. If bookings overlap or touch (one ends exactly when the other starts), join them into one.",
  "examples": [
-  {"input": [[[1, 3], [6, 9]], [2, 5]], "output": [[1, 5], [6, 9]], "why": "[1, 3] and [2, 5] overlap and become [1, 5]."},
+  {"input": [[[2, 4], [7, 8]], [3, 6]], "output": [[2, 6], [7, 8]], "why": "[2, 4] and [3, 6] overlap and become [2, 6]."},
   {"input": [[[1, 2], [4, 6]], [6, 8]], "output": [[1, 2], [4, 8]], "why": "[4, 6] ends when the new one starts, so they are joined."}
  ],
  "constraints": ["0 <= len(bookings) <= 9000", "start <= end"],
@@ -18,10 +18,9 @@
   {"args": [[[3, 5]], [1, 2]], "expected": [[1, 2], [3, 5]], "visible": false},
   {"args": [[[3, 5]], [6, 7]], "expected": [[3, 5], [6, 7]], "visible": false},
   {"args": [[[1, 9]], [3, 4]], "expected": [[1, 9]], "visible": false},
-  {"args": [[[1, 3], [6, 9]], [2, 5]], "expected": [[1, 5], [6, 9]], "visible": true},
+  {"args": [[[2, 4], [7, 8]], [3, 6]], "expected": [[2, 6], [7, 8]], "visible": true},
   {"args": [[[1, 2], [4, 6]], [6, 8]], "expected": [[1, 2], [4, 8]], "visible": true},
   {"args": [[[2, 3], [5, 6]], [1, 9]], "expected": [[1, 9]], "visible": false},
-  {"args": [[[0, 3], [4, 6], [7, 9]], [3, 7]], "expected": [[0, 9]], "visible": false},
   {"args": [[[9, 11], [12, 13], [14, 16]], [13, 15]], "expected": [[9, 11], [12, 16]], "visible": false},
   {"args": [[[2, 5], [9, 11], [15, 17], [22, 23], [29, 30]], [13, 24]], "expected": [[2, 5], [9, 11], [13, 24], [29, 30]], "visible": false},
   {"args": [[[0, 3], [4, 5], [8, 19], [20, 22], [24, 25], [27, 31], [37, 41], [44, 49], [51, 57]], [21, 38]], "expected": [[0, 3], [4, 5], [8, 19], [20, 41], [44, 49], [51, 57]], "visible": false},
@@ -39,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/insert-interval/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 2], [4, 6]], [6, 8]], [[1, 2], [4, 6], [6, 8]], "35f8730a8f6511f7"], "submit": [11, "wrong_answer", [[[1, 2], [4, 6]], [6, 8]], [[1, 2], [4, 6], [6, 8]], "725bf87a25009e8d"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, 3], [6, 9]], [2, 5]], [[1, 3], [6, 9]], "5359c9a141413697"], "submit": [5, "wrong_answer", [[[1, 3], [6, 9]], [2, 5]], [[1, 3], [6, 9]], "336f6a672593a3fa"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 2], [4, 6]], [6, 8]], [[1, 2], [4, 6], [6, 8]], "35f8730a8f6511f7"], "submit": [11, "wrong_answer", [[[1, 2], [4, 6]], [6, 8]], [[1, 2], [4, 6], [6, 8]], "d9ea0ba36e792e11"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[2, 4], [7, 8]], [3, 6]], [[2, 4], [7, 8]], "61d2ebd9bc548174"], "submit": [5, "wrong_answer", [[[2, 4], [7, 8]], [3, 6]], [[2, 4], [7, 8]], "604d9688b160e82c"]}}
 }

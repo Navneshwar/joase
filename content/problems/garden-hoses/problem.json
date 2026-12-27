@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "A garden has `n` taps, numbered from 0. Each entry `[a, b]` in `hoses` joins two different taps, and no pair appears twice. The plan is good if every tap is joined to every other one, directly or through others, and no hoses form a ring. Return True if the plan is good.",
  "examples": [
-  {"input": [5, [[0, 1], [0, 2], [0, 3], [1, 4]]], "output": true, "why": ""},
+  {"input": [5, [[0, 2], [2, 1], [2, 4], [3, 4]]], "output": true, "why": ""},
   {"input": [4, [[0, 1], [1, 2], [2, 0]]], "output": false, "why": "The hoses form a ring, and tap 3 is left out."}
  ],
  "constraints": ["1 <= n <= 9000"],
@@ -21,7 +21,7 @@
   {"args": [4, [[0, 1], [2, 3]]], "expected": false, "visible": false},
   {"args": [4, [[0, 1], [1, 2], [2, 0]]], "expected": false, "visible": true},
   {"args": [4, [[0, 1], [1, 2], [1, 3]]], "expected": true, "visible": false},
-  {"args": [5, [[0, 1], [0, 2], [0, 3], [1, 4]]], "expected": true, "visible": true},
+  {"args": [5, [[0, 2], [2, 1], [2, 4], [3, 4]]], "expected": true, "visible": true},
   {"args": [5, [[0, 1], [1, 2], [2, 3], [0, 2]]], "expected": false, "visible": false},
   {"args": [5, [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]], "expected": false, "visible": false},
   {"args": [6, [[0, 1], [0, 2], [2, 3], [3, 4], [3, 5]]], "expected": true, "visible": false},

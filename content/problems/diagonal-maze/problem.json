@@ -6,7 +6,7 @@
  "difficulty": "medium",
  "statement": "In a square grid, 0 is free and 1 is a wall. You walk from the top left to the bottom right corner and may move in all eight directions, also diagonally. Return the number of fields on the shortest way, both corners included, or -1 if there is none.",
  "examples": [
-  {"input": [[[0, 1], [1, 0]]], "output": 2, "why": "One diagonal step."},
+  {"input": [[[0, 1, 0], [1, 0, 1], [1, 1, 0]]], "output": 3, "why": "Two diagonal steps."},
   {"input": [[[0, 1, 1], [1, 1, 0], [0, 0, 0]]], "output": -1, "why": "The start is closed in."}
  ],
  "constraints": ["1 <= len(maze) <= 70"],
@@ -15,7 +15,7 @@
  "tests": [
   {"args": [[[0]]], "expected": 1, "visible": false},
   {"args": [[[1]]], "expected": -1, "visible": false},
-  {"args": [[[0, 1], [1, 0]]], "expected": 2, "visible": true},
+  {"args": [[[0, 1, 0], [1, 0, 1], [1, 1, 0]]], "expected": 3, "visible": true},
   {"args": [[[1, 0], [0, 0]]], "expected": -1, "visible": false},
   {"args": [[[0, 1, 1], [1, 1, 0], [0, 0, 0]]], "expected": -1, "visible": true},
   {"args": [[[0, 0, 1], [1, 0, 0], [1, 0, 0]]], "expected": 3, "visible": false},

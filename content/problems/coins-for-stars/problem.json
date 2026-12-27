@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "In a game each token has a value. You start with `energy` and 0 stars. Each token can be used once, in one of two ways:\n\n- Pay its value in energy and get 1 star. You need enough energy.\n- Give back 1 star and get its value as energy.\n\nReturn the largest number of stars you can hold at any moment.",
  "examples": [
-  {"input": [[100, 200, 300, 400], 200], "output": 2, "why": "Buy 100, sell for 400, buy 200 and 300."},
+  {"input": [[150, 250, 300, 450], 300], "output": 2, "why": "Buy 150, sell for 450, buy 250 and 300."},
   {"input": [[100], 50], "output": 0, "why": ""}
  ],
  "constraints": ["0 <= len(tokens) <= 15000"],
@@ -22,7 +22,7 @@
   {"args": [[12, 22, 28], 31], "expected": 1, "visible": false},
   {"args": [[4, 6, 40, 30], 46], "expected": 3, "visible": false},
   {"args": [[45, 55, 53, 40, 22], 34], "expected": 1, "visible": false},
-  {"args": [[100, 200, 300, 400], 200], "expected": 2, "visible": true},
+  {"args": [[150, 250, 300, 450], 300], "expected": 2, "visible": true},
   {"args": [[19, 14, 47, 34, 27, 21], 23], "expected": 2, "visible": false},
   {"args": [[29, 38, 27, 43, 1, 49, 10], 40], "expected": 3, "visible": false},
   {"args": [[50, 48, 43, 46, 56, 16, 21, 30], 42], "expected": 2, "visible": false},

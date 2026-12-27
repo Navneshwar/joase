@@ -7,7 +7,7 @@
  "statement": "Return the position of the first letter that appears only once in the text, or -1 if there is none.",
  "examples": [
   {"input": ["level"], "output": 2, "why": "l and e appear twice, v once."},
-  {"input": ["aabb"], "output": -1, "why": "Every letter has a partner."}
+  {"input": ["noon"], "output": -1, "why": "Every letter has a partner."}
  ],
  "constraints": ["0 <= len(text) <= 19000"],
  "function": "first_lonely_letter",
@@ -16,7 +16,7 @@
   {"args": [""], "expected": -1, "visible": false},
   {"args": ["z"], "expected": 0, "visible": false},
   {"args": ["aab"], "expected": 2, "visible": false},
-  {"args": ["aabb"], "expected": -1, "visible": true},
+  {"args": ["noon"], "expected": -1, "visible": true},
   {"args": ["level"], "expected": 2, "visible": true},
   {"args": ["abcab"], "expected": 2, "visible": false},
   {"args": ["stress"], "expected": 1, "visible": false},
@@ -32,7 +32,7 @@
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
  "link": {"title": "Similar on LeetCode: 387. First Unique Character in a String", "url": "https://leetcode.com/problems/first-unique-character-in-a-string/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aabb"], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [""], 0, "7f109e478225a5f8"]}},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["noon"], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [""], 0, "7f109e478225a5f8"]}},
  "method": "counting",
  "time": "O(n)",
  "space": "O(1)"
