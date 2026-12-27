@@ -5,7 +5,7 @@
  "method": "prefix-tree",
  "order": 133,
  "difficulty": "medium",
- "statement": "A word can be built if you can write it one letter at a time, adding at the end, and every step on the way is also in `words`. The first step is a single letter. Return the longest word that can be built. If several are equally long, return the one that comes first in the dictionary. Return an empty text if none can be built.",
+ "statement": "All words are in small letters. A word can be built if you can write it one letter at a time, adding at the end, and every step on the way is also in `words`. The first step is a single letter. Return the longest word that can be built. If several are equally long, return the one that comes first in the dictionary. Return an empty text if none can be built.",
  "examples": [
   {"input": [["s", "st", "sto", "ston", "stone"]], "output": "stone", "why": ""},
   {"input": [["p", "pl", "pla", "plan", "plant", "plane", "tree"]], "output": "plane", "why": "plant and plane are both possible."}

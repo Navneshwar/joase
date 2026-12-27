@@ -67,7 +67,7 @@ def fleet(n):
             [[i, random.choice(["East", "West"])] for i in range(n) if r(0, 1)]]
 
 
-crew = table("Crew", "id lead pay", "Unique id. A lead is another crew member or NULL. Pay is non-NULL.")
+crew = table("Crew", "id lead pay", "Unique id. A lead is another crew member or NULL.")
 team = [[9, None, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [4, 9, 31], [5, 9, 38], [7, 3, 55]]
 
 

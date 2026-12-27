@@ -213,7 +213,7 @@ def bouquet_orders(opens, bouquets, size):
     return -1''',
   [(("                run = 0\n", ""), "misread"), (("    if bouquets * size > len(opens):\n        return -1\n", ""), "missed_empty")],
   ["If you can deliver on day 10, can you deliver on day 11?", "Guess a day and check it in one walk.", "For a given day walk along the row and count open neighbours. Each full run of the right size gives a bouquet and starts again. Search for the first day that gives enough."],
-  [[[2, 9, 4, 9, 1], 3, 1], [[1, 10, 3], 2, 2]], ["Flowers 1, 3 and 5 are open on day 4.", "Four flowers are needed."],
+  [[[2, 9, 4, 9, 1], 3, 1], [[1, 10, 3], 2, 2]], ["On day 4 the flowers with 2, 4 and 1 are open.", "Four flowers are needed."],
   lambda: [[[5], 1, 1], [[5, 5], 1, 2], [[7, 7, 7, 7, 12, 7, 7], 2, 3], [[1, 2, 3, 4], 2, 2]] + [[ints(n, 1, 40), b, s] for n, b, s in ((5, 2, 2), (8, 2, 3), (12, 5, 2), (30, 4, 5), (80, 9, 4))] + [[ints(20000, 1, 10**6), 2000, 5]], ["1 <= len(opens) <= 20000", "1 <= bouquets", "1 <= size"], "O(n log(days))", "O(1)")
 
 E("strong-tea-pairs", "Strong Tea", "binary-search", "binary-search", "medium", "successful-pairs-of-spells-and-potions",
@@ -662,7 +662,7 @@ def lowest_in_every_run(levels):
   [[[6, 2, 4]], [[5]]], ["6 2 4 + 2 2 + 2 = 18.", ""], lambda: [[[]], [[2, 2]], [[1, 2, 3]], [[3, 2, 1]], [[0, 7]]] + [[ints(n, 1, 20)] for n in (5, 8, 14, 40, 120)] + [[list(range(1, 15000))]], ["0 <= len(levels) <= 15000", "0 <= levels[i]"], "O(n)", "O(n)")
 
 E("low-high-middle", "Low, High, Middle", "stack", "monotonic-stack", "medium", "132-pattern",
-  "A tide record `sea` shows heights over time. Return True if there are three moments, in this order, where the first height is the lowest, the second the highest, and the third strictly between them. They need not be next to each other.",
+  "A tide record `sea` shows heights over time. Return True if there are three moments, in this order, where the first height is the lowest of the three, the second the highest, and the third strictly between them. They need not be next to each other.",
   '''
 def low_high_middle(sea):
     waiting = []

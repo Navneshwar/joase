@@ -8,7 +8,7 @@
  "statement": "A shop sign shows the letters `first`. You can change it with two kinds of moves, as often as you like:\n\n- Swap any two letters of the sign.\n- Pick two different letters that are both on the sign, and turn every copy of the one into the other and the other way round.\n\nReturn True if the sign can be made to show `second`.",
  "examples": [
   {"input": ["aabccc", "bbcaaa"], "output": true, "why": "Counts 1, 2 and 3 in both."},
-  {"input": ["ab", "aa"], "output": false, "why": "b cannot become a while a becomes b."}
+  {"input": ["ab", "aa"], "output": false, "why": "Every move keeps the two letters different from each other."}
  ],
  "constraints": ["1 <= len(first), len(second) <= 20000"],
  "function": "rearrange_the_sign",

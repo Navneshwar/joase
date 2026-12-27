@@ -5,7 +5,7 @@
  "method": "group-rows",
  "order": 120,
  "difficulty": "easy",
- "statement": "Return for each `day` and `swimmer_id` how many minutes the swimmer spent in the pool, as `minutes`.",
+ "statement": "Return for each `day` and `swimmer_id` the minutes of all visits added up, as `minutes`.",
  "examples": [
   {"input": [{"Swim": [[3, "2026-06-05", 10, 35], [3, "2026-06-05", 90, 120], [3, "2026-06-07", 5, 25], [8, "2026-06-05", 20, 80]]}], "output": [["2026-06-05", 3, 55], ["2026-06-05", 8, 60], ["2026-06-07", 3, 20]], "why": "Swimmer 3 on the first day: 25 + 30."}
  ],

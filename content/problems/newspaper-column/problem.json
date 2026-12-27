@@ -8,7 +8,7 @@
  "statement": "Set the `words` of an article in lines of exactly `width` characters. Put as many words as possible on each line, with at least one space between them. Spread the extra spaces as evenly as possible between the words. If they do not divide evenly, the gaps further left get one more. The last line, and any line with a single word, is filled with spaces at the end instead. Return the lines.",
  "examples": [
   {"input": [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], "output": ["Rain  falls on", "the   old  red", "roof          "], "why": ""},
-  {"input": [["a", "bc"], 4], "output": ["a bc"], "why": "The last line gets its spaces at the end."}
+  {"input": [["a", "bc"], 4], "output": ["a bc"], "why": "The words fill the last line exactly, so no spaces are added."}
  ],
  "constraints": ["1 <= len(words) <= 5000", "No word is longer than width"],
  "function": "newspaper_column",

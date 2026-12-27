@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "Flower i in a row opens on day `opens[i]`. A bouquet needs `size` open flowers that stand next to each other, and every flower can be used once. Return the first day on which `bouquets` bouquets can be made, or -1 if there are too few flowers.",
  "examples": [
-  {"input": [[2, 9, 4, 9, 1], 3, 1], "output": 4, "why": "Flowers 1, 3 and 5 are open on day 4."},
+  {"input": [[2, 9, 4, 9, 1], 3, 1], "output": 4, "why": "On day 4 the flowers with 2, 4 and 1 are open."},
   {"input": [[1, 10, 3], 2, 2], "output": -1, "why": "Four flowers are needed."}
  ],
  "constraints": ["1 <= len(opens) <= 20000", "1 <= bouquets", "1 <= size"],

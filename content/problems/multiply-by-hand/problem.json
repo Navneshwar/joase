@@ -4,7 +4,7 @@
  "topic": "others",
  "order": 20,
  "difficulty": "medium",
- "statement": "Two numbers are given as text. Return their product as text. Do it as on paper, digit by digit: do not turn the whole texts into numbers. Neither has zeros in front, except the number 0.",
+ "statement": "Two whole numbers, 0 or larger, are given as text. Return their product as text. Do it as on paper, digit by digit: do not turn the whole texts into numbers. Neither has zeros in front, except the number 0.",
  "examples": [
   {"input": ["23", "45"], "output": "1035", "why": "23 x 45."},
   {"input": ["0", "99"], "output": "0", "why": "Not an empty text."}

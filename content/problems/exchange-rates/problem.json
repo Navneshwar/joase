@@ -4,7 +4,7 @@
  "topic": "graphs",
  "order": 18,
  "difficulty": "medium",
- "statement": "A rate `[a, b, v]` says that one coin of kind `a` is worth `v` coins of kind `b`. A question `[a, b]` asks how many `b` you get for one `a`, going through other coins if needed. The rates never contradict each other. The rates never contradict each other. Return the answers, rounded to 5 decimals. If the rates do not tell, or a coin never appears in them, answer -1.0.",
+ "statement": "A rate `[a, b, v]` says that one coin of kind `a` is worth `v` coins of kind `b`. A question `[a, b]` asks how many `b` you get for one `a`, going through other coins if needed. The rates never contradict each other. Return the answers, rounded to 5 decimals. If the rates do not tell, or a coin never appears in them, answer -1.0.",
  "examples": [
   {"input": [[["gold", "silver", 2.0], ["silver", "iron", 5.0]], [["gold", "iron"], ["iron", "silver"], ["gold", "tin"]]], "output": [10.0, 0.2, -1.0], "why": "2 x 5, then 1 / 5. Tin is unknown."},
   {"input": [[["a", "b", 4.0]], [["a", "a"]]], "output": [1.0], "why": "One coin is worth itself."}

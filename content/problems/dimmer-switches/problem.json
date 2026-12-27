@@ -5,7 +5,7 @@
  "method": "prefix-sum",
  "order": 105,
  "difficulty": "medium",
- "statement": "A corridor has `n` lamps, numbered 1 to n, all at brightness 0. Each entry `[first, last, change]` in `turns` adds `change` to every lamp from `first` to `last`, both included. Return the brightness of all lamps after every turn.",
+ "statement": "A corridor has `n` lamps, numbered 1 to n, all at brightness 0. Each entry `[first, last, change]` in `turns` adds `change` to every lamp from `first` to `last`, both included. Return the brightness of all lamps once all turns are done.",
  "examples": [
   {"input": [5, [[2, 3, 4], [3, 5, 1]]], "output": [0, 4, 5, 1, 1], "why": "Lamp 3 gets both changes: 5."},
   {"input": [2, []], "output": [0, 0], "why": ""}

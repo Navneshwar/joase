@@ -42,7 +42,7 @@ def luggage_tape(tape):
   ["0 <= len(tape) <= 40000", "The tape is always correct"], "O(n)", "O(n)")
 
 E("museum-arrows", "Museum Arrows", "linked-list", "fast-and-slow", "easy", "linked-list-cycle",
-  "In a museum each room has at most one arrow to another room. `arrows[i]` is the room that the arrow in room i points to, or -1 if there is none. You start in room 0 and follow the arrows. Return True if you walk for ever, and False if you come to a room without an arrow. With no rooms, return False. Try it without a list or set of visited rooms.",
+  "In a museum each room has at most one arrow. It points to a room, possibly the same one. `arrows[i]` is the room that the arrow in room i points to, or -1 if there is none. You start in room 0 and follow the arrows. Return True if you walk for ever, and False if you come to a room without an arrow. With no rooms, return False. Try it without a list or set of visited rooms.",
   '''
 def museum_arrows(arrows):
     if not arrows:

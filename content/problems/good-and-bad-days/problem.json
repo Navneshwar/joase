@@ -5,7 +5,7 @@
  "method": "gaps-and-islands",
  "order": 155,
  "difficulty": "hard",
- "statement": "A machine runs once a day, and each run either passed or failed. Join neighbouring days with the same result into one period, for the year 2026 only. Return `state` (`passed` or `failed`), `first_day` and `last_day`, sorted by `first_day`. A day without a run also ends a period.",
+ "statement": "A machine runs at most once a day, and each run either passed or failed. Join neighbouring days with the same result into one period, for the year 2026 only. Return `state` (`passed` or `failed`), `first_day` and `last_day`, sorted by `first_day`. A day without a run also ends a period.",
  "examples": [
   {"input": [{"Failed": [["2025-12-31"], ["2026-01-03"]], "Passed": [["2026-01-01"], ["2026-01-02"], ["2026-01-04"], ["2026-01-06"]]}], "output": [["passed", "2026-01-01", "2026-01-02"], ["failed", "2026-01-03", "2026-01-03"], ["passed", "2026-01-04", "2026-01-04"], ["passed", "2026-01-06", "2026-01-06"]], "why": "The day in 2025 is ignored. There was no run on January 5, so that ends a period."}
  ],

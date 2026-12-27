@@ -656,7 +656,7 @@ def last_word_spoken(speech):
   [['Good morning'], ['  we sail   at  dawn  ']], ["", "dawn"], lambda: [["a"], ["a "], [" ab"], ["day"], ["x y z"], ["one   three "], ["luffy is still joyboy"], ["word " * 3000 + "end" + " " * 900], ["b" * 12000]], ["1 <= len(speech) <= 20000"], "O(n)", "O(1)")
 
 E("stamp-and-repeat", "Stamp and Repeat", "others", "text-matching", "easy", "repeated-substring-pattern",
-  "A border was printed with one stamp, used at least two times in a row without gaps. Return True if `border` can be made this way from a shorter text, otherwise False.",
+  "Could a border have been printed with one stamp, used at least two times in a row without gaps? Return True if `border` can be made this way from a shorter text, otherwise False.",
   '''
 def stamp_and_repeat(border):
     # A repeating text appears inside its own double, away from both ends.
@@ -727,7 +727,7 @@ def search_box_tips(goods, typed):
   lambda: [[["a"], "a"], [["ab", "a", "abc", "abcd"], "abx"]] + [[sorted({word(r(1, 5), "ab") for _ in range(n)}, key=lambda _: random.random()), word(m, "ab")] for n, m in ((4, 3), (8, 3), (12, 5), (25, 4), (40, 6), (60, 5))] + [[sorted({word(8, "abcde") for _ in range(9000)}, key=lambda w: w[::-1]), "abcdeabc"]], ["1 <= len(goods) <= 9000", "1 <= len(typed) <= 1000"], "O(n log n + letters · log n)", "O(n)")
 
 E("word-built-by-letters", "Word Built Letter by Letter", "others", "prefix-tree", "medium", "longest-word-in-dictionary",
-  "A word can be built if you can write it one letter at a time, adding at the end, and every step on the way is also in `words`. The first step is a single letter. Return the longest word that can be built. If several are equally long, return the one that comes first in the dictionary. Return an empty text if none can be built.",
+  "All words are in small letters. A word can be built if you can write it one letter at a time, adding at the end, and every step on the way is also in `words`. The first step is a single letter. Return the longest word that can be built. If several are equally long, return the one that comes first in the dictionary. Return an empty text if none can be built.",
   '''
 def word_built_by_letters(words):
     built = {""}
@@ -913,7 +913,7 @@ def newspaper_column(words, width):
     return out''',
   [(("gaps = max(1, len(line) - 1)", "gaps = len(line)"), "off_by_one"), (("> width:", ">= width:"), "off_by_one"), ((".ljust(width)", ""), "misread")],
   ["How do you know that a word does not fit on the line any more?", "First collect the words of a line, then share out the spaces.", "Add words while their letters and one space each still fit. When a line is full, hand out the missing spaces one at a time to the gaps from left to right, again and again. Treat the last line on its own."],
-  [[['Rain', 'falls', 'on', 'the', 'old', 'red', 'roof'], 14], [["a", "bc"], 4]], ["", "The last line gets its spaces at the end."],
+  [[['Rain', 'falls', 'on', 'the', 'old', 'red', 'roof'], 14], [["a", "bc"], 4]], ["", "The words fill the last line exactly, so no spaces are added."],
   lambda: [[["x"], 1], [["x"], 5], [["ab", "cd"], 2], [["a", "b", "c", "d"], 3], [["what", "must", "be", "acknowledgment", "shall", "be"], 16]] + [[[word(r(1, 6)) for _ in range(n)], w] for n, w in ((5, 8), (9, 12), (20, 15), (40, 30), (60, 7))] + [[[word(r(1, 9)) for _ in range(5000)], 60]], ["1 <= len(words) <= 5000", "No word is longer than width"], "O(total letters)", "O(total letters)")
 
 E("dial-one-step", "Dial One Step at a Time", "others", "bit-tricks", "medium", "gray-code",

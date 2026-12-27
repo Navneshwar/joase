@@ -5,7 +5,7 @@
  "method": "date-work",
  "order": 109,
  "difficulty": "hard",
- "statement": "A rental runs from `start` to `stop`, both days included, and brings `per_day` for each day. Split it by calendar year. Return `boat`, `name`, `year` as text, and the `total` of that year. Leave out years without a rental day. Every rented boat is in the Boat table.",
+ "statement": "A rental runs from `start` to `stop`, both days included, and brings `per_day` for each day. Split it by calendar year. Return `boat`, `name`, `year` and the `total` of that year, with only the year as text. Leave out years without a rental day. Every rented boat is in the Boat table.",
  "examples": [
   {"input": [{"Boat": [[1, "Swan"], [2, "Gull"]], "Rental": [[1, "2024-12-30", "2025-01-02", 10], [2, "2026-05-01", "2026-05-01", 7]]}], "output": [[1, "Swan", "2024", 20], [1, "Swan", "2025", 20], [2, "Gull", "2026", 7]], "why": "Swan was rented for two days in 2024 and two days in 2025."}
  ],

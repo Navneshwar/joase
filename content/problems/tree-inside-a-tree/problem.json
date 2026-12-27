@@ -9,7 +9,7 @@
   {"input": [[8, 5, 9, 2, 6], [5, 2, 6]], "output": true, "why": "The part below 5 matches."},
   {"input": [[8, 5, 9, 2, 6, null, null, null, null, 7], [5, 2, 6]], "output": false, "why": "6 has a child in the big tree."}
  ],
- "constraints": ["big has 0 to 60 nodes", "0 <= node values <= 5", "small has 1 to 15 nodes", "0 <= node values <= 4"],
+ "constraints": ["big has 0 to 60 nodes", "0 <= node values <= 9", "small has 1 to 15 nodes", "0 <= node values <= 6"],
  "function": "tree_inside_a_tree",
  "compare": "return",
  "tests": [

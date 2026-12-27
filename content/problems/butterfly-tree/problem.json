@@ -9,7 +9,7 @@
   {"input": [[1, 2, 2, 3, null, null, 3]], "output": true, "why": "Both 3s are on the outside."},
   {"input": [[5, 4, 4, null, 7, null, 7]], "output": false, "why": "Both 7s are right children."}
  ],
- "constraints": ["root has 0 to 61 nodes", "0 <= node values <= 3"],
+ "constraints": ["root has 0 to 61 nodes", "0 <= node values <= 7"],
  "function": "butterfly_tree",
  "compare": "return",
  "tests": [

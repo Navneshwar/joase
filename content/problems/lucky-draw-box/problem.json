@@ -5,7 +5,7 @@
  "method": "hash-lookup",
  "order": 119,
  "difficulty": "medium",
- "statement": "A box keeps numbers in a row. `steps` is a list of actions, and each one gives an answer:\n\n- `[\"put\", x]`: adds x at the end of the row. The answer is True, or False if x is already there.\n- `[\"remove\", x]`: takes x out. The last number of the row moves into its place. The answer is True, or False if x is not there.\n- `[\"draw\", p]`: the answer is the number at place p, counted from 0. Such a place always exists. In a real raffle p would be random.\n\nReturn all answers in order. Every action should take the same short time, however full the box is.",
+ "statement": "A box keeps numbers in a row. `steps` is a list of actions, and each one gives an answer:\n\n- `[\"put\", x]`: adds x at the end of the row. The answer is True. If x is already there, nothing changes and the answer is False.\n- `[\"remove\", x]`: takes x out. The last number of the row moves into its place. The answer is True, or False if x is not there.\n- `[\"draw\", p]`: the answer is the number at place p, counted from 0. Such a place always exists. In a real raffle p would be random.\n\nReturn all answers in order. Every action should take the same short time, however full the box is.",
  "examples": [
   {"input": [[["put", 7], ["put", 3], ["put", 9], ["remove", 7], ["draw", 0], ["remove", 5], ["draw", 1]]], "output": [true, true, true, true, 9, false, 3], "why": "After removing 7, the 9 stands at place 0."},
   {"input": [[["put", 4], ["put", 4]]], "output": [true, false], "why": ""}

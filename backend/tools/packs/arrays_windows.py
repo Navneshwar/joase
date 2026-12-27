@@ -136,7 +136,7 @@ def both_awake(first, second):
   ["0 <= len(first), len(second) <= 6000"], "O(n + m)", "O(n + m)")
 
 E("dimmer-switches", "Dimmer Switches", "arrays", "prefix-sum", "medium", "corporate-flight-bookings",
-  "A corridor has `n` lamps, numbered 1 to n, all at brightness 0. Each entry `[first, last, change]` in `turns` adds `change` to every lamp from `first` to `last`, both included. Return the brightness of all lamps after every turn.",
+  "A corridor has `n` lamps, numbered 1 to n, all at brightness 0. Each entry `[first, last, change]` in `turns` adds `change` to every lamp from `first` to `last`, both included. Return the brightness of all lamps once all turns are done.",
   '''
 def dimmer_switches(n, turns):
     step = [0] * (n + 1)
@@ -826,7 +826,7 @@ def sorted_price_pair(prices, target):
         if target - prices[i] in prices:
             return [i + 1, prices.index(target - prices[i]) + 1]''', "misread")],
   ["The cheapest and the dearest item together cost too much. Which one can you rule out?", "Start with one finger at each end.", "If the sum is too small, move the left finger up. If it is too large, move the right finger down. Every move rules out one item for good."],
-  [[[2, 5, 8, 11], 13], [[3, 3], 6]], ["2 + 11.", ""],
+  [[[2, 5, 8, 11], 16], [[3, 3], 6]], ["5 + 11 = 16.", ""],
   lambda: [[[1, 2], 3], [[-3, 0, 4], 1], [[1, 4, 4, 9], 8]] + [(lambda a: [a, a[-1] + a[-2]])(sorted(random.sample(range(-n * 3, n * 9), n))) for n in (3, 6, 15, 50)] + [[[1, 2, 4, 8, 16, 32], t] for t in (5, 18, 40)] + [[list(range(0, 40000, 2)) + [40001, 40003], 80004]],
   ["2 <= len(prices) <= 20002"], "O(n)", "O(1)")
 

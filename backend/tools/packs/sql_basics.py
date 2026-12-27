@@ -211,7 +211,7 @@ E("daily-stall-report", "Daily Stall Report", "sql-aggregate", "group-rows", "ea
 
 E("time-in-the-pool", "Time in the Pool", "sql-aggregate", "group-rows", "easy", "find-total-time-spent-by-each-employee",
   [T("Swim", "swimmer_id int, day, minute_in int, minute_out int", "`swimmer_id`, `day` and `minute_in` together are unique. A swimmer can go in several times a day, and `minute_out` is larger than `minute_in`.")], "day, swimmer_id, minutes",
-  "Return for each `day` and `swimmer_id` how many minutes the swimmer spent in the pool, as `minutes`.",
+  "Return for each `day` and `swimmer_id` the minutes of all visits added up, as `minutes`.",
   "SELECT day, swimmer_id, SUM(minute_out - minute_in) AS minutes\nFROM Swim\nGROUP BY day, swimmer_id;", "SELECT day, swimmer_id, SUM(minute_out) - SUM(minute_in) FROM Swim GROUP BY swimmer_id, day",
   [(("SUM(minute_out - minute_in)", "MAX(minute_out) - MIN(minute_in)"), "misread"), (("GROUP BY day, swimmer_id", "GROUP BY swimmer_id"), "wrong_group")],
   ["Does the break between two swims count?", "Work out each stay first, then add them up.", "Subtract the two minutes in every row and sum this over each group of day and swimmer."],
@@ -373,7 +373,7 @@ E("nut-warning", "Nut Warning", "sql-dates-text", "text-work", "easy", "patients
   "SELECT id, name, notes\nFROM Guest\nWHERE notes LIKE 'NUT1%' OR notes LIKE '% NUT1%';", "SELECT id, name, notes FROM Guest WHERE instr(' ' || notes, ' NUT1') > 0",
   [("SELECT id, name, notes FROM Guest WHERE notes LIKE '%NUT1%'", "misread"), ((" OR notes LIKE '% NUT1%'", ""), "misread")],
   ["At which places in the text can a code begin?", "A code begins at the start of the text or after a space.", "Use LIKE twice: once for a text that starts with the code, once for a space followed by the code. `%` stands for anything."],
-  [dict(Guest=[[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]])], ["Eli's code only contains NUT1 in the middle."],
+  [dict(Guest=[[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]])], ["Eli's code contains NUT1, but does not begin with it."],
   lambda: [dict(Guest=[]), dict(Guest=[[1, "A", "NUT2 NUT1"], [2, "B", "NUT21"]])] + many(lambda n: dict(Guest=[[i, name(i), " ".join(pick("NUT1", "NUT12", "NUT2", "DONUT1", "EGG", "MILK5", "XNUT1") for _ in range(r(0, 3)))] for i in range(n)]), 6, 20, 40, 60))
 
 E("proper-mail-addresses", "Proper Mail Addresses", "sql-dates-text", "text-work", "medium", "find-users-with-valid-e-mails",
@@ -489,7 +489,7 @@ E("first-year-of-sale", "First Year of Each Toy", "sql-subqueries", "scalar-subq
 # Windows
 E("three-month-savings", "Three Month Savings", "sql-windows", "running-totals", "hard", "find-cumulative-salary-of-an-employee",
   [T("Saving", "person_id int, month int, amount int", "`person_id` and `month` together are unique. `month` goes from 1 to 12, all in one year.")], "person_id, month, total",
-  "For each person and each month in the table, add up the savings of that month and of the two calendar months before it. A month without a row counts as 0. Leave out the most recent month of each person. Return `person_id`, `month` and `total`, sorted by `person_id`, then by `month` from high to low.",
+  "For each person and each month in which this person has a row, add up the savings of that month and of the two calendar months before it. A month without a row counts as 0. Leave out the most recent month of each person. Return `person_id`, `month` and `total`, sorted by `person_id`, then by `month` from high to low.",
   "WITH Rolling AS (\n    SELECT person_id, month,\n           SUM(amount) OVER (\n               PARTITION BY person_id ORDER BY month\n               RANGE BETWEEN 2 PRECEDING AND CURRENT ROW\n           ) AS total,\n           MAX(month) OVER (PARTITION BY person_id) AS latest\n    FROM Saving\n)\nSELECT person_id, month, total\nFROM Rolling\nWHERE month < latest\nORDER BY person_id, month DESC;",
   "SELECT a.person_id, a.month, SUM(b.amount) FROM Saving a JOIN Saving b ON a.person_id = b.person_id AND b.month BETWEEN a.month - 2 AND a.month WHERE a.month <> (SELECT MAX(month) FROM Saving WHERE person_id = a.person_id) GROUP BY a.person_id, a.month ORDER BY 1, 2 DESC",
   [(("RANGE BETWEEN", "ROWS BETWEEN"), "misread"), (("WHERE month < latest\n", ""), "misread")],
@@ -560,7 +560,7 @@ E("free-seats-together", "Free Seats Together", "sql-analytics", "gaps-and-islan
 
 E("good-and-bad-days", "Good and Bad Days", "sql-analytics", "gaps-and-islands", "hard", "report-contiguous-dates",
   [T("Failed", "day", "`day` is unique."), T("Passed", "day", "`day` is unique. No day is in both tables.")], "state, first_day, last_day",
-  "A machine runs once a day, and each run either passed or failed. Join neighbouring days with the same result into one period, for the year 2026 only. Return `state` (`passed` or `failed`), `first_day` and `last_day`, sorted by `first_day`. A day without a run also ends a period.",
+  "A machine runs at most once a day, and each run either passed or failed. Join neighbouring days with the same result into one period, for the year 2026 only. Return `state` (`passed` or `failed`), `first_day` and `last_day`, sorted by `first_day`. A day without a run also ends a period.",
   "WITH Run AS (\n    SELECT 'failed' AS state, day FROM Failed\n    UNION ALL\n    SELECT 'passed', day FROM Passed\n),\nMarked AS (\n    SELECT state, day,\n           JULIANDAY(day) - ROW_NUMBER() OVER (PARTITION BY state ORDER BY day) AS period\n    FROM Run\n    WHERE day BETWEEN '2026-01-01' AND '2026-12-31'\n)\nSELECT state, MIN(day) AS first_day, MAX(day) AS last_day\nFROM Marked\nGROUP BY state, period\nORDER BY first_day;",
   "WITH r AS (SELECT 'failed' AS s, day FROM Failed UNION SELECT 'passed', day FROM Passed), y AS (SELECT * FROM r WHERE day LIKE '2026-%'), m AS (SELECT *, SUM(new) OVER (ORDER BY day) AS g FROM (SELECT *, CASE WHEN LAG(s) OVER (ORDER BY day) = s AND LAG(day) OVER (ORDER BY day) = date(day, '-1 day') THEN 0 ELSE 1 END AS new FROM y)) SELECT s, MIN(day), MAX(day) FROM m GROUP BY g ORDER BY 2",
   [(("GROUP BY state, period", "GROUP BY state"), "wrong_group"), (("    WHERE day BETWEEN '2026-01-01' AND '2026-12-31'\n", ""), "misread")],

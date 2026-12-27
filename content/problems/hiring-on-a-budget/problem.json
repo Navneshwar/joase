@@ -7,7 +7,7 @@
  "difficulty": "hard",
  "statement": "A workshop has 70000 to spend on monthly pay. First it hires as many seniors as it can, the cheapest first. With the money left it hires as many juniors as it can, again the cheapest first. Return two rows with `level` (`senior`, `junior`) and the number `hired`.",
  "examples": [
-  {"input": [{"Applicant": [[1, "senior", 45000], [2, "senior", 28000], [3, "senior", 26000], [4, "junior", 12000], [5, "junior", 9000]]}], "output": [["senior", 2], ["junior", 1]], "why": "Seniors 2 and 3 cost 54000, and a third does not fit. With 16000 left, only junior 5 fits."}
+  {"input": [{"Applicant": [[1, "senior", 45000], [2, "senior", 28000], [3, "senior", 26000], [4, "junior", 12000], [5, "junior", 9000]]}], "output": [["senior", 2], ["junior", 1]], "why": "Seniors 2 and 3 cost 54000, and a third does not fit. With 16000 left, junior 5 comes first for 9000, and the remaining 7000 is not enough for junior 4."}
  ],
  "constraints": [],
  "function": "query",

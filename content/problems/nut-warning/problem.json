@@ -7,7 +7,7 @@
  "difficulty": "easy",
  "statement": "Codes that begin with `NUT1` stand for a strong nut allergy, for example `NUT1` or `NUT107`. Return all columns of the guests who have at least one such code. A code like `DONUT1` does not count.",
  "examples": [
-  {"input": [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], "output": [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"]], "why": "Eli's code only contains NUT1 in the middle."}
+  {"input": [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], "output": [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"]], "why": "Eli's code contains NUT1, but does not begin with it."}
  ],
  "constraints": [],
  "function": "query",

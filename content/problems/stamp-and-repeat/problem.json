@@ -5,7 +5,7 @@
  "method": "text-matching",
  "order": 130,
  "difficulty": "easy",
- "statement": "A border was printed with one stamp, used at least two times in a row without gaps. Return True if `border` can be made this way from a shorter text, otherwise False.",
+ "statement": "Could a border have been printed with one stamp, used at least two times in a row without gaps? Return True if `border` can be made this way from a shorter text, otherwise False.",
  "examples": [
   {"input": ["toto"], "output": true, "why": "The stamp is to."},
   {"input": ["tot"], "output": false, "why": ""}

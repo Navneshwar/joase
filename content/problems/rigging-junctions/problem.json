@@ -32,7 +32,7 @@
  ],
  "wrong": {"wrong_1.sql": "wrong_group"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/tree-node/"},
- "tables": [{"name": "Crew", "columns": [["id", "INT"], ["lead", "INT"], ["pay", "INT"]], "note": "Unique id. A lead is another crew member or NULL. Pay is non-NULL. All other columns are non-NULL."}],
+ "tables": [{"name": "Crew", "columns": [["id", "INT"], ["lead", "INT"], ["pay", "INT"]], "note": "Unique id. A lead is another crew member or NULL. All other columns are non-NULL."}],
  "columns": ["id", "kind"],
  "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [12, null, 20], [13, 3, 30]]}], [[1, "branch"], [2, "branch"], [3, "branch"], [9, "head"], [12, "head"], [13, "branch"]], "8cb856069bf21a53"], "submit": [2, "wrong_answer", [{"Crew": [[0, null, 15], [2, 0, 10], [1, 0, 20]]}], [[0, "head"], [1, "branch"], [2, "branch"]], "6649ec420888530a"]}}
 }

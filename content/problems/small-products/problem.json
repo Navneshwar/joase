@@ -4,7 +4,7 @@
  "topic": "sliding-window",
  "order": 10,
  "difficulty": "medium",
- "statement": "All numbers are positive. Count the runs of neighbouring numbers whose product is smaller than `k`. A single number is a run too.",
+ "statement": "Every number in `numbers` is positive. Count the runs of neighbouring numbers whose product is smaller than `k`. A single number is a run too.",
  "examples": [
   {"input": [[4, 3, 8, 2], 30], "output": 7, "why": "All runs of one or two numbers."},
   {"input": [[3], 1], "output": 0, "why": "No product is below 1."}

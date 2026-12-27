@@ -226,7 +226,7 @@ WHERE (SELECT COUNT(*) FROM Work AS n WHERE n.member = w.member AND n.began > w.
   "How do you notice that a member has one task only?|Put a number and the size of the group beside each task.|Number the tasks of each member from the newest, and count them in the same step. Keep number 2, or the only task.")
 
 E("Rent by the Year", "date-work", "total-sales-amount-by-year", [T("Boat", "id name:t", "`id` is unique."), T("Rental", "boat start:t stop:t per_day", "Each boat has at most one row. `start` and `stop` both count as days of the rental and lie in 2024 to 2026.")], "boat name year total",
-  "A rental runs from `start` to `stop`, both days included, and brings `per_day` for each day. Split it by calendar year. Return `boat`, `name`, `year` as text, and the `total` of that year. Leave out years without a rental day. Every rented boat is in the Boat table.",
+  "A rental runs from `start` to `stop`, both days included, and brings `per_day` for each day. Split it by calendar year. Return `boat`, `name`, `year` and the `total` of that year, with only the year as text. Leave out years without a rental day. Every rented boat is in the Boat table.",
   [[[[1, "Swan"], [2, "Gull"]], [[1, "2024-12-30", "2025-01-02", 10], [2, "2026-05-01", "2026-05-01", 7]]]], "Swan was rented for two days in 2024 and two days in 2025.",
   lambda n: [[[i, pick(["Swan", "Gull", "Tern"])] for i in range(1, n + 1)], [[i, day(a, date(2024, 1, 1)), day(min(1095, a + pick([0, 1, 40, 366, 700])), date(2024, 1, 1)), r(1, 20)] for i in range(1, n + 1) for a in [r(0, 1095)]]], """
 WITH years AS (
@@ -443,7 +443,7 @@ SELECT p.player, COALESCE((SELECT MAX(k) FROM c WHERE c.player = p.player), 0) A
 
 E("Hiring on a Budget", "running-totals", "the-number-of-seniors-and-juniors-to-join-the-company", [T("Applicant", "id level:t pay", "`id` is unique, `level` is `senior` or `junior`, and no two applicants of one level ask for the same `pay`.")], "level hired",
   "A workshop has 70000 to spend on monthly pay. First it hires as many seniors as it can, the cheapest first. With the money left it hires as many juniors as it can, again the cheapest first. Return two rows with `level` (`senior`, `junior`) and the number `hired`.",
-  [[[[1, 'senior', 45000], [2, 'senior', 28000], [3, 'senior', 26000], [4, 'junior', 12000], [5, 'junior', 9000]]]], "Seniors 2 and 3 cost 54000, and a third does not fit. With 16000 left, only junior 5 fits.",
+  [[[[1, 'senior', 45000], [2, 'senior', 28000], [3, 'senior', 26000], [4, 'junior', 12000], [5, 'junior', 9000]]]], "Seniors 2 and 3 cost 54000, and a third does not fit. With 16000 left, junior 5 comes first for 9000, and the remaining 7000 is not enough for junior 4.",
   lambda n: [(lambda s, j: [[i, a, p] for i, (a, p) in enumerate([("senior", x) for x in s] + [("junior", x) for x in j], 1)])(some(r(0, n), range(5000, 90000, 5000)), some(r(0, n), range(5000, 60000, 5000)))], """
 WITH costs AS (
     SELECT level, SUM(pay) OVER (PARTITION BY level ORDER BY pay) AS upto
