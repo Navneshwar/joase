@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "site": "tsc -b && vite build site --config vite.config.ts --base ./",
     "lint": "oxlint",
     "preview": "vite preview"
   },

@@ -5,6 +5,8 @@ An app for practising coding interviews in Python and SQL, with a knight who rem
 [![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge)](https://github.com/Navneshwar/joase/releases/download/v0.6.1/JOASE_0.6.1_x64-setup.exe)
 [![Download for Android](https://img.shields.io/badge/Download-Android-34A853?style=for-the-badge)](https://github.com/Navneshwar/joase/releases/download/v0.6.1/JOASE-0.6.1.apk)
 
+**Website:** https://navneshwar.github.io/joase/
+
 [![Total downloads](https://img.shields.io/github/downloads/Navneshwar/joase/total?label=downloads)](https://github.com/Navneshwar/joase/releases)
 
 ![The roadmap of JOASE on a PC: a mountain with one camp per topic](docs/pictures/pc.webp)
