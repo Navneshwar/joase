@@ -37,11 +37,11 @@ function Downloads({ release }: { release: Release | null }) {
 
 const INSIDE = [
   ['598 interview questions', '467 in Python and 131 in SQL. Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50 are complete.'],
-  ['81 method pages', 'Moving pictures show how each method works. A quiz then asks which one fits.'],
-  ['Practice tests', 'One easy, one medium and one hard question, with a clock and no hints.'],
-  ['136 theory questions', 'Data structures, databases, OOP, operating systems and networks, to read or as flashcards.'],
-  ['Your own questions', 'Paste a problem from class or from a website, and practise it like the others.'],
-  ['An optional AI helper', 'It runs on your device and explains, gives hints and chats. JOASE works without it too.'],
+  ['81 method pages', 'Each one shows its method step by step in moving pictures, from two pointers to window functions. There is also a quiz where you read a question and pick the method that fits.'],
+  ['Practice tests', 'One easy, one medium and one hard question against the clock. Hints are off.'],
+  ['136 theory questions', 'Databases, operating systems, networks, OOP and more, to read or as flashcards.'],
+  ['Your own questions', 'Paste a problem from class or from a website and practise it like the others.'],
+  ['An optional AI helper', 'It explains code and gives hints on your own device. On Android it is a 1.1 GB download inside the app. On a PC it needs Ollama, a free program that runs AI models. You can skip it and use the written hints.'],
 ]
 
 function Site() {
@@ -55,8 +55,9 @@ function Site() {
         </header>
         <section className="wide hero">
           <h1>The interview app that remembers your mistakes</h1>
-          <p>Practise coding interviews in Python and SQL. JOASE is free, open source and works offline, with no account.</p>
+          <p>Practise coding interviews in Python and SQL on your PC or phone. JOASE is free and open source. It works offline and needs no account.</p>
           <Downloads release={release} />
+          <p className="maker">JOASE is an individual project by <a href="https://github.com/Navneshwar">Navneshwar</a>.</p>
         </section>
         <img className="wide shot" src={pc} width="1600" height="956" alt="The JOASE roadmap: a mountain with one camp for each topic, and a knight who guides you" />
       </div>
@@ -66,16 +67,16 @@ function Site() {
             <div>
               <h2>See where your code goes wrong</h2>
               <p>Replay your own code or query step by step, and watch every value change.</p>
-              <p>JOASE also notes what kind of mistake you made. When you make it again, the knight tells you:</p>
+              <p>JOASE also notes what kind of mistake you made. If you make it again in another question, the knight reminds you. For example:</p>
               <blockquote>In Two Sum on 3 March your mistake was “off by one”. You have made it 3 times now.</blockquote>
-              <p>Questions you struggled with come back for review after 1, 3, 7, 14 and 30 days.</p>
+              <p>Questions you struggled with come back the next day. Each time you pass, the wait grows, up to 30 days.</p>
             </div>
             <img src={replay} width="1600" height="956" loading="lazy" alt="A replay in JOASE: the current line is marked, and the lists below show their values at that step" />
           </div>
         </section>
         <section className="mint">
           <div className="wide">
-            <h2>What’s inside</h2>
+            <h2>Questions, lessons and tests</h2>
             <dl>{INSIDE.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
             <img className="phones" src={phone} width="1620" height="814" loading="lazy" alt="JOASE on a phone: the roadmap, a question, the code editor and a replay" />
           </div>
@@ -106,7 +107,7 @@ function Site() {
       </main>
       <footer className="wide">
         <p>JOASE is open source under the <a href={`${REPO}/blob/main/LICENSE`}>MIT licence</a>. The 45 problems adapted from CSES have <a href={`${REPO}/blob/main/content/LICENSES.md`}>their own licence</a>.</p>
-        <p>Found a problem or have an idea? <a href={`${REPO}/issues`}>Tell us on GitHub</a>.</p>
+        <p>Found a problem or have an idea? <a href={`${REPO}/issues`}>Tell me on GitHub</a>.</p>
         <p>JOASE is not connected with LeetCode, DataLemur or CSES.</p>
       </footer>
     </>
