@@ -116,7 +116,7 @@ def checklist(db, sql):
     rows = db.execute("""SELECT label,COUNT(*) AS n FROM
         (SELECT DISTINCT label,problem,day FROM attempts WHERE label IS NOT NULL AND label!='other')
         GROUP BY label ORDER BY n DESC,label""")
-    fits = [r["label"] for r in rows if r["label"] in memory.BOTH or (r["label"] in memory.SQL_ONLY) == sql]
+    fits = [r["label"] for r in rows if ("sql" if sql else "python") in memory.langs(r["label"])]
     return [memory.TITLES[label] for label in fits[:3]]
 
 
@@ -289,7 +289,7 @@ def create_app(data, content, token):
 
     @app.get("/api/mistake-types")
     def mistake_types():
-        return [dict(id=k,title=v) for k,v in memory.TITLES.items()]
+        return [dict(id=k,title=v,langs=memory.langs(k)) for k,v in memory.TITLES.items()]
 
     @app.get("/api/state")
     async def state(background: BackgroundTasks):
@@ -562,7 +562,7 @@ def create_app(data, content, token):
                 raise HTTPException(422,"Choose a listed mistake type for a failed attempt.")
             db.execute("UPDATE attempts SET corrected=1,label=?,description=?,vector=NULL WHERE id=?",
                        (body.type,memory.TITLES[body.type],aid))
-        return OK
+            return dict(type=body.type,title=memory.TITLES[body.type],count=memory.episodes(db,body.type))
 
     @app.delete("/api/attempts/{aid}")
     def delete(aid: int):

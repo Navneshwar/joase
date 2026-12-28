@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { api, type Data, type Failure, type Hint, type Move, type Problem, type ProblemRow, type RunResult, type State, type Trace } from '../api'
+import { api, type Data, type Failure, type Hint, type MistakeType, type Move, type Problem, type ProblemRow, type RunResult, type State, type Trace } from '../api'
 import type { Go, Say } from '../App'
 import { flush, keep } from '../drafts'
 import { Grid, Network, Nodes, plainShape } from '../Drawing'
@@ -60,7 +60,7 @@ interface Props { id: string; review: boolean; from?: 'today'; interview?: { id:
 export function Solve({ id, review, from, interview, state, go, say, still, refresh }: Props) {
   const [problem, setProblem] = useState<Problem | null>(null), [result, setResult] = useState<RunResult | null>(null)
   const [busy, setBusy] = useState(false), [trace, setTrace] = useState<Trace | null>(null), [idea, setIdea] = useState(false), [line, setLine] = useState<number | null>(null)
-  const [typing, setTyping] = useState(false), [solved, setSolved] = useState(false), [question, setQuestion] = useState(''), [types, setTypes] = useState<Record<string, string>>({})
+  const [typing, setTyping] = useState(false), [solved, setSolved] = useState(false), [question, setQuestion] = useState(''), [types, setTypes] = useState<MistakeType[]>([])
   const [lookup, setLookup] = useState<string | null>(null), [own, setOwn] = useState(''), [tried, setTried] = useState<Tried | null>(null), [past, setPast] = useState<Submit[] | null>(null), [remark, setRemark] = useState(''), [laps, setLaps] = useState<Lap[] | null>(null), [advice, setAdvice] = useState<Advice[]>([]), [more, setMore] = useState<More | null>(null)
   const code = useRef(''), asking = useRef(false), turn = useRef(0), running = useRef(false), idle = useRef(0), again = useRef(false)
   // A new key starts the editor again, for example with an older version of the code.
@@ -81,7 +81,7 @@ export function Solve({ id, review, from, interview, state, go, say, still, refr
       if (!p.tables) setOwn(inputs(p.params, p.examples[0]?.input ?? []))
       say('think', interview ? 'Say your plan aloud before you type.' : p.again ? 'A review: the editor is empty on purpose. Your old code waits under Earlier tries.' : p.checklist.length ? 'Check your list of usual mistakes before you run all tests.' : p.tables ? 'What does one row of the answer stand for?' : 'Work out the smallest example by hand first.')
     }).catch(e => say(null, e.message))
-    api<{ id: string; title: string }[]>('/mistake-types').then(t => { if (current) setTypes(Object.fromEntries(t.map(x => [x.id, x.title]))) }).catch(() => {})
+    api<MistakeType[]>('/mistake-types').then(t => { if (current) setTypes(t) }).catch(() => {})
     return () => { current = false; turn.current++; clearTimeout(idle.current); flush().catch(() => {}) }
   }, [])
 
@@ -132,7 +132,7 @@ export function Solve({ id, review, from, interview, state, go, say, still, refr
           // The model solution and its cost are free to read now.
           if (!interview) api<Problem>(`/problems/${id}?review=0`).then(p => { if (mine === turn.current) setProblem(old => old && { ...old, solution: p.solution, method: p.method, method_title: p.method_title, time: p.time, space: p.space }) }).catch(() => {})
         }
-        say(newCamp ? 'cheer' : r.move, mode === 'run' ? 'The examples pass. Now run all tests.' : newCamp ? 'You took the camp! Look at the mountain.' : r.beaten.length ? `All ${r.tests_total} tests pass. That is five problems in a row without “${(types[r.beaten[0]] ?? r.beaten[0]).toLowerCase()}”.` : r.tests_total === 1 ? 'The test passes.' : `All ${r.tests_total} tests pass.`)
+        say(newCamp ? 'cheer' : r.move, mode === 'run' ? 'The examples pass. Now run all tests.' : newCamp ? 'You took the camp! Look at the mountain.' : r.beaten.length ? `All ${r.tests_total} tests pass. That is five problems in a row without “${(types.find(t => t.id === r.beaten[0])?.title ?? r.beaten[0]).toLowerCase()}”.` : r.tests_total === 1 ? 'The test passes.' : `All ${r.tests_total} tests pass.`)
         return
       }
       say(r.move, `${KIND[r.failure?.kind ?? 'wrong_answer']}.${interview ? '' : ' I am reading your code.'}`)
@@ -177,6 +177,12 @@ export function Solve({ id, review, from, interview, state, go, say, still, refr
     } catch (e) { say(null, (e as Error).message) } finally { setBusy(false) }
   }
   const history = async () => { if (past) return setPast(null); try { setPast(await api<Submit[]>(`/problems/${id}/history`)) } catch (e) { say(null, (e as Error).message) } }
+  const name = async (attempt: number, type: string) => {
+    try {
+      const label = await api<RunResult['label']>(`/attempts/${attempt}/label`, 'PATCH', { type })
+      setResult(r => r?.attempt_id === attempt ? { ...r, label } : r)
+    } catch (e) { say(null, (e as Error).message) }
+  }
   const restore = (text: string) => { setPane('code'); change(text); setProblem(p => p && { ...p, code: text }); setVersion(v => v + 1) }
   const ask = async (e: FormEvent) => {
     e.preventDefault()
@@ -261,6 +267,7 @@ export function Solve({ id, review, from, interview, state, go, say, still, refr
               </dl>)}
               {page && !interview && <button className="plain" onClick={() => setLookup(page)}>What does this error mean?</button>}
               {result.label && result.label.type !== 'other' && <p>Kind of mistake: {result.label.title}. You have made it {result.label.count === 1 ? 'once' : `${result.label.count} times`}. <button className="plain" onClick={() => go({ screen: 'journal' })}>Not right? Fix it in the Journal</button></p>}
+              {result.label?.type === 'other' && result.attempt_id !== null && !interview && <label>What went wrong? <select value="" onChange={e => name(result.attempt_id!, e.target.value)}><option value="" disabled>Choose, and I will remind you next time</option>{types.filter(t => t.id !== 'other' && t.langs.includes(problem.lang)).map(t => <option key={t.id} value={t.id}>{t.title}</option>)}</select></label>}
               {advice.length > 0 && <div className="advice"><h3>How a professional would write it</h3><ul className="links">{advice.map(a => <li key={a.id}>Line {a.line}: <button className="plain" onClick={() => go({ screen: 'learn', tool: a.id })}>{a.title}</button></li>)}</ul></div>}
               {result.stdout && <><h3>What you printed</h3><pre>{result.stdout}</pre></>}
             </>}

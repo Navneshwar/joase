@@ -15,6 +15,10 @@ SQL_ONLY = {"sql_slip","missed_null","wrong_join","wrong_group","wrong_duplicate
 BOTH = {"misread","too_slow","wrong_return"}
 
 
+def langs(label):
+    return ["python","sql"] if label in BOTH else ["sql"] if label in SQL_ONLY else ["python"]
+
+
 def sign(result):
     """How a run failed. The same sign as a known wrong answer means very likely the same mistake."""
     f = result["failure"]

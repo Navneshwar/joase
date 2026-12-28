@@ -44,7 +44,6 @@ export function SettingsPage({ state, say, change, refresh }: { state: State; sa
       <h1>Settings</h1>
       <fieldset><legend>Your knight</legend>
         <div className="choices">{KNIGHTS.map(([id, name, about]) => <label key={id}><input type="radio" name="knight" checked={s.knight === id} onChange={() => { change({ knight: id }); say('cheer', 'Reporting for duty.') }} /><strong>{name}</strong><span>{about}</span></label>)}</div>
-        <p className="soft">These are simple versions. The realistic models replace the first three once their files are added.</p>
         <label>Size <select value={s.knight_size} onChange={e => change({ knight_size: e.target.value as Settings['knight_size'] })}><option value="large">Large</option><option value="small">Small</option><option value="hidden">Hidden, words only</option></select></label>
       </fieldset>
       <fieldset><legend>Display</legend>

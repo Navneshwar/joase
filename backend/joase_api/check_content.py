@@ -8,6 +8,15 @@ from .memory import sign
 from .runner import execute
 
 
+def same(a, b):
+    """Two signs of one wrong answer. A run that a limit cut off has no digest and may miss its last tests, depending on how busy
+    the PC is, so then only the first failure counts. An endless loop that fills a list can end by memory or by time."""
+    if not a or not b or (a[4] and b[4]):
+        return a == b
+    kind = lambda s: "limit" if s[1] in ("memory","timeout") else s[1]
+    return [kind(a),*a[2:4]] == [kind(b),*b[2:4]]
+
+
 def check_one(root, topics, p, write):
     errors = []
     pid = p["id"]
@@ -35,7 +44,7 @@ def check_one(root, topics, p, write):
         path = folder/"problem.json"
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         save(path,data | dict(signs=signs))
-    elif p.get("signs") != signs:
+    elif p.get("signs",{}).keys() != signs.keys() or not all(same(p["signs"][f][m],signs[f][m]) for f in signs for m in ("run","submit")):
         errors.append(f"{pid}: known failure signs are out of date, run with --write")
     return errors
 

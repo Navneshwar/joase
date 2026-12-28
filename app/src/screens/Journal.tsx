@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { api, type Mistake, type State } from '../api'
+import { api, type Mistake, type MistakeType, type State } from '../api'
 import type { Go, Say } from '../App'
 import { Switch } from '../ProblemList'
 import { Strip, useSmall } from '../phone/small'
@@ -10,11 +10,11 @@ import { Progress } from './Progress'
 const PAGES = [['mistakes', 'Mistakes'], ['progress', 'Progress']] as const
 
 export function Journal({ state, go, say, still }: { state: State; go: Go; say: Say; still: boolean }) {
-  const [mistakes, setMistakes] = useState<Mistake[] | null>(null), [types, setTypes] = useState<{ id: string; title: string }[]>([]), [picked, setPicked] = useState(''), [page, setPage] = useState<'mistakes' | 'progress'>('mistakes')
+  const [mistakes, setMistakes] = useState<Mistake[] | null>(null), [types, setTypes] = useState<MistakeType[]>([]), [picked, setPicked] = useState(''), [page, setPage] = useState<'mistakes' | 'progress'>('mistakes')
   const world = useMemo(() => storeroom(mistakes ?? []), [mistakes])
   const small = useSmall()
   const load = () => api<{ mistakes: Mistake[] }>('/journal').then(j => setMistakes(j.mistakes.filter(m => m.attempts.length).sort((a, b) => b.count - a.count))).catch(e => say(null, e.message))
-  useEffect(() => { load(); api<{ id: string; title: string }[]>('/mistake-types').then(setTypes).catch(() => {}) }, [])
+  useEffect(() => { load(); api<MistakeType[]>('/mistake-types').then(setTypes).catch(() => {}) }, [])
   const change = (path: string, method: string, body?: unknown) => api(path, method, body).then(load).catch(e => say(null, e.message))
   const m = mistakes?.find(x => x.type === picked) ?? mistakes?.[0]
   return (

@@ -5,6 +5,7 @@ export type Move = 'block' | 'think' | 'point' | 'slash' | 'combo' | 'cheer'
 export type Status = 'new' | 'tried' | 'solved' | 'due'
 export interface ProblemRow { id: string; title: string; scene: string | null; topic: string | null; method: string | null; asked: string | null; lists: string[]; lang: 'python' | 'sql'; difficulty: string; solved: boolean; status: Status }
 export type Track = 'python' | 'sql'
+export interface MistakeType { id: string; title: string; langs: Track[] }
 export interface TopicRow { id: string; title: string; track: Track; available: boolean; solved: number; total: number; gold: boolean }
 export interface Settings { knight: 'milanese' | 'gothic' | 'traveller' | 'toy'; knight_size: 'small' | 'large' | 'hidden'; reduced_motion: boolean; quality: 'low' | 'high'; ai: boolean; goal: number; roast: 'kind' | 'cheeky' | 'savage'; exam: string; focus: string; code_size: number }
 export interface AiStatus { status: 'ready' | 'no_ollama' | 'no_model' | 'off'; chat_model: string; embed_model: string }

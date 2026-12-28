@@ -1,6 +1,6 @@
 # JOASE
 
-An app for practising coding interviews in Python and SQL, with a knight who remembers your mistakes. It runs on Windows, on Android and in a browser, and everything stays on your device.
+An app for practising coding interviews in Python and SQL, with a knight who remembers your mistakes. It runs on Windows and Android, and everything stays on your device. You can also build it as a website.
 
 JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 
@@ -32,10 +32,10 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 - **Help**: 58 pages, and a question box answered by the AI on your device.
 
 ## Install it on a phone
-Download `JOASE-0.6.2.apk` from the [releases](../../releases) on the phone, tap it, and allow the installation when Android asks. It needs Android 10 or newer. The app brings Python and all lessons. At the first start it offers to download the AI (1.1 GB, Qwen2.5-Coder 1.5B), and works without it too.
+Download `JOASE-0.6.2.apk` from the [releases](../../releases) on the phone, tap it, and allow the installation when Android asks. It needs Android 10 or newer on a 64-bit ARM phone. The app brings Python and all lessons. At the first start it offers to download the AI (1.1 GB, Qwen2.5-Coder 1.5B), and works without it too.
 
 ## Install it on a PC
-Run `JOASE_0.6.2_x64-setup.exe` from the [releases](../../releases). It needs no administrator rights and no internet, and brings its own Python and all lessons. A PC without WebView2 (Windows 11 has it) fetches that once.
+Run `JOASE_0.6.2_x64-setup.exe` from the [releases](../../releases). It needs no administrator rights and no internet, and brings its own Python and all lessons. The installer is not signed, so Windows may warn you: choose “More info”, then “Run anyway”. A PC without WebView2 (Windows 11 has it) fetches that once.
 
 Your progress is kept apart in `%APPDATA%\app.joase.desktop`, so installing a newer version keeps it.
 
@@ -60,8 +60,9 @@ The result is in `app/src-tauri/target/release/bundle/nsis`. If Tauri's own down
 cd app; npx tauri dev                                              # window with live reload
 cd backend; .venv\Scripts\python -m pytest -q                      # backend tests
 cd backend; .venv\Scripts\python -m joase_api.check_content         # every solution passes, every wrong one fails
+cd app; npm test                                                   # the real app in a browser, needs: npx playwright install chromium
 ```
-To add questions, read `backend/tools/packs/GUIDE.md`. These tools check them:
+GitHub runs these checks after every push. To add questions, read `backend/tools/packs/GUIDE.md`. These tools check them:
 ```powershell
 cd backend
 .venv\Scripts\python tools\build_pack.py          # builds new problems, each answer worked out by two solutions
@@ -70,7 +71,6 @@ cd backend
 .venv\Scripts\python tools\sharpen.py report.json # adds tests for those that slipped through
 .venv\Scripts\python tools\ai_try.py results.json # the local AI solves every question from its text alone
 ```
-The design is in `docs/superpowers/specs`, the plan and API in `docs/superpowers/plans`.
 
 ## Safety
 - Code you run on a PC has a time and memory limit, but it is not a sandbox: it can reach the same files you can. On a phone and in a browser it has no files, no storage and no internet.

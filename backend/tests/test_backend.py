@@ -8,6 +8,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
+from joase_api.check_content import same
 from joase_api.main import create_app
 from joase_api.runner import execute
 from joase_api import ai, review
@@ -79,6 +80,27 @@ def test_study_loop(client):
     assert run(client, GOOD)["passed"]
     assert client.get("/api/problems/echo").json()["status"] == "solved"
     assert client.get("/api/state").json()["ai"]["status"] == "no_ollama"
+
+
+def test_naming_a_mistake_gives_its_new_count(client):
+    aid = run(client, BAD)["attempt_id"]
+    named = client.patch(f"/api/attempts/{aid}/label", json={"type":"wrong_loop"})
+    assert named.json() == {"type":"wrong_loop","title":"Wrong loop condition","count":1}
+
+
+def test_mistake_types_say_which_language_they_fit(client):
+    langs = {t["id"]:t["langs"] for t in client.get("/api/mistake-types").json()}
+    assert langs["off_by_one"] == ["python"] and langs["wrong_join"] == ["sql"] and langs["misread"] == ["python","sql"]
+
+
+def test_a_run_cut_off_by_a_limit_is_compared_by_its_first_failure():
+    whole = [11,"wrong_answer",[[3,3],6],[1,1],"abc"]
+    assert same(whole,[10,"wrong_answer",[[3,3],6],[1,1],None])  # too slow on a busy PC
+    assert same([1,"memory",[2,2],None,"abc"],[1,"timeout",[2,2],None,None])  # an endless loop that fills a list
+    assert not same(whole,[11,"wrong_answer",[[3,3],6],[1,1],"def"])
+    assert not same(whole,[10,"wrong_answer",[[3,3],6],[0,1],None])
+    assert not same(whole,[0,"timeout",[[3,3],6],None,None])
+    assert same(None,None) and not same(whole,None)
 
 
 def test_trace(client):

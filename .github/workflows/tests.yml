@@ -1,0 +1,44 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    # The app runs code with Windows job objects, so its tests need Windows.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [backend, content, browser]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv; .venv\Scripts\python -m pip install -q -r requirements.txt
+        working-directory: backend
+      - if: matrix.part == 'backend'
+        run: .venv\Scripts\python -m pytest -q
+        working-directory: backend
+      - if: matrix.part == 'content'
+        run: .venv\Scripts\python -m joase_api.check_content
+        working-directory: backend
+      - if: matrix.part == 'browser'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - if: matrix.part == 'browser'
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { exit 1 }
+          npx tsc -b
+          if ($LASTEXITCODE) { exit 1 }
+          npx playwright install chromium
+          if ($LASTEXITCODE) { exit 1 }
+          npm test
+        working-directory: app
