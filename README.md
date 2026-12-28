@@ -1,6 +1,6 @@
 # JOASE
 
-An app for practising coding interviews in Python and SQL, with a knight who remembers your mistakes. It runs on Windows and Android, and everything stays on your device. You can also build it as a website.
+An app for practising coding interviews in Python and SQL, with a knight who remembers your mistakes. It runs on Windows, on Android and in your browser, and everything stays on your device.
 
 JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 
@@ -8,6 +8,8 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 [![Download for Android](https://img.shields.io/badge/Download-Android-34A853?style=for-the-badge)](https://github.com/Navneshwar/joase/releases/download/v0.6.2/JOASE-0.6.2.apk)
 
 **Website:** https://navneshwar.github.io/joase/
+
+**Try it in your browser:** https://navneshwar.github.io/joase/app/ (everything except the AI)
 
 [![Total downloads](https://img.shields.io/github/downloads/Navneshwar/joase/total?label=downloads)](https://github.com/Navneshwar/joase/releases)
 
@@ -45,7 +47,7 @@ The AI is optional: Ollama with `qwen2.5-coder:3b` and `embeddinggemma`, and `qw
 ```powershell
 backend\.venv\Scripts\python tools\mobile.py --apk
 ```
-Downloads, tools and results are in `E:\joase-mobile` (or in the folder named by `JOASE_MOBILE`). The app is signed with `mobile/joase-release.keystore`. Keep a copy of that file and its password file: without them no newer version can replace the installed app. The folder `web` there is the same app as a website. It needs https, or localhost.
+Without `--apk` it builds only the web version, and downloads what that needs. GitHub does this for the website. Downloads, tools and results are in `E:\joase-mobile` (or in the folder named by `JOASE_MOBILE`). The app is signed with `mobile/joase-release.keystore`. Keep a copy of that file and its password file: without them no newer version can replace the installed app. The folder `web` there is the same app as a website. It needs https, or localhost.
 
 How it works: `backend/joase_api/phone.py` runs the same backend on Python in WebAssembly, `app/src/phone` holds the bar, the code keys and the two workers, and `mobile/android` is a window around it that also runs llama.cpp.
 

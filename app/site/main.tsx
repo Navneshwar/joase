@@ -58,6 +58,7 @@ function Site() {
           <h1>The interview app that remembers your mistakes</h1>
           <p>Practise coding interviews in Python and SQL on your PC or phone. JOASE is free and open source. It works offline and needs no account.</p>
           <Downloads release={release} />
+          <p><a href="./app/">Or try it in your browser</a>, with nothing to install. The first start loads 26 MB.</p>
           <p className="maker">JOASE is an individual project by <a href="https://github.com/Navneshwar">Navneshwar</a>.</p>
         </section>
         <img className="wide shot" src={pc} width="1600" height="956" alt="The JOASE roadmap: a mountain with one camp for each topic, and a knight who guides you" />
@@ -102,6 +103,8 @@ function Site() {
                 </ol>
               </div>
             </div>
+            <h3>In your browser</h3>
+            <p><a href="./app/">Open JOASE</a>. It has everything except the AI helper. Your progress stays in this browser, and clearing the browser’s data deletes it. So save a copy now and then, under Settings.</p>
             <p>On a PC, code you run in JOASE can reach the same files you can. Only run code you trust.</p>
           </div>
         </section>

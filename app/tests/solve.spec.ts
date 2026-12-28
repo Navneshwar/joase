@@ -10,7 +10,9 @@ async function open(page: Page) {
 }
 
 test('code is kept, and a mistake nobody could name can be named on the spot', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.locator('.logo img'), 'the logo loads').not.toHaveJSProperty('naturalWidth', 0)
   await open(page)
   const editor = page.getByRole('textbox', { name: /^Your Python code/ })
   await editor.fill(WRONG)
@@ -23,6 +25,7 @@ test('code is kept, and a mistake nobody could name can be named on the spot', a
   await expect(page.getByText('Kind of mistake: Misread the problem. You have made it once.')).toBeVisible()
 
   await page.getByRole('button', { name: 'Leave this problem' }).click()
+  await page.reload()
   await open(page)
   await expect(editor).toContainText('return [7, 7]')
 })

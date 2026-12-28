@@ -87,12 +87,12 @@ export default function App() {
   }, [go, busy, testing])
   useEffect(() => { const f = () => setSystemStill(prefersStill.matches); prefersStill.addEventListener('change', f); return () => prefersStill.removeEventListener('change', f) }, [])
 
-  if (!state) return <main className="start"><img src="/favicon.svg" alt="" width="96" /><h1>JOASE</h1><p role="status">{error || (PHONE ? 'Waking the knight. This takes a few seconds.' : 'Waking the knight.')}</p>{error && <button className="main" onClick={refresh}>Try again</button>}</main>
+  if (!state) return <main className="start"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="96" /><h1>JOASE</h1><p role="status">{error || (PHONE ? 'Waking the knight. This takes a few seconds.' : 'Waking the knight.')}</p>{error && <button className="main" onClick={refresh}>Try again</button>}</main>
   const still = systemStill || state.settings.reduced_motion
   return (
     <div className={`app ${place.screen}${small ? ' small' : ''}${small && keyboard ? ' keyboard' : ''}`} style={{ '--code-size': `${state.settings.code_size}px` } as CSSProperties}>
       {!small && <header>
-        <span className="logo"><img src="/favicon.svg" alt="" width="40" />JOASE</span>
+        <span className="logo"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="40" />JOASE</span>
         <nav aria-label="Main">{TABS.map(([id, name]) => <button key={id} aria-current={place.screen === id ? 'page' : undefined} onClick={() => go({ screen: id })}>{name}</button>)}</nav>
         {!testing && <button className="seek" title="Ctrl + K" aria-label="Go to anything" onClick={() => setJump(true)}>⌕</button>}
       </header>}
