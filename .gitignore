@@ -6,6 +6,7 @@ gen/
 __pycache__/
 .pytest_cache/
 .superpowers/
+docs/superpowers/
 *.sqlite3
 *.sqlite3-*
 .env
