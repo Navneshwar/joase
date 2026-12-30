@@ -101,30 +101,35 @@ def reminder(entry):
             f"“{TITLES[entry['label']].lower()}”. You have made it {times}.")
 
 
-def beaten(db, catalog, pid):
-    tags = catalog.problems[pid]["mistakes"]
-    earned = []
-    for tag in tags:
-        seen, pending = set(), set()
-        recorded = newly_beaten = False
-        for r in db.execute("SELECT problem,label,qualified FROM attempts ORDER BY id"):
-            newly_beaten = False
-            problem = r["problem"]
-            # The mistake counts wherever it happens. Only questions that can cause it count as proof against it.
-            if r["label"] == tag:
-                recorded = True
-                pending.add(problem)
+def clean_since(db, catalog, tag):
+    """The questions solved well since this mistake last happened: whether it ever did, which ones, whether the last attempt added one,
+    and the questions where it happened that are not solved again yet. Solving one of these starts the count anew."""
+    seen, pending = [], []
+    recorded = fresh = False
+    for r in db.execute("SELECT problem,label,qualified FROM attempts ORDER BY id"):
+        fresh = False
+        problem = r["problem"]
+        # The mistake counts wherever it happens. Only questions that can cause it count as proof against it.
+        if r["label"] == tag:
+            recorded = True
+            pending += [problem] if problem not in pending else []
+            seen.clear()
+        elif tag not in catalog.problems.get(problem,{}).get("mistakes",[]):
+            continue
+        elif r["qualified"]:
+            if problem in pending:
+                pending.remove(problem)
                 seen.clear()
-            elif tag not in catalog.problems.get(problem,{}).get("mistakes",[]):
-                continue
-            elif r["qualified"]:
-                if problem in pending:
-                    pending.remove(problem)
-                    seen.clear()
-                elif problem not in seen:
-                    seen.add(problem)
-                    newly_beaten = recorded and len(seen) == 5
-        if newly_beaten:
+            elif problem not in seen:
+                seen.append(problem)
+                fresh = True
+    return recorded, seen, fresh, pending
+
+
+def beaten(db, catalog, pid):
+    earned = []
+    for tag in catalog.problems[pid]["mistakes"]:
+        recorded, seen, fresh, _ = clean_since(db,catalog,tag)
+        if recorded and fresh and len(seen) == 5:
             earned.append(tag)
     return earned
-

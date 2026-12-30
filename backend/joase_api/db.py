@@ -31,6 +31,8 @@ CREATE INDEX IF NOT EXISTS episodes ON attempts(label,problem,day);
 # Columns that came later. test, track, drafts: a test paper and the code written in it. redo: the draft of the review that is due.
 # counted: a first solve or a finished review, for the daily goal. old: how often an own question was changed after this attempt.
 LATER = [("interviews","test","INTEGER"),("interviews","track","TEXT"),("interviews","drafts","TEXT NOT NULL DEFAULT '{}'"),
+         # rival: the result of a friend in the same test
+         ("interviews","rival","TEXT"),
          ("progress","redo","TEXT"),("attempts","counted","INTEGER NOT NULL DEFAULT 0"),("attempts","old","INTEGER NOT NULL DEFAULT 0"),
          # seconds: time spent on a question until its first solve
          ("progress","seconds","INTEGER NOT NULL DEFAULT 0"),("attempts","seconds","INTEGER")]

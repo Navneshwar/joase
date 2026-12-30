@@ -3,6 +3,7 @@ import { api, type Settings, type State, type StudyList } from '../api'
 import type { Go, Place, Say } from '../App'
 import { useTrack } from '../camps'
 import { Switch, TRACKS } from '../ProblemList'
+import { Rescue } from './Rescue'
 
 interface Step { id: string; title: string; why: string; done: boolean; button: string; minutes: number; place: Place }
 interface Pace { list: string | null; total: number; left: number | null; days: number | null; need: number | null; goal: number; finish: string | null }
@@ -52,6 +53,7 @@ export function Today({ state, go, say, change }: { state: State; go: Go; say: S
         </div>
         {!p && <p className="soft">With a date and a list, JOASE works out how many questions a day you need.</p>}
       </section>
+      <Rescue track={track} go={go} say={say} />
     </div>
   )
 }

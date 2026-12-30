@@ -41,7 +41,7 @@ export interface MethodRow { id: string; title: string; idea: string; total: num
 export interface StudyList { id: string; title: string; track: Track }
 export interface Shelf { id: string; title: string; track: Track; methods: MethodRow[] }
 export interface Method { id: string; title: string; topic: string; topic_title: string; track: Track; time: string | null; space: string | null; idea: string; signs: string[]; steps: string[]; traps: string[]; demo: Demo; problems: ProblemRow[] }
-export interface InterviewRun { test: number | null; track: Track | null; id: number; at: string; ends: string; minutes: number; finished: boolean; solved: number; problems: (ProblemRow & { tries: number; minute: number | null; code: string | null })[] }
+export interface InterviewRun { code: string | null; rival: (number | null)[] | null; verdict: 'won' | 'lost' | 'draw' | null; test: number | null; track: Track | null; id: number; at: string; ends: string; minutes: number; finished: boolean; solved: number; problems: (ProblemRow & { tries: number; minute: number | null; code: string | null })[] }
 /** level: how often in a row the card was known, null if it was never seen. */
 export interface Theory { id: string; subject: string; q: string; a: string; level: number | null }
 export interface ToolRow { id: string; title: string; track: Track; group: string; when: string; done: boolean }
