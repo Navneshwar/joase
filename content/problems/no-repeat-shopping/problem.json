@@ -19,7 +19,6 @@
   {"args": [[1, 2, 3]], "expected": 6, "visible": false},
   {"args": [[1, 2, 1]], "expected": 3, "visible": false},
   {"args": [[9, 1, 1, 9]], "expected": 10, "visible": false},
-  {"args": [[4, 2, 4, 5, 6]], "expected": 17, "visible": false},
   {"args": [[5, 3, 8, 3, 9, 4]], "expected": 24, "visible": true},
   {"args": [[2, 4, 4, 4, 2, 4]], "expected": 6, "visible": false},
   {"args": [[5, 1, 5, 1, 4, 3, 1, 6, 6, 1, 3, 4]], "expected": 14, "visible": false},
@@ -37,5 +36,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-erasure-value/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 3, 8, 3, 9, 4]], 27, "ea0b3cdcac8c1a4b"], "submit": [5, "wrong_answer", [[9, 1, 1, 9]], 11, "7e84d0e62b8f2481"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5, 3, 8, 3, 9, 4]], 29, "f1f69c20e5b4e847"], "submit": [7, "wrong_answer", [[5, 3, 8, 3, 9, 4]], 29, "4aba64b60e9d29b2"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 3, 8, 3, 9, 4]], 27, "ea0b3cdcac8c1a4b"], "submit": [4, "wrong_answer", [[9, 1, 1, 9]], 11, "01728b1597c0d665"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5, 3, 8, 3, 9, 4]], 29, "f1f69c20e5b4e847"], "submit": [6, "wrong_answer", [[5, 3, 8, 3, 9, 4]], 29, "bcb812b137b31573"]}}
 }

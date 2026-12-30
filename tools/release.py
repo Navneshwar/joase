@@ -45,6 +45,7 @@ def main():
     data = apk.read_bytes()
     latest = dict(version=version, notes="\n".join(newest["changes"]),
                   platforms={"windows-x86_64": dict(url=files + setup.name, signature=signature.read_text(encoding="ascii").strip())},
+                  windows=dict(size=setup.stat().st_size),
                   android=dict(url=files + apk.name, sha256=hashlib.sha256(data).hexdigest(), size=len(data)))
     (ROOT / "app/site/public/latest.json").write_text(json.dumps(latest, indent=1, ensure_ascii=False) + "\n", encoding="utf8", newline="\n")
     readme = ROOT / "README.md"

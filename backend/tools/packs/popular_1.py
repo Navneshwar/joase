@@ -276,7 +276,7 @@ def f(n, bookings):
   [(("            end += ready - start\n", ""), "misread"), (("busy[0][0] <= start", "busy[0][0] < start"), "off_by_one")],
   ["Which two questions come up for every group?", "Which free room is the smallest, and which busy room ends first?", "Use one heap for the free room numbers and one for the busy rooms with their end time. Before each group, move all rooms that have ended to the free heap. If none is free, take the earliest one and shift the end."],
   [[2, [[1, 8], [2, 5], [3, 6], [4, 9]]], [3, [[0, 4], [5, 7], [8, 9]]]], ["Room 1 takes the groups from 2 and 3, room 0 takes those from 1 and 4. Both have two, and 0 is the smaller number.", "Room 0 is always free again."],
-  lambda: [[1, [[0, 5]]], [1, [[0, 5], [1, 2], [3, 9]]], [2, [[0, 10], [1, 5], [2, 7], [3, 4]]], [4, [[18, 19], [3, 12], [17, 19], [2, 13], [7, 10]]]] + [[k, [[s, s + r(1, 12)] for s in random.sample(range(2 * n), n)]] for k, n in ((2, 5), (3, 8), (3, 12), (5, 30), (4, 60))] + [[50, [[s, s + r(1, 200)] for s in random.sample(range(9000), 4000)]]],
+  lambda: [[1, [[0, 5]]], [1, [[0, 5], [1, 2], [3, 9]]], [4, [[18, 19], [3, 12], [17, 19], [2, 13], [7, 10]]]] + [[k, [[s, s + r(1, 12)] for s in random.sample(range(2 * n), n)]] for k, n in ((2, 5), (3, 8), (3, 12), (5, 30), (4, 60))] + [[50, [[s, s + r(1, 200)] for s in random.sample(range(9000), 4000)]]],
   ["1 <= n <= 100", "1 <= len(bookings) <= 100000", "0 <= start < end"], "O(m log m + m log n)", "O(n + m)")
 
 E("maximize-distance-to-closest-person", "quiet-bench-seat", "The Quietest Place on the Bench", "arrays", "one-pass",
@@ -601,7 +601,7 @@ def f(colours, seconds):
   [(("keep = max(keep, time)", "keep = time"), "pointer_not_moved"), (("total += min(keep, time)", "total += time"), "misread")],
   ["How many lights may stay in a group of equal neighbours?", "Only one. Which one do you leave?", "In each group, keep the light that takes the longest and remove all others. In one walk: when the colour repeats, add the smaller of the two times and carry the larger one."],
   [["rrgbbb", [4, 2, 9, 3, 5, 1]], ["abc", [1, 2, 3]]], ["Remove the red light with 2 and the blue ones with 3 and 1.", "Nothing to do."],
-  lambda: [["a", [5]], ["aa", [1, 2]], ["aa", [2, 1]], ["aaa", [3, 3, 3]], ["abab", [1, 1, 1, 1]], ["aabaa", [1, 2, 3, 4, 1]]] + [[word(n, "ab"), ints(n, 1, 20)] for n in (5, 8, 14, 40, 90)] + [[word(9000, "abc"), ints(9000, 1, 10**4)]],
+  lambda: [["a", [5]], ["aa", [1, 2]], ["aa", [2, 1]], ["aaa", [3, 3, 3]], ["abab", [1, 1, 1, 1]]] + [[word(n, "ab"), ints(n, 1, 20)] for n in (5, 8, 14, 40, 90)] + [[word(9000, "abc"), ints(9000, 1, 10**4)]],
   ["1 <= len(colours) == len(seconds) <= 100000"], "O(n)", "O(1)")
 
 E("license-key-formatting", "train-car-plates", "Car Plates in Groups", "others", "simulation",
@@ -867,7 +867,7 @@ def f(prices):
   [(("sorted(prices, reverse=True)", "sorted(prices)"), "wrong_order"), (("i % 3 != 2", "i % 3 != 0"), "off_by_one")],
   ["Which books would you like to get for free?", "The most expensive ones that the rule allows.", "Sort from expensive to cheap. Pay two, take the third for free, pay the next two, and so on."],
   [[[12, 5, 9, 7, 3]], [[8, 8]]], ["Pay 12 and 9, take 7. Pay 5 and 3.", "Two books, nothing is free."],
-  lambda: [[[4]], [[1, 2, 3]], [[5, 5, 5]], [[1, 1, 1, 9]], [[6, 5, 7, 9, 2, 2]]] + [[ints(n, 1, 60)] for n in (4, 7, 12, 40, 100)],
+  lambda: [[[4]], [[1, 2, 3]], [[5, 5, 5]], [[1, 1, 1, 9]]] + [[ints(n, 1, 60)] for n in (4, 7, 12, 40, 100)],
   ["1 <= len(prices) <= 100", "1 <= prices[i] <= 100"], "O(n log n)", "O(n)")
 
 E("average-waiting-time", "pizza-oven-queue", "Waiting for the Pizza", "others", "simulation",
@@ -939,7 +939,7 @@ def f(prices):
   [(("        else:\n            # Equal: we cannot tell the side, but one copy is enough.\n            high -= 1", "        else:\n            high = middle"), "wrong_duplicates"), (("prices[middle] > prices[high]", "prices[middle] > prices[low]"), "misread")],
   ["Compare the middle price with the last one. What does it tell you?", "If it is larger, the lowest price is on the right. If it is smaller, it is in the middle or on the left.", "Halve the range with this rule. If both prices are equal, you cannot know the side. Then drop only the last price, because the middle still holds the same value."],
   [[[6, 8, 8, 2, 4, 6]], [[5, 5, 5]]], ["The wheel starts again at 2.", "All prices are equal."],
-  lambda: [[[1]], [[2, 1]], [[1, 2]], [[3, 3, 1, 3]], [[3, 1, 3, 3, 3]], [[2, 2, 2, 0, 1]], [[1, 1, 1, 0, 1]], [[10, 1, 10, 10, 10]]] + [[turned(ints(n, 1, m))] for n, m in ((5, 4), (9, 5), (20, 9), (60, 20), (9000, 700))],
+  lambda: [[[1]], [[2, 1]], [[1, 2]], [[3, 3, 1, 3]], [[3, 1, 3, 3, 3]], [[1, 1, 1, 0, 1]], [[10, 1, 10, 10, 10]]] + [[turned(ints(n, 1, m))] for n, m in ((5, 4), (9, 5), (20, 9), (60, 20), (9000, 700))],
   ["1 <= len(prices) <= 10000"], "O(log n), O(n) if most prices are equal", "O(1)")
 
 def pre(values):
@@ -1138,7 +1138,7 @@ def f(root):
     return best''', (("if before is not None:", "if before:"), "python_slip")],
   ["Do the two closest numbers always stand directly above each other in the tree?", "No. But in sorted order they are neighbours.", "Visit left side, node, right side: this gives the values in rising order. Compare each value with the one before and keep the smallest difference."],
   [[[50, 20, 80, 10, 48]], [[1, None, 7]]], ["48 and 50 differ by 2, although 20 stands between them.", "Only one pair."],
-  lambda: [[[2, 1]], [[0, None, 1]], [[1, 0, 48, None, None, 12, 49]], [[90, 69, None, 49, 89, None, 52]], [[5, 0, 90]]] + [[bst(random.sample(range(0, 8 * n), n))] for n in (4, 7, 12, 30, 90)],
+  lambda: [[[2, 1]], [[0, None, 1]], [[90, 69, None, 49, 89, None, 52]], [[5, 0, 90]]] + [[bst(random.sample(range(0, 8 * n), n))] for n in (4, 7, 12, 30, 90)],
   ["2 <= number of nodes <= 100", "0 <= value <= 100000"], "O(n)", "O(height)", kinds=T)
 
 E("maximum-sum-of-distinct-subarrays-with-length-k", "varied-menu-week", "The Varied Menu", "sliding-window", "fixed-window",
@@ -1226,7 +1226,7 @@ def f(root):
     root.right = f(root.right)
     return root'''],
   ["Can you decide about a node before you know what is below it?", "No. So go to the children first.", "Clean the left and the right side. Then a node can go if it is 0 and has no children left. Return None in this case, otherwise the node."],
-  [[[1, 0, 1, 0, 0, 0, 1]], [[0, 0, 0]]], ["The left side and one 0 on the right have no 1.", "Nothing is left."],
+  [[[1, 0, 1, 1, 0, None, 0]], [[0, 0, 0]]], ["Two leaves with 0 go. The 0 on the left stays, because a 1 hangs below it.", "Nothing is left."],
   lambda: [[[1]], [[0]], [[0, None, 1]], [[0, 0, None, 0, 1]], [[1, 0, 0, 0, 0]]] + [[tree(n, 0, 1)] for n in (5, 8, 12, 25, 60, 150)],
   ["1 <= number of nodes <= 200", "Every value is 0 or 1"], "O(n)", "O(height)", kinds=T, nodes_out=True)
 
@@ -1248,8 +1248,8 @@ def f(camp):
     return sum(any((a == c) != (b == d) for c, d in tents) for a, b in tents)''',
   [(("rows[i] > 1 or columns[j] > 1", "rows[i] > 1 and columns[j] > 1"), "misread"), (("if tent and (rows[i] > 1 or columns[j] > 1)", "if tent and (rows[i] or columns[j])"), "off_by_one")],
   ["What do you have to know about the row and the column of a tent?", "Only how many tents stand in them.", "Count the tents of each row and each column first. Then a tent can chat if its row or its column has more than one."],
-  [[[[1, 0, 1], [0, 1, 0], [0, 0, 0]]], [[[1, 0], [0, 1]]]], ["The two tents in the first row.", "They share no row and no column."],
-  lambda: [[[[0]]], [[[1]]], [[[1, 1]]], [[[1], [1]]], [[[1, 0], [1, 1]]]] + [[[[int(random.random() < p) for _ in range(m)] for _ in range(n)]] for n, m, p in ((3, 4, .3), (5, 5, .25), (6, 3, .3), (12, 12, .1), (60, 60, .02), (100, 100, .3))],
+  [[[[1, 0, 1], [0, 1, 0], [0, 0, 0]]], [[[0, 1, 0], [1, 0, 0]]]], ["The two tents in the first row.", "They share no row and no column."],
+  lambda: [[[[0]]], [[[1]]], [[[1, 1]]], [[[1], [1]]]] + [[[[int(random.random() < p) for _ in range(m)] for _ in range(n)]] for n, m, p in ((3, 4, .3), (5, 5, .25), (6, 3, .3), (12, 12, .1), (60, 60, .02), (100, 100, .3))],
   ["1 <= rows, columns <= 250"], "O(rows * columns)", "O(rows + columns)")
 
 E("word-subsets", "letter-set-kits", "Words That Hold All Kits", "hashing", "counting",

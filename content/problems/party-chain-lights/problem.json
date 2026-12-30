@@ -20,7 +20,6 @@
   {"args": ["abc", [1, 2, 3]], "expected": 0, "visible": true},
   {"args": ["aaa", [3, 3, 3]], "expected": 6, "visible": false},
   {"args": ["abab", [1, 1, 1, 1]], "expected": 0, "visible": false},
-  {"args": ["aabaa", [1, 2, 3, 4, 1]], "expected": 2, "visible": false},
   {"args": ["aabba", [18, 1, 5, 9, 6]], "expected": 6, "visible": false},
   {"args": ["rrgbbb", [4, 2, 9, 3, 5, 1]], "expected": 6, "visible": true},
   {"args": ["baababaa", [12, 2, 3, 8, 4, 18, 15, 17]], "expected": 17, "visible": false},
@@ -39,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-time-to-make-rope-colorful/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", ["bbbaaabbabbaab", [5, 16, 6, 15, 1, 18, 13, 18, 9, 9, 11, 8, 8, 11]], 43, "edbc43425ef2b1dc"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["rrgbbb", [4, 2, 9, 3, 5, 1]], 8, "ee1d6c63d33a7fee"], "submit": [5, "wrong_answer", ["aa", [1, 2]], 2, "e937993d002a4f74"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["bbbaaabbabbaab", [5, 16, 6, 15, 1, 18, 13, 18, 9, 9, 11, 8, 8, 11]], 43, "94908abfa58a229d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["rrgbbb", [4, 2, 9, 3, 5, 1]], 8, "ee1d6c63d33a7fee"], "submit": [5, "wrong_answer", ["aa", [1, 2]], 2, "e201b62ef9d9534e"]}}
 }

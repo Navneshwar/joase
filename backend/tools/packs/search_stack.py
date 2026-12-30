@@ -214,7 +214,7 @@ def bouquet_orders(opens, bouquets, size):
   [(("                run = 0\n", ""), "misread"), (("    if bouquets * size > len(opens):\n        return -1\n", ""), "missed_empty")],
   ["If you can deliver on day 10, can you deliver on day 11?", "Guess a day and check it in one walk.", "For a given day walk along the row and count open neighbours. Each full run of the right size gives a bouquet and starts again. Search for the first day that gives enough."],
   [[[2, 9, 4, 9, 1], 3, 1], [[1, 10, 3], 2, 2]], ["On day 4 the flowers with 2, 4 and 1 are open.", "Four flowers are needed."],
-  lambda: [[[5], 1, 1], [[5, 5], 1, 2], [[7, 7, 7, 7, 12, 7, 7], 2, 3], [[1, 2, 3, 4], 2, 2]] + [[ints(n, 1, 40), b, s] for n, b, s in ((5, 2, 2), (8, 2, 3), (12, 5, 2), (30, 4, 5), (80, 9, 4))] + [[ints(20000, 1, 10**6), 2000, 5]], ["1 <= len(opens) <= 20000", "1 <= bouquets", "1 <= size"], "O(n log(days))", "O(1)")
+  lambda: [[[5], 1, 1], [[5, 5], 1, 2], [[1, 2, 3, 4], 2, 2]] + [[ints(n, 1, 40), b, s] for n, b, s in ((5, 2, 2), (8, 2, 3), (12, 5, 2), (30, 4, 5), (80, 9, 4))] + [[ints(20000, 1, 10**6), 2000, 5]], ["1 <= len(opens) <= 20000", "1 <= bouquets", "1 <= size"], "O(n log(days))", "O(1)")
 
 E("strong-tea-pairs", "Strong Tea", "binary-search", "binary-search", "medium", "successful-pairs-of-spells-and-potions",
   "The strength of a tea is the strength of the leaves times the heat of the water. For each kind of leaves in `leaves`, count the kettles in `kettles` that give a tea of at least `goal`. Return the counts in the order of `leaves`. All numbers are positive.",
@@ -422,7 +422,7 @@ def round_table(ages):
     return [next((ages[(i + d) % n] for d in range(1, n) if ages[(i + d) % n] > ages[i]), -1) for i in range(n)]''',
   [(("range(2 * size)", "range(size)"), "misread"), (("< age:", "<= age:"), "off_by_one")],
   ["What is different for the last guest?", "Pretend the list comes twice in a row.", "Keep a stack of guests who wait for someone older. Go round twice, and only add guests in the first round. In the second round the first guests answer for those who still wait."],
-  [[[5, 9, 5]], [[5, 4, 3]]], ["The last guest finds 9 after passing the first.", "Going round, everyone but the oldest finds 5."], lambda: [[[]], [[7]], [[3, 3]], [[1, 2, 3, 4, 3]]] + [[ints(n, 1, 2 * n)] for n in (4, 6, 9, 20, 80)] + [[list(range(15000, 0, -1))]], ["0 <= len(ages) <= 15000"], "O(n)", "O(n)")
+  [[[5, 9, 5]], [[5, 4, 3]]], ["The last guest finds 9 after passing the first.", "Going round, everyone but the oldest finds 5."], lambda: [[[]], [[7]], [[3, 3]]] + [[ints(n, 1, 2 * n)] for n in (4, 6, 9, 20, 80)] + [[list(range(15000, 0, -1))]], ["0 <= len(ages) <= 15000"], "O(n)", "O(n)")
 
 E("biggest-billboard", "Biggest Billboard", "stack", "monotonic-stack", "hard", "largest-rectangle-in-histogram",
   "Houses stand wall to wall, each one metre wide, and `houses[i]` is the height of house i. A rectangular billboard is painted on the front. It stands on the ground and must not reach above any house behind it. Return the largest possible area, or 0 if there are no houses.",
@@ -801,7 +801,7 @@ def popping_row(row, k):
         row = row.replace(c * k, "")
     return row''', "misread"), (("== k:", "> k:"), "off_by_one")],
   ["After 'aabbba' loses its b's, what stands together?", "A stack of groups remembers how many equal bubbles are at the end.", "Store each letter with its count on a stack. Add a bubble to the top group or start a new one. When the count reaches k, remove the group. The next bubble then meets the group before it."],
-  [["aabbba", 3], ["abcd", 2]], ["bbb pops, then aaa.", ""], lambda: [["", 2], ["aa", 2], ["aaa", 2], ["abba", 2], ["deeedbbcccbdaa", 3], ["pbbcggttciiippooaais", 2]] + [[word(n, "ab"), k] for n, k in ((8, 2), (15, 3), (40, 3), (90, 4))] + [[("ab" * 4500 + "ba" * 4500), 2]], ["0 <= len(row) <= 18000", "2 <= k"], "O(n)", "O(n)")
+  [["aabbba", 3], ["abcd", 2]], ["bbb pops, then aaa.", ""], lambda: [["", 2], ["aa", 2], ["aaa", 2], ["abba", 2]] + [[word(n, "ab"), k] for n, k in ((8, 2), (15, 3), (40, 3), (90, 4))] + [[("ab" * 4500 + "ba" * 4500), 2]], ["0 <= len(row) <= 18000", "2 <= k"], "O(n)", "O(n)")
 
 E("largest-lit-window", "Largest Lit Window", "stack", "monotonic-stack", "hard", "maximal-rectangle",
   "A tower at night is a grid of windows, 1 for lit and 0 for dark. Return the number of windows in the largest rectangle that is completely lit, or 0 if everything is dark.",

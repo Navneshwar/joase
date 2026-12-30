@@ -7,7 +7,7 @@
  "difficulty": "medium",
  "statement": "In a binary tree, 1 is a branch with leaves and 0 is a dry one. Remove every part of the tree that has no 1 in it: if a node and everything below it is 0, it goes. Return the root of what is left, or an empty tree.",
  "examples": [
-  {"input": [[1, 0, 1, 0, 0, 0, 1]], "output": [1, null, 1, null, 1], "why": "The left side and one 0 on the right have no 1."},
+  {"input": [[1, 0, 1, 1, 0, null, 0]], "output": [1, 0, 1, 1], "why": "Two leaves with 0 go. The 0 on the left stays, because a 1 hangs below it."},
   {"input": [[0, 0, 0]], "output": [], "why": "Nothing is left."}
  ],
  "constraints": ["1 <= number of nodes <= 200", "Every value is 0 or 1"],
@@ -20,7 +20,7 @@
   {"args": [[0, null, 1]], "expected": [0, null, 1], "visible": false},
   {"args": [[1, 0, 0, 0, 0]], "expected": [1], "visible": false},
   {"args": [[0, 0, null, 0, 1]], "expected": [0, 0, null, null, 1], "visible": false},
-  {"args": [[1, 0, 1, 0, 0, 0, 1]], "expected": [1, null, 1, null, 1], "visible": true},
+  {"args": [[1, 0, 1, 1, 0, null, 0]], "expected": [1, 0, 1, 1], "visible": true},
   {"args": [[0, 0, 1, null, 1, 1, 1, 1, 0]], "expected": [0, 0, 1, null, 1, 1, 1, 1], "visible": false},
   {"args": [[0, 0, null, null, 0, null, 0, 0]], "expected": [], "visible": false},
   {"args": [[1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, null, null, 0]], "expected": [1, 1, null, 0, 0, 1, 1, null, 1], "visible": false},
@@ -40,5 +40,5 @@
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-tree-pruning/"},
  "kinds": ["tree"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[0, null, 1]], [], "64c64cf739fd4d5a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[0, 0, 0]], [0], "2facda44caf72456"], "submit": [6, "wrong_answer", [[0, 0, 0]], [0], "709207763593ce52"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, 0, null, 0]], [1, null, 1], "8b016062fa15c2d6"], "submit": [5, "wrong_answer", [[0, null, 1]], [], "0f31bfae96de7873"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[0, 0, 0]], [0], "c4dc8637a6046f87"], "submit": [7, "wrong_answer", [[0, 0, 0]], [0], "a10bcfee9f0701e7"]}}
 }

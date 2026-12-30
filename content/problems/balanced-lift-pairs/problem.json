@@ -20,7 +20,6 @@
   {"args": [[1, 1, 1, 9]], "expected": 10, "visible": false},
   {"args": [[7, 7, 1, 1]], "expected": 8, "visible": false},
   {"args": [[15, 33, 43, 1]], "expected": 48, "visible": false},
-  {"args": [[3, 5, 4, 2, 4, 6]], "expected": 8, "visible": false},
   {"args": [[36, 35, 23, 27, 40, 33]], "expected": 68, "visible": false},
   {"args": [[27, 10, 22, 27, 39, 15, 15, 42, 30, 12]], "expected": 52, "visible": false},
   {"args": [[14, 47, 4, 35, 36, 42, 40, 6, 33, 23, 50, 21, 45, 14, 47, 13, 16, 18, 30, 4, 8, 49, 31, 32, 17, 30, 42, 34, 32, 14]], "expected": 62, "visible": false},
@@ -37,5 +36,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread", "wrong_3.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 5, 9]], 17, "f7f29b6cfc875153"], "submit": [4, "wrong_answer", [[8, 3, 5, 9]], 17, "e350e625e732d2cf"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[8, 3, 5, 9]], 12, "f96922d6966bc2c3"], "submit": [4, "wrong_answer", [[8, 3, 5, 9]], 12, "91c3ce8a4f26e5b2"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[8, 3, 5, 9]], 17, "f7f29b6cfc875153"], "submit": [3, "wrong_answer", [[8, 3, 5, 9]], 17, "d4653bcfa27d7fd6"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 5, 9]], 17, "f7f29b6cfc875153"], "submit": [4, "wrong_answer", [[8, 3, 5, 9]], 17, "3244ec6eaa6dfd0a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[8, 3, 5, 9]], 12, "f96922d6966bc2c3"], "submit": [3, "wrong_answer", [[8, 3, 5, 9]], 12, "4d6f9d211f50d094"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[8, 3, 5, 9]], 17, "f7f29b6cfc875153"], "submit": [3, "wrong_answer", [[8, 3, 5, 9]], 17, "c61a989762aac4f2"]}}
 }

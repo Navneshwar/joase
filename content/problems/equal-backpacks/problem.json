@@ -22,7 +22,6 @@
   {"args": [[2, 2, 2, 3, 3], 2], "expected": true, "visible": false},
   {"args": [[6, 8, 3, 6, 7], 2], "expected": true, "visible": false},
   {"args": [[6, 3, 5, 4, 2, 4], 3], "expected": true, "visible": true},
-  {"args": [[4, 3, 2, 3, 5, 2, 1], 4], "expected": true, "visible": false},
   {"args": [[6, 1, 1, 6, 2, 2, 7], 3], "expected": false, "visible": false},
   {"args": [[6, 6, 4, 4, 4, 3, 3, 3, 3], 2], "expected": true, "visible": false},
   {"args": [[8, 1, 5, 4, 6, 3, 2, 5, 8], 3], "expected": true, "visible": false},
@@ -39,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5, 5, 1], 2], true, "73ac9bc040000cf2"], "submit": [13, "wrong_answer", [[5, 5, 5, 1], 2], true, "912a1a5a57080d9e"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", [[6, 6, 4, 4, 4, 3, 3, 3, 3], 2], false, "8a38d09e3d1db74d"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5, 5, 1], 2], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", [[5, 5, 5, 1], 2], true, "912a1a5a57080d9e"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", [[6, 6, 4, 4, 4, 3, 3, 3, 3], 2], false, "553d349b670980ca"]}}
 }

@@ -17,9 +17,7 @@
   {"args": ["A"], "expected": [], "visible": false},
   {"args": ["ACGT"], "expected": [], "visible": true},
   {"args": ["AAAAAAAAAA"], "expected": [], "visible": false},
-  {"args": ["AAAAAAAAAAA"], "expected": ["AAAAAAAAAA"], "visible": false},
   {"args": ["ACACACACACAC"], "expected": ["ACACACACAC"], "visible": false},
-  {"args": ["AAAAAAAAAAAAA"], "expected": ["AAAAAAAAAA"], "visible": false},
   {"args": ["CGTACGTACGTACG"], "expected": ["CGTACGTACG"], "visible": true},
   {"args": ["ACGTTGCAACACGTTGCAAC"], "expected": ["ACGTTGCAAC"], "visible": false},
   {"args": ["TACGTTGCAAGTACGTTGCAA"], "expected": ["TACGTTGCAA"], "visible": false},
@@ -39,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/repeated-dna-sequences/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["CGTACGTACGTACG"], [], "2062bea92c598ed6"], "submit": [7, "wrong_answer", ["AAAAAAAAAAA"], [], "ad9503a801334fc0"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["CGTACGTACGTACG"], [], "2062bea92c598ed6"], "submit": [5, "wrong_answer", ["AAAAAAAAAAA"], [], "78518b71d31a87e4"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["CGTACGTACGTACG"], [], "2062bea92c598ed6"], "submit": [6, "wrong_answer", ["ACACACACACAC"], [], "f8dfa3f00437f7a6"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["CGTACGTACGTACG"], [], "2062bea92c598ed6"], "submit": [5, "wrong_answer", ["ACACACACACAC"], [], "44f8aaeb1b416901"]}}
 }

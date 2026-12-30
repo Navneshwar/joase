@@ -19,7 +19,6 @@
   {"args": [[13, 18, 4]], "expected": [13, 4, 18], "visible": false},
   {"args": [[2, null, 1]], "expected": [1, null, 2], "visible": false},
   {"args": [[5, 8, 3, 1, 4]], "expected": [5, 3, 8, 1, 4], "visible": true},
-  {"args": [[1, 3, null, null, 2]], "expected": [3, 1, null, null, 2], "visible": false},
   {"args": [[1, null, 22, 26, 18]], "expected": [1, null, 22, 18, 26], "visible": false},
   {"args": [[6, 11, 24, 2, null, 15]], "expected": [11, 6, 24, 2, null, 15], "visible": false},
   {"args": [[53, 44, 27, 55, null, null, 62, null, 30, 61]], "expected": [53, 44, 55, 27, null, null, 62, null, 30, 61], "visible": false},
@@ -40,5 +39,5 @@
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/recover-binary-search-tree/"},
  "kinds": ["tree"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 3, 1]], [1, 3, 2], "1a280ec5c9a80940"], "submit": [3, "wrong_answer", [[2, 3, 1]], [1, 3, 2], "91c9ae1a9f7c02e6"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2, 3, 1]], [3, 2, 1], "56ddfa76952a0197"], "submit": [3, "wrong_answer", [[2, 3, 1]], [3, 2, 1], "d2eb904f30123550"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 3, 1]], [1, 3, 2], "1a280ec5c9a80940"], "submit": [3, "wrong_answer", [[2, 3, 1]], [1, 3, 2], "006088a4d9ede97b"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2, 3, 1]], [3, 2, 1], "56ddfa76952a0197"], "submit": [3, "wrong_answer", [[2, 3, 1]], [3, 2, 1], "d203c912709c126a"]}}
 }

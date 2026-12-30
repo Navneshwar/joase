@@ -10,29 +10,25 @@ import './site.css'
 import versions from './versions.json'
 
 const REPO = 'https://github.com/Navneshwar/joase'
-interface Release { tag_name: string; assets: { name: string; size: number; browser_download_url: string }[] }
+interface Latest { version: string; platforms: { 'windows-x86_64': { url: string } }; windows: { size: number }; android: { url: string; size: number } }
 
-/** The newest release, so that this page needs no change for a new version. Without an answer the buttons open the release page. */
-function useRelease() {
-  const [release, setRelease] = useState<Release | null>(null)
-  useEffect(() => {
-    fetch('https://api.github.com/repos/Navneshwar/joase/releases/latest').then(r => r.ok ? r.json() : null).then(setRelease).catch(() => {})
-  }, [])
-  return release
+/** The newest version, from the same file as the update button. So this page asks nobody but itself. Without an answer the buttons open the release page. */
+function useLatest() {
+  const [latest, setLatest] = useState<Latest | null>(null)
+  useEffect(() => { fetch('./latest.json').then(r => r.ok ? r.json() : null).then(setLatest).catch(() => {}) }, [])
+  return latest
 }
 
-function Downloads({ release }: { release: Release | null }) {
+function Downloads({ latest }: { latest: Latest | null }) {
+  const files = [['Windows', latest?.platforms['windows-x86_64'].url, latest?.windows.size], ['Android', latest?.android.url, latest?.android.size]] as const
   return (
     <div className="downloads">
-      {[['Windows', '.exe'], ['Android', '.apk']].map(([system, ending]) => {
-        const file = release?.assets.find(a => a.name.endsWith(ending))
-        return (
-          <a key={system} className="button" href={file?.browser_download_url ?? `${REPO}/releases/latest`}>
-            Download for {system}
-            <small>{file ? `Version ${release!.tag_name.replace(/^v/, '')}, ${Math.round(file.size / 1e6)} MB` : 'Newest version, from GitHub'}</small>
-          </a>
-        )
-      })}
+      {files.map(([system, url, size]) => (
+        <a key={system} className="button" href={url ?? `${REPO}/releases/latest`}>
+          Download for {system}
+          <small>{size ? `Version ${latest!.version}, ${Math.round(size / 1e6)} MB` : 'Newest version, from GitHub'}</small>
+        </a>
+      ))}
     </div>
   )
 }
@@ -47,7 +43,7 @@ const INSIDE = [
 ]
 
 function Site() {
-  const release = useRelease()
+  const latest = useLatest()
   return (
     <>
       <div className="peach">
@@ -58,7 +54,7 @@ function Site() {
         <section className="wide hero">
           <h1>The interview app that remembers your mistakes</h1>
           <p>Practise coding interviews in Python and SQL on your PC or phone. JOASE is free and open source. It works offline and needs no account.</p>
-          <Downloads release={release} />
+          <Downloads latest={latest} />
           <p><a href="./app/">Or try it in your browser</a>, with nothing to install. The first start loads 26 MB.</p>
           <p className="maker">JOASE is an individual project by <a href="https://github.com/Navneshwar">Navneshwar</a>.</p>
         </section>
@@ -99,7 +95,7 @@ function Site() {
         <section className="green" id="download">
           <div className="wide">
             <h2>Get JOASE</h2>
-            <Downloads release={release} />
+            <Downloads latest={latest} />
             <div className="steps">
               <div>
                 <h3>On Windows</h3>
@@ -125,7 +121,8 @@ function Site() {
       <footer className="wide">
         <p>JOASE is open source under the <a href={`${REPO}/blob/main/LICENSE`}>MIT licence</a>. The 68 problems adapted from the CSES Problem Set by Antti Laaksonen and others are under <a href={`${REPO}/blob/main/content/LICENSES.md`}>CC BY-NC-SA 4.0</a>. JOASE also uses <a href={licences}>software by other people</a>.</p>
         <p>Found a problem or have an idea? <a href={`${REPO}/issues`}>Tell me on GitHub</a>.</p>
-        <p>JOASE is not connected with LeetCode, NeetCode, DataLemur or CSES.</p>
+        <p>JOASE is not connected with LeetCode, NeetCode, DataLemur, GeeksforGeeks, HackerRank or CSES. All names belong to their owners and only say which known question an exercise is related to. <a href={`${REPO}/blob/main/NOTICE.md`}>Sources and removal requests</a>.</p>
+        <p id="privacy">JOASE collects no personal data. This page sets no cookies and has no tracking. Like every host, GitHub sees the IP address of its visitors. <a href={`${REPO}/blob/main/PRIVACY.md`}>All about privacy</a>.</p>
       </footer>
     </>
   )

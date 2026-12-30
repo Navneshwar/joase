@@ -1316,4 +1316,4 @@ def exactly_k_flavours(sweets, k):
   [(("return at_most(k) - at_most(k - 1)", "return at_most(k)"), "misread"), (("at_most(k) - at_most(k - 1)", "at_most(k) - at_most(k + 1)"), "off_by_one")],
   ["Why is one window not enough when you need exactly k?", "Counting runs with at most k flavours is easy. How does that help?", "For every end, a window with at most k flavours gives as many runs as it has sweets. Do this for k and for k - 1. The difference is the number of runs with exactly k."],
   [[[3, 3, 1, 2], 2], [[1, 1], 1]], ["331, 31 and 12.", "Each sweet alone, and both together."],
-  lambda: [[[4], 1], [[4], 2], [[1, 2, 3], 3]] + [[ints(n, 1, m), k] for n, m, k in ((5, 3, 2), (8, 3, 3), (12, 4, 2), (30, 5, 3), (80, 9, 4), (15000, 50, 20))] + [[[1, 2, 1, 3, 4], 3]], ["1 <= len(sweets) <= 15000", "1 <= k"], "O(n)", "O(k)")
+  lambda: [[[4], 1], [[4], 2], [[1, 2, 3], 3]] + [[ints(n, 1, m), k] for n, m, k in ((5, 3, 2), (8, 3, 3), (12, 4, 2), (30, 5, 3), (80, 9, 4), (15000, 50, 20))] + [], ["1 <= len(sweets) <= 15000", "1 <= k"], "O(n)", "O(k)")

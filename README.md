@@ -95,4 +95,4 @@ The apps bring other people's work with them: Python (PSF), FastAPI and llama.cp
 
 The AI models for the PC are not part of JOASE and have their own terms. Qwen2.5-Coder 3B may only be used for non-commercial purposes ([licence](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE)).
 
-JOASE is not connected with LeetCode, NeetCode, DataLemur or CSES.
+JOASE is not connected with LeetCode, NeetCode, DataLemur, GeeksforGeeks, HackerRank or CSES. All names belong to their owners. How to ask for a change or a removal: [NOTICE.md](NOTICE.md). JOASE collects no personal data: [PRIVACY.md](PRIVACY.md).

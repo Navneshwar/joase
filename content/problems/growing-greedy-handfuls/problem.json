@@ -18,9 +18,7 @@
   {"args": [[1, 2]], "expected": 3, "visible": false},
   {"args": [[1, 1, 9]], "expected": 2, "visible": false},
   {"args": [[4, 6, 3, 8, 5]], "expected": 15, "visible": true},
-  {"args": [[2, 7, 9, 4, 4]], "expected": 10, "visible": false},
   {"args": [[15, 22, 20, 30]], "expected": 45, "visible": false},
-  {"args": [[1, 2, 3, 4, 5, 100]], "expected": 104, "visible": false},
   {"args": [[10, 11, 19, 27, 1, 22]], "expected": 56, "visible": false},
   {"args": [[28, 1, 26, 10, 20, 18, 28]], "expected": 92, "visible": false},
   {"args": [[28, 3, 17, 23, 30, 1, 19, 12, 8]], "expected": 85, "visible": false},
@@ -38,5 +36,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/stone-game-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6, 3, 8, 5]], 7, "527bae6fa94b0316"], "submit": [2, "wrong_answer", [[1, 1, 9]], 1, "ce1c4695e03ba980"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", [[14, 22, 30, 3, 22, 16, 18, 21, 18, 26, 10, 2, 5, 23]], 125, "a903b96564702f62"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6, 3, 8, 5]], 7, "527bae6fa94b0316"], "submit": [2, "wrong_answer", [[1, 1, 9]], 1, "ff17c3e9fa6883ec"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [[14, 22, 30, 3, 22, 16, 18, 21, 18, 26, 10, 2, 5, 23]], 125, "e02db69189d18baa"]}}
 }

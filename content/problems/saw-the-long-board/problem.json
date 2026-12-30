@@ -20,7 +20,6 @@
   {"args": [10, [9, 8, 7]], "expected": 15, "visible": false},
   {"args": [7, [1, 3, 4, 5]], "expected": 16, "visible": false},
   {"args": [12, [8, 4, 9, 11]], "expected": 27, "visible": false},
-  {"args": [9, [5, 6, 1, 4, 2]], "expected": 22, "visible": false},
   {"args": [20, [3, 11, 2, 13, 14, 15]], "expected": 49, "visible": false},
   {"args": [50, [41, 35, 14, 21, 25, 37, 38, 15, 7]], "expected": 156, "visible": false},
   {"args": [200, [7, 19, 24, 90, 164, 124, 87, 60, 66, 106, 25, 143, 15, 71, 182]], "expected": 749, "visible": false},
@@ -37,5 +36,5 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [10, [9, 8, 7]], 9, "4b98cb9bf1261f34"]}, "wrong_2.py": {"run": [1, "wrong_answer", [10, [3, 5, 8]], 22, "e8f36f40a03aeb5a"], "submit": [3, "wrong_answer", [10, [3, 5, 8]], 22, "cd92b02389452249"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [10, [9, 8, 7]], 9, "6334476a768e42e3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [10, [3, 5, 8]], 22, "e8f36f40a03aeb5a"], "submit": [3, "wrong_answer", [10, [3, 5, 8]], 22, "cee24f0bb262f8bf"]}}
 }

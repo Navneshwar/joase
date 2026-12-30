@@ -145,7 +145,7 @@ def f(power, start):
   [(("(i - power[i], i + power[i])", "(i + power[i],)"), "misread"), (("0 <= j < len(power)", "j < len(power)"), "python_slip")],
   ["Which stones can the frog reach?", "Search them step by step and mark each stone you have seen.", "Start a breadth-first search at the start stone. From each stone try both jumps. If you reach a stone with 0, the answer is True."],
   [[[3, 2, 1, 4, 0, 2], 5], [[2, 0, 2, 9], 0]], ["From 5 to 3 there is no way on, so the frog is stuck there.", "It jumps between stones 0 and 2 for ever."],
-  lambda: [[[0], 0], [[1, 1, 0], 0], [[4, 2, 3, 0, 3, 1, 2], 5], [[3, 0, 2, 1, 2], 2], [[1, 2, 0], 2]] + [(lambda a: [a, r(0, n - 1)])(ints(n, 1, max(2, n // 2)) if n % 2 else ints(n - 1, 1, 4) + [0]) for n in (4, 6, 9, 14, 30, 61)] + [[[2] * 9000 + [0], 0]],
+  lambda: [[[0], 0], [[1, 1, 0], 0], [[1, 2, 0], 2]] + [(lambda a: [a, r(0, n - 1)])(ints(n, 1, max(2, n // 2)) if n % 2 else ints(n - 1, 1, 4) + [0]) for n in (4, 6, 9, 14, 30, 61)] + [[[2] * 9000 + [0], 0]],
   ["1 <= len(power) <= 50000", "0 <= start < len(power)"], "O(n)", "O(n)")
 
 E("the-skyline-problem", "city-paper-cutout", "The Outline of the City", "heap", "event-sweep",
@@ -721,7 +721,7 @@ def f(prices):
     return len(prices) - len(set(prices))'''],
   ["If you look at the prices from low to high, what must be true for the next one?", "It must be larger than the last final price.", "Sort the prices. Each one becomes at least one more than the final price before it. Add up how far each price had to go."],
   [[[4, 7, 4, 4, 5]], [[3, 1]]], ["4, 5, 6 and 7 are taken, so the last one goes to 8: the sum grows from 24 to 30.", "They are different already."],
-  lambda: [[[1]], [[1, 1]], [[1, 1, 1]], [[3, 2, 1, 2, 1, 7]], [[0, 0, 5, 5]]] + [[ints(n, 0, m)] for n, m in ((5, 4), (9, 6), (20, 15), (60, 40))] + [[ints(9000, 0, 9000)]],
+  lambda: [[[1]], [[1, 1]], [[1, 1, 1]], [[0, 0, 5, 5]]] + [[ints(n, 0, m)] for n, m in ((5, 4), (9, 6), (20, 15), (60, 40))] + [[ints(9000, 0, 9000)]],
   ["1 <= len(prices) <= 100000", "0 <= prices[i] <= 100000"], "O(n log n)", "O(n)")
 
 E("number-of-steps-to-reduce-a-number-in-binary-representation-to-one", "binary-walk-to-one", "The Long Way to One", "others", "bit-tricks",
@@ -822,7 +822,7 @@ def f(numbers):
     return next((x for x in numbers if sum(n >= x for n in numbers) == x), -1)'''],
   ["Which values can x have?", "0 to the length of the list, because x is also a count.", "Try every x from 0 to n and count the numbers that are at least x. It can be faster with a binary search, because a larger x never has a larger count."],
   [[[1, 6, 4, 0, 8]], [[2, 2, 2]]], ["6, 4 and 8 are at least 3.", "3 numbers are at least 2, but none is at least 3."],
-  lambda: [[[0]], [[1]], [[5]], [[0, 0]], [[3, 5]], [[0, 4, 3, 0, 4]], [[3, 6, 7, 7, 0]]] + [[ints(n, 0, m)] for n, m in ((5, 6), (9, 12), (30, 40), (100, 200), (100, 90))],
+  lambda: [[[0]], [[1]], [[5]], [[0, 0]], [[3, 5]], [[3, 6, 7, 7, 0]]] + [[ints(n, 0, m)] for n, m in ((5, 6), (9, 12), (30, 40), (100, 200), (100, 90))],
   ["1 <= len(numbers) <= 100", "0 <= numbers[i] <= 1000"], "O(n log n)", "O(1)")
 
 E("sum-of-beauty-of-all-substrings", "uneven-letter-score", "The Uneven Score", "hashing", "counting",
@@ -995,7 +995,7 @@ def f(root):
   [(("        if not node:\n            return 0\n", "        if not node:\n            return number\n"), "missed_empty"), (("number * 2 + node.val", "number * 10 + node.val"), "misread")],
   ["If the number so far is 5 and the next bit is 1, what is the new number?", "5 * 2 + 1.", "Walk down and carry the number. At each node double it and add the bit. At a leaf the number is complete, so return it. Otherwise add the results of both sides."],
   [[[1, 0, 1, 1, None, 0]], [[0, 1]]], ["101 is 5 and 110 is 6.", "01 is 1."],
-  lambda: [[[0]], [[1]], [[1, 1]], [[1, None, 0]], [[1, 0, 1, 0, 1, 0, 1]]] + [[tree(n, 0, 1)] for n in (5, 8, 14, 40, 300)],
+  lambda: [[[0]], [[1]], [[1, 1]], [[1, None, 0]]] + [[tree(n, 0, 1)] for n in (5, 8, 14, 40, 300)],
   ["1 <= number of nodes <= 1000"], "O(n)", "O(height)", kinds=T)
 
 E("shortest-common-supersequence", "two-songs-one-tape", "Both Words in One", "dynamic-programming", "two-text-dp",

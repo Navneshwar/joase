@@ -19,7 +19,6 @@
   {"args": [[1, null, 7]], "expected": 6, "visible": true},
   {"args": [[0, null, 1]], "expected": 1, "visible": false},
   {"args": [[50, 20, 80, 10, 48]], "expected": 2, "visible": true},
-  {"args": [[1, 0, 48, null, null, 12, 49]], "expected": 1, "visible": false},
   {"args": [[90, 69, null, 49, 89, null, 52]], "expected": 1, "visible": false},
   {"args": [[28, 3, 29, null, null, null, 31]], "expected": 1, "visible": false},
   {"args": [[5, 2, 45, null, null, 31, 46, 7, 36]], "expected": 1, "visible": false},
@@ -38,5 +37,5 @@
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "python_slip"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-distance-between-bst-nodes/"},
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "979fd4157a7b230b"], "submit": [10, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "25e88bd944f03cb1"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", [[5, 0, 90]], 85, "af725b5d37232e08"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "979fd4157a7b230b"], "submit": [9, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "21fae7a67762f1df"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[5, 0, 90]], 85, "af725b5d37232e08"]}}
 }

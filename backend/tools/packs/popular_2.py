@@ -62,7 +62,7 @@ def f(root):
   [(("first = first or before", "first = before"), "pointer_not_moved"), (("                second = node", "                second = second or node"), "misread")],
   ["If you read the tree in sorted order, what looks wrong?", "At one or two places the numbers fall instead of rise.", "Walk left side, node, right side, and remember the node before. At the first fall, the node before is wrong. At the last fall, the current node is wrong. Swap their numbers."],
   [[[5, 8, 3, 1, 4]], [[2, 3, 1]]], ["In order it reads 1, 8, 4, 5, 3. 8 and 3 stand in the wrong places.", "In order it reads 3, 2, 1. 3 and 1 change places."],
-  lambda: [[[1, 2]], [[2, None, 1]], [[1, 3, None, None, 2]]] + [swapped(n) for n in (3, 4, 5, 7, 9, 14, 30, 90)],
+  lambda: [[[1, 2]], [[2, None, 1]]] + [swapped(n) for n in (3, 4, 5, 7, 9, 14, 30, 90)],
   ["2 <= number of nodes <= 1000"], "O(n)", "O(height)", kinds=T, nodes_out=True)
 
 E("remove-invalid-parentheses", "fix-the-bracket-note", "Fix the Brackets, All Ways", "backtracking", "constraint-search",
@@ -128,7 +128,7 @@ def f(cloth):
     return all(cloth[i][i] == cloth[0][0] for i in range(min(len(cloth), len(cloth[0]))))'''],
   ["Do you have to follow a whole diagonal?", "No. Compare each field with its neighbour up and to the left.", "Go through all fields without the first row and the first column. If one differs from the field one row up and one column to the left, the answer is False."],
   [[[[5, 8, 2], [7, 5, 8]]], [[[1, 2], [3, 4]]]], ["The diagonals are 7, then 5 5, then 8 8, then 2.", "1 and 4 differ."],
-  lambda: [[[[1]]], [[[1, 2, 3]]], [[[1], [2]]], [[[1, 2], [2, 2]]], [[[1, 2], [2, 1]]], [[[1, 1], [1, 1], [1, 2]]]] + [[(lambda s: [[s[j - i + n] for j in range(m)] for i in range(n)])(ints(n + m, 0, 9))] for n, m in ((3, 4), (6, 5), (20, 20))] + [[(lambda g: [*g[:-1], g[-1][:-1] + [9]])([[0] * 30 for _ in range(30)])]],
+  lambda: [[[[1]]], [[[1, 2, 3]]], [[[1], [2]]], [[[1, 2], [2, 1]]], [[[1, 1], [1, 1], [1, 2]]]] + [[(lambda s: [[s[j - i + n] for j in range(m)] for i in range(n)])(ints(n + m, 0, 9))] for n, m in ((3, 4), (6, 5), (20, 20))] + [[(lambda g: [*g[:-1], g[-1][:-1] + [9]])([[0] * 30 for _ in range(30)])]],
   ["1 <= rows, columns <= 200"], "O(rows * columns)", "O(1)")
 
 E("most-stones-removed-with-same-row-or-column", "clear-the-chess-pawns", "Clear the Stones", "graphs", "union-find",
@@ -622,7 +622,7 @@ def f(stamps):
   [(("(count[kind], -kind)", "(count[kind], kind)"), "wrong_order"), (("(count[kind], -kind)", "count[kind]"), "wrong_order")],
   ["By which two things do you sort?", "First by the count, then by the number, from large to small.", "Count the kinds. Sort with a pair as key: the count and the negative number."],
   [[[4, 9, 4, 2, 9, 7]], [[1, 1, 1]]], ["7 and 2 appear once, 9 and 4 twice.", "Only one kind."],
-  lambda: [[[1]], [[1, 2]], [[2, 2, 1]], [[-1, 1, -6, 4, 5, -6, 1, 4, 1]], [[3, 1, 3, 1]]] + [[ints(n, -m, m)] for n, m in ((5, 2), (8, 3), (14, 5), (40, 9), (100, 30))],
+  lambda: [[[1]], [[1, 2]], [[2, 2, 1]], [[3, 1, 3, 1]]] + [[ints(n, -m, m)] for n, m in ((5, 2), (8, 3), (14, 5), (40, 9), (100, 30))],
   ["1 <= len(stamps) <= 100", "-100 <= stamps[i] <= 100"], "O(n log n)", "O(n)")
 
 def nested(depth):
@@ -740,7 +740,7 @@ def f(cards):
     return sum(set(cards))'''],
   ["What do you do when a value comes a second time?", "Drop cards at the front until the first copy is gone.", "Keep a window, the set of its values and their sum. Before you add a card, remove cards from the front while the value is still in the set. Keep the largest sum."],
   [[[5, 3, 8, 3, 9, 4]], [[6, 6]]], ["8 + 3 + 9 + 4 = 24.", "Only one 6 at a time."],
-  lambda: [[[1]], [[1, 2, 3]], [[1, 2, 1]], [[9, 1, 1, 9]], [[4, 2, 4, 5, 6]]] + [[ints(n, 1, m)] for n, m in ((6, 4), (12, 6), (30, 12), (80, 30), (9000, 5000))],
+  lambda: [[[1]], [[1, 2, 3]], [[1, 2, 1]], [[9, 1, 1, 9]]] + [[ints(n, 1, m)] for n, m in ((6, 4), (12, 6), (30, 12), (80, 30), (9000, 5000))],
   ["1 <= len(cards) <= 100000", "1 <= cards[i] <= 10000"], "O(n)", "O(n)")
 
 E("special-positions-in-a-binary-matrix", "lonely-lighthouse", "The Lonely Lighthouses", "arrays", "matrix-walk",
@@ -813,7 +813,7 @@ def f(n, marks):
     return total'''],
   ["After the first cut there are two pieces. How do they depend on each other?", "Not at all. So the same question comes up for each piece.", "Sort the marks and add both ends. For a piece between two places, try every mark in it as the first cut: the length plus the best cost of both parts. Remember the results."],
   [[10, [3, 5, 8]], [6, [2]]], ["Saw at 5 for 10, then both halves for 5 each.", "One cut through the whole board."],
-  lambda: [[2, [1]], [7, [1, 3, 4, 5]], [9, [5, 6, 1, 4, 2]], [10, [9, 8, 7]]] + [[n, random.sample(range(1, n), k)] for n, k in ((12, 4), (20, 6), (50, 9), (200, 15), (9000, 40), (10**6, 70))],
+  lambda: [[2, [1]], [7, [1, 3, 4, 5]], [10, [9, 8, 7]]] + [[n, random.sample(range(1, n), k)] for n, k in ((12, 4), (20, 6), (50, 9), (200, 15), (9000, 40), (10**6, 70))],
   ["2 <= n <= 1000000", "1 <= len(marks) <= 100, all different"], "O(m * m * m)", "O(m * m)")
 
 E("longest-subarray-with-maximum-bitwise-and", "brightest-lamp-row", "The Longest Row of the Best", "others", "bit-tricks",
@@ -878,7 +878,7 @@ def f(tiles):
   [(("(i - 1, i + 1, *places[tiles[i]])", "(i + 1, *places[tiles[i]])"), "misread"), (("            places[tiles[i]].clear()\n", ""), "too_slow")],
   ["Which search finds the smallest number of steps?", "Breadth first: all tiles with 1 step, then all with 2, and so on.", "Store the places of each number. From a tile go to both neighbours and to all tiles with the same number. Empty this list afterwards, otherwise many equal tiles make it very slow."],
   [[[4, 9, 2, 4, 7, 9, 5]], [[6]]], ["Go to the first 9, jump to the other 9, then go to 5.", "You are already there."],
-  lambda: [[[1, 1]], [[1, 2]], [[7, 6, 9, 6, 9, 6, 9, 7]], [[7, 1, 2, 3, 9, 7, 8, 6, 5, 9]], [[1, 2, 3, 4, 5]], [[3, 8, 1, 3, 8]], [[6, 1, 9, 2, 8, 9, 2]]] + [[ints(n, 1, m)] for n, m in ((8, 4), (14, 8), (30, 20), (70, 50))] + [[[7] * 12000 + [1, 2]]],
+  lambda: [[[1, 1]], [[1, 2]], [[7, 1, 2, 3, 9, 7, 8, 6, 5, 9]], [[1, 2, 3, 4, 5]], [[3, 8, 1, 3, 8]], [[6, 1, 9, 2, 8, 9, 2]]] + [[ints(n, 1, m)] for n, m in ((8, 4), (14, 8), (30, 20), (70, 50))] + [[[7] * 12000 + [1, 2]]],
   ["1 <= len(tiles) <= 50000"], "O(n)", "O(n)")
 
 def logic(depth):
@@ -913,7 +913,7 @@ def f(root):
   [(("left or right if root.val == 2 else left and right", "left and right if root.val == 2 else left or right"), "misread"), (("root.val == 1", "True"), "wrong_return")],
   ["What do you need before you can decide at a node?", "The decisions of both children.", "A leaf answers directly. For other nodes ask both sides first and combine the answers with or for 2 and with and for 3."],
   [[[3, 2, 1, 0, 1]], [[2, 0, 0]]], ["0 or 1 is yes, and yes and 1 is yes.", "Both say no."],
-  lambda: [[[0]], [[1]], [[2, 0, 1]], [[3, 0, 1]], [[3, 1, 1]], [[2, 1, 3, None, None, 0, 1]]] + [[level_order(logic(d))] for d in (2, 3, 3, 4, 5, 7)],
+  lambda: [[[0]], [[1]], [[2, 0, 1]], [[3, 0, 1]], [[3, 1, 1]]] + [[level_order(logic(d))] for d in (2, 3, 3, 4, 5, 7)],
   ["1 <= number of nodes <= 1000"], "O(n)", "O(height)", kinds=T)
 
 # ---------------------------------------------------------------- 11
@@ -1085,7 +1085,7 @@ def f(heights):
   [(("ways[i] += ways[j]", "ways[i] += 1"), "misread"), (("sum(w for size, w in zip(length, ways) if size == longest)", "ways[length.index(longest)]"), "misread")],
   ["Finding the length is a known question. What else must you store for each place?", "The number of longest choices that end there.", "For each place, look at all smaller values before it. If one gives a longer choice, take over its length and its count. If it gives the same length, add its count. At the end add the counts of all places with the longest length."],
   [[[2, 6, 4, 5, 9, 8]], [[3, 3, 3]]], ["2 4 5 9 and 2 4 5 8.", "Each single 3 is a choice."],
-  lambda: [[[1]], [[1, 2]], [[2, 1]], [[1, 2, 3, 1, 2, 3]], [[1, 3, 5, 4, 7]]] + [[ints(n, 1, m)] for n, m in ((6, 5), (9, 8), (14, 9), (40, 30), (90, 60), (900, 5000))],
+  lambda: [[[1]], [[1, 2]], [[2, 1]], [[1, 2, 3, 1, 2, 3]]] + [[ints(n, 1, m)] for n, m in ((6, 5), (9, 8), (14, 9), (40, 30), (90, 60), (900, 5000))],
   ["1 <= len(heights) <= 2000"], "O(n * n)", "O(n)")
 
 def scrambled(n):

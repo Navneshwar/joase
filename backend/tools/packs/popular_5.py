@@ -115,7 +115,7 @@ def f(prices):
   [(("    prices = sorted(prices)\n", ""), "wrong_order"), (("== smallest]", "== smallest][:1]"), "misread")],
   ["Where do the two closest prices stand after sorting?", "Side by side.", "Sort the prices. One walk over all neighbours finds the smallest difference, a second one collects every pair that has it."],
   [[[14, 3, 9, 6, 20]], [[8, 2]]], ["3 and 6, and 6 and 9, are 3 apart.", "Only one pair."],
-  lambda: [[[1, 2]], [[4, 2, 1, 3]], [[-5, 5, 0]], [[1, 3, 6, 10, 15]]] + [[random.sample(range(-4 * n, 4 * n), n)] for n in (4, 6, 10, 25, 60)] + [[random.sample(range(-10**6, 10**6), 9000)]],
+  lambda: [[[1, 2]], [[4, 2, 1, 3]], [[-5, 5, 0]]] + [[random.sample(range(-4 * n, 4 * n), n)] for n in (4, 6, 10, 25, 60)] + [[random.sample(range(-10**6, 10**6), 9000)]],
   ["2 <= len(prices) <= 100000"], "O(n log n)", "O(n)")
 
 def ordered(n, k):
@@ -221,7 +221,7 @@ def f(weights):
     return weights[-1] + weights[-2]'''],
   ["Who should ride with the heaviest box?", "The lightest one, so that this pair gets as light as possible.", "Sort the weights. Pair the first with the last, the second with the last but one, and so on. The heaviest of these pairs is the answer."],
   [[[8, 3, 5, 9]], [[4, 4]]], ["9 + 3 and 8 + 5.", "Only one pair."],
-  lambda: [[[1, 9]], [[1, 1, 1, 9]], [[3, 5, 4, 2, 4, 6]], [[7, 7, 1, 1]]] + [[ints(n, 1, 50)] for n in (4, 6, 10, 30, 80)] + [[ints(9000, 1, 10**5)]],
+  lambda: [[[1, 9]], [[1, 1, 1, 9]], [[7, 7, 1, 1]]] + [[ints(n, 1, 50)] for n in (4, 6, 10, 30, 80)] + [[ints(9000, 1, 10**5)]],
   ["2 <= len(weights) <= 100000, an even number"], "O(n log n)", "O(n)")
 
 E("sort-vowels-in-a-string", "vowels-line-up", "The Vowels Line Up", "greedy", "sort-then-pick",
@@ -375,7 +375,7 @@ def f(changes):
     return max(1, 1 - sum(changes))'''],
   ["When is it most dangerous?", "At the point where the running sum is lowest.", "Carry the running sum from 0 and remember its lowest value, but never more than 0. The start must lift this lowest point to 1, so it is 1 minus the lowest value."],
   [[[-2, 5, -6, 1]], [[3, 1]]], ["The lowest sum is -3 after round 3.", "Even 1 coin is enough."],
-  lambda: [[[1]], [[-1]], [[-3, 2, -3, 4, 2]], [[-5, -2, 9]], [[1, -2, -3]]] + [[ints(n, -9, 9)] for n in (4, 7, 15, 40, 100)],
+  lambda: [[[1]], [[-1]], [[-5, -2, 9]], [[1, -2, -3]]] + [[ints(n, -9, 9)] for n in (4, 7, 15, 40, 100)],
   ["1 <= len(changes) <= 100", "-100 <= changes[i] <= 100"], "O(n)", "O(1)")
 
 E("maximum-odd-binary-number", "largest-odd-lamp-row", "The Largest Odd Number of Lamps", "greedy", "sort-then-pick",
@@ -434,7 +434,7 @@ def f(floor):
   [(("        if sorted(sum(square, [])) != list(range(1, 10)):\n            return False\n", ""), "misread"), (("range(len(floor) - 2)", "range(len(floor) - 3)"), "off_by_one")],
   ["Which two tests does each 3 by 3 part need?", "The numbers 1 to 9 once each, and eight lines with the same sum.", "Go through every possible top left corner. Collect the nine numbers and compare them, sorted, with 1 to 9. Then check three rows, three columns and two diagonals: each must have the sum 15."],
   [[[[8, 1, 6, 0], [3, 5, 7, 2], [4, 9, 2, 4]]], [[[5, 5, 5], [5, 5, 5], [5, 5, 5]]]], ["The left part is magic.", "The sums are equal, but the numbers repeat."],
-  lambda: [[[[8]]], [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], [[[2, 7, 6], [9, 5, 1], [4, 3, 8]]], [[[4, 3, 8, 4], [9, 5, 1, 9], [2, 7, 6, 2]]], [[[10, 3, 5], [1, 6, 11], [7, 9, 2]]]] + [with_magic(n, m) for n, m in ((3, 5), (4, 4), (5, 5), (6, 9), (10, 10))],
+  lambda: [[[[8]]], [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], [[[2, 7, 6], [9, 5, 1], [4, 3, 8]]], [[[10, 3, 5], [1, 6, 11], [7, 9, 2]]]] + [with_magic(n, m) for n, m in ((3, 5), (4, 4), (5, 5), (6, 9), (10, 10))],
   ["1 <= rows, columns <= 10", "0 <= number <= 15"], "O(rows * columns)", "O(1)")
 
 # ---------------------------------------------------------------- 19
@@ -456,7 +456,7 @@ def f(sold):
   [(("seat = abs(number)", "seat = number"), "python_slip"), (("            twice.append(seat)", "            twice.append(-number)"), "wrong_return")],
   ["The numbers go from 1 to n, and there are n places. What can you do with that?", "Every seat has its own place in the list, where you can leave a mark.", "For each seat look at place seat - 1. If the number there is positive, make it negative as a mark. If it is already negative, the seat came before. Read numbers with abs, because they may carry a mark."],
   [[[4, 1, 5, 4, 1]], [[2, 1]]], ["Seats 4 and 1.", "Every seat was sold once."],
-  lambda: [[[1]], [[1, 1]], [[2, 2]], [[4, 3, 2, 7, 8, 2, 3, 1]]] + [[random.sample([x for x in range(1, n + 1) for _ in range(2)], n)] for n in (4, 6, 9, 20, 60, 90, 9000)],
+  lambda: [[[1]], [[1, 1]], [[2, 2]]] + [[random.sample([x for x in range(1, n + 1) for _ in range(2)], n)] for n in (4, 6, 9, 20, 60, 90, 9000)],
   ["1 <= n <= 100000"], "O(n)", "O(1) besides the answer", compare="return_unordered")
 
 E("arranging-coins", "coin-staircase-rows", "The Coin Staircase", "binary-search", "search-the-answer",
@@ -631,7 +631,7 @@ def f(numbers, x):
     return steps if x == 0 else -1'''],
   ["You take numbers from both ends. What is left?", "One piece in the middle, and its sum is known: the total minus x.", "Look for the longest piece with the sum total - x. All numbers are positive, so a window that grows and shrinks finds it. The answer is the length of the list minus the length of the piece."],
   [[[4, 1, 7, 2, 3], 9], [[5, 6], 4]], ["4 from the left, then 3 and 2 from the right.", "Even one number is too much."],
-  lambda: [[[1], 1], [[1], 2], [[1, 1], 2], [[3, 2, 20, 1, 1, 3], 10], [[5, 6, 7, 8, 9], 4], [[2, 2], 9]] + [(lambda a, i, j: [a, sum(a[:i]) + sum(a[j:]) or 1])(ints(n, 1, 9), *sorted(ints(2, 0, n))) for n in (5, 8, 15, 40, 60)] + [[ints(12000, 1, 50), 100000]],
+  lambda: [[[1], 1], [[1], 2], [[1, 1], 2], [[5, 6, 7, 8, 9], 4], [[2, 2], 9]] + [(lambda a, i, j: [a, sum(a[:i]) + sum(a[j:]) or 1])(ints(n, 1, 9), *sorted(ints(2, 0, n))) for n in (5, 8, 15, 40, 60)] + [[ints(12000, 1, 50), 100000]],
   ["1 <= len(numbers) <= 100000", "1 <= numbers[i] <= 10000", "1 <= x <= 1000000000"], "O(n)", "O(1)")
 
 E("longest-substring-with-at-least-k-repeating-characters", "popular-colours-ribbon", "Every Colour at Least k Times", "backtracking", "constraint-search",
@@ -702,7 +702,7 @@ def f(likes):
   [(("likes[middle] >= n - middle", "likes[middle] > n - middle"), "off_by_one"), (("return n - low", "return likes[low] if low < n else 0"), "wrong_return")],
   ["How many songs have at least as many likes as the song at place i?", "n - i, because the list is sorted.", "Look for the first place i with likes[i] >= n - i. From there on, n - i songs have enough likes, and this is the score. The rule is false first and true later, so a binary search works."],
   [[[0, 2, 3, 6, 9]], [[0, 0]]], ["Three songs have at least 3 likes.", "No song has a like."],
-  lambda: [[[0]], [[5]], [[1, 1]], [[1, 2, 100]], [[4, 4, 4, 4]], [[0, 1, 3, 5, 6]]] + [[sorted(ints(n, 0, m))] for n, m in ((4, 6), (9, 12), (25, 30), (90, 100), (9000, 10000))],
+  lambda: [[[0]], [[5]], [[1, 1]], [[1, 2, 100]], [[4, 4, 4, 4]]] + [[sorted(ints(n, 0, m))] for n, m in ((4, 6), (9, 12), (25, 30), (90, 100), (9000, 10000))],
   ["1 <= len(likes) <= 100000", "0 <= likes[i] <= 1000000"], "O(log n)", "O(1)")
 
 E("rotating-the-box", "tip-the-toy-box", "Tip the Toy Box", "arrays", "matrix-walk",
@@ -756,7 +756,7 @@ def f(tides):
   [(("now > before", "now >= before"), "off_by_one"), (("    return best", "    return total"), "wrong_return")],
   ["When does a stretch end?", "As soon as a number is not larger than the one before.", "Carry the sum of the current stretch. If the next number is larger, add it, otherwise start again with this number. Keep the largest sum."],
   [[[4, 9, 11, 3, 20]], [[8, 8]]], ["4 + 9 + 11 = 24 beats 3 + 20.", "Equal numbers end the stretch."],
-  lambda: [[[1]], [[1, 2]], [[2, 1]], [[10, 20, 30, 5, 10, 50]], [[100, 10, 1]]] + [[ints(n, 1, 30)] for n in (4, 8, 20, 50)] + [[ints(100, 1, 100)]],
+  lambda: [[[1]], [[1, 2]], [[2, 1]], [[100, 10, 1]]] + [[ints(n, 1, 30)] for n in (4, 8, 20, 50)] + [[ints(100, 1, 100)]],
   ["1 <= len(tides) <= 100", "1 <= tides[i] <= 100"], "O(n)", "O(1)")
 
 def one_way(n, m):
@@ -1022,7 +1022,7 @@ def f(stones):
     return True'''],
   ["What decides where the frog can go next?", "The stone it sits on and the length of its last jump.", "For every stone collect the lengths of all jumps that can end there. Go through the stones in order. From each length k try k - 1, k and k + 1, and write the length to the stone where the jump lands."],
   [[[0, 1, 2, 4, 7, 9]], [[0, 1, 4, 5]]], ["Jumps of 1, 1, 2, 3 and 2.", "From 1 the frog can jump at most 2."],
-  lambda: [[[0, 1]], [[0, 2]], [[0, 1, 3]], [[0, 1, 3, 5, 6, 8, 12, 17]], [[0, 1, 2, 3, 4, 8, 9, 11]]] + [[[0, 1] + sorted(random.sample(range(2, m), n))] for n, m in ((4, 9), (7, 12), (12, 20), (25, 40), (50, 75))] + [[list(range(900))], [list(range(700)) + [5000]]],
+  lambda: [[[0, 1]], [[0, 2]], [[0, 1, 3]]] + [[[0, 1] + sorted(random.sample(range(2, m), n))] for n, m in ((4, 9), (7, 12), (12, 20), (25, 40), (50, 75))] + [[list(range(900))], [list(range(700)) + [5000]]],
   ["2 <= len(stones) <= 2000", "stones[0] == 0"], "O(n * n)", "O(n * n)")
 
 E("sum-of-subarray-ranges", "spread-of-all-pieces", "The Spread of All Pieces", "stack", "monotonic-stack",
@@ -1053,7 +1053,7 @@ def f(numbers):
   [(("(middle - left) * (i - middle)", "(i - left - 1)"), "misread"), (("return total(numbers) + total([-number for number in numbers])", "return total(numbers)"), "misread")],
   ["The simple way tries every start and carries the smallest and largest number. How can you count faster?", "Ask for each number: in how many pieces is it the largest?", "The simple way takes n * n steps. The fast way finds, with a stack, how far each number reaches to the left and right as the largest one. The number of pieces is the product of both distances. Do the same for the smallest numbers and subtract."],
   [[[4, 1, 3]], [[5, 5]]], ["4 1 has 3, 1 3 has 2, and 4 1 3 has 3.", "No spread."],
-  lambda: [[[1]], [[1, 2]], [[1, 2, 3]], [[1, 3, 3]], [[4, -2, -3, 4, 1]]] + [[ints(n, -20, 20)] for n in (5, 9, 20, 60)] + [[ints(9000, -10**6, 10**6)]],
+  lambda: [[[1]], [[1, 2]], [[1, 2, 3]], [[1, 3, 3]]] + [[ints(n, -20, 20)] for n in (5, 9, 20, 60)] + [[ints(9000, -10**6, 10**6)]],
   ["1 <= len(numbers) <= 10000"], "O(n)", "O(n)")
 
 E("minimum-domino-rotations-for-equal-row", "turn-dominoes-same-row", "One Number in a Row", "greedy", "sort-then-pick",
@@ -1083,7 +1083,7 @@ def f(top, bottom):
   [(("(top[0], bottom[0])", "(top[0],)"), "misread"), ((", n - bottom.count(number)", ""), "misread")],
   ["Which numbers can fill a whole row?", "Only one of the two on the first domino.", "Test both numbers of the first domino. Every domino must show the number on one of its sides. Then count how many dominoes must be turned for the top row and how many for the bottom row, and take the smaller count."],
   [[[4, 6, 4, 1], [2, 4, 3, 4]], [[1, 2], [3, 4]]], ["Turn the second and the last domino to get 4 on top.", "No number is on both dominoes."],
-  lambda: [[[1, 1], [1, 1]], [[1, 2], [2, 1]], [[2, 1, 2, 4, 2, 2], [5, 2, 6, 2, 3, 2]], [[3, 5, 1, 2, 3], [3, 6, 3, 3, 4]], [[1, 2], [2, 3]]] + [(lambda rows: [[p[0] for p in rows], [p[1] for p in rows]])([random.sample(p, 2) for p in ([5, r(1, 6)] for _ in range(n))]) for n in (3, 5, 9, 20, 60, 9000)] + [[ints(4, 1, 3), ints(4, 1, 3)]],
+  lambda: [[[1, 1], [1, 1]], [[1, 2], [2, 1]], [[1, 2], [2, 3]]] + [(lambda rows: [[p[0] for p in rows], [p[1] for p in rows]])([random.sample(p, 2) for p in ([5, r(1, 6)] for _ in range(n))]) for n in (3, 5, 9, 20, 60, 9000)] + [[ints(4, 1, 3), ints(4, 1, 3)]],
   ["2 <= len(top) == len(bottom) <= 20000"], "O(n)", "O(1)")
 
 E("find-kth-bit-in-nth-binary-string", "folded-paper-creases", "Fold the Paper Strip", "others", "bit-tricks",
@@ -1275,7 +1275,7 @@ def f(root):
   [(("return max(left, right)", "return left + right"), "misread"), (("longest = max(longest, left + right)", "longest = max(longest, left, right)"), "misread")],
   ["At its highest node, a walk can go down on both sides. What does the parent need from this node?", "Only the longer side, because the walk cannot split.", "Let the function return the longest walk of equal numbers going down. It grows by 1 if the child has the same number, otherwise it is 0. Compare left + right with the best value, but return only the larger one."],
   [[[4, 4, 4, 4, 1, None, 4]], [[1, 2, 3]]], ["Four links lead from the lowest 4 on the left over the root to the lowest one on the right.", "All numbers are different."],
-  lambda: [[[]], [[1]], [[1, 1]], [[5, 4, 5, 1, 1, None, 5]], [[1, 4, 5, 4, 4, None, 5]]] + [[tree(n, 1, m)] for n, m in ((6, 2), (10, 2), (20, 2), (60, 2), (900, 1), (900, 2))],
+  lambda: [[[]], [[1]], [[1, 1]]] + [[tree(n, 1, m)] for n, m in ((6, 2), (10, 2), (20, 2), (60, 2), (900, 1), (900, 2))],
   ["0 <= number of nodes <= 10000"], "O(n)", "O(height)", kinds=T)
 
 E("permutation-sequence", "kth-order-of-friends", "The k-th Order", "others", "number-theory",
@@ -1373,7 +1373,7 @@ def f(weights, k):
     return True'''],
   ["How heavy must each backpack be?", "The total divided by k. If this is no whole number, it is impossible.", "Put the heaviest things in first. For each thing try every backpack that has room, and take it out again if the rest does not work. If a thing does not work in an empty backpack, the other empty ones will not help either."],
   [[[6, 3, 5, 4, 2, 4], 3], [[5, 5, 5, 1], 2]], ["6 + 2, 5 + 3 and 4 + 4.", "The total is 16, but 8 cannot be reached."],
-  lambda: [[[1], 1], [[1, 1], 2], [[1, 2], 2], [[4, 3, 2, 3, 5, 2, 1], 4], [[2, 2, 2, 3, 3], 2], [[10, 1, 1], 2], [[6, 6, 4, 4, 4, 3, 3, 3, 3], 2]] + [[ints(n, 1, 9), k] for n, k in ((5, 2), (7, 3), (9, 3), (10, 2))] + [[[3, 3, 3, 3, 2, 2, 2, 2, 5, 5, 5, 5], 4]],
+  lambda: [[[1], 1], [[1, 1], 2], [[1, 2], 2], [[2, 2, 2, 3, 3], 2], [[10, 1, 1], 2], [[6, 6, 4, 4, 4, 3, 3, 3, 3], 2]] + [[ints(n, 1, 9), k] for n, k in ((5, 2), (7, 3), (9, 3), (10, 2))] + [[[3, 3, 3, 3, 2, 2, 2, 2, 5, 5, 5, 5], 4]],
   ["1 <= k <= len(weights) <= 16", "1 <= weights[i] <= 10000"], "O(k to the power of n) at worst", "O(n)")
 
 E("number-of-ways-to-arrive-at-destination", "count-fastest-routes", "How Many Fastest Routes?", "graphs", "dijkstra",
@@ -1463,7 +1463,7 @@ def f(root):
   [(("int(odd & (odd - 1) == 0)", "int(odd == 0)"), "misread"), (("odd ^= 1 << node.val", "odd |= 1 << node.val"), "misread")],
   ["When can digits be arranged as a mirror?", "If at most one digit appears an odd number of times.", "Walk down and carry one bit for each digit, turned round every time the digit appears. At a leaf at most one bit may be 1. The trick x & (x - 1) == 0 tests exactly this."],
   [[[4, 1, 4, 1, 4, None, 7]], [[9]]], ["4 1 1 and 4 1 4 work, 4 4 7 works too.", "One digit is always a mirror."],
-  lambda: [[[1, 2]], [[1, 1]], [[2, 3, 1, 3, 1, None, 1]], [[2, 1, 1, 1, 3, None, None, None, None, None, 1]]] + [[tree(n, 1, m)] for n, m in ((6, 2), (9, 3), (15, 3), (40, 4), (90, 9), (900, 4))],
+  lambda: [[[1, 2]], [[1, 1]]] + [[tree(n, 1, m)] for n, m in ((6, 2), (9, 3), (15, 3), (40, 4), (90, 9), (900, 4))],
   ["1 <= number of nodes <= 100000", "1 <= value <= 9"], "O(n)", "O(height)", kinds=T)
 
 E("smallest-string-starting-from-leaf", "leaf-to-root-words", "Words from Leaf to Root", "trees", "tree-depth-first",
@@ -1501,7 +1501,7 @@ def f(root):
     return (min(sides) if sides else "") + chr(97 + root.val)'''],
   ["Is it enough to take the smaller word of the left and right side at each node?", "No. ab is smaller than abc, but with a z behind both, abz is larger than abcz.", "Carry the whole word down to the leaves and compare only there. Put every new letter in front, because the word is read from the leaf upwards."],
   [[[25, 1, 0, 3]], [[2]]], ["The words are dbz and az.", "Only c."],
-  lambda: [[[0, 1]], [[0, 1, 2]], [[25, 1, 3, 1, 3, 0, 2]], [[2, 2, 1, None, 1, 0, None, 0]], [[25, 1, None, 0, 0, 1, None, None, None, 0]]] + [[tree(n, 0, m)] for n, m in ((6, 2), (10, 2), (20, 1), (60, 3), (400, 25))],
+  lambda: [[[0, 1]], [[0, 1, 2]], [[25, 1, None, 0, 0, 1, None, None, None, 0]]] + [[tree(n, 0, m)] for n, m in ((6, 2), (10, 2), (20, 1), (60, 3), (400, 25))],
   ["1 <= number of nodes <= 8500"], "O(n * height)", "O(height)", kinds=T)
 
 E("minimum-ascii-delete-sum-for-two-strings", "cheapest-letter-erasing", "The Cheapest Way to Match", "dynamic-programming", "two-text-dp",

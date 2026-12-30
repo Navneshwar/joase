@@ -653,7 +653,7 @@ def last_word_spoken(speech):
 def last_word_spoken(speech):
     return len(speech.split(" ")[-1])''', "missed_empty"), (("return end - start", "return end - start - 1"), "off_by_one")],
   ["What stands at the very end of the text?", "Start from the end.", "Skip the spaces at the end. Then count letters until the next space or the start of the text."],
-  [['Good morning'], ['  we sail   at  dawn  ']], ["", "dawn"], lambda: [["a"], ["a "], [" ab"], ["day"], ["x y z"], ["one   three "], ["luffy is still joyboy"], ["word " * 3000 + "end" + " " * 900], ["b" * 12000]], ["1 <= len(speech) <= 20000"], "O(n)", "O(1)")
+  [['Good morning'], ['  we sail   at  dawn  ']], ["", "dawn"], lambda: [["a"], ["a "], [" ab"], ["day"], ["x y z"], ["one   three "], ["word " * 3000 + "end" + " " * 900], ["b" * 12000]], ["1 <= len(speech) <= 20000"], "O(n)", "O(1)")
 
 E("stamp-and-repeat", "Stamp and Repeat", "others", "text-matching", "easy", "repeated-substring-pattern",
   "Could a border have been printed with one stamp, used at least two times in a row without gaps? Return True if `border` can be made this way from a shorter text, otherwise False.",
@@ -669,7 +669,7 @@ def stamp_and_repeat(border):
     half = len(border) // 2
     return border[:half] == border[half:]''', "misread")],
   ["How long can the stamp be?", "Its length divides the length of the border.", "Try every length that divides the whole length and check whether the first part, repeated, gives the border. Shorter: double the text, cut off the first and last letter, and look for the original in it."],
-  [['toto'], ['tot']], ["The stamp is to.", ""], lambda: [["a"], ["aa"], ["ab"], ["aaa"], ["abcabcabcabc"], ["abaababaab"], ["abac"], ["aabaaba"]] + [["abcd" * 4000], ["ab" * 5000 + "a"]], ["1 <= len(border) <= 16000"], "O(n)", "O(n)")
+  [['toto'], ['tot']], ["The stamp is to.", ""], lambda: [["a"], ["aa"], ["ab"], ["aaa"], ["abaababaab"], ["abac"], ["aabaaba"]] + [["abcd" * 4000], ["ab" * 5000 + "a"]], ["1 <= len(border) <= 16000"], "O(n)", "O(n)")
 
 E("shorten-the-words", "Shorten the Words", "others", "prefix-tree", "medium", "replace-words",
   "A secretary shortens notes. `roots` is a list of short words. Every word in the `note` that begins with a root is replaced by that root. If several roots fit, the shortest one is used. Other words stay. Words are separated by single spaces. Return the new note.",

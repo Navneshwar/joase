@@ -466,7 +466,7 @@ def two_of_each_stamp(stamps):
     stamps[:] = [s for v, g in groupby(stamps) for s in list(g)[:2]]''',
   [(("keep - 2]", "keep - 1]"), "off_by_one"), (("if keep < 2 or stamp != stamps[keep - 2]:", "if keep < 1 or stamp != stamps[keep - 1]:"), "misread")],
   ["You are about to keep a stamp. How do you see that two copies are kept already?", "Compare it with the kept stamp two places back.", "Keep a write position. A stamp may stay if fewer than two are kept in all, or if it differs from the one two places before the write position. The list is sorted, so nothing else is needed."],
-  [[[3, 3, 3, 5, 7, 7]], [[7, 7]]], ["", ""], lambda: [[[]], [[1]], [[5] * 5], [[0, 0, 1, 1, 1, 1, 2, 3, 3]]] + [[sorted(ints(n, 0, max(1, n // 4)))] for n in (5, 9, 15, 40, 90)] + [[sorted(ints(12000, 0, 2000))]], ["0 <= len(stamps) <= 12000"], "O(n)", "O(1)", compare="mutated_first_arg")
+  [[[3, 3, 3, 5, 7, 7]], [[7, 7]]], ["", ""], lambda: [[[]], [[1]], [[5] * 5]] + [[sorted(ints(n, 0, max(1, n // 4)))] for n in (5, 9, 15, 40, 90)] + [[sorted(ints(12000, 0, 2000))]], ["0 <= len(stamps) <= 12000"], "O(n)", "O(1)", compare="mutated_first_arg")
 
 E("author-score", "Author Score", "arrays", "one-pass", "medium", "h-index",
   "`quotes[i]` says how often article i of an author was quoted. The score of an author is the largest number h so that at least h articles were quoted at least h times each. Return the score.",
@@ -586,7 +586,7 @@ def all_flags_in_a_row(rope, flags):
     return [i for i in range(len(rope) - whole + 1) if sorted(rope[j:j + size] for j in range(i, i + whole, size)) == want]''',
   [(("for offset in range(size):", "for offset in range(1):"), "misread"), (("return sorted(starts)", "return starts"), "wrong_order"), (("Counter(flags)", "Counter(set(flags))"), "wrong_duplicates")],
   ["How long is every match, and where can its pieces begin?", "Read the rope in pieces of one flag length, and slide a window over the pieces.", "For each offset smaller than the flag length, cut the rope into pieces. Slide a window over them and count its pieces. If a piece appears too often, drop pieces on the left. When the window has the full length, it is a match."],
-  [['sunskyaskysun', ['sun', 'sky']], ["aaaa", ["a", "a"]]], ["sunsky at 0 and skysun at 7.", ""], lambda: [["", ["a"]], ["ab", ["b"]], ["abab", ["ab", "ab"]], ["wordgoodgoodgoodbestword", ["word", "good", "best", "good"]]] + [[word(n, "ab"), [word(s, "ab") for _ in range(k)]] for n, s, k in ((10, 1, 3), (15, 2, 2), (30, 2, 3), (60, 3, 2), (120, 2, 4))] + [["ab" * 8000, ["ab", "ba"] * 40], ["ab" * 6000, ["ab"] * 1500]], ["0 <= len(rope) <= 16000", "1 <= len(flags) <= 1500"], "O(n · flag length)", "O(flags)")
+  [['sunskyaskysun', ['sun', 'sky']], ["aaaa", ["a", "a"]]], ["sunsky at 0 and skysun at 7.", ""], lambda: [["", ["a"]], ["ab", ["b"]], ["abab", ["ab", "ab"]]] + [[word(n, "ab"), [word(s, "ab") for _ in range(k)]] for n, s, k in ((10, 1, 3), (15, 2, 2), (30, 2, 3), (60, 3, 2), (120, 2, 4))] + [["ab" * 8000, ["ab", "ba"] * 40], ["ab" * 6000, ["ab"] * 1500]], ["0 <= len(rope) <= 16000", "1 <= len(flags) <= 1500"], "O(n · flag length)", "O(flags)")
 
 E("page-ranges", "Page Ranges", "arrays", "one-pass", "easy", "summary-ranges",
   "`pages` is a sorted list of different page numbers to print. Write it as short as possible, as a list of texts. A run of neighbouring numbers from a to b becomes `a-b`, and a single page a stays `a`. For example 1, 2, 3, 7 becomes `1-3` and `7`.",

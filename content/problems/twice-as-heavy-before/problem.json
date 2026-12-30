@@ -21,7 +21,6 @@
   {"args": [[-5, -5]], "expected": 1, "visible": false},
   {"args": [[9, 2, 5, 4, 1]], "expected": 5, "visible": true},
   {"args": [[5, 4, 3, 2, 1]], "expected": 4, "visible": false},
-  {"args": [[2, 4, 3, 5, 1]], "expected": 3, "visible": false},
   {"args": [[1, 8, -9, 2, -6]], "expected": 7, "visible": false},
   {"args": [[-13, 11, 6, 7, 12, -6, -4, 19, -3]], "expected": 15, "visible": false},
   {"args": [[-6, 20, -8, 27, -19, 19, 14, 23, -18, -24, 21, 12, -4, -24, -5, -21, -1, -8, -7, -15, 21, -17, 12, 17, 7]], "expected": 150, "visible": false},
@@ -39,5 +38,5 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_return"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-pairs/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 2]], 1, "f7115c2b5e4190e6"], "submit": [5, "wrong_answer", [[4, 2]], 1, "6eb71d6b19b58901"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 2, 5, 4, 1]], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", [[9, 2, 5, 4, 1]], 2, "746e80a2c5445914"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 2]], 1, "f7115c2b5e4190e6"], "submit": [5, "wrong_answer", [[4, 2]], 1, "0340fe2f675acd5a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 2, 5, 4, 1]], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", [[9, 2, 5, 4, 1]], 2, "6c0142696237af01"]}}
 }

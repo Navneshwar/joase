@@ -21,7 +21,6 @@
   {"args": ["abcabcab", ["abc", "ab"]], "expected": true, "visible": false},
   {"args": ["aaaaaaa", ["aaa", "aaaa"]], "expected": true, "visible": false},
   {"args": ["seasunset", ["sea", "sun", "set", "seas"]], "expected": true, "visible": true},
-  {"args": ["catsandog", ["cats", "dog", "sand", "and", "cat"]], "expected": false, "visible": false},
   {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", ["a", "aa", "aaa", "aaaa"]], "expected": false, "visible": false},
   {"args": ["abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab", ["ab", "ba", "aba"]], "expected": true, "visible": false}
  ],
@@ -33,7 +32,7 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode: 139. Word Break", "url": "https://leetcode.com/problems/word-break/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", ["catsandog", ["cats", "dog", "sand", "and", "cat"]], true, "8ddcbc782b97b5cf"]}},
+ "signs": {"wrong_1.py": {"run": null, "submit": null}},
  "method": "linear-dp",
  "time": "O(n · longest word)",
  "space": "O(n)"

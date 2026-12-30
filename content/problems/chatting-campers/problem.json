@@ -8,7 +8,7 @@
  "statement": "A campsite is a grid. `camp[i][j]` is 1 if a tent stands there and 0 if not. Two campers can chat if their tents are in the same row or the same column, at any distance. Return the number of tents that can chat with at least one other tent.",
  "examples": [
   {"input": [[[1, 0, 1], [0, 1, 0], [0, 0, 0]]], "output": 2, "why": "The two tents in the first row."},
-  {"input": [[[1, 0], [0, 1]]], "output": 0, "why": "They share no row and no column."}
+  {"input": [[[0, 1, 0], [1, 0, 0]]], "output": 0, "why": "They share no row and no column."}
  ],
  "constraints": ["1 <= rows, columns <= 250"],
  "function": "chatting_campers",
@@ -18,8 +18,7 @@
   {"args": [[[1]]], "expected": 0, "visible": false},
   {"args": [[[1, 1]]], "expected": 2, "visible": false},
   {"args": [[[1], [1]]], "expected": 2, "visible": false},
-  {"args": [[[1, 0], [0, 1]]], "expected": 0, "visible": true},
-  {"args": [[[1, 0], [1, 1]]], "expected": 3, "visible": false},
+  {"args": [[[0, 1, 0], [1, 0, 0]]], "expected": 0, "visible": true},
   {"args": [[[1, 0, 1], [0, 1, 0], [0, 0, 0]]], "expected": 2, "visible": true},
   {"args": [[[0, 1, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0]]], "expected": 2, "visible": false},
   {"args": [[[0, 1, 1], [0, 0, 0], [0, 0, 0], [0, 1, 0], [0, 0, 0], [0, 0, 0]]], "expected": 3, "visible": false},
@@ -38,5 +37,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-servers-that-communicate/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 0, 1], [0, 1, 0], [0, 0, 0]]], 0, "d501047485906ffa"], "submit": [4, "wrong_answer", [[[1, 1]]], 0, "f894010bbe7cf32a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, 0], [0, 1]]], 2, "cf3f9dffc7bd6226"], "submit": [7, "wrong_answer", [[[1]]], 1, "5a80ab23ccf7a97c"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 0, 1], [0, 1, 0], [0, 0, 0]]], 0, "d501047485906ffa"], "submit": [4, "wrong_answer", [[[1, 1]]], 0, "b36ca014681b4327"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[0, 1, 0], [1, 0, 0]]], 2, "cf3f9dffc7bd6226"], "submit": [6, "wrong_answer", [[[1]]], 1, "2cdefa20720729da"]}}
 }

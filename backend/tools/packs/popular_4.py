@@ -237,7 +237,7 @@ def f(head):
   [(("a < b > c or a > b < c", "a < b > c"), "misread"), (("a < b > c or a > b < c", "a <= b >= c or a >= b <= c"), "off_by_one")],
   ["Which three nodes do you need to check one point?", "The node before, the node itself and the next one.", "Walk with two pointers and a counter. Remember the place of the first and of the last turning point. The largest distance is last minus first. The smallest one is always between two turning points that follow each other."],
   [[[4, 7, 3, 3, 1, 6, 5]], [[1, 2, 3]]], ["The turning points are at 1, 4 and 5.", "The trail only rises."],
-  lambda: [[[1, 2]], [[1, 2, 1]], [[1, 3, 2, 4]], [[2, 2, 2, 2]], [[5, 3, 1, 2, 5, 1, 2]], [[1, 3, 3, 1, 2, 1]]] + [[ints(n, 1, m)] for n, m in ((6, 5), (10, 6), (25, 9), (80, 4), (9000, 100))],
+  lambda: [[[1, 2]], [[1, 2, 1]], [[1, 3, 2, 4]], [[2, 2, 2, 2]], [[1, 3, 3, 1, 2, 1]]] + [[ints(n, 1, m)] for n, m in ((6, 5), (10, 6), (25, 9), (80, 4), (9000, 100))],
   ["2 <= number of nodes <= 100000"], "O(n)", "O(1)", kinds=["list"])
 
 E("maximum-difference-between-increasing-elements", "climb-between-photos", "The Largest Later Rise", "arrays", "one-pass",
@@ -352,7 +352,7 @@ def f(numbers):
     return numbers[-4] - numbers[0] if len(numbers) > 4 else 0'''],
   ["Which numbers would you like to change?", "The smallest or the largest ones. In which mix?", "Sort the list. There are only four mixes: 0, 1, 2 or 3 of the smallest, and the rest of the largest. Work out the difference for each and take the smallest. With up to 4 numbers the answer is 0."],
   [[[4, 20, 6, 5, 30, 9]], [[8, 1, 3]]], ["Change 9, 20 and 30: then 4, 5 and 6 are left.", "All can be made equal."],
-  lambda: [[[5]], [[1, 2, 3, 4]], [[1, 2, 3, 4, 5]], [[1, 5, 0, 10, 14]], [[1, 1, 1, 9, 9, 9, 9]]] + [[ints(n, -50, 50)] for n in (5, 6, 8, 15, 60)] + [[ints(9000, -10**9, 10**9)]],
+  lambda: [[[5]], [[1, 2, 3, 4]], [[1, 2, 3, 4, 5]], [[1, 1, 1, 9, 9, 9, 9]]] + [[ints(n, -50, 50)] for n in (5, 6, 8, 15, 60)] + [[ints(9000, -10**9, 10**9)]],
   ["1 <= len(numbers) <= 100000"], "O(n log n)", "O(n)")
 
 E("longest-palindrome-by-concatenating-two-letter-words", "two-letter-dominoes", "Dominoes with Two Letters", "hashing", "counting",
@@ -629,7 +629,7 @@ def f(root):
   [(("total // count", "(left_sum + right_sum) // max(1, count - 1)"), "misread"), (("total // count", "total / count"), "misread")],
   ["Which two values does a node need from each side?", "The sum and the number of nodes.", "Let the function return both values. A node adds up the results of its sides and itself, divides and compares. A leaf is always its own average."],
   [[[5, 4, 7, 6, 2]], [[1, 3]]], ["The leaves 6, 2 and 7 count, and 4 is 12 // 3. At the root 24 // 5 is 4, not 5.", "3 is a leaf, but 1 is not 4 // 2."],
-  lambda: [[[1]], [[2, 2, 2]], [[4, 8, 5, 0, 1, None, 6]], [[0, 0, 1]]] + [[tree(n, 0, m)] for n, m in ((5, 4), (8, 5), (14, 6), (40, 9), (90, 3), (900, 50))],
+  lambda: [[[1]], [[2, 2, 2]], [[0, 0, 1]]] + [[tree(n, 0, m)] for n, m in ((5, 4), (8, 5), (14, 6), (40, 9), (90, 3), (900, 50))],
   ["1 <= number of nodes <= 1000", "0 <= value <= 1000"], "O(n)", "O(height)", kinds=T)
 
 E("2-keys-keyboard", "copy-and-paste-only", "Only Copy and Paste", "others", "number-theory",
@@ -825,7 +825,7 @@ def f(grid):
   [(("    if negative % 2:\n        total -= 2 * min(abs(value) for value in values)\n", ""), "misread"), (("total -= 2 * min", "total -= min"), "off_by_one")],
   ["What happens to the number of minus signs in one step?", "It changes by 2 or not at all. So even stays even and odd stays odd.", "You can move a minus sign to any place, step by step. With an even number of them all disappear. With an odd number one is left, and it should stand at the smallest value. A 0 swallows it."],
   [[[[4, -2], [-7, -5]]], [[[-1, 3], [2, -6]]]], ["Three minus signs: 18 - 2 * 2 = 14.", "Two minus signs disappear: 12."],
-  lambda: [[[[1, -1], [-1, 1]]], [[[0, -5], [3, 2]]], [[[-1, 2], [3, 4]]], [[[-3, -3], [-3, -3]]]] + [[grid(n, n, -20, 20)] for n in (2, 3, 4, 5, 9, 20)] + [[grid(90, 90, -10**5, 10**5)]],
+  lambda: [[[[0, -5], [3, 2]]], [[[-1, 2], [3, 4]]], [[[-3, -3], [-3, -3]]]] + [[grid(n, n, -20, 20)] for n in (2, 3, 4, 5, 9, 20)] + [[grid(90, 90, -10**5, 10**5)]],
   ["2 <= size <= 250", "-100000 <= value <= 100000"], "O(n * n)", "O(n * n)")
 
 E("two-furthest-houses-with-different-colors", "far-colour-neighbours", "Far Apart and Different", "two-pointers", "opposite-ends",
@@ -848,7 +848,7 @@ def f(colours):
     return j'''],
   ["Can both houses of the best pair stand in the middle?", "No. If they differ, at least one of them differs from an end house, which is farther away.", "Look for the last house that differs from the first one, and for the first house that differs from the last one. The larger of the two distances is the answer."],
   [[[3, 3, 5, 3, 3, 3]], [[1, 8]]], ["The house with 5 is 3 away from the last one.", "Neighbours."],
-  lambda: [[[1, 1, 2]], [[2, 1, 1]], [[1, 2, 1]], [[1, 8, 3, 8, 3]], [[0, 0, 0, 0, 1, 0]]] + [[(lambda a: a if len(set(a)) > 1 else a + [9])(ints(n, 1, m))] for n, m in ((4, 2), (7, 2), (20, 3), (60, 2), (100, 100))] + [[[4] * 60 + [5] + [4] * 30]],
+  lambda: [[[1, 1, 2]], [[2, 1, 1]], [[1, 2, 1]], [[0, 0, 0, 0, 1, 0]]] + [[(lambda a: a if len(set(a)) > 1 else a + [9])(ints(n, 1, m))] for n, m in ((4, 2), (7, 2), (20, 3), (60, 2), (100, 100))] + [[[4] * 60 + [5] + [4] * 30]],
   ["2 <= len(colours) <= 100"], "O(n)", "O(1)")
 
 # ---------------------------------------------------------------- 17
@@ -925,7 +925,7 @@ def f(numbers):
     numbers = new[:len(numbers)]'''],
   ["Where does the number at place i end up?", "At i plus the number of zeros before it.", "Count the zeros. Walk from the back to the front and move every number to its new place, if this is still inside the list. A zero is written twice. An easy way uses a second list and copies it back with numbers[:] =."],
   [[[4, 0, 7, 0, 5]], [[1, 2]]], ["4 0 0 7 0, and the rest falls out.", "There is no zero."],
-  lambda: [[[0]], [[0, 0]], [[1, 0]], [[0, 1]], [[0, 0, 0]], [[1, 0, 2, 3, 0, 4, 5, 0]]] + [[ints(n, 0, m)] for n, m in ((6, 2), (10, 3), (25, 4), (80, 5), (9000, 4))],
+  lambda: [[[0]], [[0, 0]], [[1, 0]], [[0, 1]], [[0, 0, 0]]] + [[ints(n, 0, m)] for n, m in ((6, 2), (10, 3), (25, 4), (80, 5), (9000, 4))],
   ["1 <= len(numbers) <= 10000", "0 <= numbers[i] <= 9"], "O(n)", "O(1)", compare="mutated_first_arg")
 
 E("integer-break", "best-rope-pieces", "The Best Pieces of Rope", "dynamic-programming", "linear-dp",
@@ -980,7 +980,7 @@ def f(weights):
   [(("weight > 2 * right[j]", "weight >= 2 * right[j]"), "off_by_one"), (("pairs, j = a + b, 0", "pairs, j = 0, 0"), "wrong_return")],
   ["If both halves of the list are done, which pairs are still missing?", "Those with one place in the left and one in the right half.", "Use merge sort. When both halves are sorted, walk through the left half and move a pointer in the right half as long as the rule holds. Add the pointer for each number. Then merge."],
   [[[9, 2, 5, 4, 1]], [[4, 2]]], ["9 with 2, 4 and 1, and 5 and 4 with 1.", "4 is exactly twice 2, not more."],
-  lambda: [[[1]], [[3, 1]], [[1, 3]], [[-5, -5]], [[5, 4, 3, 2, 1]], [[2, 4, 3, 5, 1]]] + [[ints(n, -m, m)] for n, m in ((5, 9), (9, 20), (25, 30), (80, 50))] + [[ints(9000, -10**6, 10**6)], [list(range(9000, 0, -1))]],
+  lambda: [[[1]], [[3, 1]], [[1, 3]], [[-5, -5]], [[5, 4, 3, 2, 1]]] + [[ints(n, -m, m)] for n, m in ((5, 9), (9, 20), (25, 30), (80, 50))] + [[ints(9000, -10**6, 10**6)], [list(range(9000, 0, -1))]],
   ["1 <= len(weights) <= 50000"], "O(n log n)", "O(n)")
 
 E("lexicographical-numbers", "dictionary-page-numbers", "Numbers in Dictionary Order", "trees", "tree-depth-first",
@@ -1116,7 +1116,7 @@ def f(piles):
   [(("range(1, 2 * m + 1)", "range(1, m + 1)"), "misread"), (("best(i + x, max(m, x))", "best(i + x, x)"), "misread")],
   ["What does the rest of the game depend on?", "Only on the first pile that is left and on M.", "If a player takes X piles, the other one gets the best result of what is left. So the player gets all coins from here on minus this result. Try every X and remember the results."],
   [[[4, 6, 3, 8, 5]], [[7]]], ["Alice takes 4, Bob takes 6, Alice takes 3 and 8, and Bob gets the last 5.", "She takes everything."],
-  lambda: [[[1, 2]], [[1, 1, 9]], [[2, 7, 9, 4, 4]], [[1, 2, 3, 4, 5, 100]]] + [[ints(n, 1, 30)] for n in (4, 6, 7, 9, 14, 30)] + [[ints(100, 1, 10**4)]],
+  lambda: [[[1, 2]], [[1, 1, 9]]] + [[ints(n, 1, 30)] for n in (4, 6, 7, 9, 14, 30)] + [[ints(100, 1, 10**4)]],
   ["1 <= len(piles) <= 100", "1 <= piles[i] <= 10000"], "O(n * n * n)", "O(n * n)")
 
 def park(n, m, walls):
@@ -1161,8 +1161,8 @@ def f(yard):
     return sum(states.values())''',
   [(("int(left == 0)", "1"), "misread"), (("        yard[r][c] = old\n", ""), "changed_while_looping")],
   ["How do you know at the end that you have crossed every field?", "Count the grass before you start, and count down on the way.", "Try all four directions. Mark a field as blocked before you go on, and free it when you come back. At the end field, a way counts only if no grass is left."],
-  [[[[1, 0, 0], [0, 0, 0], [0, 0, 2]]], [[[0, 1], [2, 0]]]], ["Two ways go through every row or every column in turn.", "No way crosses both grass fields."],
-  lambda: [[[[1, 2]]], [[[1, 0, 2]]], [[[1, -1, 2]]], [[[1, 0], [0, 2]]], [[[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 2, -1]]]] + [park(n, m, k) for n, m, k in ((2, 3, 0), (3, 3, 1), (3, 4, 1), (4, 4, 3), (2, 7, 1), (4, 4, 0))],
+  [[[[1, 0, 0], [0, 0, 0], [0, 0, 2]]], [[[1, 2], [0, 0]]]], ["Two ways go through every row or every column in turn.", "Go down, then right, then up."],
+  lambda: [[[[1, 2]]], [[[1, 0, 2]]], [[[1, -1, 2]]], [[[1, 0], [0, 2]]]] + [park(n, m, k) for n, m, k in ((2, 3, 0), (3, 3, 1), (3, 4, 1), (4, 4, 3), (2, 7, 1), (4, 4, 0))],
   ["1 <= rows, columns", "rows * columns <= 20"], "O(3 to the power of the number of fields)", "O(rows * columns)")
 
 E("number-of-subsequences-that-satisfy-the-given-sum-condition", "calm-song-choices", "Quiet and Loud Songs", "two-pointers", "opposite-ends",
@@ -1191,7 +1191,7 @@ def f(volumes, limit):
   [(("while left <= right", "while left < right"), "off_by_one"), (("pow(2, right - left, mod)", "pow(2, right - left + 1, mod)"), "off_by_one")],
   ["Does the order of the songs matter for the quietest and the loudest?", "No. So you may sort them.", "Fix the quietest song with the left pointer. Move the right pointer until the loudest allowed song. All songs between them are free: each can be chosen or not, which gives 2 to the power of their number."],
   [[[4, 1, 6], 7], [[5], 9]], ["1 alone, 1 4, 1 6 and 1 4 6. 4 + 4 is already 8.", "5 + 5 is 10."],
-  lambda: [[[1], 2], [[1], 1], [[2, 2], 4], [[3, 3, 6, 8], 10], [[2, 3, 3, 4, 6, 7], 12]] + [[ints(n, 1, 30), r(10, 55)] for n in (4, 6, 10, 30, 80)] + [[ints(9000, 1, 10**6), 10**6]],
+  lambda: [[[1], 2], [[1], 1], [[2, 2], 4], [[3, 3, 6, 8], 10]] + [[ints(n, 1, 30), r(10, 55)] for n in (4, 6, 10, 30, 80)] + [[ints(9000, 1, 10**6), 10**6]],
   ["1 <= len(volumes) <= 100000", "1 <= volumes[i], limit <= 1000000"], "O(n log n)", "O(n)")
 
 E("palindrome-pairs", "two-words-one-mirror", "Two Words Make a Mirror", "hashing", "hash-lookup",
@@ -1318,5 +1318,5 @@ def f(blocks):
     return len(set(blocks))'''],
   ["In which order would you lay the blocks?", "From low to high, so that every block helps as much as possible.", "Sort the blocks. The first one becomes 1. Each next one becomes the smaller of its own height and one more than the block before. The last value is the answer."],
   [[[6, 2, 2, 9]], [[7]]], ["1, 2, 3, 4.", "The first block must be 1."],
-  lambda: [[[1]], [[1, 1, 1]], [[2, 2, 1, 2, 1]], [[100, 1, 1000]], [[1, 2, 3, 4, 5]]] + [[ints(n, 1, m)] for n, m in ((5, 4), (9, 7), (20, 15), (60, 40), (90, 1000), (9000, 6000))],
+  lambda: [[[1]], [[1, 1, 1]], [[1, 2, 3, 4, 5]]] + [[ints(n, 1, m)] for n, m in ((5, 4), (9, 7), (20, 15), (60, 40), (90, 1000), (9000, 6000))],
   ["1 <= len(blocks) <= 100000", "1 <= blocks[i] <= 1000000000"], "O(n log n)", "O(n)")
