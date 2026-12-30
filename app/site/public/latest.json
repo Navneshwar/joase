@@ -1,0 +1,18 @@
+{
+ "version": "0.7.0",
+ "notes": "1,033 interview questions instead of 598. New are 374 more from LeetCode, with their real names, numbers and levels, 17 of them in SQL, and 61 from college placement tests. They are in the topics you already know.\nAn update button in Settings, on Windows, on Android and in the browser. JOASE looks for a new version only when you press it. One press downloads and installs everything, and your progress stays.\nChallenge a friend: after a test you get a short code. Your friend gets the same three questions and the same time, and JOASE says who won. It needs no internet and no accounts.\nThe mistake hydra: a monster with five heads, made of the mistake you make most often. Every question you solve cleanly cuts off a head.\nIs your interview today? A rescue plan fills exactly the time that is left, from 30 minutes to 4 hours.\n“Another way to solve it” now shows a second idea for 673 questions instead of 355.\nA camp on the roadmap needs at most 16 solved questions, so the many new ones do not make it harder.\nThe browser version no longer changes by itself. It waits for the same button.\nJOASE runs in the browser, with nothing to install.\nIf JOASE cannot name your mistake, it asks you what went wrong and remembers your answer.\nA page about privacy and one about sources and removal requests. JOASE collects no personal data, and the website no longer asks any other server.\nThis list: every new version now says here what has changed.",
+ "platforms": {
+  "windows-x86_64": {
+   "url": "https://github.com/Navneshwar/joase/releases/download/v0.7.0/JOASE_0.7.0_x64-setup.exe",
+   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZE1SMG5Kcjc4QVc4alRnVzJpOUJYOXVoaFRIa1h2K2ZhR2ZCRDgzQ0owdmYvV0pFUGVTb3hLbHZBS2lLbUlGdCtIUGl3U0VnZ0krYkNiY3lxUTFtZEx1cUlCMlZUWmdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjE1MDI4CWZpbGU6Sk9BU0VfMC43LjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuNy4wCjNRVmdlTFJqdWZqb012Z3BkWnYxZ2pkWU1yQ05ybmEzVjRENzdkVEhnNmJpek9OZTFkR1JVQ0hrOFQ2YndvbDJVMjdWcEVxQ3pIUStyYjI1bnk2K0NBPT0K"
+  }
+ },
+ "windows": {
+  "size": 28613574
+ },
+ "android": {
+  "url": "https://github.com/Navneshwar/joase/releases/download/v0.7.0/JOASE-0.7.0.apk",
+  "sha256": "ea8e620921de9a1a44bc571a382fb1db2b94d2623984e9ed644597663447ab33",
+  "size": 31992902
+ }
+}
