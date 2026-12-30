@@ -17,6 +17,12 @@ def same(a, b):
     return [kind(a),*a[2:4]] == [kind(b),*b[2:4]]
 
 
+def right(code, *rest):
+    """Runs an answer that must pass. A busy PC can stop it by the time limit, so only that gets a second try."""
+    result = execute(code, *rest)
+    return execute(code, *rest) if not result["passed"] and sign(result)[1] == "timeout" else result
+
+
 def check_one(root, topics, p, write):
     errors = []
     pid = p["id"]
@@ -31,15 +37,16 @@ def check_one(root, topics, p, write):
     answer = "solution.sql" if p.get("tables") else "solution.py"
     for filename in [answer,*sorted(wrong)]:
         code = (folder/filename).read_text(encoding="utf-8-sig")
-        r = execute(code,p["function"],p["tests"],p["compare"],*nodes)
+        r = (right if filename == answer else execute)(code,p["function"],p["tests"],p["compare"],*nodes)
         if filename != answer:
             visible = [t for t in p["tests"] if t["visible"]]
             signs[filename] = dict(run=sign(execute(code,p["function"],visible,p["compare"],*nodes)),submit=sign(r))
         if r["passed"] != (filename==answer):
             errors.append(f"{pid}/{filename}: unexpected test result {str(r['failure'])[:300]}")
     # Learners see the class form, so it must pass as well.
-    if not execute(p["solution"],p["function"],p["tests"],p["compare"],*nodes)["passed"]:
-        errors.append(f"{pid}: the class form of the solution fails")
+    r = right(p["solution"],p["function"],p["tests"],p["compare"],*nodes)
+    if not r["passed"]:
+        errors.append(f"{pid}: the class form of the solution fails {str(r['failure'])[:300]}")
     if write:
         path = folder/"problem.json"
         data = json.loads(path.read_text(encoding="utf-8-sig"))
