@@ -37,6 +37,7 @@ const INSIDE = [
   ['1,033 interview questions', '885 in Python and 148 in SQL. Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50 are complete.'],
   ['81 method pages', 'Each one shows its method step by step in moving pictures, from two pointers to window functions. There is also a quiz where you read a question and pick the method that fits.'],
   ['Practice tests', 'One easy, one medium and one hard question against the clock. Hints are off.'],
+  ['Duels with friends', 'After a test you get a short code. A friend types it in, gets the same questions, and JOASE says who won. No accounts, no internet.'],
   ['136 theory questions', 'Databases, operating systems, networks, OOP and more, to read or as flashcards.'],
   ['Your own questions', 'Paste a problem from class or from a website and practise it like the others.'],
   ['An optional AI helper', 'It explains code and gives hints on your own device. On Android it is a 1.1 GB download inside the app. On a PC it needs Ollama, a free program that runs AI models. You can skip it and use the written hints.'],

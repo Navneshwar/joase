@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta
 import json
 import random
+import zlib
 from typing import Literal
 
 from fastapi import HTTPException
@@ -14,6 +15,43 @@ class Plan(BaseModel):
     count: int = Field(2, ge=1, le=6)
     minutes: int = Field(45, ge=5, le=180)
     test: int | None = Field(None, ge=1)
+    code: str | None = Field(None, max_length=60)
+
+
+# No 0, 1, I, L, O or U: these are easily mixed up when somebody reads the code aloud.
+SIGNS, OPEN, VERSION = "23456789ABCDEFGHJKMNPQRSTVWXYZ", 255, 1
+
+
+def challenge(track, test, minutes, results):
+    """A test and a result as a short code, so that a friend can try the same without any server. results: the minute of each solve, or None."""
+    data = bytes([VERSION * 2 + (track == "sql"), test >> 8, test & 255, minutes, *(OPEN if r is None else min(r, 254) for r in results)])
+    number, text = int.from_bytes(data + zlib.crc32(data).to_bytes(4, "big")[:2], "big"), ""
+    for _ in range(15):
+        number, sign = divmod(number, len(SIGNS))
+        text = SIGNS[sign] + text
+    return "-".join(text[i:i + 5] for i in (0, 5, 10))
+
+
+def challenged(code):
+    text = [c for c in code.upper() if c.isalnum()]
+    number = 0
+    try:
+        for c in text:
+            number = number * len(SIGNS) + SIGNS.index(c)
+        data = number.to_bytes(9, "big")
+    except (ValueError, OverflowError):
+        data = b""
+    if len(text) != 15 or not data or zlib.crc32(data[:7]).to_bytes(4, "big")[:2] != data[7:]:
+        raise HTTPException(422, "This code is not right. Check it sign by sign.")
+    if data[0] // 2 != VERSION:
+        raise HTTPException(422, "Your friend has a newer JOASE. Press Update JOASE in Settings first.")
+    return "sql" if data[0] % 2 else "python", data[1] * 256 + data[2], data[3], [None if r == OPEN else r for r in data[4:7]]
+
+
+def verdict(mine, rival):
+    """More solved questions win. With equally many, the last solve decides: whoever had it earlier."""
+    score = lambda results: (sum(r is not None for r in results), -max((r for r in results if r is not None), default=0))
+    return "won" if score(mine) > score(rival) else "lost" if score(mine) < score(rival) else "draw"
 
 
 def now():
@@ -98,20 +136,27 @@ def add(app, store, catalog, rows):
                     one["tries"] += 1
                     if a["passed"]:
                         one["minute"] = int((datetime.fromisoformat(a["at"]) - start).total_seconds() // 60) + 1
+        results = [done.get(i, {}).get("minute") for i in ids]
+        rival = json.loads(r["rival"]) if r["rival"] else None
         live = running(db)
         listed = rows(db, [catalog.problems[i] for i in ids if i in catalog.problems], r["result"] is None)
         return dict(id=r["id"], at=r["at"], ends=end.isoformat(), minutes=r["minutes"], finished=r["result"] is not None, test=r["test"], track=r["track"],
+                    rival=rival, verdict=verdict(results, rival) if rival and r["result"] else None,
+                    code=challenge(r["track"], r["test"], r["minutes"], results) if r["test"] and r["result"] and len(ids) == 3 else None,
                     solved=sum(d["minute"] is not None for d in done.values()),
                     problems=[dict(p, tries=done.get(p["id"], {}).get("tries", 0), minute=done.get(p["id"], {}).get("minute"), code=json.loads(r["drafts"]).get(p["id"]) if r["result"] and p["id"] not in live else None) for p in listed])
 
     @app.post("/api/interviews")
     def begin(plan: Plan):
+        rival = None
+        if plan.code:
+            plan.track, plan.test, plan.minutes, rival = challenged(plan.code)
         pool = [p for p in asked(plan.track) if plan.level in ("mixed", p["difficulty"])]
         paper = None
         if plan.test:
             every_paper = papers(asked(plan.track), catalog.papers.get(plan.track, ()))
             if plan.test > len(every_paper):
-                raise HTTPException(404, "There is no test with this number.")
+                raise HTTPException(404, "Your friend has a newer JOASE with more tests. Press Update JOASE in Settings first." if rival else "There is no test with this number.")
             paper = every_paper[plan.test - 1]
         with store.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -131,8 +176,8 @@ def add(app, store, catalog, rows):
                 raise HTTPException(404, "There are no questions of this kind.")
             chosen.sort(key=lambda p: ("easy", "medium", "hard").index(p["difficulty"]))
             after = db.execute("SELECT COALESCE(MAX(id),0) FROM attempts").fetchone()[0]
-            iid = db.execute("INSERT INTO interviews(at,minutes,problems,after,test,track) VALUES(?,?,?,?,?,?)",
-                             (now().isoformat(), plan.minutes, json.dumps([p["id"] for p in chosen]), after, plan.test, plan.track)).lastrowid
+            iid = db.execute("INSERT INTO interviews(at,minutes,problems,after,test,track,rival) VALUES(?,?,?,?,?,?,?)",
+                             (now().isoformat(), plan.minutes, json.dumps([p["id"] for p in chosen]), after, plan.test, plan.track, rival and json.dumps(rival))).lastrowid
             return shown(db, read(db, iid))
 
     @app.get("/api/interviews")

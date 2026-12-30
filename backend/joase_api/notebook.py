@@ -73,7 +73,7 @@ def check(data):
         [date.fromisoformat(r[k]) for k in ("due", "revealed") if r.get(k)]
     for r in data.get("interviews", []):
         datetime.fromisoformat(r["at"]), datetime.fromisoformat(r["result"] or r["at"])
-        if not isinstance(json.loads(r["problems"]), list) or not isinstance(json.loads(r.get("drafts") or "{}"), dict) or type(r["minutes"]) is not int:
+        if not isinstance(json.loads(r["problems"]), list) or not isinstance(json.loads(r.get("drafts") or "{}"), dict) or type(r["minutes"]) is not int or not isinstance(json.loads(r.get("rival") or "[]"), list):
             raise ValueError("This file is damaged.")
     for r in data.get("cards", []):
         date.fromisoformat(r["due"])

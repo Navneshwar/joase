@@ -9,14 +9,15 @@ import { Prose } from '../Prose'
 import { brief, inputs, py } from '../python'
 import { Rows, Schema } from '../Tables'
 import { Cards } from './Cards'
+import { Hydra } from './Hydra'
 
 type Level = 'easy' | 'medium' | 'hard'
-type Scores = Record<Exclude<Game, 'cards'>, { played: number; won: number }>
+type Scores = Record<Exclude<Game, 'cards' | 'hydra'>, { played: number; won: number }>
 interface About extends Pick<Problem, 'title' | 'asked' | 'difficulty' | 'statement' | 'examples' | 'params' | 'constraints' | 'tables' | 'columns'> { problem: string }
 interface Checked { passed: boolean; tests_passed: number; tests_total: number; failure: Failure | null }
 interface Props { go: Go; say: Say; id?: string }
 
-const GAMES: [Exclude<Game, 'cards'>, string, string][] = [
+const GAMES: [Exclude<Game, 'cards' | 'hydra'>, string, string][] = [
   ['bug', 'Break the code', 'This solution has a bug. Find an input that proves it, then repair it.'],
   ['build', 'Rebuild the solution', 'The lines of a solution fell on the floor. Put them back in order.'],
   ['computer', 'Be the computer', 'The code stops before a line. What will the variable be after it?'],
@@ -32,6 +33,7 @@ export function Train({ game, id, go, say }: Props & { game?: Game }) {
   const [scores, setScores] = useState<Scores | null>(null)
   useEffect(() => { if (!game) api<Scores>('/training').then(setScores).catch(e => say(null, e.message)) }, [game])
   if (game === 'cards') return <div className="page train"><button className="plain" onClick={() => go({ screen: 'train' })}>All training games</button><h1>Flashcards</h1><Cards theory={id === 'theory'} go={go} say={say} /></div>
+  if (game === 'hydra') return <div className="page train"><button className="plain" onClick={() => go({ screen: 'train' })}>All training games</button><h1>The mistake hydra</h1><Hydra go={go} say={say} /></div>
   if (game) {
     const Play = { bug: Bug, build: Build, computer: Computer, cost: Cost }[game]
     return <div className="page train"><button className="plain" onClick={() => go({ screen: 'train' })}>All training games</button><h1>{GAMES.find(g => g[0] === game)![1]}</h1><Play key={id} id={id} go={go} say={say} /></div>
@@ -42,6 +44,7 @@ export function Train({ game, id, go, say }: Props & { game?: Game }) {
       <p>Short games for the skills around the code: testing, reading, ordering and judging. Each one uses real interview questions.</p>
       <div><button className="main" onClick={() => go({ screen: 'train', game: GAMES[Math.floor(Math.random() * GAMES.length)][0] })}>Surprise me</button></div>
       <ul className="shelf">
+        <li><button onClick={() => go({ screen: 'train', game: 'hydra' })}><strong>The mistake hydra</strong><span>A monster with five heads, made of your own most frequent mistake. Cut them off by solving.</span><small>Your personal enemy</small></button></li>
         {GAMES.map(([key, name, about]) => <li key={key}><button onClick={() => go({ screen: 'train', game: key })}><strong>{name}</strong><span>{about}</span><small>{scores?.[key].played ? `Won ${scores[key].won} of ${scores[key].played}` : 'Not played yet'}</small></button></li>)}
         <li><button onClick={() => go({ screen: 'train', game: 'cards' })}><strong>Flashcards</strong><span>Signs, costs, tools and your own mistakes. They come back just before you forget them.</span><small>A few minutes a day</small></button></li>
         <li><button onClick={() => go({ screen: 'learn', quiz: true })}><strong>Which method fits?</strong><span>Read a question and pick the method before you see any code.</span><small>A quiz</small></button></li>

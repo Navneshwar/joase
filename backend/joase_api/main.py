@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field, StrictBool, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from . import interview as interviews
-from . import ai, cards, custom, friend, games, learn, memory, notebook, notes, report, review, runner, scratch, today, tools
+from . import ai, cards, custom, friend, games, hydra, learn, memory, notebook, notes, report, rescue, review, runner, scratch, today, tools
 from .content import Catalog
 from .db import DEFAULTS, MODELS, Store, progress, settings
 
@@ -263,6 +263,8 @@ def create_app(data, content, token):
     report.add(app,store,catalog,rows_for)
     cards.add(app,store,catalog.theory)
     today.add(app,store,catalog,rows_for)
+    hydra.add(app,store,catalog,rows_for)
+    rescue.add(app,store,catalog,rows_for)
     notebook.add(app,store,catalog,Settings,restored)
     scratch.add(app,store)
 

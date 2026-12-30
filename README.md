@@ -24,6 +24,9 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 - **After solving**: another way to solve it (673 questions), similar questions, and a race against the model solution.
 - **Scratchpad**: run any Python or SQL from class, watch it step by step, and let the AI explain it.
 - **Tests**: papers of one easy, one medium and one hard question, with a clock and no hints. Together they hold every interview question. A free interview is there too.
+- **Challenge a friend**: a short code gives a friend the same test, and JOASE says who won. No internet, no accounts.
+- **The mistake hydra**: a monster with five heads, made of your most frequent mistake. Solving cuts them off.
+- **Rescue plan**: a timetable for exactly the hours before your interview.
 - **Core subjects**: 136 theory questions about data structures, databases, OOP, operating systems, networks and more, to read or as flashcards.
 - **Pro tools**: 33 lessons on what professionals write, such as `lambda`, `Counter` and window functions, each with a checked rewrite. JOASE also finds places for them in your own code.
 - **Train**: break buggy code, rebuild a solution from loose lines, be the computer, guess the cost. After solving, race the model solution.
@@ -32,7 +35,7 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 - **Hang out**: talk with the knight for fun, with a roast meter made of your real numbers.
 - **My problems**: paste a question (functions, whole classes such as LRU Cache, or SQL), or type quick notes in class and let the AI write the question.
 - **Updates**: a button in Settings gets the newest version. JOASE never looks for one by itself. [What is new](https://navneshwar.github.io/joase/#new)
-- **Help**: 59 pages, and a question box answered by the AI on your device.
+- **Help**: 62 pages, and a question box answered by the AI on your device.
 
 ## Install it on a phone
 Download `JOASE-0.6.2.apk` from the [releases](../../releases) on the phone, tap it, and allow the installation when Android asks. It needs Android 10 or newer on a 64-bit ARM phone. The app brings Python and all lessons. At the first start it offers to download the AI (1.1 GB, Qwen2.5-Coder 1.5B), and works without it too.

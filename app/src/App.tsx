@@ -24,7 +24,7 @@ import { Solve } from './screens/Solve'
 import { Today } from './screens/Today'
 import { Train } from './screens/Train'
 
-export type Game = 'bug' | 'build' | 'computer' | 'cost' | 'cards'
+export type Game = 'bug' | 'build' | 'computer' | 'cost' | 'cards' | 'hydra'
 export type Place = { screen: 'scratch' } | { screen: 'today' } | { screen: 'train'; game?: Game; id?: string } | { screen: 'hang' } | { screen: 'roadmap' } | { screen: 'practice'; topic?: string } | { screen: 'solve'; problem: string; review: boolean; from?: 'today'; interview?: { id: number; ends: string } } | { screen: 'learn'; method?: string; quiz?: boolean; tool?: string; theory?: string } | { screen: 'report' } | { screen: 'questions' } | { screen: 'interview'; tests?: boolean } | { screen: 'help'; page?: string } | { screen: 'own'; note?: boolean } | { screen: 'journal' } | { screen: 'settings' }
 export type Go = (place: Place) => void
 export type Say = (move: Move | null, text: string) => void

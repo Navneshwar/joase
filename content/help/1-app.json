@@ -327,6 +327,55 @@
   "body": "Open Settings and press Update JOASE. JOASE looks for a new version only then, never by itself.\n\n- On Windows it downloads the new version, checks its signature and installs it. JOASE closes and opens again by itself.\n- On Android it downloads the new version, and then Android asks if you want to update. The first time, you must also allow JOASE to install updates.\n- In the browser it downloads the new version and opens the page again.\n\nYour progress stays. If the download breaks off, nothing is changed and you can press the button again. See what is new opens the list of all changes on the website."
  },
  {
+  "id": "challenge",
+  "title": "How do I challenge a friend?",
+  "group": "Using JOASE",
+  "words": [
+   "friend",
+   "challenge",
+   "code",
+   "duel",
+   "versus",
+   "classmate",
+   "compete",
+   "against"
+  ],
+  "body": "Open Interview and take any test. When it is finished, open it in the list below and press Challenge a friend. You get a message with a short code. Send it any way you like.\n\nYour friend opens Interview, chooses With a friend and types the code. They get the same three questions and the same time. At the end JOASE shows both results side by side and says who won: more solved questions win, and with equally many the one who was finished earlier.\n\nIt works without internet and without accounts. The code holds only the number of the test, the time and your three results, no name."
+ },
+ {
+  "id": "hydra",
+  "title": "What is the mistake hydra?",
+  "group": "Using JOASE",
+  "words": [
+   "hydra",
+   "monster",
+   "dragon",
+   "mistake",
+   "heads",
+   "fight",
+   "game"
+  ],
+  "body": "Open Train and choose The mistake hydra. The monster is made of the mistake you make most often. It has five heads.\n\n- First solve the question where the mistake happened once more.\n- After that, every other question that could cause this mistake cuts off a head when you solve it without the solution.\n- Make the mistake again, and all heads grow back.\n\nWhen the fifth head is off, this mistake counts as beaten, and the next hydra comes."
+ },
+ {
+  "id": "rescue",
+  "title": "My interview is in a few hours. What now?",
+  "group": "Using JOASE",
+  "words": [
+   "rescue",
+   "soon",
+   "today",
+   "hours",
+   "urgent",
+   "panic",
+   "last",
+   "minute",
+   "tonight",
+   "time"
+  ],
+  "body": "Open Today and go to Is your interview today? Say how much time is left, from 30 minutes to 4 hours, and press Make a rescue plan.\n\nYou get a timetable for exactly this time: your own mistakes, a few flashcards, then the methods that come up most often, each with one fitting question. It ends with ten calm minutes. The current step is marked, and the plan stays there when you look at another page.\n\nDo not try to learn everything now. What you know well helps you more than something new."
+ },
+ {
   "id": "another-way",
   "title": "What do I see after I solve a question?",
   "group": "Using JOASE",
