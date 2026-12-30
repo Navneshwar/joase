@@ -38,15 +38,20 @@ async function phone(tell: Tell) {
 async function browser(tell: Tell) {
   const mine = await navigator.serviceWorker.getRegistration()
   if (!mine) throw new Error('Open JOASE again, then press the button once more.')
+  // The browser may have begun to look by itself a moment before the press. That attempt can still be refused, so there is a second one,
+  // or it can finish first, and then only the page has to open again.
+  let took = false
+  const over = () => { took = true }
+  navigator.serviceWorker.addEventListener('controllerchange', over)
+  const before = mine.active
   await caches.delete(BUTTON)
   try {
-    // The browser may have begun to look by itself a moment before the press. That attempt is still refused, so the second one counts.
     for (let tries = 0; tries < 3; tries++) {
       await mine.update().catch(() => { throw new Error('JOASE could not reach its website. Check your internet and try again.') })
       const fresh = mine.installing ?? mine.waiting
-      if (!fresh) return true
+      if (!fresh && !took && mine.active === before) return true
       tell('Downloading the new version. The page then opens again by itself.')
-      const done = await new Promise<boolean>(end => {
+      const done = !fresh || await new Promise<boolean>(end => {
         const look = () => { if (fresh.state === 'activated') end(true); if (fresh.state === 'redundant') end(false) }
         fresh.addEventListener('statechange', look)
         look()
@@ -54,5 +59,5 @@ async function browser(tell: Tell) {
       if (done) { location.reload(); return await new Promise<boolean>(() => {}) }
     }
     throw new Error('The download did not arrive complete, so nothing was changed. Try again.')
-  } finally { await caches.open(BUTTON) }
+  } finally { navigator.serviceWorker.removeEventListener('controllerchange', over); await caches.open(BUTTON) }
 }
