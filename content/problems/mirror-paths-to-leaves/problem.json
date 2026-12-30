@@ -34,7 +34,8 @@
   "Walk down and carry one bit for each digit, turned round every time the digit appears. At a leaf at most one bit may be 1. The trick x & (x - 1) == 0 tests exactly this."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9]], 0, "026f44eb2e9ba3f2"], "submit": [4, "wrong_answer", [[9]], 0, "a2fa68c9acc00e7a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 4, 1, 4, null, 7]], 0, "d501047485906ffa"], "submit": [3, "wrong_answer", [[4, 1, 4, 1, 4, null, 7]], 0, "45a8487bd98ab08d"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9]], 0, "026f44eb2e9ba3f2"], "submit": [4, "wrong_answer", [[9]], 0, "a2fa68c9acc00e7a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 4, 1, 4, null, 7]], 0, "d501047485906ffa"], "submit": [3, "wrong_answer", [[4, 1, 4, 1, 4, null, 7]], 0, "45a8487bd98ab08d"]}},
+ "asked": true
 }

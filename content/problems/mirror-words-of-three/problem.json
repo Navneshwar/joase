@@ -38,6 +38,7 @@
   "For each letter find its first and its last place in the text. Every different letter between them gives one word. Add up these numbers."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/unique-length-3-palindromic-subsequences/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", ["abba"], 2, "caa94ee8a2c2de67"]}, "wrong_2.py": {"run": [0, "error", ["xyz"], null, "ddf2c1b3345dc551"], "submit": [0, "error", ["aa"], null, "782d2b58fee109be"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", ["abba"], 2, "caa94ee8a2c2de67"]}, "wrong_2.py": {"run": [0, "error", ["xyz"], null, "ddf2c1b3345dc551"], "submit": [0, "error", ["aa"], null, "782d2b58fee109be"]}},
+ "asked": true
 }

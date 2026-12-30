@@ -32,8 +32,9 @@
   "The running total says what it costs to hire everybody up to this one. Count the seniors within the budget and note the largest total. The juniors must fit into the rest."
  ],
  "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/the-number-of-seniors-and-juniors-to-join-the-company/"},
+ "link": null,
  "tables": [{"name": "Applicant", "columns": [["id", "INT"], ["level", "TEXT"], ["pay", "INT"]], "note": "`id` is unique, `level` is `senior` or `junior`, and no two applicants of one level ask for the same `pay`."}],
  "columns": ["level", "hired"],
- "signs": {"wrong_1.sql": {"run": null, "submit": [8, "wrong_answer", [{"Applicant": [[1, "junior", 20000]]}], [["senior", 0], ["junior", 0]], "3646d731cb1196cc"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Applicant": [[1, "senior", 45000], [2, "senior", 28000], [3, "senior", 26000], [4, "junior", 12000], [5, "junior", 9000]]}], [["senior", 2], ["junior", 2]], "a88341f97d868ed0"], "submit": [4, "wrong_answer", [{"Applicant": [[1, "senior", 5000], [2, "senior", 40000], [3, "junior", 45000]]}], [["senior", 2], ["junior", 1]], "7f725c94a6d41367"]}}
+ "signs": {"wrong_1.sql": {"run": null, "submit": [8, "wrong_answer", [{"Applicant": [[1, "junior", 20000]]}], [["senior", 0], ["junior", 0]], "3646d731cb1196cc"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Applicant": [[1, "senior", 45000], [2, "senior", 28000], [3, "senior", 26000], [4, "junior", 12000], [5, "junior", 9000]]}], [["senior", 2], ["junior", 2]], "a88341f97d868ed0"], "submit": [4, "wrong_answer", [{"Applicant": [[1, "senior", 5000], [2, "senior", 40000], [3, "junior", 45000]]}], [["senior", 2], ["junior", 1]], "7f725c94a6d41367"]}},
+ "asked": true
 }

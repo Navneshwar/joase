@@ -1,9 +1,9 @@
 {
  "id": "projects",
- "title": "Projects",
+ "title": "The Best Paid Calendar",
  "topic": "dynamic-programming",
  "order": 13,
- "difficulty": "medium",
+ "difficulty": "hard",
  "statement": "There are `n` projects you can attend. For each project, you know its starting and ending days and the amount of money you would get as reward. You can only attend one project during a day.\n\nWhat is the maximum amount of money you can earn?\n\nEach project is [first day, last day, reward]. Return the most money you can earn.",
  "examples": [
   {"input": [[[2, 4, 4], [3, 6, 6], [6, 8, 2], [5, 7, 3]]], "output": 7, "why": ""},
@@ -36,5 +36,5 @@
  "method": "linear-dp",
  "time": "O(n log n)",
  "space": "O(n)",
- "also": "maximum-profit-in-job-scheduling"
+ "asked": true
 }

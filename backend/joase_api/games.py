@@ -102,7 +102,7 @@ def add(app, store, catalog, problem, free_now):
                 db.execute("UPDATE progress SET help=4,revealed=? WHERE problem=?", (review.today(), p["id"]))
 
     def about(p):
-        return dict(problem=p["id"], title=p["title"], asked=p.get("asked"), difficulty=p["difficulty"], statement=p["statement"], examples=p["examples"], params=p["params"],
+        return dict(problem=p["id"], title=p["title"], difficulty=p["difficulty"], statement=p["statement"], examples=p["examples"], params=p["params"],
                     constraints=p.get("constraints", []), tables=p.get("tables"), columns=p.get("columns"), kinds=p.get("kinds"))
 
     def limits(p):

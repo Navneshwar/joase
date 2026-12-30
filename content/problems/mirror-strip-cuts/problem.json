@@ -39,6 +39,7 @@
   "Expand each odd and even center outward. A mirrored piece can extend the best partition of the prefix just before it."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/palindrome-partitioning-ii/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["moonn"], 3, "8d1e09902a348e55"], "submit": [1, "wrong_answer", ["a"], 1, "8e5bd896dfe48ed8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["moonn"], 3, "8d1e09902a348e55"], "submit": [1, "wrong_answer", ["a"], 1, "8e5bd896dfe48ed8"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "In each group, keep the light that takes the longest and remove all others. In one walk: when the colour repeats, add the smaller of the two times and carry the larger one."
  ],
  "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-time-to-make-rope-colorful/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["bbbaaabbabbaab", [5, 16, 6, 15, 1, 18, 13, 18, 9, 9, 11, 8, 8, 11]], 43, "94908abfa58a229d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["rrgbbb", [4, 2, 9, 3, 5, 1]], 8, "ee1d6c63d33a7fee"], "submit": [5, "wrong_answer", ["aa", [1, 2]], 2, "e201b62ef9d9534e"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["bbbaaabbabbaab", [5, 16, 6, 15, 1, 18, 13, 18, 9, 9, 11, 8, 8, 11]], 43, "94908abfa58a229d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["rrgbbb", [4, 2, 9, 3, 5, 1]], 8, "ee1d6c63d33a7fee"], "submit": [5, "wrong_answer", ["aa", [1, 2]], 2, "e201b62ef9d9534e"]}},
+ "asked": true
 }

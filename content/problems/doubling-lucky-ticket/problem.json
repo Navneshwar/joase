@@ -37,6 +37,7 @@
   "Put the list into a set. While the number is in the set, double it."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/keep-multiplying-found-values-by-two/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[12, 3, 7, 6], 3], 6, "5ec4fc0da8fe27db"], "submit": [6, "wrong_answer", [[1, 2, 4, 8], 1], 2, "378a647099c3182e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[12, 3, 7, 6], 3], 12, "f96922d6966bc2c3"], "submit": [8, "wrong_answer", [[8, 4, 2, 1], 1], 2, "c020890e33f31ace"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[12, 3, 7, 6], 3], 6, "5ec4fc0da8fe27db"], "submit": [6, "wrong_answer", [[1, 2, 4, 8], 1], 2, "378a647099c3182e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[12, 3, 7, 6], 3], 12, "f96922d6966bc2c3"], "submit": [8, "wrong_answer", [[8, 4, 2, 1], 1], 2, "c020890e33f31ace"]}},
+ "asked": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "last-word-spoken",
- "title": "Last Word Spoken",
+ "title": "How Long Was the End?",
  "topic": "others",
  "method": "text-matching",
  "order": 129,
@@ -34,6 +34,7 @@
   "Skip the spaces at the end. Then count letters until the next space or the start of the text."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/length-of-last-word/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["  we sail   at  dawn  "], 0, "d501047485906ffa"], "submit": [6, "wrong_answer", ["a "], 0, "1da46a35ec1e7158"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["Good morning"], 6, "26ea29ee821f7e49"], "submit": [0, "wrong_answer", ["a"], 0, "02050b43c1499bd0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["  we sail   at  dawn  "], 0, "d501047485906ffa"], "submit": [6, "wrong_answer", ["a "], 0, "1da46a35ec1e7158"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["Good morning"], 6, "26ea29ee821f7e49"], "submit": [0, "wrong_answer", ["a"], 0, "02050b43c1499bd0"]}},
+ "asked": true
 }

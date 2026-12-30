@@ -37,6 +37,7 @@
   "Start after the last out-of-range position. The earlier of the latest low and high gives the last possible start."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-subarrays-with-fixed-bounds/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6, 4, 8, 6], 4, 6], 7, "527bae6fa94b0316"], "submit": [4, "wrong_answer", [[4, 5, 4], 4, 6], 5, "12f9a81ea8833003"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6, 4, 8, 6], 4, 6], 7, "527bae6fa94b0316"], "submit": [4, "wrong_answer", [[4, 5, 4], 4, 6], 5, "12f9a81ea8833003"]}},
+ "asked": true
 }

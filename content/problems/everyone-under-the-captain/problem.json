@@ -31,8 +31,9 @@
   "Start with those directly below the captain. In the recursive part, add everyone whose boss was already found. Leave out the captain at the start, or the query would never end."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/all-people-report-to-the-given-manager/"},
+ "link": null,
  "tables": [{"name": "Sailor", "columns": [["id", "INT"], ["name", "TEXT"], ["boss_id", "INT"]], "note": "`id` is unique. The captain has id 1 and is their own boss. Others can also be their own boss, but then they belong to another ship."}],
  "columns": ["id"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Sailor": [[1, "Cap", 1], [5, "Ida", 1], [6, "Max", 5], [9, "Eli", 6], [10, "Zoe", 10], [12, "Pia", 10]]}], [[5]], "bd8de678e741fe8b"], "submit": [3, "wrong_answer", [{"Sailor": [[1, "A", 1], [2, "B", 2], [3, "Dee", 1], [4, "Eli", 3]]}], [[3]], "e53cc0d9da5e24f2"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Sailor": [[1, "Cap", 1], [5, "Ida", 1], [6, "Max", 5], [9, "Eli", 6], [10, "Zoe", 10], [12, "Pia", 10]]}], [[5], [6]], "f105edf6547a7889"], "submit": [4, "wrong_answer", [{"Sailor": [[1, "Cap", 1], [5, "Ida", 1], [6, "Max", 5], [9, "Eli", 6], [10, "Zoe", 10], [12, "Pia", 10]]}], [[5], [6]], "25639d22e9d0c1df"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Sailor": [[1, "Cap", 1], [5, "Ida", 1], [6, "Max", 5], [9, "Eli", 6], [10, "Zoe", 10], [12, "Pia", 10]]}], [[5]], "bd8de678e741fe8b"], "submit": [3, "wrong_answer", [{"Sailor": [[1, "A", 1], [2, "B", 2], [3, "Dee", 1], [4, "Eli", 3]]}], [[3]], "e53cc0d9da5e24f2"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Sailor": [[1, "Cap", 1], [5, "Ida", 1], [6, "Max", 5], [9, "Eli", 6], [10, "Zoe", 10], [12, "Pia", 10]]}], [[5], [6]], "f105edf6547a7889"], "submit": [4, "wrong_answer", [{"Sailor": [[1, "Cap", 1], [5, "Ida", 1], [6, "Max", 5], [9, "Eli", 6], [10, "Zoe", 10], [12, "Pia", 10]]}], [[5], [6]], "25639d22e9d0c1df"]}},
+ "asked": true
 }

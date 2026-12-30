@@ -37,6 +37,7 @@
   "If the letters match, move both fingers. If not, the typed letter must repeat the one before it. At the end the whole name must be used up."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/long-pressed-name/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["ab", "a"], true, "a224a16a436a0559"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["a", "aab"], true, "8a31c640a673e83d"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["ab", "a"], true, "a224a16a436a0559"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["a", "aab"], true, "8a31c640a673e83d"]}},
+ "asked": true
 }

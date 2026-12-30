@@ -35,8 +35,9 @@
   "Compare the running total with the total of all beans. A jar holds a middle bean if its end reaches at least the half and its start is not beyond the half. Average the sizes of those jars."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-median-given-frequency-of-numbers/"},
+ "link": null,
  "tables": [{"name": "Jar", "columns": [["size", "INT"], ["amount", "INT"]], "note": "`size` is unique and `amount` is at least 1."}],
  "columns": ["median"],
- "signs": {"wrong_1.sql": {"run": [1, "wrong_answer", [{"Jar": [[4, 3], [7, 1], [9, 2]]}], [[4]], "821ed5319f7e934e"], "submit": [8, "wrong_answer", [{"Jar": [[4, 3], [7, 1], [9, 2]]}], [[4]], "49014bae38223222"]}}
+ "signs": {"wrong_1.sql": {"run": [1, "wrong_answer", [{"Jar": [[4, 3], [7, 1], [9, 2]]}], [[4]], "821ed5319f7e934e"], "submit": [8, "wrong_answer", [{"Jar": [[4, 3], [7, 1], [9, 2]]}], [[4]], "49014bae38223222"]}},
+ "asked": true
 }

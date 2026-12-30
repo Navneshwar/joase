@@ -46,7 +46,7 @@ def test_normal_solutions_still_run():
     python = [p for p in Catalog(Path(__file__).resolve().parents[2] / "content").problems.values() if not p.get("tables")]
     refused = [p["id"] for p in python if guard.refuse(ast.parse(p["solution"]))]
     assert len(refused) <= len(python) // 50, refused
-    p = next(p for p in python if p["title"] == "Two Sum")
+    p = next(p for p in python if p["title"] == "Two Price Tags")
     assert runner.execute(p["solution"], p["function"], p["tests"], p["compare"], careful=True)["passed"]
 
 

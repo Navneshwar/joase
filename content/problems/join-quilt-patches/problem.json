@@ -37,6 +37,7 @@
   "For each bare square collect the distinct neighbouring labels. Add their sizes and one for the new stitch."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/making-a-large-island/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]], 33, "83d785add8a167fb"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]], 33, "83d785add8a167fb"]}},
+ "asked": true
 }

@@ -46,6 +46,6 @@
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread", "wrong_3.py": "off_by_one"},
  "link": null,
- "also": "hungry-monkeys",
- "signs": {"wrong_1.py": {"run": [2, "wrong_answer", [3, 50, 50, 2, 2], -47, "7c4ddfd28cf4671e"], "submit": [13, "wrong_answer", [0, 5, 5, 2, 2], -5, "2d4b10c171f01c15"]}, "wrong_2.py": {"run": [2, "wrong_answer", [20, 14, 9, 4, 3], 14, "6c61fbafb1da901e"], "submit": [11, "wrong_answer", [4, 1, 0, 2, 2], 4, "c448c844884a913b"]}, "wrong_3.py": {"run": null, "submit": [15, "wrong_answer", [4, 1, 1, 2, 2], 2, "f1b33d40889d7dfc"]}}
+ "signs": {"wrong_1.py": {"run": [2, "wrong_answer", [3, 50, 50, 2, 2], -47, "7c4ddfd28cf4671e"], "submit": [13, "wrong_answer", [0, 5, 5, 2, 2], -5, "2d4b10c171f01c15"]}, "wrong_2.py": {"run": [2, "wrong_answer", [20, 14, 9, 4, 3], 14, "6c61fbafb1da901e"], "submit": [11, "wrong_answer", [4, 1, 0, 2, 2], 4, "c448c844884a913b"]}, "wrong_3.py": {"run": null, "submit": [15, "wrong_answer", [4, 1, 1, 2, 2], 2, "f1b33d40889d7dfc"]}},
+ "asked": true
 }

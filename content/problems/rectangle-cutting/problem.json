@@ -1,6 +1,6 @@
 {
  "id": "rectangle-cutting",
- "title": "Rectangle Cutting",
+ "title": "Only Square Pieces",
  "topic": "dynamic-programming",
  "order": 12,
  "difficulty": "medium",

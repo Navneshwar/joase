@@ -32,9 +32,10 @@
   "Keep positions in a queue with falling heights. Remove lower ones at the back before adding a hill, and remove the front when it leaves the view. The front is the highest."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 239. Sliding Window Maximum", "url": "https://leetcode.com/problems/sliding-window-maximum/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 2, 7, 1, 3, 5], 3], [7, 7, 7, 7], "de43b2f00aa9af9e"], "submit": [7, "wrong_answer", [[4, 2, 7, 1, 3, 5], 3], [7, 7, 7, 7], "3f33624d1106640e"]}},
  "method": "fixed-window",
  "time": "O(n)",
- "space": "O(k)"
+ "space": "O(k)",
+ "asked": true
 }

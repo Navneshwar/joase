@@ -13,7 +13,7 @@ import { Hydra } from './Hydra'
 
 type Level = 'easy' | 'medium' | 'hard'
 type Scores = Record<Exclude<Game, 'cards' | 'hydra'>, { played: number; won: number }>
-interface About extends Pick<Problem, 'title' | 'asked' | 'difficulty' | 'statement' | 'examples' | 'params' | 'constraints' | 'tables' | 'columns'> { problem: string }
+interface About extends Pick<Problem, 'title' | 'difficulty' | 'statement' | 'examples' | 'params' | 'constraints' | 'tables' | 'columns'> { problem: string }
 interface Checked { passed: boolean; tests_passed: number; tests_total: number; failure: Failure | null }
 interface Props { go: Go; say: Say; id?: string }
 
@@ -56,7 +56,7 @@ export function Train({ game, id, go, say }: Props & { game?: Game }) {
 
 const Question = ({ q, children }: { q: About; children?: ReactNode }) => (
   <section className="sheet">
-    <div className="row"><h2>{q.title}</h2><span className="soft">{[LEVEL[q.difficulty], q.asked].filter(Boolean).join(', ')}</span></div>
+    <div className="row"><h2>{q.title}</h2><span className="soft">{LEVEL[q.difficulty]}</span></div>
     <Prose text={q.statement} />
     {q.tables ? <><Schema tables={q.tables} /><Rows caption="Answer" columns={q.columns ?? []} rows={q.examples[0].output as unknown[][]} /></>
       : q.examples.slice(0, 2).map((x, i) => <p key={i}><code>{inputs(q.params, x.input)}</code> gives <code>{brief(py(x.output))}</code></p>)}

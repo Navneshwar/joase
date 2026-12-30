@@ -36,8 +36,9 @@
   "Keep a lone subtree as it is. Where both roots exist, add their values and merge matching children."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/merge-two-binary-trees/"},
+ "link": null,
  "kinds": ["tree", "tree"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[], [5]], [], "54fe96e8fbbfdd47"], "submit": [0, "wrong_answer", [[], [5]], [], "679ac5b8030da702"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[], [5]], [], "54fe96e8fbbfdd47"], "submit": [0, "wrong_answer", [[], [5]], [], "679ac5b8030da702"]}},
+ "asked": true
 }

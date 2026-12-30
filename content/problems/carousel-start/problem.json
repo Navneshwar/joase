@@ -34,10 +34,11 @@
   "While the range has more than one horse: if the middle is bigger than the high end, the lowest is to the right of the middle. Otherwise it is the middle or to its left. The last one standing is the answer."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 153. Find Minimum in Rotated Sorted Array", "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 8, 1, 4]], 6, "5ec4fc0da8fe27db"], "submit": [5, "wrong_answer", [[2, 1]], 2, "5e310f9015abf7a3"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", [[58, 4, 8, 10]], 58, "7147abcc6d563917"]}},
  "method": "binary-search",
  "time": "O(log n)",
  "space": "O(1)",
- "constraints": ["1 <= len(numbers) <= 35", "-20 <= numbers[i] <= 59"]
+ "constraints": ["1 <= len(numbers) <= 35", "-20 <= numbers[i] <= 59"],
+ "asked": true
 }

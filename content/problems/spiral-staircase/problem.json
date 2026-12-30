@@ -35,6 +35,7 @@
   "Write the number and look one tile ahead. If that tile is outside or already has a number, turn right first. Then step."
  ],
  "wrong": {"wrong_1.py": "python_slip", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/spiral-matrix-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3], [[1, 9, 8], [1, 9, 8], [1, 9, 8]], "d5a400391550bc84"], "submit": [1, "wrong_answer", [3], [[1, 9, 8], [1, 9, 8], [1, 9, 8]], "8465ce71280c21fd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [3], [[1, 2, 3], [7, 6, 5], [8, 9, 4]], "d5a2b28ea71b0bb7"], "submit": [2, "wrong_answer", [3], [[1, 2, 3], [7, 6, 5], [8, 9, 4]], "b78a6e256b066dd0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3], [[1, 9, 8], [1, 9, 8], [1, 9, 8]], "d5a400391550bc84"], "submit": [1, "wrong_answer", [3], [[1, 9, 8], [1, 9, 8], [1, 9, 8]], "8465ce71280c21fd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [3], [[1, 2, 3], [7, 6, 5], [8, 9, 4]], "d5a2b28ea71b0bb7"], "submit": [2, "wrong_answer", [3], [[1, 2, 3], [7, 6, 5], [8, 9, 4]], "b78a6e256b066dd0"]}},
+ "asked": true
 }

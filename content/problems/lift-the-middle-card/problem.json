@@ -38,8 +38,9 @@
   "Start the predecessor at a dummy node. After the paired steps it sits just before the card to unlink."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 3, 8]], [4, 3, 8], "b02c8f4df9a7e159"], "submit": [5, "wrong_answer", [[7, 1]], [1], "dcb2d3213c2468b4"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 3, 8]], [4, 3, 8], "b02c8f4df9a7e159"], "submit": [5, "wrong_answer", [[7, 1]], [1], "dcb2d3213c2468b4"]}},
+ "asked": true
 }

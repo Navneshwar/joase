@@ -37,6 +37,7 @@
   "When a new lowest price appears, the old lowest becomes second. Compare the final two-price total with the budget."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/buy-two-chocolates/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[1, 1], 2], 2, "8ce8b4091f83aa7b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[7, 4, 4, 10], 11], 0, "d501047485906ffa"], "submit": [11, "wrong_answer", [[1, 1], 2], 2, "ef67706bc4f0de04"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[1, 1], 2], 2, "8ce8b4091f83aa7b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[7, 4, 4, 10], 11], 0, "d501047485906ffa"], "submit": [11, "wrong_answer", [[1, 1], 2], 2, "ef67706bc4f0de04"]}},
+ "asked": true
 }

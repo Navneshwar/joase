@@ -31,9 +31,10 @@
   "Begin with the empty text. For each digit, append each of its letters to each text. Take care of the case without digits."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 17. Letter Combinations of a Phone Number", "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [""], [""], "ea28dcc98584b5a6"], "submit": [9, "wrong_answer", [""], [""], "ea28dcc98584b5a6"]}},
  "method": "arrangements",
  "time": "O(n · 4ⁿ)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

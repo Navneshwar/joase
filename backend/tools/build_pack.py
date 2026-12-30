@@ -1,4 +1,4 @@
-"""Turns the short problem descriptions in tools/packs into content folders.
+"""Turns short problem descriptions, one Python file with a list P in tools/packs, into content folders.
 Every answer is worked out twice, by two different solutions, before it becomes a test.
 Run in backend: python tools/build_pack.py [pack name ...] [--replace]"""
 import json
@@ -19,9 +19,8 @@ from joase_api.runner import execute
 
 LOCK = threading.Lock()  # packs share one random generator
 ROOT = HERE.parents[1] / "content"
-SITES = dict(leetcode=("Similar on LeetCode", "https://leetcode.com/problems/{}/"), hackerrank=("Similar on HackerRank", "https://www.hackerrank.com/challenges/{}/problem"),
-             datalemur=("Similar on DataLemur", "https://datalemur.com/questions/{}"), stratascratch=("Similar on StrataScratch", "https://platform.stratascratch.com/coding/{}"),
-             cses=("From CSES, adapted (CC BY-NC-SA 4.0)", "https://cses.fi/problemset/task/{}"), pgexercises=("From PostgreSQL Exercises, adapted (CC BY-SA 3.0)", "https://pgexercises.com/questions/{}.html"))
+# Only texts adapted under a free licence have a source, and they must name it. Everything else is our own text with our own title.
+SITES = dict(cses=("From CSES, adapted (CC BY-NC-SA 4.0)", "https://cses.fi/problemset/task/{}"), pgexercises=("From PostgreSQL Exercises, adapted (CC BY-SA 3.0)", "https://pgexercises.com/questions/{}.html"))
 
 
 def answers(code, p, tests):
@@ -106,9 +105,10 @@ def build(raw, place):
     out = dict(id=p["id"], title=p["title"], topic=p["topic"], method=p["method"], order=p.get("order", place), difficulty=p["level"], statement=p["statement"], examples=examples,
                constraints=p.get("limits", []), function=p["function"], compare=p["compare"], tests=tests, time=p.get("time"), space=p.get("space"),
                mistakes=sorted({label for label, _ in wrong.values()} | {"misread"} | set(p.get("mistakes", []))), hints=p["hints"], wrong={n: label for n, (label, _) in wrong.items()}, link=link)
-    for key in ("kinds", "nodes_out", "tables", "after", "columns", "also"):
+    for key in ("kinds", "nodes_out", "tables", "after", "columns"):
         if p.get(key):
             out[key] = p[key]
+    out["asked"] = "cses" not in p
     folder = ROOT / "problems" / p["id"]
     folder.mkdir(exist_ok=True)
     for old in folder.iterdir():

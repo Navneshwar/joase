@@ -36,6 +36,7 @@
   "Build a prefix tree of the roots and mark where one ends. For each word, walk down the tree letter by letter. At the first mark, cut the word there. If there is no branch, keep the word."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/replace-words/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["catt", "cat"], "cattle"], "catt", "03092084e7de797c"], "submit": [11, "wrong_answer", [["catt", "cat"], "cattle"], "catt", "5893e81611753b0d"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["catt", "cat"], "cattle"], "catt", "03092084e7de797c"], "submit": [11, "wrong_answer", [["catt", "cat"], "cattle"], "catt", "5893e81611753b0d"]}},
+ "asked": true
 }

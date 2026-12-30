@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
  "link": null,
- "also": "nearest-in-age",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[30, 24, 33]], -3, "14753b74ac1b83e0"], "submit": [3, "wrong_answer", [[9, 4]], -10, "fc926c0c2da0a145"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[30, 24, 33]], 9, "a39e8d82829ba743"], "submit": [0, "wrong_answer", [[1, 2]], 1, "86fa32b7430498fb"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[30, 24, 33]], -3, "14753b74ac1b83e0"], "submit": [3, "wrong_answer", [[9, 4]], -10, "fc926c0c2da0a145"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[30, 24, 33]], 9, "a39e8d82829ba743"], "submit": [0, "wrong_answer", [[1, 2]], 1, "86fa32b7430498fb"]}},
+ "asked": true
 }

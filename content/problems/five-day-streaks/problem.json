@@ -31,8 +31,9 @@
   "Remove repeated days first. Number the days of each account. The day minus this number stays the same within a streak. Group by account and that value, and keep groups with at least five rows."
  ],
  "wrong": {"wrong_1.sql": "wrong_duplicates", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/active-users/"},
+ "link": null,
  "tables": [{"name": "Account", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique."}, {"name": "Session", "columns": [["account_id", "INT"], ["day", "TEXT"]], "note": "Rows can repeat, because someone can log in several times a day."}],
  "columns": ["id", "name"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Account": [[2, "Nora"], [5, "Emil"]], "Session": [[5, "2026-03-29"], [2, "2026-03-29"], [5, "2026-03-30"], [5, "2026-03-31"], [5, "2026-03-31"], [2, "2026-03-31"], [5, "2026-04-01"], [5, "2026-04-02"]]}], [], "e44db17941061375"], "submit": [4, "wrong_answer", [{"Account": [[2, "Nora"], [5, "Emil"]], "Session": [[5, "2026-03-29"], [2, "2026-03-29"], [5, "2026-03-30"], [5, "2026-03-31"], [5, "2026-03-31"], [2, "2026-03-31"], [5, "2026-04-01"], [5, "2026-04-02"]]}], [], "557aef51866ffaf8"]}, "wrong_2.sql": {"run": null, "submit": [4, "wrong_answer", [{"Account": [[1, "A"]], "Session": [[1, "2026-01-01"], [1, "2026-01-02"], [1, "2026-01-03"], [1, "2026-01-03"], [1, "2026-01-04"], [1, "2026-01-06"]]}], [[1, "A"]], "0d0dbabf2793dcf0"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Account": [[2, "Nora"], [5, "Emil"]], "Session": [[5, "2026-03-29"], [2, "2026-03-29"], [5, "2026-03-30"], [5, "2026-03-31"], [5, "2026-03-31"], [2, "2026-03-31"], [5, "2026-04-01"], [5, "2026-04-02"]]}], [], "e44db17941061375"], "submit": [4, "wrong_answer", [{"Account": [[2, "Nora"], [5, "Emil"]], "Session": [[5, "2026-03-29"], [2, "2026-03-29"], [5, "2026-03-30"], [5, "2026-03-31"], [5, "2026-03-31"], [2, "2026-03-31"], [5, "2026-04-01"], [5, "2026-04-02"]]}], [], "557aef51866ffaf8"]}, "wrong_2.sql": {"run": null, "submit": [4, "wrong_answer", [{"Account": [[1, "A"]], "Session": [[1, "2026-01-01"], [1, "2026-01-02"], [1, "2026-01-03"], [1, "2026-01-03"], [1, "2026-01-04"], [1, "2026-01-06"]]}], [[1, "A"]], "0d0dbabf2793dcf0"]}},
+ "asked": true
 }

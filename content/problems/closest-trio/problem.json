@@ -37,6 +37,7 @@
   "For each first person, put a finger just after them and one at the end. If the total is too small move the left finger, otherwise the right one. Keep the best total seen."
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/3sum-closest/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[-18, 20, -6, 9], 3], 0, "cebc6ef870c23106"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", [[-18, 20, -6, 9], 3], 8, "74e2e5665bdb8ccb"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[-18, 20, -6, 9], 3], 0, "cebc6ef870c23106"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", [[-18, 20, -6, 9], 3], 8, "74e2e5665bdb8ccb"]}},
+ "asked": true
 }

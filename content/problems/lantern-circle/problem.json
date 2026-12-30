@@ -38,6 +38,7 @@
   "Exclude the first stall in one run and the last in the other. At each stall compare skipping it with adding it to the best total two positions back."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/house-robber-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 1, 2, 8]], 15, "31ff19947c53b27f"], "submit": [11, "wrong_answer", [[7, 1, 2, 8]], 15, "c808ed3f1f74fb7c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 1, 2, 8]], 15, "31ff19947c53b27f"], "submit": [11, "wrong_answer", [[7, 1, 2, 8]], 15, "c808ed3f1f74fb7c"]}},
+ "asked": true
 }

@@ -37,7 +37,8 @@
   "Collect children in left-to-right order for the next sheet. Reverse the stack of completed sheets."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 7, 3, null, 2, 8]], [[5], [7, 3], [2, 8]], "57bc01f1f56ef260"], "submit": [4, "wrong_answer", [[7, 5, 9]], [[7], [5, 9]], "5b8e0ea6a1d64e8d"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 7, 3, null, 2, 8]], [[5], [7, 3], [2, 8]], "57bc01f1f56ef260"], "submit": [4, "wrong_answer", [[7, 5, 9]], [[7], [5, 9]], "5b8e0ea6a1d64e8d"]}},
+ "asked": true
 }

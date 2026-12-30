@@ -40,6 +40,7 @@
   "If the fast walker reaches a room without an arrow, there is an end. If there is a loop, both walkers end up in it, and the gap between them shrinks by one in every step until they meet."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/linked-list-cycle/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [15, "wrong_answer", [[]], true, "73ac9bc040000cf2"]}, "wrong_2.py": {"run": null, "submit": [15, "error", [[]], null, "3f83d95d43356758"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [15, "wrong_answer", [[]], true, "73ac9bc040000cf2"]}, "wrong_2.py": {"run": null, "submit": [15, "error", [[]], null, "3f83d95d43356758"]}},
+ "asked": true
 }

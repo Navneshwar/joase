@@ -36,10 +36,11 @@
   "Search the sides from 0 to the number of tiles. If the middle side fits, remember it and try bigger. If it needs too many tiles, try smaller."
  ],
  "wrong": {"wrong_1.py": "too_slow", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 69. Sqrt(x)", "url": "https://leetcode.com/problems/sqrtx/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [14, "timeout", [9999999999999999], null, null]}, "wrong_2.py": {"run": [1, "wrong_answer", [25], 4, "77df6df5ef4af096"], "submit": [10, "wrong_answer", [1], 0, "9cf95fb4c607e23c"]}},
  "method": "binary-search",
  "time": "O(log n)",
  "space": "O(1)",
- "constraints": ["0 <= tiles <= 10000000000000000"]
+ "constraints": ["0 <= tiles <= 10000000000000000"],
+ "asked": true
 }

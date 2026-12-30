@@ -31,9 +31,10 @@
   "Add the value of each letter. If the next letter is worth more, subtract it instead."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 13. Roman to Integer", "url": "https://leetcode.com/problems/roman-to-integer/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["XIV"], 16, "51638e5799e6dee0"], "submit": [6, "wrong_answer", ["IX"], 11, "7a69d1d458a4f86c"]}},
  "method": "one-pass",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

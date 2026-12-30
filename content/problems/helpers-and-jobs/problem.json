@@ -36,6 +36,7 @@
   "Sort the jobs by difficulty and the workers by skill. Carry the best profit of all jobs that are possible so far. Each worker adds this value."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one", "wrong_3.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/most-profit-assigning-work/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 6, 4], [30, 20, 50], [3, 7, 1]], 50, "39cdba2d4956299c"], "submit": [3, "wrong_answer", [[1, 2, 3], [9, 5, 1], [3, 3]], 2, "b9009f7593f8c53e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5], [10], [5, 5]], 0, "32fdbaeb1dd712a6"], "submit": [6, "wrong_answer", [[5], [10], [5, 5]], 0, "d22a4654b69c3efe"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[2, 6, 4], [30, 20, 50], [3, 7, 1]], 130, "ea17db8c6166449c"], "submit": [4, "wrong_answer", [[2, 6, 4], [30, 20, 50], [3, 7, 1]], 130, "c210152fee557c61"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 6, 4], [30, 20, 50], [3, 7, 1]], 50, "39cdba2d4956299c"], "submit": [3, "wrong_answer", [[1, 2, 3], [9, 5, 1], [3, 3]], 2, "b9009f7593f8c53e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5], [10], [5, 5]], 0, "32fdbaeb1dd712a6"], "submit": [6, "wrong_answer", [[5], [10], [5, 5]], 0, "d22a4654b69c3efe"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[2, 6, 4], [30, 20, 50], [3, 7, 1]], 130, "ea17db8c6166449c"], "submit": [4, "wrong_answer", [[2, 6, 4], [30, 20, 50], [3, 7, 1]], 130, "c210152fee557c61"]}},
+ "asked": true
 }

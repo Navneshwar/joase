@@ -22,7 +22,7 @@ def test_contract_and_data(client):
     assert client.put("/api/problems/echo/draft",json={"code":""}).is_success
     p = client.get("/api/problems/echo").json()
     assert p.keys()==set(("id title topic difficulty statement examples function starter code status hints hint_steps link params constraints checklist solution_open again interview "
-        "lists kinds network scene method method_title asked lang solved tables columns time space solution remark").split())
+        "lists kinds network method method_title asked lang solved tables columns time space solution remark").split())
     assert p["code"]==""
     r = run(client,"def solve(x): return 0","run")
     assert r.keys()==set("attempt_id passed tests_passed tests_total failure stdout ms move label beaten gold seconds".split())

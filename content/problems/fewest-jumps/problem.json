@@ -31,9 +31,10 @@
   "Walk along and keep the furthest stone reachable from the current range. At the end of the range, you must jump once more, and the new range ends at that furthest stone."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 45. Jump Game II", "url": "https://leetcode.com/problems/jump-game-ii/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0]], 1, "b49b8574f3ed26bd"], "submit": [5, "wrong_answer", [[0]], 1, "f3aeb4b969489c3f"]}},
  "method": "farthest-reach",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

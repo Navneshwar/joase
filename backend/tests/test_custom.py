@@ -168,7 +168,7 @@ def test_a_method_that_calls_itself_uses_self():
     assert "max(self.deep(root.left), self.deep(root.right))" in code and code.startswith("# A tree node")
 
 
-MIN_STACK = """155. Min Stack
+MIN_STACK = """7. Lowest Plate
 Medium
 Topics
 Design a stack that supports push, pop and getting the smallest element.
@@ -221,9 +221,9 @@ MIN_GOOD = """class MinStack:
         return min(self.items)"""
 
 
-def test_design_question_from_leetcode():
+def test_design_question():
     p = custom.build("", MIN_STACK, MIN_CODE, 'MinStack(["MinStack", "push", "getMin"], [[], [1], []]) == [None, None, 1]', "", False)
-    assert p["title"] == "155. Min Stack" and p["function"] == "MinStack" and len(p["tests"]) == 2 and "-> None" in p["starter"]
+    assert p["title"] == "7. Lowest Plate" and p["function"] == "MinStack" and len(p["tests"]) == 2 and "-> None" in p["starter"]
     run = lambda code: runner.execute(code, p["function"], p["tests"], p["compare"], p["kinds"])
     assert run(MIN_GOOD)["passed"]
     assert run(MIN_GOOD.replace("min(self.items)", "self.items[0]"))["failure"]["actual"] == [None, None, None, -2, None, -2]

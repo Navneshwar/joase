@@ -36,6 +36,7 @@
   "Start with one set per radio. Subtract one only when a contact joins different sets."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-provinces/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[[1, 1, 1], [1, 1, 1], [1, 1, 1]]], 0, "64b16a364dd647e4"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[[1, 1, 1], [1, 1, 1], [1, 1, 1]]], 0, "64b16a364dd647e4"]}},
+ "asked": true
 }

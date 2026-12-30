@@ -36,6 +36,7 @@
   "Go through the days. Put the last day of every show that has started into a heap. Each day take the smallest one. If it is already over, throw it away, otherwise visit it and go to the next day."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 4], [1, 1], [2, 2], [2, 3]]], 3, "468e3586580d700f"], "submit": [7, "wrong_answer", [[[1, 4], [1, 1], [2, 2], [2, 3]]], 3, "1e370d30fa45305f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 4], [1, 1], [2, 2], [2, 3]]], 3, "468e3586580d700f"], "submit": [7, "wrong_answer", [[[1, 4], [1, 1], [2, 2], [2, 3]]], 3, "1e370d30fa45305f"]}},
+ "asked": true
 }

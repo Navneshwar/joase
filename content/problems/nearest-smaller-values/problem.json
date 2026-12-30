@@ -1,6 +1,6 @@
 {
  "id": "nearest-smaller-values",
- "title": "Nearest Smaller Values",
+ "title": "The Last Lower One",
  "topic": "stack",
  "order": 10,
  "difficulty": "medium",

@@ -35,10 +35,11 @@
   "While the new reading is warmer than the top waiting reading, remove that index and record the difference in temperature. Then add the new minute. Unanswered minutes keep zero."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 739. Daily Temperatures", "url": "https://leetcode.com/problems/daily-temperatures/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[2, -1, 2, 6, 6, 1]], [0, 3, 4, 0, 0, 0], "f38bec9e57dc3037"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 7]], [0, 6, 0], "acb4e11e8fa5e075"], "submit": [7, "wrong_answer", [[4, 1, 7]], [0, 6, 0], "2ef11dbfa6d1f07f"]}},
  "method": "monotonic-stack",
  "time": "O(n)",
  "space": "O(n)",
- "constraints": ["0 <= len(temps) <= 32", "-3 <= temps[i] <= 7"]
+ "constraints": ["0 <= len(temps) <= 32", "-3 <= temps[i] <= 7"],
+ "asked": true
 }

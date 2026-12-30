@@ -36,6 +36,7 @@
   "Go through the rows. Read each row from the back and write 1 - pixel."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/flipping-an-image/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[1, 0], [0, 0]]], [[0, 1], [1, 1]], "d461b48f41f6553f"], "submit": [3, "wrong_answer", [[[1, 0], [0, 0]]], [[0, 1], [1, 1]], "875cc0cb6f791423"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, 0], [0, 0]]], [[1, 1], [1, 0]], "7ba699bb8473545e"], "submit": [2, "wrong_answer", [[[1, 0], [0, 0]]], [[1, 1], [1, 0]], "ec0facbf9c3c7146"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[1, 0], [0, 0]]], [[0, 1], [1, 1]], "d461b48f41f6553f"], "submit": [3, "wrong_answer", [[[1, 0], [0, 0]]], [[0, 1], [1, 1]], "875cc0cb6f791423"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, 0], [0, 0]]], [[1, 1], [1, 0]], "7ba699bb8473545e"], "submit": [2, "wrong_answer", [[[1, 0], [0, 0]]], [[1, 1], [1, 0]], "ec0facbf9c3c7146"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Process available items in a queue. Decrease the missing count for each waiting job and queue its name when the count reaches zero."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["poster", "proof", "card"], [["proof", "ink"], ["scan"], ["foil"]], ["scan", "ink"]], ["proof", "poster", "poster"], "69d25d4aa5e91fca"], "submit": [10, "wrong_answer", [["tag"], [["pin", "clip"]], ["pin"]], ["tag"], "fa5cd4373caf4387"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["poster", "proof", "card"], [["proof", "ink"], ["scan"], ["foil"]], ["scan", "ink"]], ["proof", "poster", "poster"], "69d25d4aa5e91fca"], "submit": [10, "wrong_answer", [["tag"], [["pin", "clip"]], ["pin"]], ["tag"], "fa5cd4373caf4387"]}},
+ "asked": true
 }

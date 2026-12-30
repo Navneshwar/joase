@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": null,
- "also": "bead-necklaces",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [3, 1, 1, 0], 6, "465093aa429b18cf"], "submit": [0, "wrong_answer", [3, 1, 1, 0], 6, "fa56d60dcd651c88"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 1, 1, 0], 27, "91cc4f0bf4e6ba17"], "submit": [3, "wrong_answer", [3, 1, 1, 0], 27, "fa5937ad0bf31a95"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [3, 1, 1, 0], 6, "465093aa429b18cf"], "submit": [0, "wrong_answer", [3, 1, 1, 0], 6, "fa56d60dcd651c88"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 1, 1, 0], 27, "91cc4f0bf4e6ba17"], "submit": [3, "wrong_answer", [3, 1, 1, 0], 27, "fa5937ad0bf31a95"]}},
+ "asked": true
 }

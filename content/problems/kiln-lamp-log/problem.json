@@ -37,6 +37,7 @@
   "For each end, look up the current sum minus the goal. Add that frequency before recording the new sum."
  ],
  "wrong": {"wrong_1.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-subarrays-with-sum/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 1, 1, 0], 2], 2, "fbb7966e34a14d7e"], "submit": [4, "wrong_answer", [[0], 0], 0, "6d1a21b507c7aa87"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 1, 1, 0], 2], 2, "fbb7966e34a14d7e"], "submit": [4, "wrong_answer", [[0], 0], 0, "6d1a21b507c7aa87"]}},
+ "asked": true
 }

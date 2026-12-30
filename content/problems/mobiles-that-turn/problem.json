@@ -38,7 +38,8 @@
   "If one tree is empty, both must be. If the numbers differ, the answer is False. Otherwise compare left with left and right with right, or left with right and right with left."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/flip-equivalent-binary-trees/"},
+ "link": null,
  "kinds": ["tree", "tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 3, 8, 1], [6, 8, 3, null, null, null, 1]], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [[1, 2], [1, null, 2]], false, "8be929a9431d5845"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2], [2, 1]], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [[1, 2], [2, 1]], true, "45380a08b6a0079d"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 3, 8, 1], [6, 8, 3, null, null, null, 1]], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [[1, 2], [1, null, 2]], false, "8be929a9431d5845"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2], [2, 1]], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [[1, 2], [2, 1]], true, "45380a08b6a0079d"]}},
+ "asked": true
 }

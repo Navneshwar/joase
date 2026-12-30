@@ -36,6 +36,7 @@
   "Keep the current row and a direction. Add each letter to its row's text, and turn round at the top and bottom row. Join the rows at the end."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/zigzag-conversion/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "error", ["ABC", 1], null, "8d19b3522dce1d19"]}, "wrong_2.py": {"run": [0, "error", ["ABCD", 2], null, "ddf2c1b3345dc551"], "submit": [4, "error", ["ABCD", 2], null, "c2dadb26c8f7952e"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "error", ["ABC", 1], null, "8d19b3522dce1d19"]}, "wrong_2.py": {"run": [0, "error", ["ABCD", 2], null, "ddf2c1b3345dc551"], "submit": [4, "error", ["ABCD", 2], null, "c2dadb26c8f7952e"]}},
+ "asked": true
 }

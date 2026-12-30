@@ -33,8 +33,9 @@
   "Add up the costs per order, sort by the sum and then by the number, and take the first. Then return the lines of that order."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/generate-the-invoice/"},
+ "link": null,
  "tables": [{"name": "Goods", "columns": [["id", "INT"], ["price", "INT"]], "note": "`id` is unique."}, {"name": "Line", "columns": [["orders", "INT"], ["goods", "INT"], ["quantity", "INT"]], "note": "`orders` is the number of the order. Each pair of `orders` and `goods` is unique."}],
  "columns": ["goods", "quantity", "cost"],
- "signs": {"wrong_1.sql": {"run": null, "submit": [6, "wrong_answer", [{"Goods": [[1, 10], [2, 10], [3, 25]], "Line": [[3, 2, 2], [2, 1, 4], [1, 1, 4], [3, 1, 1], [2, 3, 1], [2, 2, 2]]}], [[1, 4, 40]], "45bc1fbfd2f14e31"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Goods": [[1, 10], [2, 25]], "Line": [[7, 1, 5], [5, 2, 2], [9, 1, 1]]}], [[1, 5, 50]], "0608bcb9ce2874d0"], "submit": [8, "wrong_answer", [{"Goods": [[1, 10], [2, 25]], "Line": [[7, 1, 5], [5, 2, 2], [9, 1, 1]]}], [[1, 5, 50]], "6defea63a879972c"]}}
+ "signs": {"wrong_1.sql": {"run": null, "submit": [6, "wrong_answer", [{"Goods": [[1, 10], [2, 10], [3, 25]], "Line": [[3, 2, 2], [2, 1, 4], [1, 1, 4], [3, 1, 1], [2, 3, 1], [2, 2, 2]]}], [[1, 4, 40]], "45bc1fbfd2f14e31"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Goods": [[1, 10], [2, 25]], "Line": [[7, 1, 5], [5, 2, 2], [9, 1, 1]]}], [[1, 5, 50]], "0608bcb9ce2874d0"], "submit": [8, "wrong_answer", [{"Goods": [[1, 10], [2, 25]], "Line": [[7, 1, 5], [5, 2, 2], [9, 1, 1]]}], [[1, 5, 50]], "6defea63a879972c"]}},
+ "asked": true
 }

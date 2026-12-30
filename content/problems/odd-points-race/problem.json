@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": null,
- "also": "odd-points-race",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 2], [4, 6]], [4, 6], "51182de72a5f3942"], "submit": [2, "wrong_answer", [[1], [2]], [2], "692d020939ff358c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 2], [4, 6]], [2, 2], "f3cff1dd277cae24"], "submit": [7, "wrong_answer", [[2, 2], [4, 6]], [2, 2], "48edeb62d8e4f96a"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 2], [4, 6]], [4, 6], "51182de72a5f3942"], "submit": [2, "wrong_answer", [[1], [2]], [2], "692d020939ff358c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 2], [4, 6]], [2, 2], "f3cff1dd277cae24"], "submit": [7, "wrong_answer", [[2, 2], [4, 6]], [2, 2], "48edeb62d8e4f96a"]}},
+ "asked": true
 }

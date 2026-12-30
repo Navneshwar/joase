@@ -36,6 +36,7 @@
   "Start with the initial code unless it is blocked. Mark a code the first time you reach it so each level costs exactly one more turn."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/open-the-lock/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["9000"], "8000"], 8, "6181e632c9e5ec62"], "submit": [7, "wrong_answer", [[], "0009"], 9, "0a8077d27be57d70"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["9000"], "8000"], 8, "6181e632c9e5ec62"], "submit": [7, "wrong_answer", [[], "0009"], 9, "0a8077d27be57d70"]}},
+ "asked": true
 }

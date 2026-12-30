@@ -31,9 +31,10 @@
   "Each word walks down the tree letter by letter and adds one at every node it passes. A question walks down in the same way and reads the number."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 208. Implement Trie (Prefix Tree)", "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "error", [["car", "cat", "dog", "cart"], ["ca", "car", "x"]], null, "8c085cdd121a1250"], "submit": [4, "error", [["car", "cat", "dog", "cart"], ["ca", "car", "x"]], null, "3fac19ff9dd68832"]}},
  "method": "prefix-tree",
  "time": "O(total letters)",
- "space": "O(total letters)"
+ "space": "O(total letters)",
+ "asked": true
 }

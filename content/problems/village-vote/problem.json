@@ -40,6 +40,7 @@
   "Compare the first places in both queues. The smaller one speaks first, removes the other one, and joins the end of its queue with a place one round later. When a queue is empty, the other village has won."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/dota2-senate/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", ["BBAAA"], "A", "0ce8142d241bf64d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["ABB"], "A", "ebc6e2a80bb521e0"], "submit": [13, "wrong_answer", ["ABB"], "A", "e3866c06fb943ac4"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", ["BBAAA"], "A", "0ce8142d241bf64d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["ABB"], "A", "ebc6e2a80bb521e0"], "submit": [13, "wrong_answer", ["ABB"], "A", "e3866c06fb943ac4"]}},
+ "asked": true
 }

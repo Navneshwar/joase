@@ -4,7 +4,7 @@
  "topic": "sql-analytics",
  "method": "retention",
  "order": 153,
- "difficulty": "medium",
+ "difficulty": "hard",
  "statement": "Count distinct members with at least one workshop entry in February 2026 and at least one in March 2026. Extra entries in either month add nothing. Return one row with zero if nobody qualifies. Return `returning_members`.",
  "examples": [
   {"input": [{"Entry": [[1, 2, "2026-02-28", 1], [2, 2, "2026-03-01", 4], [3, 2, "2026-03-03", 3], [4, 5, "2026-03-01", 2], [5, 5, "2026-04-01", 6]]}], "output": [[1]], "why": "Member 2 uses the bench in both target months. Member 5 appears in March and April only."}
@@ -34,8 +34,9 @@
   "Build a member set for each calendar month. Count the ids shared by both sets."
  ],
  "wrong": {"wrong_1.sql": "wrong_structure"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/user-retention"},
+ "link": null,
  "tables": [{"name": "Entry", "columns": [["id", "INT"], ["member", "INT"], ["day", "TEXT"], ["units", "INT"]], "note": "Unique entry id. Dates use YYYY-MM-DD. Members can have several entries per day. All columns are non-NULL."}],
  "columns": ["returning_members"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Entry": [[1, 2, "2026-02-28", 1], [2, 2, "2026-03-01", 4], [3, 2, "2026-03-03", 3], [4, 5, "2026-03-01", 2], [5, 5, "2026-04-01", 6]]}], [[2]], "199e0e5c751e0502"], "submit": [2, "wrong_answer", [{"Entry": [[1, 1, "2026-01-22", 1], [0, 4, "2026-03-25", 1], [2, 7, "2026-02-19", 1]]}], [[2]], "1522835fe028e421"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Entry": [[1, 2, "2026-02-28", 1], [2, 2, "2026-03-01", 4], [3, 2, "2026-03-03", 3], [4, 5, "2026-03-01", 2], [5, 5, "2026-04-01", 6]]}], [[2]], "199e0e5c751e0502"], "submit": [2, "wrong_answer", [{"Entry": [[1, 1, "2026-01-22", 1], [0, 4, "2026-03-25", 1], [2, 7, "2026-02-19", 1]]}], [[2]], "1522835fe028e421"]}},
+ "asked": true
 }

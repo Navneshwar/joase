@@ -31,8 +31,9 @@
   "Start with workers below the pay cutoff who name a lead. Test whether that id still has a roster row."
  ],
  "wrong": {"wrong_1.sql": "missed_null"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/employees-whose-manager-left-the-company/"},
+ "link": null,
  "tables": [{"name": "Roster", "columns": [["id", "INT"], ["lead", "INT"], ["pay", "INT"]], "note": "Unique id. Lead is NULL or an id that may be absent. All other columns are non-NULL."}],
  "columns": ["id"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Roster": [[2, 7, 30], [3, null, 25], [4, 2, 10], [8, 7, 40]]}], [[2], [3]], "d273f026068dd38d"], "submit": [2, "wrong_answer", [{"Roster": [[2, null, 60], [0, null, 10], [1, null, 20]]}], [[0], [1]], "13b8f0245b95443c"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Roster": [[2, 7, 30], [3, null, 25], [4, 2, 10], [8, 7, 40]]}], [[2], [3]], "d273f026068dd38d"], "submit": [2, "wrong_answer", [{"Roster": [[2, null, 60], [0, null, 10], [1, null, 20]]}], [[0], [1]], "13b8f0245b95443c"]}},
+ "asked": true
 }

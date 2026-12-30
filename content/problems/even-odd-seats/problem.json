@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
  "link": null,
- "also": "even-odd-seats",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9, 4, 9, 6]], [4, 6, 9, 9], "b80a5b341fc1f42d"], "submit": [3, "wrong_answer", [[1, 2]], [2, 1], "af603f9f66d39a6d"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[9, 4, 9, 6]], [9, 9, 4, 6], "6dbd0208231cdcf9"], "submit": [5, "wrong_answer", [[9, 4, 9, 6]], [9, 9, 4, 6], "d88597529af4e345"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9, 4, 9, 6]], [4, 6, 9, 9], "b80a5b341fc1f42d"], "submit": [3, "wrong_answer", [[1, 2]], [2, 1], "af603f9f66d39a6d"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[9, 4, 9, 6]], [9, 9, 4, 6], "6dbd0208231cdcf9"], "submit": [5, "wrong_answer", [[9, 4, 9, 6]], [9, 9, 4, 6], "d88597529af4e345"]}},
+ "asked": true
 }

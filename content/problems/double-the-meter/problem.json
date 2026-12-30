@@ -37,8 +37,9 @@
   "A digit of at least five sends one to its left when doubled. Add a leading node when the first digit sends a carry."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 5, 8]], [6, 1, 6], "9fe04e89638ca58f"], "submit": [8, "wrong_answer", [[5]], [0, 0], "f807f743f9f48f10"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 5, 8]], [6, 1, 6], "9fe04e89638ca58f"], "submit": [8, "wrong_answer", [[5]], [0, 0], "f807f743f9f48f10"]}},
+ "asked": true
 }

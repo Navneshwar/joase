@@ -33,8 +33,9 @@
   "Pair every rental with every year. Take the later start and the earlier end of the two. If the start is not after the end, count the days, both ends included, and multiply."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/total-sales-amount-by-year/"},
+ "link": null,
  "tables": [{"name": "Boat", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique."}, {"name": "Rental", "columns": [["boat", "INT"], ["start", "TEXT"], ["stop", "TEXT"], ["per_day", "INT"]], "note": "Each boat has at most one row. `start` and `stop` both count as days of the rental and lie in 2024 to 2026."}],
  "columns": ["boat", "name", "year", "total"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Boat": [[1, "Swan"], [2, "Gull"]], "Rental": [[1, "2024-12-30", "2025-01-02", 10], [2, "2026-05-01", "2026-05-01", 7]]}], [[1, "Swan", "2024", 10], [1, "Swan", "2025", 10], [2, "Gull", "2026", 0]], "bb1780f3f2bd4f27"], "submit": [1, "wrong_answer", [{"Boat": [[1, "Tern"]], "Rental": [[1, "2026-11-28", "2026-12-31", 4]]}], [[1, "Tern", "2026", 132]], "395fb8c2965fa1f8"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Boat": [[1, "Swan"], [2, "Gull"]], "Rental": [[1, "2024-12-30", "2025-01-02", 10], [2, "2026-05-01", "2026-05-01", 7]]}], [[1, "Swan", "2024", 10], [1, "Swan", "2025", 10], [2, "Gull", "2026", 0]], "bb1780f3f2bd4f27"], "submit": [1, "wrong_answer", [{"Boat": [[1, "Tern"]], "Rental": [[1, "2026-11-28", "2026-12-31", 4]]}], [[1, "Tern", "2026", 132]], "395fb8c2965fa1f8"]}},
+ "asked": true
 }

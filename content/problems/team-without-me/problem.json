@@ -32,9 +32,10 @@
   "Go from left to right and store the product of all before each position. Then go from right to left and multiply by the product of all after it."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 238. Product of Array Except Self", "url": "https://leetcode.com/problems/product-of-array-except-self/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 3, 4]], [24, 24, 24], "0efe4985b2505beb"], "submit": [3, "wrong_answer", [[-2, 4]], [-8, -8], "4a82770919d14353"]}},
  "method": "prefix-sum",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

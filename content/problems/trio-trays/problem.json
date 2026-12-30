@@ -38,6 +38,7 @@
   "The three smallest values form the tightest possible first tray. In a feasible packing, exchanging larger partners for these smaller ones lets the displaced partners fit in the later trays. Repeat on the remaining values."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/divide-array-into-arrays-with-max-difference/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[12, 3, 14, 4, 13, 3], 2], [], "2062bea92c598ed6"], "submit": [9, "wrong_answer", [[1, 2, 3], 2], [], "ae996745cca2c657"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[12, 3, 14, 4, 13, 3], 2], [], "2062bea92c598ed6"], "submit": [9, "wrong_answer", [[1, 2, 3], 2], [], "ae996745cca2c657"]}},
+ "asked": true
 }

@@ -32,9 +32,10 @@
   "For each price, ask whether the missing amount was seen before. If so, you have the pair. If not, store this price."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 1. Two Sum", "url": "https://leetcode.com/problems/two-sum/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 3], 6], [0, 0], "ffe10550ba72df9e"], "submit": [8, "wrong_answer", [[3, 3], 6], [0, 0], "9e2698c22a309a50"]}},
  "method": "hash-lookup",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

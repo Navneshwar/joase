@@ -36,6 +36,7 @@
   "Walk through the list once and add every number to one of three lists. Join the lists at the end."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/partition-array-according-to-given-pivot/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[9, 4, 7, 2, 7, 11, 1], 7], [1, 2, 4, 7, 7, 9, 11], "d317819844db6f1d"], "submit": [6, "wrong_answer", [[9, 4, 7, 2, 7, 11, 1], 7], [1, 2, 4, 7, 7, 9, 11], "3217c8e45cf36a92"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 3], 3], [5, 3], "106937bd56b744bb"], "submit": [4, "wrong_answer", [[5, 3], 3], [5, 3], "9234e178e1e10256"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[9, 4, 7, 2, 7, 11, 1], 7], [1, 2, 4, 7, 7, 9, 11], "d317819844db6f1d"], "submit": [6, "wrong_answer", [[9, 4, 7, 2, 7, 11, 1], 7], [1, 2, 4, 7, 7, 9, 11], "3217c8e45cf36a92"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 3], 3], [5, 3], "106937bd56b744bb"], "submit": [4, "wrong_answer", [[5, 3], 3], [5, 3], "9234e178e1e10256"]}},
+ "asked": true
 }

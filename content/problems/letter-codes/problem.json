@@ -33,9 +33,10 @@
   "For each position, add the ways without the last digit, if it is not 0, and the ways without the last two digits, if they form a number from 10 to 26."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 91. Decode Ways", "url": "https://leetcode.com/problems/decode-ways/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["07"], 1, "b49b8574f3ed26bd"], "submit": [5, "wrong_answer", ["0"], 1, "77ca9e43ba758e78"]}},
  "method": "linear-dp",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

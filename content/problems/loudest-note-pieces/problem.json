@@ -36,6 +36,7 @@
   "Add each new note. While the window has k loudest notes, move the start on. After that, exactly the starts before it are good for this end, so add their number."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [[1, 1], 1], 2, "d9677b6fbb494e50"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 6, 1], 2], 0, "d501047485906ffa"], "submit": [2, "wrong_answer", [[1], 1], 0, "e92524bb28d03a0a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [[1, 1], 1], 2, "d9677b6fbb494e50"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 6, 1], 2], 0, "d501047485906ffa"], "submit": [2, "wrong_answer", [[1], 1], 0, "e92524bb28d03a0a"]}},
+ "asked": true
 }

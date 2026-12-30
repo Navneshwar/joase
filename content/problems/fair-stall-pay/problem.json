@@ -33,8 +33,9 @@
   "Window functions put both averages beside every payment. Then compare them, and keep each pair of month and stall once."
  ],
  "wrong": {"wrong_1.sql": "wrong_group"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/average-salary-departments-vs-company/"},
+ "link": null,
  "tables": [{"name": "Worker", "columns": [["id", "INT"], ["stall", "TEXT"]], "note": "`id` is unique."}, {"name": "Pay", "columns": [["worker", "INT"], ["day", "TEXT"], ["amount", "INT"]], "note": "Every `worker` exists in `Worker`."}],
  "columns": ["month", "stall", "comparison"],
- "signs": {"wrong_1.sql": {"run": null, "submit": [4, "wrong_answer", [{"Worker": [[1, "Tea"], [2, "Fish"]], "Pay": [[1, "2026-02-28", 80], [1, "2026-01-31", 60], [2, "2026-03-31", 90], [1, "2026-02-28", 60]]}], [["2026-01", "Tea", "lower"], ["2026-02", "Tea", "lower"], ["2026-03", "Fish", "higher"]], "28427a8ea8b497f5"]}}
+ "signs": {"wrong_1.sql": {"run": null, "submit": [4, "wrong_answer", [{"Worker": [[1, "Tea"], [2, "Fish"]], "Pay": [[1, "2026-02-28", 80], [1, "2026-01-31", 60], [2, "2026-03-31", 90], [1, "2026-02-28", 60]]}], [["2026-01", "Tea", "lower"], ["2026-02", "Tea", "lower"], ["2026-03", "Fish", "higher"]], "28427a8ea8b497f5"]}},
+ "asked": true
 }

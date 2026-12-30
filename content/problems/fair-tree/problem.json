@@ -32,10 +32,11 @@
   "Take the middle as the root. Build the left side from the numbers before it and the right side from the numbers after it. An empty part gives no node."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 108. Convert Sorted Array to Binary Search Tree", "url": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 3, 5, 8]], [5, 3, 8, 1], "53861d528086ca35"], "submit": [4, "wrong_answer", [[-10, 6]], [6, -10], "d5ce2c7a57add5a6"]}},
  "nodes_out": true,
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(log n)"
+ "space": "O(log n)",
+ "asked": true
 }

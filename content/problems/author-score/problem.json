@@ -38,6 +38,7 @@
   "Count the articles for each number of quotes, and put everything above n into n. Go from n down and add up the articles seen. The first h with at least h articles is the score."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/h-index/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[100]], 0, "32f7bc7f55d2e72b"], "submit": [5, "wrong_answer", [[]], null, "4f29a9702aa56bbf"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[100]], 100, "4904788f26dfa15a"], "submit": [8, "wrong_answer", [[100]], 100, "5231e7f3c3d8866f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[100]], 0, "32f7bc7f55d2e72b"], "submit": [5, "wrong_answer", [[]], null, "4f29a9702aa56bbf"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[100]], 100, "4904788f26dfa15a"], "submit": [8, "wrong_answer", [[100]], 100, "5231e7f3c3d8866f"]}},
+ "asked": true
 }

@@ -31,9 +31,10 @@
   "Grow the stretch to the right and count colours. If more than k boards need paint, shrink it from the left. Keep the best length."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 424. Longest Repeating Character Replacement", "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "error", ["ABCD", 0], null, "4ae6b04f9c4dce99"], "submit": [1, "error", ["A", 0], null, "7bb2d64020ae6c54"]}},
  "method": "stretching-window",
  "time": "O(n)",
- "space": "O(alphabet)"
+ "space": "O(alphabet)",
+ "asked": true
 }

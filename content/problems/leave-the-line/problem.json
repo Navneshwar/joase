@@ -33,9 +33,10 @@
   "Put a spare node in front. Send one walker k steps ahead. Then move both until the first stands on the last person. The second now stands just before the one who leaves, so link past them."
  ],
  "wrong": {"wrong_1.py": "wrong_return", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 19. Remove Nth Node From End of List", "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6], 1], [6], "da9daa88ddad11ce"], "submit": [6, "wrong_answer", [[6], 1], [6], "233f9afb4347c066"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 3, 8, 1, 5], 2], [6, 3, 1, 5], "677109af01d4588c"], "submit": [5, "wrong_answer", [[9, 20], 1], [20], "0d13c8dc836927d7"]}},
  "method": "dummy-head",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

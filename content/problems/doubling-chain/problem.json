@@ -36,6 +36,7 @@
   "`n & (n - 1)` removes the lowest 1. If nothing is left, there was only one. Rule out 0 and negative numbers."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/power-of-two/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [0], true, "a224a16a436a0559"]}, "wrong_2.py": {"run": [1, "wrong_answer", [12], true, "f1483dae6407968a"], "submit": [6, "wrong_answer", [1], false, "8281d0d89c7bf1b6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [0], true, "a224a16a436a0559"]}, "wrong_2.py": {"run": [1, "wrong_answer", [12], true, "f1483dae6407968a"], "submit": [6, "wrong_answer", [1], false, "8281d0d89c7bf1b6"]}},
+ "asked": true
 }

@@ -15,7 +15,7 @@ export function Jump({ tabs, go, close }: { tabs: readonly (readonly [string, st
     box.current?.showModal()
     let here = true
     const add = (more: Entry[]) => { if (here) setEntries(old => [...old, ...more]) }
-    api<ProblemRow[]>('/problems').then(x => add(x.map(p => ({ name: p.title, kind: p.asked ?? 'CSES', words: `${p.scene ?? ''} ${p.asked ?? ''}`, place: { screen: 'solve', problem: p.id, review: p.status === 'due' } })))).catch(() => {})
+    api<ProblemRow[]>('/problems').then(x => add(x.map(p => ({ name: p.title, kind: 'Question', words: '', place: { screen: 'solve', problem: p.id, review: p.status === 'due' } })))).catch(() => {})
     api<Shelf[]>('/library').then(x => add(x.flatMap(s => s.methods.map(m => ({ name: m.title, kind: 'Method', words: s.title, place: { screen: 'learn', method: m.id } as Place }))))).catch(() => {})
     api<HelpPage[]>('/help').then(x => add(x.map(h => ({ name: h.title, kind: 'Help', words: h.words.join(' '), place: { screen: 'help', page: h.id } })))).catch(() => {})
     api<Theory[]>('/theory').then(x => add(x.map(t => ({ name: t.q, kind: t.subject, words: '', place: { screen: 'learn', theory: t.id } })))).catch(() => {})

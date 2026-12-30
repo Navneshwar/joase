@@ -33,9 +33,10 @@
   "From every field, try to match the word letter by letter. Mark the current field as used, try the four neighbours, and free it again if none works."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 79. Word Search", "url": "https://leetcode.com/problems/word-search/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "error", [["AB"], "ABA"], null, "3f83d95d43356758"], "submit": [6, "error", [["AB"], "ABA"], null, "441bdcffa8b2a45c"]}},
  "method": "constraint-search",
  "time": "O(cells · 3^length)",
- "space": "O(length)"
+ "space": "O(length)",
+ "asked": true
 }

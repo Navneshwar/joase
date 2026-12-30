@@ -30,9 +30,10 @@
   "Count your fives and tens. For a 20, give a ten and a five if you can, otherwise three fives. If the fives run out, it fails."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 860. Lemonade Change", "url": "https://leetcode.com/problems/lemonade-change/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5, 10, 20]], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [[5, 5, 10, 20]], false, "9e96c566509ed22a"]}},
  "method": "sort-then-pick",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

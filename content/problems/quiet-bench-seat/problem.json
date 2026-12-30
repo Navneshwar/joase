@@ -37,6 +37,7 @@
   "Note the places of all people. A gap between two of them gives half its length. The free part before the first and after the last person counts in full."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximize-distance-to-closest-person/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 0, 0, 1]], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [[0, 1]], 0, "1ab0f4a8629514a9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 0, 0, 0, 0, 1, 0]], 4, "77df6df5ef4af096"], "submit": [7, "wrong_answer", [[1, 0, 0, 1]], 2, "c9acc59b9d43d3fd"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 0, 0, 1]], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [[0, 1]], 0, "1ab0f4a8629514a9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 0, 0, 0, 0, 1, 0]], 4, "77df6df5ef4af096"], "submit": [7, "wrong_answer", [[1, 0, 0, 1]], 2, "c9acc59b9d43d3fd"]}},
+ "asked": true
 }

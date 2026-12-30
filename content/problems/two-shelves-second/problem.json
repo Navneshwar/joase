@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "misread"},
  "link": null,
- "also": "two-shelves-second",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 5, 2, 9, 6, 1]], 7, "527bae6fa94b0316"], "submit": [6, "wrong_answer", [[1, 2, 3, 4]], "float", "26e72518b842beb2"]}, "wrong_2.py": {"run": null, "submit": [3, "wrong_answer", [[1, 2, 3, 4]], 7, "446d356242a8c72d"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 5, 2, 9, 6, 1]], 7, "527bae6fa94b0316"], "submit": [6, "wrong_answer", [[1, 2, 3, 4]], "float", "26e72518b842beb2"]}, "wrong_2.py": {"run": null, "submit": [3, "wrong_answer", [[1, 2, 3, 4]], 7, "446d356242a8c72d"]}},
+ "asked": true
 }

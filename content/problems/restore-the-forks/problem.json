@@ -35,7 +35,8 @@
   "Read the closing log backwards. Build the right subtree first because its last entry is next."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/"},
+ "link": null,
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 2, 8, 1], [7, 8, 1, 2]], [2, 1, 1, 8, null, 8, null, 7, null, null, null, null, 2], "08f19566d61ad317"], "submit": [3, "wrong_answer", [[7, 2, 8, 1], [7, 8, 1, 2]], [2, 1, 1, 8, null, 8, null, 7, null, null, null, null, 2], "77e75c67e29d8b2e"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 2, 8, 1], [7, 8, 1, 2]], [2, 1, 1, 8, null, 8, null, 7, null, null, null, null, 2], "08f19566d61ad317"], "submit": [3, "wrong_answer", [[7, 2, 8, 1], [7, 8, 1, 2]], [2, 1, 1, 8, null, 8, null, 7, null, null, null, null, 2], "77e75c67e29d8b2e"]}},
+ "asked": true
 }

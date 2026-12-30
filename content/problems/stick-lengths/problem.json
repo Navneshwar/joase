@@ -1,6 +1,6 @@
 {
  "id": "stick-lengths",
- "title": "Stick Lengths",
+ "title": "One Length for All Sticks",
  "topic": "greedy",
  "order": 4,
  "difficulty": "medium",
@@ -37,5 +37,5 @@
  "method": "sort-then-pick",
  "time": "O(n log n)",
  "space": "O(n)",
- "also": "minimum-moves-to-equal-array-elements-ii"
+ "asked": true
 }

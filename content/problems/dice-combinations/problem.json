@@ -1,6 +1,6 @@
 {
  "id": "dice-combinations",
- "title": "Dice Combinations",
+ "title": "Roll Up to the Total",
  "topic": "dynamic-programming",
  "order": 1,
  "difficulty": "easy",

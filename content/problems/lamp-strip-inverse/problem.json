@@ -38,6 +38,7 @@
   "Shift a one just beyond the display and subtract one. XOR with that mask to toggle every displayed position."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/complement-of-base-10-integer/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [13, "wrong_answer", [0], 0, "32fdbaeb1dd712a6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [13, "wrong_answer", [0], 0, "32fdbaeb1dd712a6"]}},
+ "asked": true
 }

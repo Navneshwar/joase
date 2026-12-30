@@ -31,9 +31,10 @@
   "Mirror the photo along the diagonal from top left to bottom right. Then reverse every row."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 48. Rotate Image", "url": "https://leetcode.com/problems/rotate-image/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 2], [3, 4]]], [[2, 1], [4, 3]], "0d9073fb6fb7b9ed"], "submit": [1, "wrong_answer", [[[1, 2], [3, 4]]], [[2, 1], [4, 3]], "310b0c305faf150d"]}},
  "method": "matrix-walk",
  "time": "O(n²)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

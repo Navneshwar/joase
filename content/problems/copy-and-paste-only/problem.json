@@ -39,6 +39,7 @@
   "To reach n you multiply the length several times. Small factors are cheaper: a factor of 6 costs 6, but 2 and 3 cost only 5. So the answer is the sum of the prime factors of n."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/2-keys-keyboard/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [7], 1, "c477d4ea80bcc79a"], "submit": [1, "wrong_answer", [7], 1, "f481e7504ab63d8b"]}, "wrong_2.py": {"run": [1, "timeout", [12], null, null], "submit": [4, "timeout", [4], null, null]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [7], 1, "c477d4ea80bcc79a"], "submit": [1, "wrong_answer", [7], 1, "f481e7504ab63d8b"]}, "wrong_2.py": {"run": [1, "timeout", [12], null, null], "submit": [4, "timeout", [4], null, null]}},
+ "asked": true
 }

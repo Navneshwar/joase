@@ -38,6 +38,7 @@
   "Sort. Choose the first and second dish with two loops and skip values equal to the one just tried. Move two fingers inward for the rest, and skip equal values after every hit."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/4sum/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 3, 3, 3], 12], [[3, 3, 3, 3], [3, 3, 3, 3]], "1e6192b8cde33f1c"], "submit": [6, "wrong_answer", [[3, 3, 3, 3, 3], 12], [[3, 3, 3, 3], [3, 3, 3, 3]], "c2f4dff3e0a356e3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3, 3, 3, 3], 12], [], "e44db17941061375"], "submit": [8, "wrong_answer", [[3, 3, 3, 3, 3], 12], [], "9a976312e3fc9503"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 3, 3, 3], 12], [[3, 3, 3, 3], [3, 3, 3, 3]], "1e6192b8cde33f1c"], "submit": [6, "wrong_answer", [[3, 3, 3, 3, 3], 12], [[3, 3, 3, 3], [3, 3, 3, 3]], "c2f4dff3e0a356e3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3, 3, 3, 3], 12], [], "e44db17941061375"], "submit": [8, "wrong_answer", [[3, 3, 3, 3, 3], 12], [], "9a976312e3fc9503"]}},
+ "asked": true
 }

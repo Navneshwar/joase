@@ -36,6 +36,7 @@
   "Go through all edges from left to right. Add the houses that start, remove from the top of the heap those that have ended. The tallest one left gives the height. Write a point only if the height is new."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/the-skyline-problem/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[0, 2, 5], [2, 4, 5]]], [[0, 5]], "82072556555bb750"], "submit": [0, "wrong_answer", [[[1, 2, 1]]], [[1, 1]], "1f5a615de747c853"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[0, 2, 5], [2, 4, 5]]], [[0, 5], [2, 5], [4, 0]], "744f60bd028438ae"], "submit": [3, "wrong_answer", [[[0, 2, 5], [2, 4, 5]]], [[0, 5], [2, 5], [4, 0]], "4579e16d87be3339"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[0, 2, 5], [2, 4, 5]]], [[0, 5]], "82072556555bb750"], "submit": [0, "wrong_answer", [[[1, 2, 1]]], [[1, 1]], "1f5a615de747c853"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[0, 2, 5], [2, 4, 5]]], [[0, 5], [2, 5], [4, 0]], "744f60bd028438ae"], "submit": [3, "wrong_answer", [[[0, 2, 5], [2, 4, 5]]], [[0, 5], [2, 5], [4, 0]], "4579e16d87be3339"]}},
+ "asked": true
 }

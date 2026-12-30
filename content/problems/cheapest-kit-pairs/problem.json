@@ -36,6 +36,7 @@
   "Seed the heap with each candidate base's first cap. On a pop, advance just that base to its next cap."
  ],
  "wrong": {"wrong_1.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 2, 5], [1, 4], 4], [[0, 0], [0, 1]], "866322847fcf9898"], "submit": [4, "wrong_answer", [[2, 2, 5], [1, 4], 4], [[0, 0], [0, 1]], "184fefaff9e1e361"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 2, 5], [1, 4], 4], [[0, 0], [0, 1]], "866322847fcf9898"], "submit": [4, "wrong_answer", [[2, 2, 5], [1, 4], 4], [[0, 0], [0, 1]], "184fefaff9e1e361"]}},
+ "asked": true
 }

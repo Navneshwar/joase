@@ -33,9 +33,10 @@
   "With each plate, save the lowest number of the pile up to that plate. The question is then answered by the top plate."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 155. Min Stack", "url": "https://leetcode.com/problems/min-stack/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [["push 18", "push -9", "push 14", "push 5", "pop", "push -2", "low", "low"]], [-2, -2], "40a326dc325ff7ca"]}},
  "method": "matching-stack",
  "time": "O(1 per step)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Take the prefix ending after the right index. XOR it with the prefix before the left index to cancel earlier switches."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/xor-queries-of-a-subarray/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[6, 12, 5], [[1, 2], [0, 0], [0, 2]]], [12, 0, 10], "cfe773026d40d07f"], "submit": [0, "wrong_answer", [[1], [[0, 0]]], [0], "68ab58a78fb8b16b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[6, 12, 5], [[1, 2], [0, 0], [0, 2]]], [12, 0, 10], "cfe773026d40d07f"], "submit": [0, "wrong_answer", [[1], [[0, 0]]], [0], "68ab58a78fb8b16b"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Put one finger on each end, swap, and move both inward. Stop when they meet. If you went on, you would swap everything back."
  ],
  "wrong": {"wrong_1.py": "wrong_return", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-string/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["r", "g", "b"]], ["r", "g", "b"], "5925b7a3d00133a7"], "submit": [3, "wrong_answer", [["x", "y"]], ["x", "y"], "609a12e94fc7fb01"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["r", "g", "b"]], ["r", "g", "b"], "5925b7a3d00133a7"], "submit": [3, "wrong_answer", [["x", "y"]], ["x", "y"], "609a12e94fc7fb01"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["r", "g", "b"]], ["r", "g", "b"], "5925b7a3d00133a7"], "submit": [3, "wrong_answer", [["x", "y"]], ["x", "y"], "609a12e94fc7fb01"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["r", "g", "b"]], ["r", "g", "b"], "5925b7a3d00133a7"], "submit": [3, "wrong_answer", [["x", "y"]], ["x", "y"], "609a12e94fc7fb01"]}},
+ "asked": true
 }

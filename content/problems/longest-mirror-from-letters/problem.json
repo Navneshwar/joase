@@ -36,6 +36,7 @@
   "Count how many letters have no partner. All pairs can be used, and one single letter may stand in the middle."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-palindrome/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["Aa"], 0, "03e7d5ea7643e4aa"], "submit": [2, "wrong_answer", ["a"], 0, "27718b73d8a9d92f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["Aa"], 0, "03e7d5ea7643e4aa"], "submit": [2, "wrong_answer", ["a"], 0, "27718b73d8a9d92f"]}},
+ "asked": true
 }

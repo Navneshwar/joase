@@ -37,6 +37,7 @@
   "Put letters on a stack. If the new letter quarrels with the top, remove the top and do not add the new one. What is left on the stack is the answer."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/make-the-string-great/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aabb"], "", "17e319ee0715128f"], "submit": [8, "wrong_answer", ["aabb"], "", "234327035715de14"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["kbBKat"], "kKat", "a4d916ed3c9b4927"], "submit": [6, "wrong_answer", ["abBA"], "aA", "77916a5fe4f65167"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aabb"], "", "17e319ee0715128f"], "submit": [8, "wrong_answer", ["aabb"], "", "234327035715de14"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["kbBKat"], "kKat", "a4d916ed3c9b4927"], "submit": [6, "wrong_answer", ["abBA"], "aA", "77916a5fe4f65167"]}},
+ "asked": true
 }

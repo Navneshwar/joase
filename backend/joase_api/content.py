@@ -40,26 +40,18 @@ class Catalog:
         if packed.exists():
             self.problems = json.loads(packed.read_text(encoding="utf8"))
             return
-        names = root/"questions.json"
-        names = json.loads(names.read_text(encoding="utf8")) if names.exists() else {}
         links = root/"networks.json"
         links = json.loads(links.read_text(encoding="utf8")) if links.exists() else {}
         on_list = {}
         for plan in self.lists:
-            for slug in plan["questions"]:
-                on_list.setdefault(slug,[]).append(plan["id"])
+            for pid in plan["questions"]:
+                on_list.setdefault(pid,[]).append(plan["id"])
         self.problems = {}
         for path in (root/"problems").glob("*/problem.json"):
             p = json.loads(path.read_text(encoding="utf-8-sig"))
-            # Learners look for a question by the name it has in interviews. Our own title stays as the scene.
-            slug = p.get("also") or ((p.get("link") or {}).get("url") or "").rstrip("/").split("/")[-1]
-            known = names.get(slug)
-            p["lists"] = on_list.get(slug,[])
+            p["lists"] = on_list.get(p["id"],[])
             p["network"] = links.get(p["id"])
-            p["asked"] = known["site"] if known else None
-            if known:
-                p["scene"], p["title"] = p["title"], known["name"]
-                p["difficulty"] = known.get("level",p["difficulty"])
+            p["asked"] = p.get("asked",False)  # an interview question, not extra practice
             if p.get("tables"):
                 for key in ("starter","solution"):
                     p[key] = (path.parent / f"{key}.sql").read_text(encoding="utf-8-sig")

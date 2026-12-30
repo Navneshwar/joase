@@ -37,8 +37,9 @@
   "Split it near the middle and sort each half. Repeatedly link the smaller front node, then attach the remaining tail."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sort-list/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, -1, 4, -1]], [7, 4, -1, -1], "6a7b0aed24e16373"], "submit": [3, "wrong_answer", [[3, 7]], [7, 3], "f215ff928ead9470"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, -1, 4, -1]], [7, 4, -1, -1], "6a7b0aed24e16373"], "submit": [3, "wrong_answer", [[3, 7]], [7, 3], "f215ff928ead9470"]}},
+ "asked": true
 }

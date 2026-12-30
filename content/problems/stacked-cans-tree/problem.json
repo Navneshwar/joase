@@ -39,7 +39,8 @@
   "Go through the tree level by level and also put missing children into the queue. If a real node comes after a missing one, the tree is not complete."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/check-completeness-of-a-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 3, 9, null, 4]], true, "f1483dae6407968a"], "submit": [7, "wrong_answer", [[1, null, 2]], true, "da0d46d33d8f4a9f"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[1, 2, 3, 4, null, 5]], true, "a66ae8ccb9ef8571"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 3, 9, null, 4]], true, "f1483dae6407968a"], "submit": [7, "wrong_answer", [[1, null, 2]], true, "da0d46d33d8f4a9f"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[1, 2, 3, 4, null, 5]], true, "a66ae8ccb9ef8571"]}},
+ "asked": true
 }

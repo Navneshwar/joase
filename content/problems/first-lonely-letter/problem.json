@@ -31,9 +31,10 @@
   "Count every letter in the first walk. In the second walk, return the first position whose letter has a count of 1."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 387. First Unique Character in a String", "url": "https://leetcode.com/problems/first-unique-character-in-a-string/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["noon"], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [""], 0, "7f109e478225a5f8"]}},
  "method": "counting",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

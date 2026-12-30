@@ -37,6 +37,7 @@
   "Pairs flip the tab twice. A square has one divisor paired with itself, so count the positive squares up to the last locker."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/bulb-switcher/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [1], 0, "6b3fbd323b126e1c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [1], 0, "6b3fbd323b126e1c"]}},
+ "asked": true
 }

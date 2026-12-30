@@ -79,7 +79,7 @@ export function SettingsPage({ state, say, change, refresh }: { state: State; sa
         <div className="row"><button onClick={() => openLink('https://github.com/Navneshwar/joase/blob/main/PRIVACY.md').catch(e => say(null, e.message))}>Read all about privacy</button></div>
       </fieldset>
       <fieldset><legend>Licences</legend>
-        <p>JOASE is free and open source, under the MIT licence. The 68 questions adapted from the CSES Problem Set by Antti Laaksonen and others are under CC BY-NC-SA 4.0, so they may not be sold. JOASE is not connected with LeetCode, NeetCode, DataLemur, GeeksforGeeks, HackerRank or CSES. All names belong to their owners.</p>
+        <p>JOASE is free and open source, under the MIT licence. The 68 questions adapted from the CSES Problem Set by Antti Laaksonen and others are under CC BY-NC-SA 4.0, so they may not be sold. JOASE is not connected with CSES, with any other practice website or with any company.</p>
         {licences
           ? <pre tabIndex={0} aria-label="Licences of the software in JOASE" style={{ maxHeight: 360 }}>{licences}</pre>
           : <div className="row"><button onClick={() => import('../../licenses.txt?raw').then(m => setLicences(m.default)).catch(e => say(null, e.message))}>Show the licences of the software in JOASE</button></div>}

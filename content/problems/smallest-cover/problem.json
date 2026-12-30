@@ -31,9 +31,10 @@
   "Track how many of each letter are still missing. When nothing is missing, store the stretch if it is the shortest and move the left end on until something is missing again."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 76. Minimum Window Substring", "url": "https://leetcode.com/problems/minimum-window-substring/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", ["ab", "b"], "ab", "612d32121f3c909e"]}},
  "method": "stretching-window",
  "time": "O(n + m)",
- "space": "O(alphabet)"
+ "space": "O(alphabet)",
+ "asked": true
 }

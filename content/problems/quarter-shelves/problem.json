@@ -38,6 +38,7 @@
   "For each candidate, find its first occurrence by binary search. If the same label is still there a quarter-length farther on, its run is long enough."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/element-appearing-more-than-25-in-sorted-array/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [13, "wrong_answer", [[1, 2, 3, 3, 4, 4, 4, 8]], 3, "ff0e40e09f5c3c1b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [13, "wrong_answer", [[1, 2, 3, 3, 4, 4, 4, 8]], 3, "ff0e40e09f5c3c1b"]}},
+ "asked": true
 }

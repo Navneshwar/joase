@@ -36,6 +36,7 @@
   "Sort the kinds by books per box, largest first. Load as many of each as there are and as fit."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-units-on-a-truck/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[2, 5], [4, 3], [1, 6]], 4], 12, "f96922d6966bc2c3"], "submit": [7, "wrong_answer", [[[2, 5], [4, 3], [1, 6]], 4], 12, "07ccf6947da32bf8"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[5, 10]], 3], 0, "1305a62bf7f3576a"], "submit": [3, "wrong_answer", [[[5, 10]], 3], 0, "07f5de188e1fdbd1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[2, 5], [4, 3], [1, 6]], 4], 12, "f96922d6966bc2c3"], "submit": [7, "wrong_answer", [[[2, 5], [4, 3], [1, 6]], 4], 12, "07ccf6947da32bf8"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[5, 10]], 3], 0, "1305a62bf7f3576a"], "submit": [3, "wrong_answer", [[[5, 10]], 3], 0, "07f5de188e1fdbd1"]}},
+ "asked": true
 }

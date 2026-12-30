@@ -36,6 +36,7 @@
   "Count the letters of the text. Walk through order and write each letter count times. Then add the letters that are not in order."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/custom-sort-string/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["tap", "patxat"], "tapx", "f8d331ccf768c150"], "submit": [4, "wrong_answer", ["ac", "cagag"], "acgg", "ee7a9cd72e3a4bcb"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["z", "abc"], "", "b7ec3a2fb231ce7a"], "submit": [3, "wrong_answer", ["z", "abc"], "", "10b091bdee3b1e00"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["tap", "patxat"], "tapx", "f8d331ccf768c150"], "submit": [4, "wrong_answer", ["ac", "cagag"], "acgg", "ee7a9cd72e3a4bcb"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["z", "abc"], "", "b7ec3a2fb231ce7a"], "submit": [3, "wrong_answer", ["z", "abc"], "", "10b091bdee3b1e00"]}},
+ "asked": true
 }

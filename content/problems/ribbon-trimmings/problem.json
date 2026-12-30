@@ -39,6 +39,7 @@
   "Keep matching ends and use the inner cost. For different ends, pay one deletion and take the cheaper of the two shorter intervals."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/valid-palindrome-iii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["lanternl", 3], false, "680a8168a4d5faaf"], "submit": [10, "wrong_answer", ["az", 1], false, "091c4b1aebf9cdee"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["lanternl", 3], false, "680a8168a4d5faaf"], "submit": [10, "wrong_answer", ["az", 1], false, "091c4b1aebf9cdee"]}},
+ "asked": true
 }

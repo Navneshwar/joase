@@ -37,6 +37,7 @@
   "Keep a stack of heights that rise. When a lower house comes, close all taller boards: their width runs from where they began to here. The lower one inherits the earliest start of those it replaced. A height of 0 at the end closes the rest."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 4]], 0, "32fdbaeb1dd712a6"], "submit": [7, "wrong_answer", [[3]], 0, "471df8e2003b5929"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[2, 2, 2]], 2, "93ee4dcee81837e3"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 4]], 0, "32fdbaeb1dd712a6"], "submit": [7, "wrong_answer", [[3]], 0, "471df8e2003b5929"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[2, 2, 2]], 2, "93ee4dcee81837e3"]}},
+ "asked": true
 }

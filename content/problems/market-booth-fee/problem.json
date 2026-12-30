@@ -38,6 +38,7 @@
   "An empty booth can wait or sell yesterday's item. A booth holding stock can wait or buy using yesterday's empty-state cash."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 6, 5, 9], 3], 8, "ee1d6c63d33a7fee"], "submit": [8, "wrong_answer", [[1, 50, 1], 1], 49, "0fa401f915672a29"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 6, 5, 9], 3], 8, "ee1d6c63d33a7fee"], "submit": [8, "wrong_answer", [[1, 50, 1], 1], 49, "0fa401f915672a29"]}},
+ "asked": true
 }

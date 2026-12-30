@@ -30,8 +30,9 @@
   "Use CASE WHEN with both conditions, give the pay in one case and 0 otherwise. Without ELSE you would get NULL."
  ],
  "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/calculate-special-bonus/"},
+ "link": null,
  "tables": [{"name": "Clerk", "columns": [["id", "INT"], ["name", "TEXT"], ["pay", "INT"]], "note": "`id` is unique."}],
  "columns": ["id", "bonus"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Clerk": [[1, "Ann", 300], [2, "Bo", 400], [3, "Mia", 500], [5, "Tom", 250]]}], [[1, 300], [2, null], [3, null], [5, 250]], "000768ac3d7d9228"], "submit": [2, "wrong_answer", [{"Clerk": [[9, "Mo", 5]]}], [[9, null]], "ca3167c86253972a"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Clerk": [[1, "Ann", 300], [2, "Bo", 400], [3, "Mia", 500], [5, "Tom", 250]]}], [[1, 300], [2, 0], [3, 0], [5, 0]], "82de31b97670b297"], "submit": [4, "wrong_answer", [{"Clerk": [[9, "TOM", 5], [3, "Tim", 7]]}], [[3, 0], [9, 0]], "acf873b17ab3e282"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Clerk": [[1, "Ann", 300], [2, "Bo", 400], [3, "Mia", 500], [5, "Tom", 250]]}], [[1, 300], [2, null], [3, null], [5, 250]], "000768ac3d7d9228"], "submit": [2, "wrong_answer", [{"Clerk": [[9, "Mo", 5]]}], [[9, null]], "ca3167c86253972a"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Clerk": [[1, "Ann", 300], [2, "Bo", 400], [3, "Mia", 500], [5, "Tom", 250]]}], [[1, 300], [2, 0], [3, 0], [5, 0]], "82de31b97670b297"], "submit": [4, "wrong_answer", [{"Clerk": [[9, "TOM", 5], [3, "Tim", 7]]}], [[3, 0], [9, 0]], "acf873b17ab3e282"]}},
+ "asked": true
 }

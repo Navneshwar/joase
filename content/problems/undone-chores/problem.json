@@ -30,8 +30,9 @@
   "Start each chore with its number of parts, then count down to 1. That gives every part. Join the done ones with LEFT JOIN and keep the rows without a partner."
  ],
  "wrong": {"wrong_1.sql": "off_by_one", "wrong_2.sql": "wrong_join"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-subtasks-that-did-not-execute/"},
+ "link": null,
  "tables": [{"name": "Chore", "columns": [["id", "INT"], ["parts", "INT"]], "note": "`id` is unique. A chore has parts numbered 1 to `parts`, between 1 and 20."}, {"name": "Done", "columns": [["chore_id", "INT"], ["part", "INT"]], "note": "Both columns together are unique. Every row is a real part of a real chore."}],
  "columns": ["chore_id", "part"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Chore": [[5, 2], [6, 3], [8, 2]], "Done": [[5, 1], [5, 2], [6, 3]]}], [[8, 2], [6, 2]], "eede21a8fb078f34"], "submit": [3, "wrong_answer", [{"Chore": [[5, 2], [6, 3], [8, 2]], "Done": [[5, 1], [5, 2], [6, 3]]}], [[8, 2], [6, 2]], "34835fe8826efaac"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Chore": [[5, 2], [6, 3], [8, 2]], "Done": [[5, 1], [5, 2], [6, 3]]}], [], "e44db17941061375"], "submit": [3, "wrong_answer", [{"Chore": [[5, 2], [6, 3], [8, 2]], "Done": [[5, 1], [5, 2], [6, 3]]}], [], "5074f4dc33c12277"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Chore": [[5, 2], [6, 3], [8, 2]], "Done": [[5, 1], [5, 2], [6, 3]]}], [[8, 2], [6, 2]], "eede21a8fb078f34"], "submit": [3, "wrong_answer", [{"Chore": [[5, 2], [6, 3], [8, 2]], "Done": [[5, 1], [5, 2], [6, 3]]}], [[8, 2], [6, 2]], "34835fe8826efaac"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Chore": [[5, 2], [6, 3], [8, 2]], "Done": [[5, 1], [5, 2], [6, 3]]}], [], "e44db17941061375"], "submit": [3, "wrong_answer", [{"Chore": [[5, 2], [6, 3], [8, 2]], "Done": [[5, 1], [5, 2], [6, 3]]}], [], "5074f4dc33c12277"]}},
+ "asked": true
 }

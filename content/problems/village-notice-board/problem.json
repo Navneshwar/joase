@@ -36,6 +36,7 @@
   "Store the notes per person with the time. To read, put the newest note of each followed person in a heap. Take out the newest one, and put in the note before it from the same person. Stop after 10."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/design-twitter/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["post", 3, 11], ["follow", 4, 3], ["read", 4], ["post", 4, 12], ["post", 3, 13], ["read", 4], ["unfollow", 4, 3], ["read", 4]]], [[11], [13, 11], []], "c6f7c73355bf85dc"], "submit": [5, "wrong_answer", [[["post", 3, 11], ["follow", 4, 3], ["read", 4], ["post", 4, 12], ["post", 3, 13], ["read", 4], ["unfollow", 4, 3], ["read", 4]]], [[11], [13, 11], []], "8a091d4412e2186b"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["post", 1, 0], ["post", 1, 1], ["post", 1, 2], ["post", 1, 3], ["post", 1, 4], ["post", 1, 5], ["post", 1, 6], ["post", 1, 7], ["post", 1, 8], ["post", 1, 9], ["post", 1, 10], ["post", 1, 11], ["read", 1]]], [[11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]], "9a2b0df0d644c774"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["post", 3, 11], ["follow", 4, 3], ["read", 4], ["post", 4, 12], ["post", 3, 13], ["read", 4], ["unfollow", 4, 3], ["read", 4]]], [[11], [13, 11], []], "c6f7c73355bf85dc"], "submit": [5, "wrong_answer", [[["post", 3, 11], ["follow", 4, 3], ["read", 4], ["post", 4, 12], ["post", 3, 13], ["read", 4], ["unfollow", 4, 3], ["read", 4]]], [[11], [13, 11], []], "8a091d4412e2186b"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["post", 1, 0], ["post", 1, 1], ["post", 1, 2], ["post", 1, 3], ["post", 1, 4], ["post", 1, 5], ["post", 1, 6], ["post", 1, 7], ["post", 1, 8], ["post", 1, 9], ["post", 1, 10], ["post", 1, 11], ["read", 1]]], [[11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]], "9a2b0df0d644c774"]}},
+ "asked": true
 }

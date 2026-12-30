@@ -34,6 +34,7 @@
   "Keep three sets: used columns and used diagonals of both kinds. A cell is free if its column, row - col and row + col are all new. Add them, go to the next row, and take them out again afterwards."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/n-queens-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "error", [4], null, "3f83d95d43356758"], "submit": [2, "error", [4], null, "8f62399d6727214b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [4], 0, "32fdbaeb1dd712a6"], "submit": [4, "wrong_answer", [4], 0, "63ddfee87c17015a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "error", [4], null, "3f83d95d43356758"], "submit": [2, "error", [4], null, "8f62399d6727214b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [4], 0, "32fdbaeb1dd712a6"], "submit": [4, "wrong_answer", [4], 0, "63ddfee87c17015a"]}},
+ "asked": true
 }

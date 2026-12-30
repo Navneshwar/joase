@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
  "link": null,
- "also": "three-friends-prices",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 20], [6, 21], [7, 22]], [22, 21, 20], "940f52775c3ed854"], "submit": [10, "wrong_answer", [[1, 10], [10, 1], [5, 6]], [10, 10, 6], "23a7e463f389301b"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 20], [6, 21], [7, 22]], [5, 6, 7], "db54aaa62f9e13d8"], "submit": [2, "wrong_answer", [[1], [2], [3]], [1, 2, 3], "e0aae91c154e3d50"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 20], [6, 21], [7, 22]], [22, 21, 20], "940f52775c3ed854"], "submit": [10, "wrong_answer", [[1, 10], [10, 1], [5, 6]], [10, 10, 6], "23a7e463f389301b"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 20], [6, 21], [7, 22]], [5, 6, 7], "db54aaa62f9e13d8"], "submit": [2, "wrong_answer", [[1], [2], [3]], [1, 2, 3], "e0aae91c154e3d50"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Count each letter in the magazine. For every letter of the poster take one away. If none is left, the answer is False."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/ransom-note/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["oo", "on"], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", ["oo", "on"], true, "912a1a5a57080d9e"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["oo", "on"], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", ["oo", "on"], true, "912a1a5a57080d9e"]}},
+ "asked": true
 }

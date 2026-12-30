@@ -39,7 +39,8 @@
   "Write a function that reads one part. If it is #, it returns nothing. Otherwise it makes a node, calls itself for the left side and then for the right side. When the left call is done, the reading position is exactly at the start of the right side."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"},
+ "link": null,
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["5,2,#,#,#"], [5, null, 2], "e3d244c07ccdf3c5"], "submit": [2, "wrong_answer", ["5,2,#,#,#"], [5, null, 2], "81925947062686b9"]}, "wrong_2.py": {"run": null, "submit": [6, "error", ["-12,3,#,#,-4,#,#"], null, "51c2c3469b4314ed"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["5,2,#,#,#"], [5, null, 2], "e3d244c07ccdf3c5"], "submit": [2, "wrong_answer", ["5,2,#,#,#"], [5, null, 2], "81925947062686b9"]}, "wrong_2.py": {"run": null, "submit": [6, "error", ["-12,3,#,#,-4,#,#"], null, "51c2c3469b4314ed"]}},
+ "asked": true
 }

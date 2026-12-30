@@ -36,7 +36,8 @@
   "Picking the root forces both children to rest. Resting the root leaves each child free to take its better option."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/house-robber-iii/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 4, 5, 3, null, -2, 4]], 20, "eb567d74763a14e5"], "submit": [4, "wrong_answer", [[4, null, 2]], 6, "fb80f8c9083d2b47"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 4, 5, 3, null, -2, 4]], 20, "eb567d74763a14e5"], "submit": [4, "wrong_answer", [[4, null, 2]], 6, "fb80f8c9083d2b47"]}},
+ "asked": true
 }

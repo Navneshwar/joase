@@ -31,8 +31,9 @@
   "Compare each code with its two immediate predecessors. Remove duplicate codes after finding the triples."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/consecutive-numbers/"},
+ "link": null,
  "tables": [{"name": "Bell", "columns": [["seq", "INT"], ["code", "INT"]], "note": "Unique sequence number. Codes are non-NULL integers. All columns are non-NULL."}],
  "columns": ["code"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Bell": [[2, 6], [4, 6], [9, 6], [10, 6], [14, 3], [20, 3]]}], [[6], [3]], "24085c27619edaec"], "submit": [4, "wrong_answer", [{"Bell": [[2, 6], [4, 6], [9, 6], [10, 6], [14, 3], [20, 3]]}], [[6], [3]], "c2e977d295107403"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Bell": [[2, 6], [4, 6], [9, 6], [10, 6], [14, 3], [20, 3]]}], [[6], [3]], "24085c27619edaec"], "submit": [4, "wrong_answer", [{"Bell": [[2, 6], [4, 6], [9, 6], [10, 6], [14, 3], [20, 3]]}], [[6], [3]], "c2e977d295107403"]}},
+ "asked": true
 }

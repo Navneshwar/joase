@@ -1,6 +1,6 @@
 {
  "id": "movie-festival",
- "title": "Movie Festival",
+ "title": "A Day at the Cinema",
  "topic": "greedy",
  "order": 3,
  "difficulty": "medium",
@@ -36,5 +36,5 @@
  "method": "sort-then-pick",
  "time": "O(n log n)",
  "space": "O(n)",
- "also": "maximum-length-of-pair-chain"
+ "asked": true
 }

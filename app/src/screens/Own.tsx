@@ -107,7 +107,7 @@ function Form({ start, id, note, warnings, go, say, close, again }: { start: Own
       <form className="add" onSubmit={save}>
         <Switch label="Language" value={form.kind} options={TRACKS} onChange={kind => set({ kind })} />
         <label>Title {!sql && <small>Optional if the question below has one</small>}<input maxLength={120} required={sql} value={form.title} onChange={e => set({ title: e.target.value })} /></label>
-        <label>The question {!sql && <small>You can paste a whole question from LeetCode, from its title to the constraints. JOASE turns the examples into tests.</small>}
+        <label>The question {!sql && <small>You can paste a whole question from a website or a worksheet, from its title to the constraints. JOASE turns the examples into tests.</small>}
           <textarea className="words" required rows={sql ? 6 : 12} maxLength={40000} placeholder={sql ? 'Which guests have never ordered a meal? Return their names.' : 'What the question asks\n\nExample 1:\nInput: nums = [4,6], target = 10\nOutput: [0,1]\n\nConstraints:\n2 <= nums.length'} value={form.statement} onChange={e => set({ statement: e.target.value })} /></label>
         {sql ? <>
           <label>The tables with some rows <small>JOASE makes more tests by leaving rows out.</small>
@@ -126,7 +126,7 @@ function Form({ start, id, note, warnings, go, say, close, again }: { start: Own
         <label>Link to the original <small>Optional</small><input type="url" placeholder="https://" value={form.link} onChange={e => set({ link: e.target.value })} /></label>
         {error && <p className="wrong" role="alert">{error}</p>}
         <div className="row"><button className="main" disabled={busy}>{id ? 'Save and solve' : 'Add and solve'}</button><button type="button" onClick={close}>Cancel</button></div>
-        {!sql && <p className="soft">Works with numbers, text, lists, linked lists and binary trees. It also takes questions that ask you to design a class, such as LRU Cache: paste the class it starts with.</p>}
+        {!sql && <p className="soft">Works with numbers, text, lists, linked lists and binary trees. It also takes questions that ask you to design a class, such as a stack or a cache: paste the class it starts with.</p>}
       </form>
     </div>
   )

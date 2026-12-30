@@ -44,13 +44,16 @@ def test_every_problem_has_a_method_page_and_every_page_has_problems(client):
     assert client.get("/api/methods/nope").status_code == 404
 
 
-def test_interview_questions_carry_their_real_name(client):
+def test_questions_have_our_own_titles_and_no_foreign_links(client):
     every = {p["id"]: p for p in client.get("/api/problems").json()}
-    assert every["two-price-tags"]["title"] == "Two Sum" and every["two-price-tags"]["asked"] == "LeetCode 1"
-    assert every["counting-rooms"]["title"] == "Number of Islands" and every["counting-rooms"]["difficulty"] == "medium"
+    assert every["two-price-tags"]["title"] == "Two Price Tags" and every["counting-rooms"]["title"] == "Rooms on the Floor Plan"
+    assert len({p["title"].lower() for p in every.values()}) == len(every)
+    links = {i: p.get("link") for i, p in client.app.state.catalog.problems.items()}
+    # Only an adapted text names its source, because its licence asks for that.
+    assert all(x is None or x["title"].startswith("From CSES") and x["url"].startswith("https://cses.fi/") for x in links.values())
+    assert sum(x is not None for x in links.values()) == 68
     asked = [p for p in every.values() if p["asked"]]
-    # Without a real name it must be one of the CSES classics.
-    assert all("cses.fi" in client.app.state.catalog.problems[p["id"]]["link"]["url"] for p in every.values() if not p["asked"])
+    assert all(links[p["id"]] for p in every.values() if not p["asked"])
     assert len(asked) >= 436 and sum(p["lang"] == "sql" for p in asked) >= 100
 
 
@@ -300,7 +303,7 @@ def test_replay_of_a_change_ends_with_the_table():
 
 def test_study_lists_are_complete(client):
     every = client.get("/api/problems").json()
-    assert {x["id"]: sum(x["id"] in p["lists"] for p in every) for x in client.get("/api/lists").json()} == {"blind-75": 75, "neetcode-150": 150, "grind-75": 75, "leetcode-75": 75, "top-150": 150, "top-sql-50": 50}
+    assert {x["id"]: sum(x["id"] in p["lists"] for p in every) for x in client.get("/api/lists").json()} == {"first-75": 75, "core-150": 150, "sql-50": 50}
 
 
 def test_two_way_links_have_no_arrows(client):

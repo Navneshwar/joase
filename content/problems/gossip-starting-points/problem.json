@@ -37,6 +37,7 @@
   "Collect all friends who appear as b in a pair. Everybody else must be told. This is enough: without circles, every way back ends at such a friend."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [2, [[1, 0]]], [0], "bd2ef4f2d72263f3"], "submit": [1, "wrong_answer", [2, [[1, 0]]], [0], "f515246fa133bde1"]}, "wrong_2.py": {"run": [1, "wrong_answer", [5, [[0, 2], [4, 2], [2, 3]]], [1, 4], "2ade33c4e6c89e43"], "submit": [1, "wrong_answer", [2, []], [1], "20d455f1169b6d8c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [2, [[1, 0]]], [0], "bd2ef4f2d72263f3"], "submit": [1, "wrong_answer", [2, [[1, 0]]], [0], "f515246fa133bde1"]}, "wrong_2.py": {"run": [1, "wrong_answer", [5, [[0, 2], [4, 2], [2, 3]]], [1, 4], "2ade33c4e6c89e43"], "submit": [1, "wrong_answer", [2, []], [1], "20d455f1169b6d8c"]}},
+ "asked": true
 }

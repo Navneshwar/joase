@@ -38,6 +38,7 @@
   "Remove the pair with more points first, with a stack that compares its top with the new letter. Then remove the other pair from what is left. Add up the points."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-score-from-removing-substrings/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cabbaa", 2, 6], 8, "ee1d6c63d33a7fee"], "submit": [8, "wrong_answer", ["ab", 3, 9], 9, "2bf79100147daf66"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["abab", 5, 1], 11, "faeb099895015917"], "submit": [5, "wrong_answer", ["abab", 5, 1], 11, "2884f2e30948c407"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cabbaa", 2, 6], 8, "ee1d6c63d33a7fee"], "submit": [8, "wrong_answer", ["ab", 3, 9], 9, "2bf79100147daf66"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["abab", 5, 1], 11, "faeb099895015917"], "submit": [5, "wrong_answer", ["abab", 5, 1], 11, "2884f2e30948c407"]}},
+ "asked": true
 }

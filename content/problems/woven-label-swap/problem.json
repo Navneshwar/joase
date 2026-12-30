@@ -37,6 +37,7 @@
   "Accept a perfect match immediately. Otherwise there must be two mismatches, with their letters in opposite orders."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["ab", "cd"], true, "0d72d0695e8a02b9"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["ab", "cd"], true, "0d72d0695e8a02b9"]}},
+ "asked": true
 }

@@ -55,7 +55,7 @@ export function Practice({ state, topic: first, go, say, still }: { state: State
           <>
             <button className="main" onClick={() => { setReading(true); say('point', 'Read this, then play the example beside it.') }}>Read the lesson</button>
             <ProblemList rows={known} open={open} />
-            {extra.length > 0 && <details><summary>Extra practice from CSES</summary><ProblemList rows={extra} open={open} /></details>}
+            {extra.length > 0 && <details><summary>Extra practice</summary><ProblemList rows={extra} open={open} /></details>}
           </>
         )}
       </section>

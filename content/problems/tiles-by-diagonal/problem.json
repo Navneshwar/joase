@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
  "link": null,
- "also": "tiles-by-diagonal",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[4], [6]]], [[4], [6]], "2ad27b30c49551cc"], "submit": [3, "wrong_answer", [[[4], [6]]], [[4], [6]], "a226cd60b90e487a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[4], [6]]], [[4], [6]], "4ddfcf3b828b0d5e"], "submit": [1, "wrong_answer", [[[4], [6]]], [[4], [6]], "b8b0dade45663863"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[4], [6]]], [[4], [6]], "2ad27b30c49551cc"], "submit": [3, "wrong_answer", [[[4], [6]]], [[4], [6]], "a226cd60b90e487a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[4], [6]]], [[4], [6]], "4ddfcf3b828b0d5e"], "submit": [1, "wrong_answer", [[[4], [6]]], [[4], [6]], "b8b0dade45663863"]}},
+ "asked": true
 }

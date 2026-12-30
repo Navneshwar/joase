@@ -36,6 +36,7 @@
   "Add the current digit to the carry. Save the remainder modulo ten, then continue with the quotient. Unpack any remaining carry after the first digit."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/add-to-array-form-of-integer/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2], 406], [0, 8], "1f8febb6d2bc06a4"], "submit": [9, "wrong_answer", [[2], 406], [0, 8], "de972e897e0769a2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2], 406], [0, 8], "1f8febb6d2bc06a4"], "submit": [9, "wrong_answer", [[2], 406], [0, 8], "de972e897e0769a2"]}},
+ "asked": true
 }

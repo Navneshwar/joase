@@ -35,7 +35,8 @@
   "Let the function return the longest walk of equal numbers going down. It grows by 1 if the child has the same number, otherwise it is 0. Compare left + right with the best value, but return only the larger one."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-univalue-path/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[2, 1, 2, null, 2, 1, 2, 1, null, null, 1, 2, null, null, 1, 2, 1, 1, 2, 1, 1, 1, null, null, 1, 1, 1, 2, 2, 1, 1, null, 1, 2, null, 1, 1, 1, null, null, 2, null, 1, 2, null, 2, 2, 2, 2, 1, 2, 1, 2, null, null, 1, null, 1, null, 2, null, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 1, 2, null, null, 2, 2, 1, 2, 1]], 8, "f222a56f3a0bd218"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 4, 4, 4, 1, null, 4]], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [[4, 4, 4, 4, 1, null, 4]], 2, "83696aea4c033660"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[2, 1, 2, null, 2, 1, 2, 1, null, null, 1, 2, null, null, 1, 2, 1, 1, 2, 1, 1, 1, null, null, 1, 1, 1, 2, 2, 1, 1, null, 1, 2, null, 1, 1, 1, null, null, 2, null, 1, 2, null, 2, 2, 2, 2, 1, 2, 1, 2, null, null, 1, null, 1, null, 2, null, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 1, 2, null, null, 2, 2, 1, 2, 1]], 8, "f222a56f3a0bd218"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 4, 4, 4, 1, null, 4]], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [[4, 4, 4, 4, 1, null, 4]], 2, "83696aea4c033660"]}},
+ "asked": true
 }

@@ -38,6 +38,7 @@
   "Each move preserves the number of copies of each color. Matching all the counts is sufficient because adjacent swaps can move each needed color into place."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/make-two-arrays-equal-by-reversing-subarrays/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5, 2], [2, 2, 5]], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", [[5, 5, 2], [2, 2, 5]], true, "77fd60481ade1087"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5, 2], [2, 2, 5]], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", [[5, 5, 2], [2, 2, 5]], true, "77fd60481ade1087"]}},
+ "asked": true
 }

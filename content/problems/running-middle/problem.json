@@ -33,9 +33,10 @@
   "Keep the lower half in a heap that gives its largest, and the upper half in one that gives its smallest. Pass each new number through both and keep the sizes balanced."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 295. Find Median from Data Stream", "url": "https://leetcode.com/problems/find-median-from-data-stream/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 1, 8]], [5.0, 3.0, 8.0], "ebf4a769711b5867"], "submit": [5, "wrong_answer", [[5, 1, 8]], [5.0, 3.0, 8.0], "ff72af6f1c0dcd34"]}},
  "method": "two-heaps",
  "time": "O(n log n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

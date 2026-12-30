@@ -36,6 +36,7 @@
   "Count the hits. For all other places count the digits of the code and of the guess separately. For each digit the smaller count is the number of misplaced ones."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/bulls-and-cows/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["1122", "1111"], [2, 2], "822baf59c09bd295"], "submit": [7, "wrong_answer", ["1122", "1111"], [2, 2], "e50ce80c32473edc"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["1122", "1111"], [2, 2], "822baf59c09bd295"], "submit": [7, "wrong_answer", ["1122", "1111"], [2, 2], "e50ce80c32473edc"]}},
+ "asked": true
 }

@@ -38,6 +38,7 @@
   "Check only the square above and the one to the left. Each seam found this way removes two units."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/island-perimeter/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [0, 1]]], 10, "979fd4157a7b230b"], "submit": [4, "wrong_answer", [[[1, 1], [0, 1]]], 10, "e6114753bf8f216c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [0, 1]]], 10, "979fd4157a7b230b"], "submit": [4, "wrong_answer", [[[1, 1], [0, 1]]], 10, "e6114753bf8f216c"]}},
+ "asked": true
 }

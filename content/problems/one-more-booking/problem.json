@@ -38,6 +38,7 @@
   "Copy what ends before the new start. Let everything that touches stretch the new booking. Then add the rest."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/insert-interval/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 2], [4, 6]], [6, 8]], [[1, 2], [4, 6], [6, 8]], "35f8730a8f6511f7"], "submit": [12, "wrong_answer", [[[1, 2], [4, 6]], [6, 8]], [[1, 2], [4, 6], [6, 8]], "5efa96199be939ef"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[2, 4], [7, 8]], [3, 6]], [[2, 4], [7, 8]], "61d2ebd9bc548174"], "submit": [5, "wrong_answer", [[[2, 4], [7, 8]], [3, 6]], [[2, 4], [7, 8]], "db4043fd19f6d322"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 2], [4, 6]], [6, 8]], [[1, 2], [4, 6], [6, 8]], "35f8730a8f6511f7"], "submit": [12, "wrong_answer", [[[1, 2], [4, 6]], [6, 8]], [[1, 2], [4, 6], [6, 8]], "5efa96199be939ef"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[2, 4], [7, 8]], [3, 6]], [[2, 4], [7, 8]], "61d2ebd9bc548174"], "submit": [5, "wrong_answer", [[[2, 4], [7, 8]], [3, 6]], [[2, 4], [7, 8]], "db4043fd19f6d322"]}},
+ "asked": true
 }

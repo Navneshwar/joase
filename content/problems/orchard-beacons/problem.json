@@ -36,7 +36,8 @@
   "Install a beacon if a child still needs light. After the walk, check whether the root needs its own beacon."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-tree-cameras/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[0]], 0, "27665113129b42a8"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[0]], 0, "27665113129b42a8"]}},
+ "asked": true
 }

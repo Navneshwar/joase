@@ -38,6 +38,7 @@
   "Look up the two sizes exactly the gap away. Add their counts before recording the current button."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[9, 5, 9, 13], 4], 3, "468e3586580d700f"], "submit": [8, "wrong_answer", [[12, 7], 5], 0, "7acbc9497df9899f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[9, 5, 9, 13], 4], 3, "468e3586580d700f"], "submit": [8, "wrong_answer", [[12, 7], 5], 0, "7acbc9497df9899f"]}},
+ "asked": true
 }

@@ -42,6 +42,7 @@
   "Try every place for the first cut. Without a swap, the start of a must become the start of b. With a swap, it must become the end of b. Ask the same question for both parts and remember the answers."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/scramble-string/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["stone", "nesto"], false, "680a8168a4d5faaf"], "submit": [6, "wrong_answer", ["ab", "ba"], false, "4190eb5f30ab9485"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["abcd", "bdac"], true, "73ac9bc040000cf2"], "submit": [14, "wrong_answer", ["abcd", "bdac"], true, "be4f23c671819a52"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["stone", "nesto"], false, "680a8168a4d5faaf"], "submit": [6, "wrong_answer", ["ab", "ba"], false, "4190eb5f30ab9485"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["abcd", "bdac"], true, "73ac9bc040000cf2"], "submit": [14, "wrong_answer", ["abcd", "bdac"], true, "be4f23c671819a52"]}},
+ "asked": true
 }

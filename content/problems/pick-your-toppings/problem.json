@@ -31,9 +31,10 @@
   "Save the current selection. Then try each later topping: add it, go on from there, and take it off again."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 78. Subsets", "url": "https://leetcode.com/problems/subsets/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2]], [[], [1], [1, 2], [2], [2, 2]], "0d02e912ff853624"], "submit": [2, "wrong_answer", [[1, 2]], [[], [1], [1, 2], [2], [2, 2]], null]}},
  "method": "choose-or-skip",
  "time": "O(n · 2ⁿ)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

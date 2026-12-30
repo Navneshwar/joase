@@ -36,6 +36,7 @@
   "With a sliding window it is easy to count runs with at most a given number of odd houses: each end adds the length of its window. Count for k and for k - 1 and subtract."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-number-of-nice-subarrays/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 4, 6], 1], 6, "ab4137fa989dd494"], "submit": [4, "wrong_answer", [[2, 4, 6], 1], 6, "0a78afb9dc849211"]}, "wrong_2.py": {"run": null, "submit": [4, "wrong_answer", [[2, 2], 0], 2, "c0f9463df6baa18c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 4, 6], 1], 6, "ab4137fa989dd494"], "submit": [4, "wrong_answer", [[2, 4, 6], 1], 6, "0a78afb9dc849211"]}, "wrong_2.py": {"run": null, "submit": [4, "wrong_answer", [[2, 2], 0], 2, "c0f9463df6baa18c"]}},
+ "asked": true
 }

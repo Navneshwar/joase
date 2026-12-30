@@ -39,6 +39,7 @@
   "For each budget track the best balance while holding and while empty. Process larger budgets first so buys use the previous day's balance."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[8, 2, 7, 1, 6], 1], 0, "c8fde5340d10592b"], "submit": [9, "wrong_answer", [[8, 2, 7, 1, 6], 1], 0, "cb6e6a46d0322693"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[8, 2, 7, 1, 6], 1], 0, "c8fde5340d10592b"], "submit": [9, "wrong_answer", [[8, 2, 7, 1, 6], 1], 0, "cb6e6a46d0322693"]}},
+ "asked": true
 }

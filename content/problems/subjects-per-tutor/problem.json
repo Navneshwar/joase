@@ -30,8 +30,9 @@
   "GROUP BY collects the rows of a tutor. `COUNT(DISTINCT ...)` ignores repeats inside a group."
  ],
  "wrong": {"wrong_1.sql": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/"},
+ "link": null,
  "tables": [{"name": "Lesson", "columns": [["tutor_id", "INT"], ["subject_id", "INT"], ["room", "INT"]], "note": "`subject_id` and `room` together are unique. A tutor can teach a subject in several rooms."}],
  "columns": ["tutor_id", "subjects"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Lesson": [[4, 7, 1], [4, 7, 2], [4, 9, 1], [6, 8, 3]]}], [[4, 3], [6, 1]], "f9071ed6bb80bbcb"], "submit": [2, "wrong_answer", [{"Lesson": [[4, 7, 1], [4, 7, 2], [4, 9, 1], [6, 8, 3]]}], [[4, 3], [6, 1]], "c09138f85749fc00"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Lesson": [[4, 7, 1], [4, 7, 2], [4, 9, 1], [6, 8, 3]]}], [[4, 3], [6, 1]], "f9071ed6bb80bbcb"], "submit": [2, "wrong_answer", [{"Lesson": [[4, 7, 1], [4, 7, 2], [4, 9, 1], [6, 8, 3]]}], [[4, 3], [6, 1]], "c09138f85749fc00"]}},
+ "asked": true
 }

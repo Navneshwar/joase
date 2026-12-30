@@ -84,7 +84,10 @@ class Store:
 
 
 def settings(db):
-    return {k:json.loads(v) for k,v in db.execute("SELECT key,value FROM settings")}
+    cfg = {k:json.loads(v) for k,v in db.execute("SELECT key,value FROM settings")}
+    # A plan or a copy from before 0.7.1 names a study list that no longer exists. The list of the same size takes its place.
+    cfg["focus"] = {"75":"first-75","150":"core-150","50":"sql-50"}.get(cfg.get("focus","").split("-")[-1],"")
+    return cfg
 
 
 def progress(db, pid):

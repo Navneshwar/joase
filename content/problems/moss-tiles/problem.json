@@ -3,7 +3,7 @@
  "title": "Moss Tiles",
  "topic": "sliding-window",
  "order": 2,
- "difficulty": "medium",
+ "difficulty": "easy",
  "statement": "Each nonnegative integer is the moss count on one tile of a path. For a mat covering exactly width consecutive tiles, return the largest sum it could cover. Width is a positive integer. Return 0 if the path is too short, including an empty path.",
  "examples": [
   {"input": [[4, 1], 2], "output": 5, "why": "The mat covers both tiles for 5."},
@@ -35,10 +35,11 @@
   "Move the mat one place each time. Subtract the tile that leaves and add the one that enters. Keep the largest total."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 643. Maximum Average Subarray I", "url": "https://leetcode.com/problems/maximum-average-subarray-i/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1], 2], 0, "32fdbaeb1dd712a6"], "submit": [13, "wrong_answer", [[4, 1], 2], 0, "3987229780449ea4"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 3, 0, 4], 2], 4, "77df6df5ef4af096"], "submit": [6, "wrong_answer", [[0, 7, 5], 1], 5, "5f5c913aada259f1"]}},
  "method": "fixed-window",
  "time": "O(n)",
  "space": "O(1)",
- "constraints": ["0 <= len(tiles) <= 32", "0 <= tiles[i] <= 7", "1 <= width <= 5"]
+ "constraints": ["0 <= len(tiles) <= 32", "0 <= tiles[i] <= 7", "1 <= width <= 5"],
+ "asked": true
 }

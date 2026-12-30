@@ -37,6 +37,7 @@
   "Use only the first mismatch, checking prefixes when there is none. Always take the smallest available letter and reject cycles."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/alien-dictionary/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["tea", "te"]], "aet", "58f9788831602d1b"], "submit": [12, "wrong_answer", [["tea", "te"]], "aet", "197eeeb494add014"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["tea", "te"]], "aet", "58f9788831602d1b"], "submit": [12, "wrong_answer", [["tea", "te"]], "aet", "197eeeb494add014"]}},
+ "asked": true
 }

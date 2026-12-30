@@ -36,6 +36,7 @@
   "Sort by cost to A minus cost to B. The first half goes to A, because they save the most there or lose the least. The others go to B."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/two-city-scheduling/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[[18, 54], [74, 57], [24, 60], [25, 32], [27, 91], [66, 99]]], 314, "0b770b08813c35d1"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 9], [1, 2]]], 2, "fbb7966e34a14d7e"], "submit": [2, "wrong_answer", [[[1, 9], [1, 2]]], 2, "1eed3273c9a80d62"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[[18, 54], [74, 57], [24, 60], [25, 32], [27, 91], [66, 99]]], 314, "0b770b08813c35d1"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 9], [1, 2]]], 2, "fbb7966e34a14d7e"], "submit": [2, "wrong_answer", [[[1, 9], [1, 2]]], 2, "1eed3273c9a80d62"]}},
+ "asked": true
 }

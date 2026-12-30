@@ -33,9 +33,10 @@
   "For each rate, also store the way back with 1 divided by the value. For a question, walk from the first coin to the second and multiply the rates on the way."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 399. Evaluate Division", "url": "https://leetcode.com/problems/evaluate-division/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["gold", "silver", 2.0], ["silver", "iron", 5.0]], [["gold", "iron"], ["iron", "silver"], ["gold", "tin"]]], [-1.0, -1.0, -1.0], "fb82c642c10fa683"], "submit": [3, "wrong_answer", [[["b", "c", 1.25]], [["a", "f"], ["c", "c"], ["c", "a"], ["d", "a"]]], [-1.0, -1.0, -1.0, -1.0], "0186b8e41468676a"]}},
  "method": "breadth-first-search",
  "time": "O(q · (n + m))",
- "space": "O(n + m)"
+ "space": "O(n + m)",
+ "asked": true
 }

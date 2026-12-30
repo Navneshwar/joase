@@ -38,6 +38,7 @@
   "The simple way is a loop that adds the digits. The short way uses the pattern 1 to 9: it is 1 + (number - 1) % 9, and only 0 gives 0."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/add-digits/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [9], 0, "27dfbff53145b400"]}, "wrong_2.py": {"run": [1, "wrong_answer", [947], 20, "eb567d74763a14e5"], "submit": [7, "wrong_answer", [19], 10, "6ed7871b1ab0c3b0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [9], 0, "27dfbff53145b400"]}, "wrong_2.py": {"run": [1, "wrong_answer", [947], 20, "eb567d74763a14e5"], "submit": [7, "wrong_answer", [19], 10, "6ed7871b1ab0c3b0"]}},
+ "asked": true
 }

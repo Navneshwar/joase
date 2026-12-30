@@ -35,6 +35,7 @@
   "Keep two queues of places: one with falling heights, one with rising heights. Their fronts are the highest and the lowest point. While these differ too much, move the start and drop places that leave the window."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[1, 1, 1], 0], 1, "1af4e768d7e2ee6e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[8, 2, 4, 7], 4], 3, "17986914b3b458f6"], "submit": [6, "wrong_answer", [[8, 2, 4, 7], 4], 3, "021adc20b2265abc"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[1, 1, 1], 0], 1, "1af4e768d7e2ee6e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[8, 2, 4, 7], 4], 3, "17986914b3b458f6"], "submit": [6, "wrong_answer", [[8, 2, 4, 7], 4], 3, "021adc20b2265abc"]}},
+ "asked": true
 }

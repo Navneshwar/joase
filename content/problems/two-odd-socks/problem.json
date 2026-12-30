@@ -36,6 +36,7 @@
   "Pick any binary digit where the two differ and split the socks into two heaps by it. Pairs stay together, and each heap holds one odd sock. The xor of a heap gives its odd sock."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/single-number-iii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 1]], [1, 0], "e148c7e15c6766bc"], "submit": [3, "wrong_answer", [[0, 1]], [1, 0], "b745be7991bbbe67"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 9, 4, 6, 9, 8]], [0, 14], "6dd9a7428e553608"], "submit": [4, "wrong_answer", [[7, 3]], [0, 4], "ef1509b324ede5d6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 1]], [1, 0], "e148c7e15c6766bc"], "submit": [3, "wrong_answer", [[0, 1]], [1, 0], "b745be7991bbbe67"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 9, 4, 6, 9, 8]], [0, 14], "6dd9a7428e553608"], "submit": [4, "wrong_answer", [[7, 3]], [0, 4], "ef1509b324ede5d6"]}},
+ "asked": true
 }

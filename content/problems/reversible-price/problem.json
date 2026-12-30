@@ -37,6 +37,7 @@
   "Increasing a six gains three times its place value. Flip the first six you find and stop."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-69-number/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [669], 999, "1719cbc8befe471b"], "submit": [6, "wrong_answer", [66], 99, "817a2e11180e5a60"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [669], 999, "1719cbc8befe471b"], "submit": [6, "wrong_answer", [66], 99, "817a2e11180e5a60"]}},
+ "asked": true
 }

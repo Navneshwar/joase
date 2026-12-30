@@ -43,10 +43,11 @@
   "If the low end is not bigger than the middle, the left half is in order. Check whether the wanted number lies between its ends. If so, search there, otherwise search the other half. When the left half is not in order, the right half is, so do the same with it."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 33. Search in Rotated Sorted Array", "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [18, "wrong_answer", [[2, 1], 1], -1, "4ce4435388bbfa83"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [[5], 5], -1, "0bdabe69fa14f8a2"]}},
  "method": "binary-search",
  "time": "O(log n)",
  "space": "O(1)",
- "constraints": ["1 <= len(numbers) <= 30", "-17 <= numbers[i] <= 59", "-15 <= wanted <= 70"]
+ "constraints": ["1 <= len(numbers) <= 30", "-17 <= numbers[i] <= 59", "-15 <= wanted <= 70"],
+ "asked": true
 }

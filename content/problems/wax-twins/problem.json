@@ -35,10 +35,11 @@
   "Remove the last survivor on a match. Otherwise keep the incoming letter as the new last survivor. Read what remains in arrival order."
  ],
  "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 1047. Remove All Adjacent Duplicates In String", "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["mnnm"], "mn", "8edcde6f036336c8"], "submit": [6, "wrong_answer", ["mnnm"], "mn", "f230a3acb4304a1d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["fggk"], "kf", "f7bb4b7d4c3087f8"], "submit": [5, "wrong_answer", ["ac"], "ca", "c02412b657686a63"]}},
  "method": "matching-stack",
  "time": "O(n)",
  "space": "O(n)",
- "constraints": ["0 <= len(marks) <= 32"]
+ "constraints": ["0 <= len(marks) <= 32"],
+ "asked": true
 }

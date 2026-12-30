@@ -36,6 +36,7 @@
   "Look for the first place i with likes[i] >= n - i. From there on, n - i songs have enough likes, and this is the score. The rule is false first and true later, so a binary search works."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/h-index-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 2, 3, 6, 9]], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [[1, 1]], 0, "a25969b291d04b98"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[5]], 5, "a7a6f7f859ec6001"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 2, 3, 6, 9]], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [[1, 1]], 0, "a25969b291d04b98"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[5]], 5, "a7a6f7f859ec6001"]}},
+ "asked": true
 }

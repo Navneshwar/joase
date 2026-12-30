@@ -37,8 +37,9 @@
   "Walk through the tree from the largest to the smallest value and carry a running sum. Add the value of the node to the sum and write the sum into the node."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 2]], [6, 2], "9564f0f884201b1c"], "submit": [1, "wrong_answer", [[4, 2]], [6, 2], "8314d240f0130d87"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 2]], [6, 2], "9564f0f884201b1c"], "submit": [1, "wrong_answer", [[4, 2]], [6, 2], "8314d240f0130d87"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Store the place of each word in a dictionary. Cut every word at every place. If the back part is a mirror, look for the mirror of the front part, and the other way round. Take care that no pair is found twice."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/palindrome-pairs/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["no", "on", "ono", ""]], [[1, 0], [0, 1], [0, 1], [1, 0], [2, 3], [1, 2], [2, 0], [3, 2]], "93ba844f71a53098"], "submit": [9, "wrong_answer", [["ab", "ba", "a"]], [[1, 0], [0, 2], [0, 1], [0, 1], [2, 1], [1, 0]], "2b335954da8050a5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["no", "on", "ono", ""]], [[0, 1], [1, 0]], "f1307a3f5336c993"], "submit": [2, "wrong_answer", [["a", ""]], [], "cc32a9aaafbb0d87"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["no", "on", "ono", ""]], [[1, 0], [0, 1], [0, 1], [1, 0], [2, 3], [1, 2], [2, 0], [3, 2]], "93ba844f71a53098"], "submit": [9, "wrong_answer", [["ab", "ba", "a"]], [[1, 0], [0, 2], [0, 1], [0, 1], [2, 1], [1, 0]], "2b335954da8050a5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["no", "on", "ono", ""]], [[0, 1], [1, 0]], "f1307a3f5336c993"], "submit": [2, "wrong_answer", [["a", ""]], [], "cc32a9aaafbb0d87"]}},
+ "asked": true
 }

@@ -37,6 +37,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
  "link": null,
- "also": "cheapest-tile-out",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[5, 2, 9], [4, 8, 1], [7, 3, 6]]], [[5, 9], [7, 6]], "ca362eca3832105e"], "submit": [1, "wrong_answer", [[[5, 2, 9], [4, 8, 1], [7, 3, 6]]], [[5, 9], [7, 6]], "a1315d5a04a1a023"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[5, 2, 9], [4, 8, 1], [7, 3, 6]]], [[5, 7], [9, 8]], "dfec44d3c3ef964a"], "submit": [0, "wrong_answer", [[[5, 2, 9], [4, 8, 1], [7, 3, 6]]], [[5, 7], [9, 8]], "3a1f6479131540c4"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[5, 2, 9], [4, 8, 1], [7, 3, 6]]], [[5, 9], [7, 6]], "ca362eca3832105e"], "submit": [1, "wrong_answer", [[[5, 2, 9], [4, 8, 1], [7, 3, 6]]], [[5, 9], [7, 6]], "a1315d5a04a1a023"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[5, 2, 9], [4, 8, 1], [7, 3, 6]]], [[5, 7], [9, 8]], "dfec44d3c3ef964a"], "submit": [0, "wrong_answer", [[[5, 2, 9], [4, 8, 1], [7, 3, 6]]], [[5, 7], [9, 8]], "3a1f6479131540c4"]}},
+ "asked": true
 }

@@ -39,6 +39,7 @@
   "Go through the days. Lower the first number when you can, else the second. A height above both completes three rising days."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/increasing-triplet-subsequence/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", [[1, 1, 2]], true, "0d72d0695e8a02b9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 5, 0, 6]], false, "680a8168a4d5faaf"], "submit": [13, "wrong_answer", [[4, 1, 5, 0, 6]], false, "5e1329a48ebca91d"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", [[1, 1, 2]], true, "0d72d0695e8a02b9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 5, 0, 6]], false, "680a8168a4d5faaf"], "submit": [13, "wrong_answer", [[4, 1, 5, 0, 6]], false, "5e1329a48ebca91d"]}},
+ "asked": true
 }

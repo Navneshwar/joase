@@ -30,9 +30,10 @@
   "Go letter by letter and build the current word. At a space, store the word if it has letters. Join the stored words from last to first."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 151. Reverse Words in a String", "url": "https://leetcode.com/problems/reverse-words-in-a-string/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["  red  green blue "], " blue green  red  ", "eefe7e2de6d3101c"], "submit": [3, "wrong_answer", [" x"], "x ", "a669aa120f9f8d36"]}},
  "method": "rewrite-in-place",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Go from left to right. Multiply what you have by 26 and add the value of the next letter, with A = 1."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/excel-sheet-column-number/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["AF"], 5, "f3a9160a08d7bd71"], "submit": [0, "wrong_answer", ["A"], 0, "154a1446ee095f41"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["AF"], 16, "27899eb96142a06e"], "submit": [2, "wrong_answer", ["AF"], 16, "a83305fafde17c18"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["AF"], 5, "f3a9160a08d7bd71"], "submit": [0, "wrong_answer", ["A"], 0, "154a1446ee095f41"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["AF"], 16, "27899eb96142a06e"], "submit": [2, "wrong_answer", ["AF"], 16, "a83305fafde17c18"]}},
+ "asked": true
 }

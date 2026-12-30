@@ -37,6 +37,7 @@
   "Work out the total of 1 to n. Look for a whole number whose square is this total, by trying or with a binary search. If there is none, return -1."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-pivot-integer/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5], 4, "5bd8ecd0c20f4ce2"], "submit": [4, "wrong_answer", [5], 4, "d872e20ff1892420"]}, "wrong_2.py": {"run": [1, "wrong_answer", [49], -1, "48a167ed1a06b808"], "submit": [8, "wrong_answer", [1], -1, "8ea1ae19e871f9c9"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5], 4, "5bd8ecd0c20f4ce2"], "submit": [4, "wrong_answer", [5], 4, "d872e20ff1892420"]}, "wrong_2.py": {"run": [1, "wrong_answer", [49], -1, "48a167ed1a06b808"], "submit": [8, "wrong_answer", [1], -1, "8ea1ae19e871f9c9"]}},
+ "asked": true
 }

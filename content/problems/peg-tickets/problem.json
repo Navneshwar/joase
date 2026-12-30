@@ -35,10 +35,11 @@
   "Add each letter to the end of the pile. On a dash remove the last letter if possible. Read the pile from bottom to top."
  ],
  "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 844. Backspace String Compare", "url": "https://leetcode.com/problems/backspace-string-compare/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["oak--p"], "kp", "e58cecf7de63fac7"], "submit": [12, "wrong_answer", ["oak--p"], "kp", "047e71f3c59ef27c"]}, "wrong_2.py": {"run": [1, "error", ["-"], null, "3f83d95d43356758"], "submit": [8, "error", ["-"], null, "d7228fd7caac3f8c"]}},
  "method": "matching-stack",
  "time": "O(n + m)",
  "space": "O(n + m)",
- "constraints": ["0 <= len(log) <= 32"]
+ "constraints": ["0 <= len(log) <= 32"],
+ "asked": true
 }

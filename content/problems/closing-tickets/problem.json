@@ -37,6 +37,7 @@
   "From a multiple of four, the opponent can make the two moves total four. From any other positive number, leave a multiple of four on your first turn."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/nim-game/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [20], true, "f1483dae6407968a"], "submit": [8, "wrong_answer", [3], false, "87c8e4c2fe5380d2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [20], true, "f1483dae6407968a"], "submit": [8, "wrong_answer", [3], false, "87c8e4c2fe5380d2"]}},
+ "asked": true
 }

@@ -33,9 +33,10 @@
   "Search in rings: all words one step away, then two steps, and so on. Try every letter at every position, and remove words you have reached. The first ring with the goal gives the length."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 127. Word Ladder", "url": "https://leetcode.com/problems/word-ladder/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cat", "dog", ["cot", "cog", "dog", "car"]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", ["hot", "hot", ["hot"]], 0, "36ab8560aeb0ec01"]}},
  "method": "breadth-first-search",
  "time": "O(words · length · 26)",
- "space": "O(words · length)"
+ "space": "O(words · length)",
+ "asked": true
 }

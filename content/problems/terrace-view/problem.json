@@ -35,10 +35,11 @@
   "Remove shorter terraces from the top until a blocker remains or the pile empties. Count the positions between the current terrace and that blocker, or all positions to the left if none remains. Save the current index."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 901. Online Stock Span", "url": "https://leetcode.com/problems/online-stock-span/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 4]], [0, 1], "275c507b0634e70c"], "submit": [8, "wrong_answer", [[4, 4]], [0, 1], "3d2c23ada125869d"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[4, 4]], [1, 1], "29224ae4af41db59"], "submit": [1, "wrong_answer", [[6]], [1], "3313f6d20d387676"]}},
  "method": "monotonic-stack",
  "time": "O(n)",
  "space": "O(n)",
- "constraints": ["0 <= len(heights) <= 32", "0 <= heights[i] <= 7"]
+ "constraints": ["0 <= len(heights) <= 32", "0 <= heights[i] <= 7"],
+ "asked": true
 }

@@ -34,9 +34,10 @@
   "A letter or dot matches if the parts before it match. For a star, either ignore it together with its sign, or let it take one more letter if that letter fits."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 10. Regular Expression Matching", "url": "https://leetcode.com/problems/regular-expression-matching/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["aaa", "ab*a*c*a"], false, "b110fce29f8803bf"]}},
  "method": "two-text-dp",
  "time": "O(n · m)",
- "space": "O(n · m)"
+ "space": "O(n · m)",
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Check the number first. Then row i holds the stickers from i * n to (i + 1) * n."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/convert-1d-array-into-2d-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3], 2, 2], [[1, 2], [3]], "3a891824ae6d3f7c"], "submit": [9, "wrong_answer", [[1, 2], 1, 1], [[1]], "1b93a4b4812aee24"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5, 8, 2, 9, 1, 7], 2, 3], [[5, 2, 1], [8, 9, 7]], "0ed6ff50630fdae5"], "submit": [7, "wrong_answer", [[5, 8, 2, 9, 1, 7], 2, 3], [[5, 2, 1], [8, 9, 7]], "96c1b82bed65c9ad"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3], 2, 2], [[1, 2], [3]], "3a891824ae6d3f7c"], "submit": [9, "wrong_answer", [[1, 2], 1, 1], [[1]], "1b93a4b4812aee24"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5, 8, 2, 9, 1, 7], 2, 3], [[5, 2, 1], [8, 9, 7]], "0ed6ff50630fdae5"], "submit": [7, "wrong_answer", [[5, 8, 2, 9, 1, 7], 2, 3], [[5, 2, 1], [8, 9, 7]], "96c1b82bed65c9ad"]}},
+ "asked": true
 }

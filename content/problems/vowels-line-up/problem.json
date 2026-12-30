@@ -37,6 +37,7 @@
   "Collect the vowels and sort them. Walk through the text: at each vowel place write the next vowel from the sorted list, and copy all other letters."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sort-vowels-in-a-string/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cUpobEar"], "cUpabEor", "7eb27cf06d95b35a"], "submit": [6, "wrong_answer", ["aE"], "aE", "2308c01ffa2e1fb6"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["cUpobEar"], "copabUEr", "10be06b8aba4ef89"], "submit": [4, "wrong_answer", ["ea"], "ea", "05e72d46b805fdb1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cUpobEar"], "cUpabEor", "7eb27cf06d95b35a"], "submit": [6, "wrong_answer", ["aE"], "aE", "2308c01ffa2e1fb6"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["cUpobEar"], "copabUEr", "10be06b8aba4ef89"], "submit": [4, "wrong_answer", ["ea"], "ea", "05e72d46b805fdb1"]}},
+ "asked": true
 }

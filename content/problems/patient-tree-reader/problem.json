@@ -36,7 +36,8 @@
   "Put all nodes on the way to the left on a stack. The top is the next value. After giving it out, its right side comes next, so go into it and again as far left as possible. The stack never holds more than one way down."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-search-tree-iterator/"},
+ "link": null,
  "kinds": ["tree", null],
- "signs": {"wrong_1.py": {"run": [1, "error", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], null, "8c085cdd121a1250"], "submit": [3, "error", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], null, "8577d89e97a9b24c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], [1, true, 2, 1, 6, true], "8bebf7c0bf1fd754"], "submit": [2, "wrong_answer", [[12, 2], ["next", "next", "more", "more"]], [2, 12, true, true], "127eea62cfc19685"]}}
+ "signs": {"wrong_1.py": {"run": [1, "error", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], null, "8c085cdd121a1250"], "submit": [3, "error", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], null, "8577d89e97a9b24c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 9, 1], ["next", "more", "next", "next", "next", "more"]], [1, true, 2, 1, 6, true], "8bebf7c0bf1fd754"], "submit": [2, "wrong_answer", [[12, 2], ["next", "next", "more", "more"]], [2, 12, true, true], "127eea62cfc19685"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Sort by length. For every word, test with a list of reachable places whether it splits into words that are already known, which are all shorter or equally long. Then add the word itself to the known ones."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/concatenated-words/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["rain", "bow", "rainbow", "ow", "b", "rainb"]], ["rainbow", "rainb"], "426e3aed1cb1a208"], "submit": [7, "wrong_answer", [["aaaa", "bab", "bbba", "aab", "a"]], [], "f6574e032cd668da"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [["cat", "dog", "catdogcat"]], [], "3faf82d3a2537063"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["rain", "bow", "rainbow", "ow", "b", "rainb"]], ["rainbow", "rainb"], "426e3aed1cb1a208"], "submit": [7, "wrong_answer", [["aaaa", "bab", "bbba", "aab", "a"]], [], "f6574e032cd668da"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [["cat", "dog", "catdogcat"]], [], "3faf82d3a2537063"]}},
+ "asked": true
 }

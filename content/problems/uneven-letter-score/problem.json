@@ -37,6 +37,7 @@
   "For each start keep one counter and add letter after letter. After each letter add the difference between the largest and the smallest count."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-beauty-of-all-substrings/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["abc"], 5, "b44bf21052ff9018"], "submit": [2, "wrong_answer", ["abc"], 5, "2bfa41e26b91168c"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabb"], 5, "b640b2a698579644"], "submit": [2, "wrong_answer", ["aa"], 1, "2b0b592a96235bfa"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["abc"], 5, "b44bf21052ff9018"], "submit": [2, "wrong_answer", ["abc"], 5, "2bfa41e26b91168c"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabb"], 5, "b640b2a698579644"], "submit": [2, "wrong_answer", ["aa"], 1, "2b0b592a96235bfa"]}},
+ "asked": true
 }

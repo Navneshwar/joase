@@ -37,6 +37,7 @@
   "Compare the middle with the next place. If the path goes up, a hill lies to the right. If it goes down, the middle itself or something on its left is a hill. Repeat until one place is left."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-peak-element/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 5, 1, 7, 2, 9, 3]], 5, "b640b2a698579644"], "submit": [8, "wrong_answer", [[13, 3, 12, 5, 4]], 0, "b112a1860d43acb7"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 5, 1, 7, 2, 9, 3]], 0, "d501047485906ffa"], "submit": [7, "wrong_answer", [[13, 3, 12, 5, 4]], 0, "3fcec644cf7d2025"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 5, 1, 7, 2, 9, 3]], 5, "b640b2a698579644"], "submit": [8, "wrong_answer", [[13, 3, 12, 5, 4]], 0, "b112a1860d43acb7"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 5, 1, 7, 2, 9, 3]], 0, "d501047485906ffa"], "submit": [7, "wrong_answer", [[13, 3, 12, 5, 4]], 0, "3fcec644cf7d2025"]}},
+ "asked": true
 }

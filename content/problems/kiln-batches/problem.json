@@ -37,6 +37,7 @@
   "Track the best pair while scanning from the left. Change your choice only for a strictly smaller sum."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-pair-removal-to-sort-array-i/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 4, 8]], 1, "76b2260002081fae"], "submit": [1, "wrong_answer", [[8, -1]], 0, "15282cfe576bd9d5"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 4, 8]], 1, "76b2260002081fae"], "submit": [1, "wrong_answer", [[8, -1]], 0, "15282cfe576bd9d5"]}},
+ "asked": true
 }

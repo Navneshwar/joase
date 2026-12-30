@@ -30,8 +30,9 @@
   "LEFT JOIN from Club to Pupil. Count a column of Pupil, because `COUNT(*)` would count the empty row of a club without pupils as 1."
  ],
  "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "wrong_join"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-student-number-in-departments/"},
+ "link": null,
  "tables": [{"name": "Club", "columns": [["id", "INT"], ["title", "TEXT"]], "note": "`id` is unique."}, {"name": "Pupil", "columns": [["id", "INT"], ["name", "TEXT"], ["club_id", "INT"]], "note": "`id` is unique. `club_id` is always a club in `Club`."}],
  "columns": ["title", "pupils"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Club": [[1, "Chess"], [2, "Choir"], [3, "Sewing"]], "Pupil": [[1, "Ida", 2], [2, "Max", 2], [3, "Eli", 1], [4, "Zoe", 2]]}], [["Choir", 3], ["Chess", 1], ["Sewing", 1]], "88e538960e609eb5"], "submit": [1, "wrong_answer", [{"Club": [[1, "B"], [2, "A"]], "Pupil": []}], [["A", 1], ["B", 1]], "63b2e204c273ff52"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Club": [[1, "Chess"], [2, "Choir"], [3, "Sewing"]], "Pupil": [[1, "Ida", 2], [2, "Max", 2], [3, "Eli", 1], [4, "Zoe", 2]]}], [["Choir", 3], ["Chess", 1]], "afb0a29dfaf418af"], "submit": [1, "wrong_answer", [{"Club": [[1, "B"], [2, "A"]], "Pupil": []}], [], "282a9f8fbebcff66"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Club": [[1, "Chess"], [2, "Choir"], [3, "Sewing"]], "Pupil": [[1, "Ida", 2], [2, "Max", 2], [3, "Eli", 1], [4, "Zoe", 2]]}], [["Choir", 3], ["Chess", 1], ["Sewing", 1]], "88e538960e609eb5"], "submit": [1, "wrong_answer", [{"Club": [[1, "B"], [2, "A"]], "Pupil": []}], [["A", 1], ["B", 1]], "63b2e204c273ff52"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Club": [[1, "Chess"], [2, "Choir"], [3, "Sewing"]], "Pupil": [[1, "Ida", 2], [2, "Max", 2], [3, "Eli", 1], [4, "Zoe", 2]]}], [["Choir", 3], ["Chess", 1]], "afb0a29dfaf418af"], "submit": [1, "wrong_answer", [{"Club": [[1, "B"], [2, "A"]], "Pupil": []}], [], "282a9f8fbebcff66"]}},
+ "asked": true
 }

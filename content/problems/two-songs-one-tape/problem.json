@@ -38,6 +38,7 @@
   "Fill a table with the shortest length for every pair of word ends. Then build the text from the front: a common letter is written once, otherwise take the choice with the shorter rest, and in a tie the smaller letter."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/shortest-common-supersequence/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab", "ba"], "ab", "18cccdfb2e4c641a"], "submit": [3, "wrong_answer", ["a", "b"], "a", "16b480d9572c40b9"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", ["b", "a"], "ba", "bb825dba66783187"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab", "ba"], "ab", "18cccdfb2e4c641a"], "submit": [3, "wrong_answer", ["a", "b"], "a", "16b480d9572c40b9"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", ["b", "a"], "ba", "bb825dba66783187"]}},
+ "asked": true
 }

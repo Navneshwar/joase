@@ -36,6 +36,7 @@
   "Try every legal pair of moves from each reachable pair. Add the leaves in the landing squares and keep the best total for each new pair."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/cherry-pickup-ii/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[4, 0, 2], [0, 9, 0]]], 24, "63388d6d58b4d714"], "submit": [6, "wrong_answer", [[[1, 2], [4, 5]]], 13, "1f876b3f5a33b837"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[4, 0, 2], [0, 9, 0]]], 24, "63388d6d58b4d714"], "submit": [6, "wrong_answer", [[[1, 2], [4, 5]]], 13, "1f876b3f5a33b837"]}},
+ "asked": true
 }

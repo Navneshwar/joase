@@ -37,6 +37,7 @@
   "Push each new letter. On a digit, discard the top letter and leave the digit out of the result."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/clear-digits/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ink7pad0"], "kpad", "4f1c361a1b3d5b0e"], "submit": [8, "wrong_answer", ["ab1"], "b", "8d7770de28a3d1cb"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ink7pad0"], "kpad", "4f1c361a1b3d5b0e"], "submit": [8, "wrong_answer", ["ab1"], "b", "8d7770de28a3d1cb"]}},
+ "asked": true
 }

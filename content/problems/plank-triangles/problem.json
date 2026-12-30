@@ -30,8 +30,9 @@
   "Write the three conditions joined with AND inside CASE WHEN, and give the two texts. Equal is not enough, because the triangle would be flat."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/triangle-judgement/"},
+ "link": null,
  "tables": [{"name": "Plank", "columns": [["x", "INT"], ["y", "INT"], ["z", "INT"]], "note": "The three lengths together are unique. All are positive."}],
  "columns": ["x", "y", "z", "triangle"],
- "signs": {"wrong_1.sql": {"run": null, "submit": [2, "wrong_answer", [{"Plank": [[1, 2, 3], [3, 1, 2], [2, 3, 1]]}], [[1, 2, 3, "No"], [3, 1, 2, "Yes"], [2, 3, 1, "Yes"]], "ec29e836e13cb14f"]}, "wrong_2.sql": {"run": null, "submit": [3, "wrong_answer", [{"Plank": [[1, 2, 3], [3, 1, 2], [2, 3, 1]]}], [[1, 2, 3, "Yes"], [3, 1, 2, "No"], [2, 3, 1, "No"]], "ffbf03e28119d895"]}}
+ "signs": {"wrong_1.sql": {"run": null, "submit": [2, "wrong_answer", [{"Plank": [[1, 2, 3], [3, 1, 2], [2, 3, 1]]}], [[1, 2, 3, "No"], [3, 1, 2, "Yes"], [2, 3, 1, "Yes"]], "ec29e836e13cb14f"]}, "wrong_2.sql": {"run": null, "submit": [3, "wrong_answer", [{"Plank": [[1, 2, 3], [3, 1, 2], [2, 3, 1]]}], [[1, 2, 3, "Yes"], [3, 1, 2, "No"], [2, 3, 1, "No"]], "ffbf03e28119d895"]}},
+ "asked": true
 }

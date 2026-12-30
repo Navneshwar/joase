@@ -36,6 +36,7 @@
   "Start with left 0 and right the total. At each place first subtract the number from right, note the difference, then add the number to left."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/left-and-right-sum-differences/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 9, 4]], [-15, -7, 4, 17], "e01a06a105907585"], "submit": [1, "wrong_answer", [[1, 1]], [-1, 1], "0fb5ad755ba52b38"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5]], [5], "637c95922f061f3f"], "submit": [0, "wrong_answer", [[5]], [5], "04ad11686190f414"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 9, 4]], [-15, -7, 4, 17], "e01a06a105907585"], "submit": [1, "wrong_answer", [[1, 1]], [-1, 1], "0fb5ad755ba52b38"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5]], [5], "637c95922f061f3f"], "submit": [0, "wrong_answer", [[5]], [5], "04ad11686190f414"]}},
+ "asked": true
 }

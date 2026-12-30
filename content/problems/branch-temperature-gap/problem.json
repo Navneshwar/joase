@@ -36,7 +36,8 @@
   "Update both extremes when entering a fork. The largest spread over all root-to-leaf routes is the answer."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 6, 12, -3]], 5, "b640b2a698579644"], "submit": [8, "wrong_answer", [[8, 6, 12, -3]], 5, "a2e260e002370d8f"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 6, 12, -3]], 5, "b640b2a698579644"], "submit": [8, "wrong_answer", [[8, 6, 12, -3]], 5, "a2e260e002370d8f"]}},
+ "asked": true
 }

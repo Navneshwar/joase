@@ -39,6 +39,7 @@
   "A vote for a candidate raises its counter. A vote for somebody else takes a free place or lowers both counters. At the end, count both candidates again to be sure."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/majority-element-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3]], [1, 2], "1aa91fcc4e546278"], "submit": [11, "wrong_answer", [[1, 2, 3]], [1, 2], "80946dfd6e47c2b9"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2, 3]], [1], "bc2a6606bc1710d5"], "submit": [8, "wrong_answer", [[1, 2]], [1], "bba4ef46c0dcd7ca"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3]], [1, 2], "1aa91fcc4e546278"], "submit": [11, "wrong_answer", [[1, 2, 3]], [1, 2], "80946dfd6e47c2b9"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2, 3]], [1], "bc2a6606bc1710d5"], "submit": [8, "wrong_answer", [[1, 2]], [1], "bba4ef46c0dcd7ca"]}},
+ "asked": true
 }

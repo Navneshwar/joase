@@ -37,6 +37,7 @@
   "Add each change to the current height and compare with the greatest one so far. The start counts too, so begin with 0."
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-highest-altitude/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-4, -3]], -4, "99cbd9cfc24dd47e"], "submit": [9, "wrong_answer", [[]], "float", "3257743f03eb4b90"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[-4, -3]], -3, "4c9eab8f4bcbd215"], "submit": [3, "wrong_answer", [[-3]], -3, "7cd79cd0953b2a38"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-4, -3]], -4, "99cbd9cfc24dd47e"], "submit": [9, "wrong_answer", [[]], "float", "3257743f03eb4b90"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[-4, -3]], -3, "4c9eab8f4bcbd215"], "submit": [3, "wrong_answer", [[-3]], -3, "7cd79cd0953b2a38"]}},
+ "asked": true
 }

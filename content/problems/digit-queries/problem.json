@@ -1,6 +1,6 @@
 {
  "id": "digit-queries",
- "title": "Digit Queries",
+ "title": "One Digit of the Endless Line",
  "topic": "others",
  "order": 18,
  "difficulty": "medium",
@@ -35,5 +35,5 @@
  "method": "number-theory",
  "time": "O(log k)",
  "space": "O(1)",
- "also": "nth-digit"
+ "asked": true
 }

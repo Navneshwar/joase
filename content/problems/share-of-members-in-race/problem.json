@@ -30,8 +30,9 @@
   "Count the rows per race. A small query in brackets gives the number of members. Multiply by 100.0, not 100, so the digits after the point survive. Sort by two columns."
  ],
  "wrong": {"wrong_1.sql": "python_slip", "wrong_2.sql": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/percentage-of-users-attended-a-contest/"},
+ "link": null,
  "tables": [{"name": "Member", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique. There is at least one member."}, {"name": "Entry", "columns": [["race_id", "INT"], ["member_id", "INT"]], "note": "Both columns together are unique."}],
  "columns": ["race_id", "percent"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Member": [[1, "Ann"], [4, "Bo"], [9, "Cy"]], "Entry": [[31, 1], [31, 4], [32, 9], [33, 1], [33, 4], [33, 9]]}], [[33, 100], [31, 66], [32, 33]], "8f8fa512a9f9d4d7"], "submit": [2, "wrong_answer", [{"Member": [[1, "Ann"], [4, "Bo"], [9, "Cy"]], "Entry": [[31, 1], [31, 4], [32, 9], [33, 1], [33, 4], [33, 9]]}], [[33, 100], [31, 66], [32, 33]], "c257e31f85479d7e"]}, "wrong_2.sql": {"run": null, "submit": [2, "wrong_answer", [{"Member": [[1, "A"], [2, "B"]], "Entry": [[5, 1], [4, 2]]}], [[5, 50], [4, 50]], "ab35f18866150ab3"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Member": [[1, "Ann"], [4, "Bo"], [9, "Cy"]], "Entry": [[31, 1], [31, 4], [32, 9], [33, 1], [33, 4], [33, 9]]}], [[33, 100], [31, 66], [32, 33]], "8f8fa512a9f9d4d7"], "submit": [2, "wrong_answer", [{"Member": [[1, "Ann"], [4, "Bo"], [9, "Cy"]], "Entry": [[31, 1], [31, 4], [32, 9], [33, 1], [33, 4], [33, 9]]}], [[33, 100], [31, 66], [32, 33]], "c257e31f85479d7e"]}, "wrong_2.sql": {"run": null, "submit": [2, "wrong_answer", [{"Member": [[1, "A"], [2, "B"]], "Entry": [[5, 1], [4, 2]]}], [[5, 50], [4, 50]], "ab35f18866150ab3"]}},
+ "asked": true
 }

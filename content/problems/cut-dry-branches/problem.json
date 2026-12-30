@@ -37,8 +37,9 @@
   "Clean the left and the right side. Then a node can go if it is 0 and has no children left. Return None in this case, otherwise the node."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-tree-pruning/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, 0, null, 0]], [1, null, 1], "8b016062fa15c2d6"], "submit": [5, "wrong_answer", [[0, null, 1]], [], "0f31bfae96de7873"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[0, 0, 0]], [0], "c4dc8637a6046f87"], "submit": [7, "wrong_answer", [[0, 0, 0]], [0], "a10bcfee9f0701e7"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, 0, null, 0]], [1, null, 1], "8b016062fa15c2d6"], "submit": [5, "wrong_answer", [[0, null, 1]], [], "0f31bfae96de7873"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[0, 0, 0]], [0], "c4dc8637a6046f87"], "submit": [7, "wrong_answer", [[0, 0, 0]], [0], "a10bcfee9f0701e7"]}},
+ "asked": true
 }

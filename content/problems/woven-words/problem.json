@@ -32,9 +32,10 @@
   "A state is how many letters you have used from each text. A state is possible if the last letter came from one of the two texts and the state before was possible."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 97. Interleaving String", "url": "https://leetcode.com/problems/interleaving-string/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab", "cd", "acdbb"], true, "73ac9bc040000cf2"], "submit": [10, "wrong_answer", ["ab", "cd", "acdbb"], true, "912a1a5a57080d9e"]}},
  "method": "two-text-dp",
  "time": "O(n · m)",
- "space": "O(m)"
+ "space": "O(m)",
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Take the different numbers, sort them and give them the ranks 1, 2, 3 in a dictionary. Then look up every number of the list."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/rank-transform-of-an-array/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9, 9]], [2, 2], "7383f9ce82161bb6"], "submit": [5, "wrong_answer", [[9, 9]], [2, 2], "6fe404fb7d8df1ef"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[9, 9]], [0, 0], "7288830445d87f6d"], "submit": [1, "wrong_answer", [[5]], [0], "87c8adbe8484a40c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9, 9]], [2, 2], "7383f9ce82161bb6"], "submit": [5, "wrong_answer", [[9, 9]], [2, 2], "6fe404fb7d8df1ef"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[9, 9]], [0, 0], "7288830445d87f6d"], "submit": [1, "wrong_answer", [[5]], [0], "87c8adbe8484a40c"]}},
+ "asked": true
 }

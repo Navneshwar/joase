@@ -32,8 +32,9 @@
   "Discard positions outside the cutoff. Rank the grouped counts densely and keep the first five levels."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/top-fans-rank"},
+ "link": null,
  "tables": [{"name": "Spin", "columns": [["artist", "INT"], ["track", "INT"], ["place", "INT"]], "note": "One chart appearance per row. Place is a positive integer. Each track belongs to one artist. All columns are non-NULL."}],
  "columns": ["artist", "place"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Spin": [[2, 20, 10], [2, 20, 1], [3, 30, 2], [4, 40, 11]]}], [[2, 1], [3, 1]], "600ce5ad8616c69d"], "submit": [2, "wrong_answer", [{"Spin": [[2, 22, 6], [9, 92, 10], [4, 40, 1]]}], [[2, 1], [4, 1]], "35bd9682bcec5a83"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Spin": [[2, 20, 10], [2, 20, 1], [3, 30, 2], [4, 40, 11]]}], [[2, 1], [3, 1]], "600ce5ad8616c69d"], "submit": [2, "wrong_answer", [{"Spin": [[2, 22, 6], [9, 92, 10], [4, 40, 1]]}], [[2, 1], [4, 1]], "35bd9682bcec5a83"]}},
+ "asked": true
 }

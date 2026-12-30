@@ -31,11 +31,12 @@
   "Begin with the root as the first floor. Write down its values, then collect all children from left to right as the next floor. Stop at an empty floor."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 102. Binary Tree Level Order Traversal", "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [1, "error", [[]], null, "3f83d95d43356758"], "submit": [9, "error", [[]], null, "3f83d95d43356758"]}},
  "method": "tree-level-order",
  "time": "O(n)",
- "space": "O(width)"
+ "space": "O(width)",
+ "asked": true
 }

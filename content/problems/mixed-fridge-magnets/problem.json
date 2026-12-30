@@ -38,6 +38,7 @@
   "Count the letters of the first pile. Take away one for each letter of the second. If one is missing, or the lengths differ, the piles are not the same."
  ],
  "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/valid-anagram/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aab", "abb"], true, "73ac9bc040000cf2"], "submit": [9, "wrong_answer", ["ab", "abb"], true, "bbbd1a7f7fef7e01"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", ["a", ""], true, "f1483dae6407968a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aab", "abb"], true, "73ac9bc040000cf2"], "submit": [9, "wrong_answer", ["ab", "abb"], true, "bbbd1a7f7fef7e01"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", ["a", ""], true, "f1483dae6407968a"]}},
+ "asked": true
 }

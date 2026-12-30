@@ -37,7 +37,7 @@ def build(db, catalog, track, minutes, rows, methods):
         fits = [r for r in every if r["method"] == method and r["difficulty"] != "hard"]
         if not fits:
             continue
-        # Something solved before gives confidence. Otherwise a question from a famous list, easy before medium.
+        # Something solved before gives confidence. Otherwise a question from a study list, easy before medium.
         best = min(fits, key=lambda r: (not r["solved"], -len(r["lists"]), r["difficulty"] != "easy"))
         step(f"{methods[method]['title']}: read it", methods[method]["idea"], READ, "Open the page", screen="learn", method=method)
         step(f"Solve {best['title']}", "You solved it before. Do it once more from an empty page." if best["solved"] else "If you are stuck after ten minutes, look at the solution and go on. Today seeing it counts.", SOLVE, "Open it", screen="solve", problem=best["id"], review=False)

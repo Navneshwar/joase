@@ -36,6 +36,7 @@
   "Collect the letters of the current piece in a set. When a letter is already in it, cut there and start a new set with this letter."
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/optimal-partition-of-string/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["ssss"], 3, "90a0c760cabe9ca0"], "submit": [0, "wrong_answer", ["a"], 0, "873e037596b00e14"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", ["abcabc"], 4, "5a12b9226c747b80"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["ssss"], 3, "90a0c760cabe9ca0"], "submit": [0, "wrong_answer", ["a"], 0, "873e037596b00e14"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", ["abcabc"], 4, "5a12b9226c747b80"]}},
+ "asked": true
 }

@@ -1,9 +1,9 @@
 {
  "id": "finding-borders",
- "title": "Finding Borders",
+ "title": "Starts the Way It Ends",
  "topic": "others",
  "order": 17,
- "difficulty": "medium",
+ "difficulty": "hard",
  "statement": "A border of a string is a prefix that is also a suffix of the string but not the whole string. For example, the borders of `abcababcab` are `ab` and `abcab`.\n\nYour task is to find all border lengths of a given string.\n\nReturn the lengths of all borders in increasing order. The empty border does not count.",
  "examples": [
   {"input": ["abcababcab"], "output": [2, 5], "why": ""},
@@ -38,5 +38,5 @@
  "method": "text-matching",
  "time": "O(n)",
  "space": "O(n)",
- "also": "longest-happy-prefix"
+ "asked": true
 }

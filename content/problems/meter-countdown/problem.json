@@ -38,6 +38,7 @@
   "Check parity before each tick. Increase the counter for either action and stop immediately when the new reading is zero."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [11], 5, "64c3a03b38305a54"], "submit": [1, "wrong_answer", [1], 0, "748d7e2b71b8e4f2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [11], 5, "64c3a03b38305a54"], "submit": [1, "wrong_answer", [1], 0, "748d7e2b71b8e4f2"]}},
+ "asked": true
 }

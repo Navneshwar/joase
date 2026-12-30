@@ -32,9 +32,10 @@
   "If the last letters are equal, they add one to the answer without both of them. If not, drop the last letter of one text or the other and take the better result."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 1143. Longest Common Subsequence", "url": "https://leetcode.com/problems/longest-common-subsequence/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", ["cbccaa", "ccbcb"], 4, "faae0b779e0ca9dd"]}},
  "method": "two-text-dp",
  "time": "O(n · m)",
- "space": "O(m)"
+ "space": "O(m)",
+ "asked": true
 }

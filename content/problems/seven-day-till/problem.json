@@ -31,8 +31,9 @@
   "Add receipts within six days of each endpoint. Drop endpoints whose window would begin before the bakery opened."
  ],
  "wrong": {"wrong_1.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/restaurant-growth/"},
+ "link": null,
  "tables": [{"name": "Tally", "columns": [["day", "TEXT"], ["coins", "INT"]], "note": "Dates use YYYY-MM-DD. Each row records one receipt. Several can share a date. All columns are non-NULL."}],
  "columns": ["day", "total", "daily_mean"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Tally": [["2026-03-01", 4], ["2026-03-01", 3], ["2026-03-07", 7], ["2026-03-08", 14]]}], [["2026-03-07", 14, 2], ["2026-03-08", 28, 4]], "18be23c4e14d1037"], "submit": [3, "wrong_answer", [{"Tally": [["2026-03-01", 4], ["2026-03-01", 3], ["2026-03-07", 7], ["2026-03-08", 14]]}], [["2026-03-07", 14, 2], ["2026-03-08", 28, 4]], "efd01bac23a7e2b2"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Tally": [["2026-03-01", 4], ["2026-03-01", 3], ["2026-03-07", 7], ["2026-03-08", 14]]}], [["2026-03-07", 14, 2], ["2026-03-08", 28, 4]], "18be23c4e14d1037"], "submit": [3, "wrong_answer", [{"Tally": [["2026-03-01", 4], ["2026-03-01", 3], ["2026-03-07", 7], ["2026-03-08", 14]]}], [["2026-03-07", 14, 2], ["2026-03-08", 28, 4]], "efd01bac23a7e2b2"]}},
+ "asked": true
 }

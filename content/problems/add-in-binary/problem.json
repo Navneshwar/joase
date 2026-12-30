@@ -1,10 +1,10 @@
 {
  "id": "add-in-binary",
- "title": "Add in Binary",
+ "title": "Adding with Two Digits",
  "topic": "others",
  "method": "simulation",
  "order": 123,
- "difficulty": "easy",
+ "difficulty": "medium",
  "statement": "Two binary numbers are given as texts `a` and `b` of 0s and 1s. Return their sum as a binary text. Add digit by digit, as on paper, instead of converting the whole numbers.",
  "examples": [
   {"input": ["11", "1"], "output": "100", "why": ""},
@@ -36,6 +36,7 @@
   "Go through both texts from the end. Add the two digits and the carry. Write the remainder by 2 and carry the rest. Continue while there are digits or a carry. Turn the result round."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/add-binary/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["11", "1"], "00", "334de979ab591b01"], "submit": [4, "wrong_answer", ["1", "1"], "0", "48133f7c2eed9e94"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["11", "1"], "001", "f3c93062dd54e6ed"], "submit": [1, "wrong_answer", ["1", "1"], "01", "2b7f7ea0bc80b527"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["11", "1"], "00", "334de979ab591b01"], "submit": [4, "wrong_answer", ["1", "1"], "0", "48133f7c2eed9e94"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["11", "1"], "001", "f3c93062dd54e6ed"], "submit": [1, "wrong_answer", ["1", "1"], "01", "2b7f7ea0bc80b527"]}},
+ "asked": true
 }

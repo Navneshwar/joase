@@ -1,6 +1,6 @@
 {
  "id": "coin-combinations-ii",
- "title": "Coin Combinations II",
+ "title": "Ways to Pay, Any Order",
  "topic": "dynamic-programming",
  "order": 7,
  "difficulty": "medium",
@@ -36,5 +36,5 @@
  "method": "knapsack",
  "time": "O(n · target)",
  "space": "O(target)",
- "also": "coin-change-ii"
+ "asked": true
 }

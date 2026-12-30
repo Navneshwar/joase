@@ -31,11 +31,12 @@
   "Mirror both sides first, then swap them. An empty tree stays empty."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 226. Invert Binary Tree", "url": "https://leetcode.com/problems/invert-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": true,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 1, 8, null, 3]], [5, 8, 1, null, null, null, 3], "38afd358572f69e6"], "submit": [3, "wrong_answer", [[5, 1, 8, null, 3]], [5, 8, 1, null, null, null, 3], "3a0e7e7d91b784ae"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

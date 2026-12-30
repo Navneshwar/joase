@@ -1,9 +1,9 @@
 {
  "id": "counting-rooms",
- "title": "Counting Rooms",
+ "title": "Rooms on the Floor Plan",
  "topic": "graphs",
  "order": 1,
- "difficulty": "easy",
+ "difficulty": "medium",
  "statement": "You are given a map of a building, and your task is to count the number of its rooms. The size of the map is `n x m` squares, and each square is either floor or wall. You can walk left, right, up, and down through the floor squares.\n\nThe map is a list of strings, where `.` is floor and `#` is wall. Return the number of rooms.",
  "examples": [
   {"input": [["########", "#..#...#", "####.#.#", "#..#...#", "########"]], "output": 3, "why": ""},
@@ -37,5 +37,5 @@
  "method": "flood-fill",
  "time": "O(rows · columns)",
  "space": "O(rows · columns)",
- "also": "number-of-islands"
+ "asked": true
 }

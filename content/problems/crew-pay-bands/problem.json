@@ -4,7 +4,7 @@
  "topic": "sql-analytics",
  "method": "pivot",
  "order": 150,
- "difficulty": "easy",
+ "difficulty": "medium",
  "statement": "A payroll sheet always shows three bands. Label pay below 30 'low', pay from 30 through 50 inclusive 'mid', and pay above 50 'high'. Count workers in each band. Include all three rows even for an empty crew. Return `band`, `workers` in that column order.",
  "examples": [
   {"input": [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], "output": [["high", 1], ["low", 0], ["mid", 2]], "why": "Both endpoints fall in mid. High has one worker and low has zero."}
@@ -31,8 +31,9 @@
   "Label each worker by pay. Attach the workers to the band list and count matched ids."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-salary-categories/"},
+ "link": null,
  "tables": [{"name": "Crew", "columns": [["id", "INT"], ["lead", "INT"], ["pay", "INT"]], "note": "Unique id. A lead is another crew member or NULL. All other columns are non-NULL."}],
  "columns": ["band", "workers"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], [["high", 1], ["low", 1], ["mid", 1]], "96c5d75f4b880075"], "submit": [3, "wrong_answer", [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], [["high", 1], ["low", 1], ["mid", 1]], "16dc72387eff92ad"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], [["high", 1], ["low", 1], ["mid", 1]], "96c5d75f4b880075"], "submit": [3, "wrong_answer", [{"Crew": [[1, null, 30], [2, 1, 50], [3, 1, 51]]}], [["high", 1], ["low", 1], ["mid", 1]], "16dc72387eff92ad"]}},
+ "asked": true
 }

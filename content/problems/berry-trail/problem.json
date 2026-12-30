@@ -37,6 +37,7 @@
   "Mark the current square empty while exploring its neighbors. Restore it before returning so another route may collect it."
  ],
  "wrong": {"wrong_1.py": "changed_while_looping"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/path-with-maximum-gold/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[2, 2, 3, 0], [0, 1, 5, 5], [3, 1, 4, 0]]], 20, "ebfa27384ddf9857"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[2, 2, 3, 0], [0, 1, 5, 5], [3, 1, 4, 0]]], 20, "ebfa27384ddf9857"]}},
+ "asked": true
 }

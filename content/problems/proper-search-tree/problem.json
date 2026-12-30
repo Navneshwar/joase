@@ -35,11 +35,12 @@
   "Pass down a lower and an upper limit. Going left, the node's value becomes the upper limit. Going right, it becomes the lower one."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 98. Validate Binary Search Tree", "url": "https://leetcode.com/problems/validate-binary-search-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 3, 8, null, null, 4, 9]], true, "f1483dae6407968a"], "submit": [12, "wrong_answer", [[5, 1, 7, null, 6]], true, "459eab8ee5b5849a"]}},
  "method": "search-tree-order",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

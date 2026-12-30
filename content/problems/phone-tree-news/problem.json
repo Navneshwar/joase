@@ -37,6 +37,7 @@
   "Build a list of the members that each one calls. Walk down from the chair and carry the time. The largest time you meet is the answer. The minutes of members without anybody below do not count."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/time-needed-to-inform-all-employees/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5, 2, [2, 2, -1, 0, 0], [3, 8, 4, 0, 0]], 8, "ee1d6c63d33a7fee"], "submit": [1, "wrong_answer", [2, 0, [-1, 0], [5, 9]], 9, "11c73ec0be90464f"]}, "wrong_2.py": {"run": [0, "wrong_answer", [1, 0, [-1], [6]], 6, "ab4137fa989dd494"], "submit": [2, "wrong_answer", [1, 0, [-1], [6]], 6, "b2377da59d03f0df"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5, 2, [2, 2, -1, 0, 0], [3, 8, 4, 0, 0]], 8, "ee1d6c63d33a7fee"], "submit": [1, "wrong_answer", [2, 0, [-1, 0], [5, 9]], 9, "11c73ec0be90464f"]}, "wrong_2.py": {"run": [0, "wrong_answer", [1, 0, [-1], [6]], 6, "ab4137fa989dd494"], "submit": [2, "wrong_answer", [1, 0, [-1], [6]], 6, "b2377da59d03f0df"]}},
+ "asked": true
 }

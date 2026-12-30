@@ -31,8 +31,9 @@
   "For 5 rows it is place 3, for 6 rows places 3 and 4. With whole-number division, `(size + 1) / 2` and `size / 2 + 1` give both cases. Number with ROW_NUMBER and count with a window."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/median-employee-salary/"},
+ "link": null,
  "tables": [{"name": "Worker", "columns": [["id", "INT"], ["firm", "TEXT"], ["pay", "INT"]], "note": "`id` is unique."}],
  "columns": ["id", "firm", "pay"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Worker": [[1, "A", 50], [2, "A", 20], [3, "A", 35], [4, "A", 90], [5, "B", 30], [6, "B", 30], [7, "B", 10]]}], [[3, "A", 35], [5, "B", 30]], "7726183b921bff73"], "submit": [3, "wrong_answer", [{"Worker": [[2, "A", 5], [1, "A", 5]]}], [[1, "A", 5]], "7a39e58895f78538"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Worker": [[1, "A", 50], [2, "A", 20], [3, "A", 35], [4, "A", 90], [5, "B", 30], [6, "B", 30], [7, "B", 10]]}], [[2, "A", 20], [3, "A", 35], [6, "B", 30]], "0715a059207eb91d"], "submit": [4, "wrong_answer", [{"Worker": [[1, "A", 50], [2, "A", 20], [3, "A", 35], [4, "A", 90], [5, "B", 30], [6, "B", 30], [7, "B", 10]]}], [[2, "A", 20], [3, "A", 35], [6, "B", 30]], "b8979e70407716d2"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Worker": [[1, "A", 50], [2, "A", 20], [3, "A", 35], [4, "A", 90], [5, "B", 30], [6, "B", 30], [7, "B", 10]]}], [[3, "A", 35], [5, "B", 30]], "7726183b921bff73"], "submit": [3, "wrong_answer", [{"Worker": [[2, "A", 5], [1, "A", 5]]}], [[1, "A", 5]], "7a39e58895f78538"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Worker": [[1, "A", 50], [2, "A", 20], [3, "A", 35], [4, "A", 90], [5, "B", 30], [6, "B", 30], [7, "B", 10]]}], [[2, "A", 20], [3, "A", 35], [6, "B", 30]], "0715a059207eb91d"], "submit": [4, "wrong_answer", [{"Worker": [[1, "A", 50], [2, "A", 20], [3, "A", 35], [4, "A", 90], [5, "B", 30], [6, "B", 30], [7, "B", 10]]}], [[2, "A", 20], [3, "A", 35], [6, "B", 30]], "b8979e70407716d2"]}},
+ "asked": true
 }

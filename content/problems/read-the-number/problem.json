@@ -34,9 +34,10 @@
   "Skip spaces, read at most one sign, then collect digits. Stop at the first other character. Cut the result to the limits at the end."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 8. String to Integer (atoi)", "url": "https://leetcode.com/problems/string-to-integer-atoi/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", ["2147483648"], 2147483648, "598975705b2f2703"]}},
  "method": "simulation",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

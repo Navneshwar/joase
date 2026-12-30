@@ -32,9 +32,10 @@
   "For each first number, move one pointer from the left and one from the right, depending on whether the sum is too low or too high. Skip repeated values in both places."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 15. 3Sum", "url": "https://leetcode.com/problems/3sum/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-3, 1, 2, -3, 3, 0]], [[-3, 0, 3], [-3, 1, 2], [-3, 0, 3], [-3, 1, 2]], "78c5c7ead834504a"], "submit": [4, "wrong_answer", [[0, 0, 0, 0]], [[0, 0, 0], [0, 0, 0]], "86d93ef738f2f64a"]}},
  "method": "opposite-ends",
  "time": "O(n²)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

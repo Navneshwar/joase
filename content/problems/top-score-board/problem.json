@@ -36,6 +36,7 @@
   "Use a heap, which always shows its smallest value. Push each new score and remove the smallest while there are more than k. The top is then the k-th largest."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [2, [39, 2, -14], [-12, 8, 35, -19]], [-12, 2, 8, 8], "80fb715f7b6fbbdd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [2, [6, 3], [7, 1, 9]], [7, 7, 9], "9aae9205201ea220"], "submit": [3, "wrong_answer", [4, [1, 2, 3], [0]], [1], "25b0450e83b5893c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [2, [39, 2, -14], [-12, 8, 35, -19]], [-12, 2, 8, 8], "80fb715f7b6fbbdd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [2, [6, 3], [7, 1, 9]], [7, 7, 9], "9aae9205201ea220"], "submit": [3, "wrong_answer", [4, [1, 2, 3], [0]], [1], "25b0450e83b5893c"]}},
+ "asked": true
 }

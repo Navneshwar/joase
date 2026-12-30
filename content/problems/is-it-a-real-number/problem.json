@@ -46,6 +46,7 @@
   "A digit is always fine. A sign must be first or follow an e. A dot may come once and not after an e. An e may come once and needs a digit before it, and afterwards a new digit is needed. At the end a digit must have been seen."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread", "wrong_3.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/valid-number/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["7e"], true, "73ac9bc040000cf2"], "submit": [20, "wrong_answer", ["7e"], true, "ee3b796356aca060"]}, "wrong_2.py": {"run": null, "submit": [21, "wrong_answer", ["1e1.5"], true, "4f392f9923fed576"]}, "wrong_3.py": {"run": null, "submit": [19, "wrong_answer", ["2-"], true, "d6114b1a4a7de818"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["7e"], true, "73ac9bc040000cf2"], "submit": [20, "wrong_answer", ["7e"], true, "ee3b796356aca060"]}, "wrong_2.py": {"run": null, "submit": [21, "wrong_answer", ["1e1.5"], true, "4f392f9923fed576"]}, "wrong_3.py": {"run": null, "submit": [19, "wrong_answer", ["2-"], true, "d6114b1a4a7de818"]}},
+ "asked": true
 }

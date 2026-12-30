@@ -36,6 +36,7 @@
   "Count a word only when its letters and the missing set have no overlap. Visit each occurrence even if it repeats."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-number-of-words-you-can-type/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["reed reed clay", "y"], 1, "1dc9faa8827ee02c"], "submit": [8, "wrong_answer", ["a a a", ""], 1, "0262826b84c0b8cb"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["reed reed clay", "y"], 1, "1dc9faa8827ee02c"], "submit": [8, "wrong_answer", ["a a a", ""], 1, "0262826b84c0b8cb"]}},
+ "asked": true
 }

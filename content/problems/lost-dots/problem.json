@@ -32,9 +32,10 @@
   "Try one, two and three digits for each of the four numbers. Skip numbers above 255 and those with a useless 0 in front. Save the address if all digits are used."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 93. Restore IP Addresses", "url": "https://leetcode.com/problems/restore-ip-addresses/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", ["10203"], ["1.0.2.03", "1.0.20.3", "1.02.0.3", "10.2.0.3"], "b4a7e3fa02f534af"]}},
  "method": "constraint-search",
  "time": "O(1)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

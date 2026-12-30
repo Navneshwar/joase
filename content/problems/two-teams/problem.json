@@ -31,9 +31,10 @@
   "Spread from a person and give each rival the other team. If a rival is already in the same team, it fails. Start again for people you have not reached."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 785. Is Graph Bipartite?", "url": "https://leetcode.com/problems/is-graph-bipartite/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[[], [2, 3], [1, 3], [1, 2]]], true, "6cc96485369c62be"]}},
  "method": "breadth-first-search",
  "time": "O(n + m)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Visit every stamp on the strip. Add one each time its ink belongs to the set."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/jewels-and-stones/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["Qb", "bBBQb"], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", ["aA", "AaAa"], 2, "913830b73529c5b4"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["Qb", "bBBQb"], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", ["aA", "AaAa"], 2, "913830b73529c5b4"]}},
+ "asked": true
 }

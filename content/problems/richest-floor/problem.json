@@ -38,7 +38,8 @@
   "Hold the nodes of one level in a list and add up their values. Then replace the list by all their children. Remember the best sum and its level. Values can be negative, so do not start with 0."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-5, -2, -3]], 2, "fbb7966e34a14d7e"], "submit": [12, "wrong_answer", [[0, 0, 0]], 2, "29c19399479c9cc4"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [[-9, -1]], 1, "77f22532e3da4323"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-5, -2, -3]], 2, "fbb7966e34a14d7e"], "submit": [12, "wrong_answer", [[0, 0, 0]], 2, "29c19399479c9cc4"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [[-9, -1]], 1, "77f22532e3da4323"]}},
+ "asked": true
 }

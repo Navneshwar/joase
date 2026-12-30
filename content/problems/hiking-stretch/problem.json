@@ -32,9 +32,10 @@
   "Reset both counts on a flat step or when it goes up again after going down. Whenever both counts are above zero, the hill has up plus down plus one points."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 845. Longest Mountain in Array", "url": "https://leetcode.com/problems/longest-mountain-in-array/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 2, 5, 8, 6, 1, 4]], 4, "77df6df5ef4af096"], "submit": [5, "wrong_answer", [[2, 4, 0, 2, 2]], 2, "62ec9c92df395aef"]}},
  "method": "one-pass",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

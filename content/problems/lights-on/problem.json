@@ -31,9 +31,10 @@
   "Halving a number removes its last binary digit. So the count is the count of half the number, plus one if the number is odd."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 338. Counting Bits", "url": "https://leetcode.com/problems/counting-bits/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5], [0, 1, 1, 2, 1, 0], "f08f2883ed27f030"], "submit": [1, "wrong_answer", [5], [0, 1, 1, 2, 1, 0], "ffe0bb7860f5caf0"]}},
  "method": "bit-tricks",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

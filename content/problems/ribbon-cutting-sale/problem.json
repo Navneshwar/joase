@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": null,
- "also": "ribbon-cutting-sale",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[0, 4, 5]], 4, "b1b4bdf29e9bd945"], "submit": [0, "wrong_answer", [[0, 5]], 0, "63a74da20aade8f9"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", [[0, 1, 6, 10, 11]], 11, "7992e6ffa091541c"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[0, 4, 5]], 4, "b1b4bdf29e9bd945"], "submit": [0, "wrong_answer", [[0, 5]], 0, "63a74da20aade8f9"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", [[0, 1, 6, 10, 11]], 11, "7992e6ffa091541c"]}},
+ "asked": true
 }

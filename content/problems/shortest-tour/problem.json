@@ -36,6 +36,7 @@
   "For each day push all tours that have begun, with their length and last day. Then remove tours from the top while they are over. The top is the shortest one still running. Store the answer per day, because the days were not in order."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-interval-to-include-each-query/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[2, 3], [1, 6], [5, 5], [5, 8]], [2, 5, 7, 9]], [1, 0, 3, -1], "eab9d19e8fbf2be6"], "submit": [2, "wrong_answer", [[[1, 1]], [1, 1, 2]], [0, 0, -1], "347bef7e846180f5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[2, 3], [1, 6], [5, 5], [5, 8]], [2, 5, 7, 9]], [2, 1, 2, 4], "2048da1344be2e85"], "submit": [4, "wrong_answer", [[[2, 3], [1, 6], [5, 5], [5, 8]], [2, 5, 7, 9]], [2, 1, 2, 4], "1092481b553cf1f6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[2, 3], [1, 6], [5, 5], [5, 8]], [2, 5, 7, 9]], [1, 0, 3, -1], "eab9d19e8fbf2be6"], "submit": [2, "wrong_answer", [[[1, 1]], [1, 1, 2]], [0, 0, -1], "347bef7e846180f5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[2, 3], [1, 6], [5, 5], [5, 8]], [2, 5, 7, 9]], [2, 1, 2, 4], "2048da1344be2e85"], "submit": [4, "wrong_answer", [[[2, 3], [1, 6], [5, 5], [5, 8]], [2, 5, 7, 9]], [2, 1, 2, 4], "1092481b553cf1f6"]}},
+ "asked": true
 }

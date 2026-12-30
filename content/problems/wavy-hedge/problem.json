@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "wrong_start"},
  "link": null,
- "also": "wavy-hedge",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[60, 20, 90, 40, 70]], [40, 60, 70, 90, 20], "2ed031a72045f956"], "submit": [4, "wrong_answer", [[1, 2, 3]], [2, 3, 1], "cd5214e4d43d37e1"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 8]], [3, 8], "791c849464b1e96f"], "submit": [2, "wrong_answer", [[3, 8]], [3, 8], "2976f564ce940f50"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[60, 20, 90, 40, 70]], [40, 60, 70, 90, 20], "2ed031a72045f956"], "submit": [4, "wrong_answer", [[1, 2, 3]], [2, 3, 1], "cd5214e4d43d37e1"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 8]], [3, 8], "791c849464b1e96f"], "submit": [2, "wrong_answer", [[3, 8]], [3, 8], "2976f564ce940f50"]}},
+ "asked": true
 }

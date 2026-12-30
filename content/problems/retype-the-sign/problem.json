@@ -41,6 +41,7 @@
   "Swapping makes every order possible. The second move exchanges the counts of two letters. So both signs need the same set of letters, and the same counts, no matter which letter has which."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/determine-if-two-strings-are-close/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", ["a", "b"], true, "f19e2420d2df1295"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabccc", "bbcaaa"], false, "680a8168a4d5faaf"], "submit": [12, "wrong_answer", ["aab", "abb"], false, "1e53c7142826a1a2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", ["a", "b"], true, "f19e2420d2df1295"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabccc", "bbcaaa"], false, "680a8168a4d5faaf"], "submit": [12, "wrong_answer", ["aab", "abb"], false, "1e53c7142826a1a2"]}},
+ "asked": true
 }

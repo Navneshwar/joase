@@ -35,7 +35,8 @@
   "Start a frontier at the named fork. Exclude visited forks and advance the frontier once per edge."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/"},
+ "link": null,
  "kinds": ["tree", null, null],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 1, 4, 2, null, 9], 3, 2], [], "2062bea92c598ed6"], "submit": [7, "wrong_answer", [[8, 3, 1, 4, 2, null, 9], 3, 2], [], "3e527944e6a5d866"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 1, 4, 2, null, 9], 3, 2], [], "2062bea92c598ed6"], "submit": [7, "wrong_answer", [[8, 3, 1, 4, 2, null, 9], 3, 2], [], "3e527944e6a5d866"]}},
+ "asked": true
 }

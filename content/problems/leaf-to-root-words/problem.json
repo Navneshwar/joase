@@ -34,7 +34,8 @@
   "Carry the whole word down to the leaves and compare only there. Put every new letter in front, because the word is read from the leaf upwards."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/smallest-string-starting-from-leaf/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[25, 1, 0, 3]], "za", "a29fdea25745261e"], "submit": [2, "wrong_answer", [[0, 1]], "ab", "2ebf2afa8eee769c"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[25, 1, null, 0, 0, 1, null, null, null, 0]], "abz", "dfc32c32555b9755"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[25, 1, 0, 3]], "za", "a29fdea25745261e"], "submit": [2, "wrong_answer", [[0, 1]], "ab", "2ebf2afa8eee769c"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[25, 1, null, 0, 0, 1, null, null, null, 0]], "abz", "dfc32c32555b9755"]}},
+ "asked": true
 }

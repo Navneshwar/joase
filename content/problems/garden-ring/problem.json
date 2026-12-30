@@ -37,6 +37,7 @@
   "Find the largest run and the smallest run in one walk. The answer is the larger of the best run and the total minus the worst run. If every value is negative, take the best single bed."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-3, -2, -7]], 0, "32fdbaeb1dd712a6"], "submit": [11, "wrong_answer", [[-1]], 0, "8d0aa78d47e52547"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, -6, 3, 2]], 5, "b640b2a698579644"], "submit": [8, "wrong_answer", [[4, -6, 3, 2]], 5, "f17f977ad9949ed8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-3, -2, -7]], 0, "32fdbaeb1dd712a6"], "submit": [11, "wrong_answer", [[-1]], 0, "8d0aa78d47e52547"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, -6, 3, 2]], 5, "b640b2a698579644"], "submit": [8, "wrong_answer", [[4, -6, 3, 2]], 5, "f17f977ad9949ed8"]}},
+ "asked": true
 }

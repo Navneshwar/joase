@@ -38,6 +38,7 @@
   "For each earlier endpoint, use its difference from the new value. Extend that chain or start a pair."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-arithmetic-subsequence/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[-25, 25, -25]], 3, "726a566b07c8b984"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[-25, 25, -25]], 3, "726a566b07c8b984"]}},
+ "asked": true
 }

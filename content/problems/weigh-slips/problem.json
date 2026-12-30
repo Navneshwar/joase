@@ -35,10 +35,11 @@
   "Store each printed number as an integer. For a word, take the newer value then the older. Combine in the requested order and put the result back."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_structure"},
- "link": {"title": "Similar on LeetCode: 150. Evaluate Reverse Polish Notation", "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["-4", "7", "gap"]], 11, "21b35ca65483223b"], "submit": [2, "wrong_answer", [["-4", "7", "gap"]], 11, "bf59642596ce02a2"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["-4", "7", "gap"]], 11, "05fb5bd9bc85e59c"], "submit": [2, "wrong_answer", [["-4", "7", "gap"]], 11, "411448b2207b30fc"]}},
  "method": "matching-stack",
  "time": "O(n)",
  "space": "O(n)",
- "constraints": ["1 <= len(slips) <= 23"]
+ "constraints": ["1 <= len(slips) <= 23"],
+ "asked": true
 }

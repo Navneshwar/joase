@@ -37,6 +37,7 @@
   "Compare neighbors. Equal readings give no information about direction."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/monotonic-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[10, 10, 4, -6]], false, "680a8168a4d5faaf"], "submit": [11, "wrong_answer", [[0, -1, -1]], false, "523f205b2792fc61"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[10, 10, 4, -6]], false, "680a8168a4d5faaf"], "submit": [11, "wrong_answer", [[0, -1, -1]], false, "523f205b2792fc61"]}},
+ "asked": true
 }

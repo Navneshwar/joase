@@ -36,6 +36,7 @@
   "Start a flood fill from every land field at the edge and turn what it reaches into water. Count the land that is left."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-enclaves/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[0, 0, 0, 0], [0, 1, 1, 0], [0, 0, 0, 1], [1, 1, 0, 0]]], 3, "468e3586580d700f"], "submit": [7, "wrong_answer", [[[0, 0, 0], [1, 1, 0], [0, 0, 0]]], 2, "7bc03901f40a7f75"]}, "wrong_2.py": {"run": null, "submit": [5, "wrong_answer", [[[0, 1, 0], [0, 1, 0], [0, 0, 0]]], 1, "4a7f46ff7409d5c2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[0, 0, 0, 0], [0, 1, 1, 0], [0, 0, 0, 1], [1, 1, 0, 0]]], 3, "468e3586580d700f"], "submit": [7, "wrong_answer", [[[0, 0, 0], [1, 1, 0], [0, 0, 0]]], 2, "7bc03901f40a7f75"]}, "wrong_2.py": {"run": null, "submit": [5, "wrong_answer", [[[0, 1, 0], [0, 1, 0], [0, 0, 0]]], 1, "4a7f46ff7409d5c2"]}},
+ "asked": true
 }

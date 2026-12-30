@@ -35,10 +35,11 @@
   "Increase the open count for a fold and compare it with the peak. Decrease the count on every unfold. Return the peak."
  ],
  "wrong": {"wrong_1.py": "wrong_return", "wrong_2.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode: 1614. Maximum Nesting Depth of the Parentheses", "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["FUFU"], 0, "026f44eb2e9ba3f2"], "submit": [1, "wrong_answer", ["FUFU"], 0, "5fa5163a0d0d271f"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["FUFU"], 2, "cf3f9dffc7bd6226"], "submit": [0, "wrong_answer", [""], 1, "276af303c9f8a64a"]}},
  "method": "matching-stack",
  "time": "O(n)",
  "space": "O(1)",
- "constraints": ["0 <= len(log) <= 28"]
+ "constraints": ["0 <= len(log) <= 28"],
+ "asked": true
 }

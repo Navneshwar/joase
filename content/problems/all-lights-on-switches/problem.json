@@ -36,6 +36,7 @@
   "Work out the OR of all switches. Then try both choices for every switch, take it or skip it, and count the choices that reach this value."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 2]], 2, "6ca7eac633782829"], "submit": [2, "wrong_answer", [[2, 2]], 2, "bee106794234b662"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[3, 2, 1, 5]], 2, "b86cb4c0ba6fc212"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 2]], 2, "6ca7eac633782829"], "submit": [2, "wrong_answer", [[2, 2]], 2, "bee106794234b662"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[3, 2, 1, 5]], 2, "b86cb4c0ba6fc212"]}},
+ "asked": true
 }

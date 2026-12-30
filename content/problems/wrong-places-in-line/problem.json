@@ -35,6 +35,7 @@
   "Compare the list with its sorted copy, place by place, and count the differences."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/height-checker/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 4, 2, 2]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [[2, 1]], 1, "cc83aa609fb041e0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 4, 2, 2]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [[2, 1]], 1, "cc83aa609fb041e0"]}},
+ "asked": true
 }

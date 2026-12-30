@@ -1,6 +1,6 @@
 {
  "id": "subarray-sums-i",
- "title": "Subarray Sums I",
+ "title": "Stretches That Hit the Sum",
  "topic": "sliding-window",
  "order": 1,
  "difficulty": "easy",

@@ -32,9 +32,10 @@
   "Move two pointers inwards and remember the highest building on each side. Always handle the lower side, because its water level is already certain."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 42. Trapping Rain Water", "url": "https://leetcode.com/problems/trapping-rain-water/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 0, 2, 0, 4]], 0, "d501047485906ffa"], "submit": [7, "wrong_answer", [[3, 0, 2, 0, 4]], 0, "b400491eeacae1b1"]}},
  "method": "opposite-ends",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

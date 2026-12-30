@@ -37,6 +37,7 @@
   "Set each drain to zero. Give each new neighbor one more than the distance of the tile that reached it."
  ],
  "wrong": {"wrong_1.py": "wrong_structure"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/01-matrix/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1, 0], [0, 1, 1]]], [[1, 2, 0], [0, 1, 2]], "05eb223b0e860274"], "submit": [4, "wrong_answer", [[[0, 1, 1, 1, 0]]], [[0, 3, 2, 1, 0]], "0f9819dbb42aa85c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1, 0], [0, 1, 1]]], [[1, 2, 0], [0, 1, 2]], "05eb223b0e860274"], "submit": [4, "wrong_answer", [[[0, 1, 1, 1, 0]]], [[0, 3, 2, 1, 0]], "0f9819dbb42aa85c"]}},
+ "asked": true
 }

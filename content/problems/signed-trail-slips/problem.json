@@ -37,7 +37,8 @@
   "Subtract the current value from the amount still needed. Copy a matching trail before undoing the last step."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/path-sum-ii/"},
+ "link": null,
  "kinds": ["tree", null],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 2], 3], [[3]], "526ad264904565f4"], "submit": [5, "wrong_answer", [[3, 2], 3], [[3]], "79f0fadd5617ad1d"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 2], 3], [[3]], "526ad264904565f4"], "submit": [5, "wrong_answer", [[3, 2], 3], [[3]], "79f0fadd5617ad1d"]}},
+ "asked": true
 }

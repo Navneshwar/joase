@@ -31,11 +31,12 @@
   "An empty tree has 0 floors. Any other tree has one more than the deeper of its two sides."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 104. Maximum Depth of Binary Tree", "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 2, 7, null, 6]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [[5, null, 14]], 1, "5e0580ca2b2660d2"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

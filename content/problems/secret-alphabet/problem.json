@@ -32,9 +32,10 @@
   "Go through both texts together. A known letter must get its known replacement, and a used replacement must come from the same letter."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 205. Isomorphic Strings", "url": "https://leetcode.com/problems/isomorphic-strings/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab", "cc"], true, "73ac9bc040000cf2"], "submit": [9, "wrong_answer", ["ab", "cc"], true, "bfb2d94e7eeb19b2"]}},
  "method": "hash-lookup",
  "time": "O(n)",
- "space": "O(alphabet)"
+ "space": "O(alphabet)",
+ "asked": true
 }

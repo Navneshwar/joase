@@ -92,13 +92,13 @@
   "group": "Using JOASE",
   "words": [
    "paste",
-   "leetcode",
+   "website",
    "import",
    "custom",
    "class",
    "design"
   ],
-  "body": "Open My problems and press Add a problem. Copy the whole question from its title to its constraints, and the code it starts with. JOASE turns the examples into tests.\n\nQuestions that ask for a whole class work too, such as LRU Cache or Min Stack. Paste the class with its empty methods.\n\nFor SQL, choose SQL and give the tables as CREATE TABLE and INSERT lines, plus one query that is right. JOASE makes more tests from it by leaving rows out."
+  "body": "Open My problems and press Add a problem. Copy the whole question from its title to its constraints, and the code it starts with. JOASE turns the examples into tests.\n\nQuestions that ask for a whole class work too, such as a cache or a stack. Paste the class with its empty methods.\n\nFor SQL, choose SQL and give the tables as CREATE TABLE and INSERT lines, plus one query that is right. JOASE makes more tests from it by leaving rows out."
  },
  {
   "id": "reviews",
@@ -246,7 +246,7 @@
    "jump",
    "find"
   ],
-  "body": "Press Ctrl + K anywhere and type a few letters: a question by its real name or number, a method, a game or a help page. Enter opens it.\n\nAlt + N opens Quick notes. In the editor, Ctrl + Enter runs the examples and Ctrl + Shift + Enter runs all tests. During an interview, Ctrl + K and Alt + N are off.\n\nOn a phone, tap the knight. His menu has every page, and a search at the top."
+  "body": "Press Ctrl + K anywhere and type a few letters: a question by its name, a method, a game or a help page. Enter opens it.\n\nAlt + N opens Quick notes. In the editor, Ctrl + Enter runs the examples and Ctrl + Shift + Enter runs all tests. During an interview, Ctrl + K and Alt + N are off.\n\nOn a phone, tap the knight. His menu has every page, and a search at the top."
  },
  {
   "id": "today",
@@ -262,7 +262,7 @@
    "pace",
    "goal"
   ],
-  "body": "Open Today. It puts your day in order: reviews that are due, a few flashcards, new questions, and one short game, tool or test. Press Start and go from step to step.\n\nBelow it you can set the date of your interview or exam, a study list such as Blind 75, and how many questions you want to do each day. JOASE then says whether you finish in time. It plans the last fifth of the time for reviews and tests.\n\nNothing is lost if you skip a day. The reviews wait for you."
+  "body": "Open Today. It puts your day in order: reviews that are due, a few flashcards, new questions, and one short game, tool or test. Press Start and go from step to step.\n\nBelow it you can set the date of your interview or exam, a study list such as First 75, and how many questions you want to do each day. JOASE then says whether you finish in time. It plans the last fifth of the time for reviews and tests.\n\nNothing is lost if you skip a day. The reviews wait for you."
  },
  {
   "id": "flashcards",

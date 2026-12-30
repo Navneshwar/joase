@@ -33,9 +33,10 @@
   "Taking a tree adds its apples to the best result that skipped the one before. Skipping it keeps the better of both earlier results."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 198. House Robber", "url": "https://leetcode.com/problems/house-robber/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 9, 3, 5, 8]], 15, "31ff19947c53b27f"], "submit": [7, "wrong_answer", [[9, 1, 1, 9]], 10, "e4994fe14943b7ca"]}},
  "method": "linear-dp",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

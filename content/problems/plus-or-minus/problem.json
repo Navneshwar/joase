@@ -33,9 +33,10 @@
   "Keep a table from each possible sum to its number of ways. For each number, move every entry once up and once down, and add entries that meet."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 494. Target Sum", "url": "https://leetcode.com/problems/target-sum/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[0, 0, 1], 1], 1, "27766fe2a745f6cf"]}},
  "method": "knapsack",
  "time": "O(n · sum)",
- "space": "O(sum)"
+ "space": "O(sum)",
+ "asked": true
 }

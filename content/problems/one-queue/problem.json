@@ -34,9 +34,10 @@
   "Begin with a spare node and add to its end. Take the lower front each time and step forward in that queue. When one queue is empty, attach the rest of the other."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 21. Merge Two Sorted Lists", "url": "https://leetcode.com/problems/merge-two-sorted-lists/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[], [4]], [], "7b0cee7d30053233"], "submit": [1, "wrong_answer", [[], [4]], [], "61ac9573613f070b"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[], [4]], [0, 4], "c4a6fc35617d4855"], "submit": [0, "wrong_answer", [[], []], [0], "0dc57de8c2c9cba8"]}},
  "method": "dummy-head",
  "time": "O(n + m)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

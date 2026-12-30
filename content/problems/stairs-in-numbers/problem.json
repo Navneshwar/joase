@@ -37,6 +37,7 @@
   "Go through all lengths from 2 to 9 and all starts. Cut out the piece, turn it into a number and keep it if it lies in the range. Short pieces first gives the right order."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sequential-digits/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [50, 400], [56, 67, 78, 123, 234, 345], "0f87f510dde0e7c2"], "submit": [7, "wrong_answer", [50, 400], [56, 67, 78, 123, 234, 345], "6fd75cdfef9bcfdc"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", [10, 1000000000], [12, 23, 34, 45, 56, 67, 78, 89, 123, 234, 345, 456, 567, 678, 789, 1234, 2345, 3456, 4567, 5678, 6789, 12345, 23456, 34567, 45678, 56789, 123456, 234567, 345678, 456789, 1234567, 2345678, 3456789, 12345678, 23456789], "5c9fc6fe691549e7"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [50, 400], [56, 67, 78, 123, 234, 345], "0f87f510dde0e7c2"], "submit": [7, "wrong_answer", [50, 400], [56, 67, 78, 123, 234, 345], "6fd75cdfef9bcfdc"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", [10, 1000000000], [12, 23, 34, 45, 56, 67, 78, 89, 123, 234, 345, 456, 567, 678, 789, 1234, 2345, 3456, 4567, 5678, 6789, 12345, 23456, 34567, 45678, 56789, 123456, 234567, 345678, 456789, 1234567, 2345678, 3456789, 12345678, 23456789], "5c9fc6fe691549e7"]}},
+ "asked": true
 }

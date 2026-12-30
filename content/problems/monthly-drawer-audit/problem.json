@@ -31,8 +31,9 @@
   "Group by both month and zone. Add a paid amount only when the ticket is paid."
  ],
  "wrong": {"wrong_1.sql": "missed_null"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/monthly-transactions-i/"},
+ "link": null,
  "tables": [{"name": "Drawer", "columns": [["id", "INT"], ["zone", "TEXT"], ["day", "TEXT"], ["state", "TEXT"], ["coins", "INT"]], "note": "Unique id. Zone may be NULL. State is paid or held. Coins is nonnegative. All other columns are non-NULL."}],
  "columns": ["month", "zone", "tickets", "paid_tickets", "coins", "paid_coins"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Drawer": [[1, null, "2026-03-01", "held", 5], [2, null, "2026-03-02", "held", 6], [3, "East", "2026-02-28", "paid", 2], [4, "East", "2026-03-03", "paid", 4]]}], [["2026-02", "East", 1, 1, 2, 2], ["2026-03", null, 0, 0, 11, 0], ["2026-03", "East", 1, 1, 4, 4]], "1d610e26027fff03"], "submit": [1, "wrong_answer", [{"Drawer": [[0, null, "2026-02-23", "paid", 6]]}], [["2026-02", null, 0, 1, 6, 6]], "0ac8d8ef0cff9530"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Drawer": [[1, null, "2026-03-01", "held", 5], [2, null, "2026-03-02", "held", 6], [3, "East", "2026-02-28", "paid", 2], [4, "East", "2026-03-03", "paid", 4]]}], [["2026-02", "East", 1, 1, 2, 2], ["2026-03", null, 0, 0, 11, 0], ["2026-03", "East", 1, 1, 4, 4]], "1d610e26027fff03"], "submit": [1, "wrong_answer", [{"Drawer": [[0, null, "2026-02-23", "paid", 6]]}], [["2026-02", null, 0, 1, 6, 6]], "0ac8d8ef0cff9530"]}},
+ "asked": true
 }

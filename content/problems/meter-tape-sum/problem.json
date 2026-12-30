@@ -37,8 +37,9 @@
   "Pop a digit from each available stack. Prepend each result digit and keep going while a stack or a carry remains."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/add-two-numbers-ii/"},
+ "link": null,
  "kinds": ["list", "list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 6], [3, 7]], [2, 3], "f7ce4bef2bbe4220"], "submit": [9, "wrong_answer", [[8, 6], [3, 7]], [2, 3], "ce1000333d8db99a"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 6], [3, 7]], [2, 3], "f7ce4bef2bbe4220"], "submit": [9, "wrong_answer", [[8, 6], [3, 7]], [2, 3], "ce1000333d8db99a"]}},
+ "asked": true
 }

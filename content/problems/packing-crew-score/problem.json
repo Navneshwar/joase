@@ -37,6 +37,7 @@
   "Keep the fastest allowed team among the packers seen so far. Score its total speed at each new accuracy threshold."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-performance-of-a-team/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[100000, 100000], [100000, 100000]], 2], 999999867, "e03f5d976d214d92"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[100000, 100000], [100000, 100000]], 2], 999999867, "e03f5d976d214d92"]}},
+ "asked": true
 }

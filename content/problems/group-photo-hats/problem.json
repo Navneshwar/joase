@@ -37,6 +37,7 @@
   "For every end, try all sizes of the last piece. Carry its largest number while the piece grows to the left. The value is the best sum before the piece plus size times the largest number."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 9], 1], 0, "d5f851c53f0af6c1"], "submit": [0, "wrong_answer", [[5], 1], 0, "019548747abe9b7f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 8, 3, 6, 1], 2], 29, "f1f69c20e5b4e847"], "submit": [5, "wrong_answer", [[0, 0, 5], 2], 5, "0d072929401b0423"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 9], 1], 0, "d5f851c53f0af6c1"], "submit": [0, "wrong_answer", [[5], 1], 0, "019548747abe9b7f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 8, 3, 6, 1], 2], 29, "f1f69c20e5b4e847"], "submit": [5, "wrong_answer", [[0, 0, 5], 2], 5, "0d072929401b0423"]}},
+ "asked": true
 }

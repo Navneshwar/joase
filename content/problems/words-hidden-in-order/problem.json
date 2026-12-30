@@ -36,6 +36,7 @@
   "Make one group for each letter. When a letter comes in the text, take all words of its group. Each one moves to the group of its next letter, or it is complete."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-matching-subsequences/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["marble", ["mae", "male", "bar", "e"]], 1, "1dc9faa8827ee02c"], "submit": [6, "wrong_answer", ["marble", ["mae", "male", "bar", "e"]], 1, "712494bce40abfb1"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["go", ["og", "go", "go"]], 3, "8f56a459f52e02f1"], "submit": [8, "wrong_answer", ["go", ["og", "go", "go"]], 3, "15081c7b8c4d601f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["marble", ["mae", "male", "bar", "e"]], 1, "1dc9faa8827ee02c"], "submit": [6, "wrong_answer", ["marble", ["mae", "male", "bar", "e"]], 1, "712494bce40abfb1"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["go", ["og", "go", "go"]], 3, "8f56a459f52e02f1"], "submit": [8, "wrong_answer", ["go", ["og", "go", "go"]], 3, "15081c7b8c4d601f"]}},
+ "asked": true
 }

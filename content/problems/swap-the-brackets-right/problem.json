@@ -37,6 +37,7 @@
   "Walk through the text and measure how far the closing brackets run ahead at most. One swap of an early closing bracket with a late opening one repairs two of them. So divide by 2 and round up."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["]][["], 2, "fbb7966e34a14d7e"], "submit": [7, "wrong_answer", ["]][["], 2, "c36492ccece069c2"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", ["]["], 0, "f7385ce9c4f7e29e"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["]][["], 2, "fbb7966e34a14d7e"], "submit": [7, "wrong_answer", ["]][["], 2, "c36492ccece069c2"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", ["]["], 0, "f7385ce9c4f7e29e"]}},
+ "asked": true
 }

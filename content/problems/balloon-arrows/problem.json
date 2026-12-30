@@ -36,6 +36,7 @@
   "Sort by right end. If the last arrow already hit the balloon, go on. If not, shoot a new arrow at its right end."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 2], [2, 3]]], 2, "fbb7966e34a14d7e"], "submit": [8, "wrong_answer", [[[1, 2], [2, 3]]], 2, "fcf7d73c87acaa97"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[[1, 9], [2, 3], [5, 6]]], 1, "c045f0f3a6f91c1d"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 2], [2, 3]]], 2, "fbb7966e34a14d7e"], "submit": [8, "wrong_answer", [[[1, 2], [2, 3]]], 2, "fcf7d73c87acaa97"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[[1, 9], [2, 3], [5, 6]]], 1, "c045f0f3a6f91c1d"]}},
+ "asked": true
 }

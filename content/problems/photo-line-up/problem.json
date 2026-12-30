@@ -31,9 +31,10 @@
   "Put a free person in the next place and go on. When the line is complete, save a copy. Then take the person out and try the next one."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 46. Permutations", "url": "https://leetcode.com/problems/permutations/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7]], [[]], "03d29825353bedfc"], "submit": [0, "wrong_answer", [[7]], [[]], "87e544b759453e73"]}},
  "method": "arrangements",
  "time": "O(n · n!)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

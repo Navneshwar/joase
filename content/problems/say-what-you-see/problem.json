@@ -31,9 +31,10 @@
   "Find where each group of equal digits ends. Write its length and its digit. Do this n - 1 times, starting from 1."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 38. Count and Say", "url": "https://leetcode.com/problems/count-and-say/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [4], "111221", "c7c055e358b52720"], "submit": [0, "wrong_answer", [4], "111221", "6f9f86eb311db9b3"]}},
  "method": "simulation",
  "time": "O(length of the result)",
- "space": "O(length of the result)"
+ "space": "O(length of the result)",
+ "asked": true
 }

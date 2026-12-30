@@ -31,8 +31,9 @@
   "Subtract the ordered row number from each busy date's day number. The difference stays constant across adjacent dates."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/human-traffic-of-stadium/"},
+ "link": null,
  "tables": [{"name": "Gate", "columns": [["day", "TEXT"], ["crowd", "INT"]], "note": "Unique date in YYYY-MM-DD format. Crowd is a nonnegative integer. All columns are non-NULL."}],
  "columns": ["day", "crowd"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Gate": [["2026-03-01", 40], ["2026-03-02", 45], ["2026-03-03", 51], ["2026-03-04", 48], ["2026-03-06", 60], ["2026-03-07", 55], ["2026-03-08", 39]]}], [["2026-03-02", 45], ["2026-03-03", 51], ["2026-03-04", 48]], "a49d21a2f6eff5fe"], "submit": [2, "wrong_answer", [{"Gate": [["2026-03-02", 60], ["2026-03-03", 50], ["2026-03-01", 40]]}], [], "9fe69aec5d988ffc"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Gate": [["2026-03-01", 40], ["2026-03-02", 45], ["2026-03-03", 51], ["2026-03-04", 48], ["2026-03-06", 60], ["2026-03-07", 55], ["2026-03-08", 39]]}], [["2026-03-02", 45], ["2026-03-03", 51], ["2026-03-04", 48]], "a49d21a2f6eff5fe"], "submit": [2, "wrong_answer", [{"Gate": [["2026-03-02", 60], ["2026-03-03", 50], ["2026-03-01", 40]]}], [], "9fe69aec5d988ffc"]}},
+ "asked": true
 }

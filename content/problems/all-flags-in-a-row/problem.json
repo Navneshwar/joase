@@ -36,6 +36,7 @@
   "For each offset smaller than the flag length, cut the rope into pieces. Slide a window over them and count its pieces. If a piece appears too often, drop pieces on the left. When the window has the full length, it is a match."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order", "wrong_3.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["sunskyaskysun", ["sun", "sky"]], [0], "49ff7cfc464c23e2"], "submit": [10, "wrong_answer", ["sunskyaskysun", ["sun", "sky"]], [0], "3cc3fb007ae0c63f"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["aaaaaabaabaabbbaabbaaabbaabbbaaaaabbbaabaabaababbaabbbabaabaaabababbbaaaabbbabbaaaabababaabaabaabaaabbaaabbabbabababaaaa", ["ba", "ab", "aa", "bb"]], [6, 8, 10, 16, 32, 34, 52, 66, 68, 74, 100, 102, 7, 9, 17, 23, 33, 35, 41, 99, 101, 103], "bbb90f3b4a104ed0"]}, "wrong_3.py": {"run": [1, "wrong_answer", ["aaaa", ["a", "a"]], [], "e44db17941061375"], "submit": [8, "wrong_answer", ["aaaa", ["a", "a"]], [], "8ede158cdee839ad"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["sunskyaskysun", ["sun", "sky"]], [0], "49ff7cfc464c23e2"], "submit": [10, "wrong_answer", ["sunskyaskysun", ["sun", "sky"]], [0], "3cc3fb007ae0c63f"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["aaaaaabaabaabbbaabbaaabbaabbbaaaaabbbaabaabaababbaabbbabaabaaabababbbaaaabbbabbaaaabababaabaabaabaaabbaaabbabbabababaaaa", ["ba", "ab", "aa", "bb"]], [6, 8, 10, 16, 32, 34, 52, 66, 68, 74, 100, 102, 7, 9, 17, 23, 33, 35, 41, 99, 101, 103], "bbb90f3b4a104ed0"]}, "wrong_3.py": {"run": [1, "wrong_answer", ["aaaa", ["a", "a"]], [], "e44db17941061375"], "submit": [8, "wrong_answer", ["aaaa", ["a", "a"]], [], "8ede158cdee839ad"]}},
+ "asked": true
 }

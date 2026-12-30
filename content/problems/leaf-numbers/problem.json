@@ -1,6 +1,6 @@
 {
  "id": "leaf-numbers",
- "title": "Leaf Numbers",
+ "title": "Numbers down the Branches",
  "topic": "trees",
  "order": 21,
  "difficulty": "medium",
@@ -30,11 +30,12 @@
   "Pass the number so far to the children. A leaf returns its finished number. Other nodes return the sum of both sides."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 129. Sum Root to Leaf Numbers", "url": "https://leetcode.com/problems/sum-root-to-leaf-numbers/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3]], 26, "7efbf865cd92d750"], "submit": [2, "wrong_answer", [[3, 5]], 38, "0d356c5b3ee99b60"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Keep the first number that was never taken, and a heap of returned numbers. Returned ones are always smaller, so take from the heap first. A set stops the same number from being in the heap twice."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/smallest-number-in-infinite-set/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "error", [[["take"], ["return", 1], ["return", 1], ["take"], ["take"]]], null, "961caabc8ffd7349"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[["return", 5], ["take"]]], [5], "9934a4161c973d3a"], "submit": [6, "wrong_answer", [[["return", 5], ["take"]]], [5], "9609a2e2513bae6b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "error", [[["take"], ["return", 1], ["return", 1], ["take"], ["take"]]], null, "961caabc8ffd7349"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[["return", 5], ["take"]]], [5], "9934a4161c973d3a"], "submit": [6, "wrong_answer", [[["return", 5], ["take"]]], [5], "9609a2e2513bae6b"]}},
+ "asked": true
 }

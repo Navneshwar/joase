@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "python_slip"},
  "link": null,
- "also": "magic-receipt",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[-46, 200]], -276, "56f627018bb0ac20"], "submit": [3, "wrong_answer", [[10]], 0, "71d8146668a69d18"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[-46, 200]], 2516, "6a7bce4027f62a8a"], "submit": [2, "wrong_answer", [[-1]], -9, "52694c7e4307be16"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[-46, 200]], -276, "56f627018bb0ac20"], "submit": [3, "wrong_answer", [[10]], 0, "71d8146668a69d18"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[-46, 200]], 2516, "6a7bce4027f62a8a"], "submit": [2, "wrong_answer", [[-1]], -9, "52694c7e4307be16"]}},
+ "asked": true
 }

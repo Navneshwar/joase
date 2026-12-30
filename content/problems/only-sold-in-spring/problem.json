@@ -29,8 +29,9 @@
   "Join and group by toy. If the smallest and the largest day both lie in the quarter, so do all others. The join leaves out toys without sales."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sales-analysis-iii/"},
+ "link": null,
  "tables": [{"name": "Toy", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique."}, {"name": "ToySale", "columns": [["toy_id", "INT"], ["day", "TEXT"], ["price", "INT"]], "note": "Rows can repeat."}],
  "columns": ["id", "name"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Toy": [[1, "Kite"], [2, "Yoyo"], [3, "Drum"]], "ToySale": [[1, "2026-01-21", 9], [2, "2026-02-17", 5], [2, "2026-06-02", 5]]}], [[1, "Kite"], [2, "Yoyo"]], "8aa740a4377e5965"], "submit": [2, "wrong_answer", [{"Toy": [[1, "Kite"], [2, "Yoyo"], [3, "Drum"]], "ToySale": [[1, "2026-01-21", 9], [2, "2026-02-17", 5], [2, "2026-06-02", 5]]}], [[1, "Kite"], [2, "Yoyo"]], "2f6141f583fee941"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Toy": [[1, "Kite"], [2, "Yoyo"], [3, "Drum"]], "ToySale": [[1, "2026-01-21", 9], [2, "2026-02-17", 5], [2, "2026-06-02", 5]]}], [[1, "Kite"], [3, "Drum"]], "607969fc6f58af92"], "submit": [4, "wrong_answer", [{"Toy": [[1, "Kite"], [2, "Yoyo"], [3, "Drum"]], "ToySale": [[1, "2026-01-21", 9], [2, "2026-02-17", 5], [2, "2026-06-02", 5]]}], [[1, "Kite"], [3, "Drum"]], "0e784789f0c2a8d4"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Toy": [[1, "Kite"], [2, "Yoyo"], [3, "Drum"]], "ToySale": [[1, "2026-01-21", 9], [2, "2026-02-17", 5], [2, "2026-06-02", 5]]}], [[1, "Kite"], [2, "Yoyo"]], "8aa740a4377e5965"], "submit": [2, "wrong_answer", [{"Toy": [[1, "Kite"], [2, "Yoyo"], [3, "Drum"]], "ToySale": [[1, "2026-01-21", 9], [2, "2026-02-17", 5], [2, "2026-06-02", 5]]}], [[1, "Kite"], [2, "Yoyo"]], "2f6141f583fee941"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Toy": [[1, "Kite"], [2, "Yoyo"], [3, "Drum"]], "ToySale": [[1, "2026-01-21", 9], [2, "2026-02-17", 5], [2, "2026-06-02", 5]]}], [[1, "Kite"], [3, "Drum"]], "607969fc6f58af92"], "submit": [4, "wrong_answer", [{"Toy": [[1, "Kite"], [2, "Yoyo"], [3, "Drum"]], "ToySale": [[1, "2026-01-21", 9], [2, "2026-02-17", 5], [2, "2026-06-02", 5]]}], [[1, "Kite"], [3, "Drum"]], "0e784789f0c2a8d4"]}},
+ "asked": true
 }

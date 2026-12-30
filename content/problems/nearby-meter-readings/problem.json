@@ -37,6 +37,7 @@
   "Check the current bucket and its two neighbours. Expire the oldest reading after checking the last index it can pair with."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/contains-duplicate-iii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-7, 14, -4], 2, 3], false, "680a8168a4d5faaf"], "submit": [8, "wrong_answer", [[0, 0], 1, 0], false, "48b92764b518af48"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-7, 14, -4], 2, 3], false, "680a8168a4d5faaf"], "submit": [8, "wrong_answer", [[0, 0], 1, 0], false, "48b92764b518af48"]}},
+ "asked": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "stars-and-hashes",
- "title": "Stars and Hashes",
+ "title": "As Many of One as of the Other",
  "topic": "arrays",
  "method": "one-pass",
  "order": 125,
@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "wrong_return", "wrong_2.py": "misread"},
  "link": null,
- "also": "stars-and-hashes",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["#*##"], 2, "4668d0b70e7b0bf4"], "submit": [8, "wrong_answer", ["#"], 1, "d8b18579a66dc01f"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["**#*"], -2, "67416ed5c6239bb0"], "submit": [2, "wrong_answer", ["*"], -1, "ca144254d1761f9e"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["#*##"], 2, "4668d0b70e7b0bf4"], "submit": [8, "wrong_answer", ["#"], 1, "d8b18579a66dc01f"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["**#*"], -2, "67416ed5c6239bb0"], "submit": [2, "wrong_answer", ["*"], -1, "ca144254d1761f9e"]}},
+ "asked": true
 }

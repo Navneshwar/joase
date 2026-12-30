@@ -35,7 +35,8 @@
   "Divide the level total by its lamp count. Collect the children for the next level."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/average-of-levels-in-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, -2, 3, 4, null, 4]], [4.0, 2.5, 3.7], "703caf73b40caed7"], "submit": [8, "wrong_answer", [[4, 7, -2, 3, 4, null, 4]], [4.0, 2.5, 3.7], "14f1612326297364"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, -2, 3, 4, null, 4]], [4.0, 2.5, 3.7], "703caf73b40caed7"], "submit": [8, "wrong_answer", [[4, 7, -2, 3, 4, null, 4]], [4.0, 2.5, 3.7], "14f1612326297364"]}},
+ "asked": true
 }

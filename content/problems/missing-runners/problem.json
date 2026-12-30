@@ -36,6 +36,7 @@
   "For every scan, mark the place that belongs to that number, for example by making its value negative. The places without a mark are the missing runners."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 3, 2, 4]], [0], "49ff7cfc464c23e2"], "submit": [2, "wrong_answer", [[2, 2]], [0], "ad4d5cd3625b76ea"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 3, 2, 4]], [1, 4], "2ade33c4e6c89e43"], "submit": [3, "wrong_answer", [[2, 2]], [1, 2], "b0199b3147871e29"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 3, 2, 4]], [0], "49ff7cfc464c23e2"], "submit": [2, "wrong_answer", [[2, 2]], [0], "ad4d5cd3625b76ea"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 3, 2, 4]], [1, 4], "2ade33c4e6c89e43"], "submit": [3, "wrong_answer", [[2, 2]], [1, 2], "b0199b3147871e29"]}},
+ "asked": true
 }

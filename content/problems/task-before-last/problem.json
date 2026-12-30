@@ -33,8 +33,9 @@
   "Number the tasks of each member from the newest, and count them in the same step. Keep number 2, or the only task."
  ],
  "wrong": {"wrong_1.sql": "missed_empty", "wrong_2.sql": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/get-the-second-most-recent-activity/"},
+ "link": null,
  "tables": [{"name": "Work", "columns": [["member", "TEXT"], ["task", "TEXT"], ["began", "TEXT"], ["ended", "TEXT"]], "note": "A member never does two tasks at once, and `began` differs for each row of a member."}],
  "columns": ["member", "task", "began", "ended"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Work": [["Ann", "sew", "2026-03-01", "2026-03-02"], ["Ann", "paint", "2026-03-05", "2026-03-06"], ["Ann", "carve", "2026-03-08", "2026-03-09"], ["Bo", "sew", "2026-03-04", "2026-03-04"]]}], [["Ann", "paint", "2026-03-05", "2026-03-06"]], "867c45f0de3577eb"], "submit": [4, "wrong_answer", [{"Work": [["Flo", "sew", "2026-03-19", "2026-03-20"]]}], [], "37cc228462439ff0"]}, "wrong_2.sql": {"run": null, "submit": [4, "wrong_answer", [{"Work": [["Bo", "paint", "2026-03-13", "2026-03-13"], ["Bo", "sew", "2026-03-07", "2026-03-08"], ["Flo", "carve", "2026-03-09", "2026-03-09"]]}], [["Bo", "paint", "2026-03-13", "2026-03-13"], ["Flo", "carve", "2026-03-09", "2026-03-09"]], "6a39f8bc2059e90f"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Work": [["Ann", "sew", "2026-03-01", "2026-03-02"], ["Ann", "paint", "2026-03-05", "2026-03-06"], ["Ann", "carve", "2026-03-08", "2026-03-09"], ["Bo", "sew", "2026-03-04", "2026-03-04"]]}], [["Ann", "paint", "2026-03-05", "2026-03-06"]], "867c45f0de3577eb"], "submit": [4, "wrong_answer", [{"Work": [["Flo", "sew", "2026-03-19", "2026-03-20"]]}], [], "37cc228462439ff0"]}, "wrong_2.sql": {"run": null, "submit": [4, "wrong_answer", [{"Work": [["Bo", "paint", "2026-03-13", "2026-03-13"], ["Bo", "sew", "2026-03-07", "2026-03-08"], ["Flo", "carve", "2026-03-09", "2026-03-09"]]}], [["Bo", "paint", "2026-03-13", "2026-03-13"], ["Flo", "carve", "2026-03-09", "2026-03-09"]], "6a39f8bc2059e90f"]}},
+ "asked": true
 }

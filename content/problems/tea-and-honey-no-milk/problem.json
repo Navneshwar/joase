@@ -30,8 +30,9 @@
   "Check with IN whether the buyer is among those who bought tea, and again for honey. Use NOT IN for milk. Or group the sales by buyer and count each item."
  ],
  "wrong": {"wrong_1.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/customers-who-bought-products-a-and-b-but-not-c/"},
+ "link": null,
  "tables": [{"name": "Buyer", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique."}, {"name": "Sale", "columns": [["id", "INT"], ["buyer_id", "INT"], ["item", "TEXT"]], "note": "`id` is unique. A buyer can buy the same item often."}],
  "columns": ["id", "name"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Buyer": [[1, "Ann"], [2, "Bo"], [3, "Cy"]], "Sale": [[1, 1, "tea"], [2, 1, "honey"], [3, 2, "tea"], [4, 2, "honey"], [5, 2, "milk"], [6, 3, "tea"]]}], [[1, "Ann"], [2, "Bo"], [3, "Cy"]], "d1e31b27c51f8dc2"], "submit": [2, "wrong_answer", [{"Buyer": [[1, "A"]], "Sale": [[1, 1, "tea"], [2, 1, "tea"]]}], [[1, "A"]], "2c14fcee72d81afd"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Buyer": [[1, "Ann"], [2, "Bo"], [3, "Cy"]], "Sale": [[1, 1, "tea"], [2, 1, "honey"], [3, 2, "tea"], [4, 2, "honey"], [5, 2, "milk"], [6, 3, "tea"]]}], [[1, "Ann"], [2, "Bo"], [3, "Cy"]], "d1e31b27c51f8dc2"], "submit": [2, "wrong_answer", [{"Buyer": [[1, "A"]], "Sale": [[1, 1, "tea"], [2, 1, "tea"]]}], [[1, "A"]], "2c14fcee72d81afd"]}},
+ "asked": true
 }

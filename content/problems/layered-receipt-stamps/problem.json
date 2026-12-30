@@ -37,6 +37,7 @@
   "Use one layer across every column still needing a unit. The largest digit gives both a lower bound and enough layers."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/partitioning-into-minimum-number-of-deci-binary-numbers/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["407"], 1, "c477d4ea80bcc79a"], "submit": [1, "wrong_answer", ["9"], 1, "48f2d2028bd67e78"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["407"], 1, "c477d4ea80bcc79a"], "submit": [1, "wrong_answer", ["9"], 1, "48f2d2028bd67e78"]}},
+ "asked": true
 }

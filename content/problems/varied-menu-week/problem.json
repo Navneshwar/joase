@@ -36,6 +36,7 @@
   "Slide a window of k days. Add the new value, take off the old one and delete a meal whose count is 0. If the number of different meals is k, compare the sum with the best one."
  ],
  "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[4, 4, 2, 1, 5, 3], 3], 7, "e8d6bb6e95a0578d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5, 5, 5], 2], 10, "73ab897606aa16e8"], "submit": [5, "wrong_answer", [[5, 5, 5], 2], 10, "7733afad915fe932"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[4, 4, 2, 1, 5, 3], 3], 7, "e8d6bb6e95a0578d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[5, 5, 5], 2], 10, "73ab897606aa16e8"], "submit": [5, "wrong_answer", [[5, 5, 5], 2], 10, "7733afad915fe932"]}},
+ "asked": true
 }

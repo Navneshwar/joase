@@ -36,6 +36,7 @@
   "Count all numbers. Add up those with the count 1."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-unique-elements/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 3]], 3, "cf6873660ce8b685"], "submit": [3, "wrong_answer", [[3, 3]], 3, "b6842dfe38145c86"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [[4, 4, 4]], 4, "c5867aaf8e833f71"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 3]], 3, "cf6873660ce8b685"], "submit": [3, "wrong_answer", [[3, 3]], 3, "b6842dfe38145c86"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [[4, 4, 4]], 4, "c5867aaf8e833f71"]}},
+ "asked": true
 }

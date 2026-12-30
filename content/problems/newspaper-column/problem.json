@@ -37,6 +37,7 @@
   "Add words while their letters and one space each still fit. When a line is full, hand out the missing spaces one at a time to the gaps from left to right, again and again. Treat the last line on its own."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/text-justification/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain falls on ", "the  old  red ", "roof          "], "32bcf01ea84e2595"], "submit": [6, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain falls on ", "the  old  red ", "roof          "], "701ca41640e3101c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["a", "bc"], 4], ["a   ", "bc  "], "683ade298d132467"], "submit": [3, "error", [["x"], 1], null, "ab1eca23169b20ef"]}, "wrong_3.py": {"run": [1, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain  falls on", "the   old  red", "roof"], "02f4d730aa2f751c"], "submit": [5, "wrong_answer", [["x"], 5], ["x"], "7751e8d15ba2ea79"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain falls on ", "the  old  red ", "roof          "], "32bcf01ea84e2595"], "submit": [6, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain falls on ", "the  old  red ", "roof          "], "701ca41640e3101c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["a", "bc"], 4], ["a   ", "bc  "], "683ade298d132467"], "submit": [3, "error", [["x"], 1], null, "ab1eca23169b20ef"]}, "wrong_3.py": {"run": [1, "wrong_answer", [["Rain", "falls", "on", "the", "old", "red", "roof"], 14], ["Rain  falls on", "the   old  red", "roof"], "02f4d730aa2f751c"], "submit": [5, "wrong_answer", [["x"], 5], ["x"], "7751e8d15ba2ea79"]}},
+ "asked": true
 }

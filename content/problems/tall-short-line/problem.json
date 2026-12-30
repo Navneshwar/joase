@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
  "link": null,
- "also": "tall-short-line",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[172, 158, 181, 165]], [158, 181, 165, 172], "ee116b429dacbc6d"], "submit": [2, "wrong_answer", [[1, 2]], [1, 2], "4e9e17e579e9e856"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[172, 158, 181, 165]], [166, 6, 16, 158], "a52a383685fcb565"], "submit": [4, "wrong_answer", [[2, 1]], [2, 0], "5683da3b4f515d63"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[172, 158, 181, 165]], [158, 181, 165, 172], "ee116b429dacbc6d"], "submit": [2, "wrong_answer", [[1, 2]], [1, 2], "4e9e17e579e9e856"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[172, 158, 181, 165]], [166, 6, 16, 158], "a52a383685fcb565"], "submit": [4, "wrong_answer", [[2, 1]], [2, 0], "5683da3b4f515d63"]}},
+ "asked": true
 }

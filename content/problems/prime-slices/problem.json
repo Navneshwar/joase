@@ -42,6 +42,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_duplicates"},
  "link": null,
- "also": "prime-slices",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [1379], [1, 13, 137, 3, 37, 379, 7, 79], "20f818e711851d98"], "submit": [10, "wrong_answer", [10], [1], "0d08a64ca0894f6f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [1379], [3, 7, 13, 37, 79, 137, 379], "f3554d530ca8140b"], "submit": [7, "wrong_answer", [22], [2], "7c2ae1e9527941d1"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [1379], [1, 13, 137, 3, 37, 379, 7, 79], "20f818e711851d98"], "submit": [10, "wrong_answer", [10], [1], "0d08a64ca0894f6f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [1379], [3, 7, 13, 37, 79, 137, 379], "f3554d530ca8140b"], "submit": [7, "wrong_answer", [22], [2], "7c2ae1e9527941d1"]}},
+ "asked": true
 }

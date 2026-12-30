@@ -3,7 +3,7 @@
  "title": "Postcard Echo",
  "topic": "hashing",
  "order": 5,
- "difficulty": "medium",
+ "difficulty": "easy",
  "statement": "Each lowercase English letter in a string is a postcard stamp. Find the smallest distance between positions carrying the same stamp. Adjacent positions are distance 1. Return 0 if no stamp repeats, including for an empty string.",
  "examples": [
   {"input": ["jet"], "output": 0, "why": "All three stamps differ."},
@@ -35,10 +35,11 @@
   "On a repeat, measure back to its saved position. Keep the smallest gap and replace the saved position with the current one."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode: 219. Contains Duplicate II", "url": "https://leetcode.com/problems/contains-duplicate-ii/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["pinpp"], 0, "d501047485906ffa"], "submit": [4, "wrong_answer", ["bdd"], 0, "9cd480d47a07e360"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["pinpp"], 3, "468e3586580d700f"], "submit": [10, "wrong_answer", ["pinpp"], 3, "8f08e12c1449f3a4"]}},
  "method": "hash-lookup",
  "time": "O(n)",
  "space": "O(n)",
- "constraints": ["0 <= len(marks) <= 32"]
+ "constraints": ["0 <= len(marks) <= 32"],
+ "asked": true
 }

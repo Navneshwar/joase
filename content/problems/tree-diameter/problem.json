@@ -1,6 +1,6 @@
 {
  "id": "tree-diameter",
- "title": "Tree Diameter",
+ "title": "The Longest Walk in the Tree",
  "topic": "trees",
  "order": 10,
  "difficulty": "medium",
@@ -37,5 +37,5 @@
  "method": "tree-dp",
  "time": "O(n)",
  "space": "O(n)",
- "also": "tree-diameter"
+ "asked": true
 }

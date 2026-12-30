@@ -36,6 +36,7 @@
   "Keep a stack of items without a discount. A new item gives its price to every item on top that costs the same or more. Then it waits itself."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[5, 5]], [5, 5], "fed70f92dc163483"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 6, 7, 3, 5]], [3, 6, 4, 3, 5], "3c276f8ba7a0d450"], "submit": [6, "wrong_answer", [[9, 6, 7, 3, 5]], [3, 6, 4, 3, 5], "baa3acfe2d55808e"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[5, 5]], [5, 5], "fed70f92dc163483"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 6, 7, 3, 5]], [3, 6, 4, 3, 5], "3c276f8ba7a0d450"], "submit": [6, "wrong_answer", [[9, 6, 7, 3, 5]], [3, 6, 4, 3, 5], "baa3acfe2d55808e"]}},
+ "asked": true
 }

@@ -1,9 +1,9 @@
 {
  "id": "sliding-window-median",
- "title": "Sliding Window Median",
+ "title": "The Middle of Every Window",
  "topic": "sliding-window",
  "order": 5,
- "difficulty": "medium",
+ "difficulty": "hard",
  "statement": "You are given an array of `n` integers. Your task is to calculate the median of each window of `k` elements, from left to right.\n\nThe median is the middle element when the elements are sorted. If the number of elements is even, there are two possible medians and we assume that the median is the smaller of them.\n\nReturn the median of every window of k values. For an even k, take the lower of the two middle values.",
  "examples": [
   {"input": [[2, 4, 3, 5, 8, 1, 2, 1], 3], "output": [3, 4, 5, 5, 2, 1], "why": ""},
@@ -37,5 +37,5 @@
  "method": "two-heaps",
  "time": "O(n log k)",
  "space": "O(k)",
- "also": "sliding-window-median"
+ "asked": true
 }

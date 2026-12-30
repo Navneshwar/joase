@@ -33,11 +33,12 @@
   "Write a helper that compares two trees completely. Use it at the current node, and if it fails, look in the left and in the right side."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 572. Subtree of Another Tree", "url": "https://leetcode.com/problems/subtree-of-another-tree/"},
+ "link": null,
  "kinds": ["tree", "tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 5, 9, 2, 6, null, null, null, null, 7], [5, 2, 6]], true, "f1483dae6407968a"], "submit": [11, "wrong_answer", [[8, 5, 9, 2, 6, null, null, null, null, 7], [5, 2, 6]], true, "e9403f7ceb414d38"]}},
  "method": "tree-depth-first",
  "time": "O(n · m)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

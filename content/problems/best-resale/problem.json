@@ -32,9 +32,10 @@
   "Remember the lowest price so far. On each day, check the profit of selling now, then update the lowest price."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 121. Best Time to Buy and Sell Stock", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9, 6, 3]], 6, "fe04e672ddea00c1"], "submit": [7, "wrong_answer", [[76, 70]], 6, "f18e00c578af07d3"]}},
  "method": "one-pass",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

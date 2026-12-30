@@ -37,6 +37,7 @@
   "Count the 1s. Keep one for the last place and put all others at the front. The zeros stand between them."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-odd-binary-number/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["100"], "100", "cc2831ae5494be8d"], "submit": [2, "wrong_answer", ["01"], "10", "8108dd939296bc29"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["01101"], "00111", "91928da063e46aad"], "submit": [6, "wrong_answer", ["1110"], "0111", "f04b06777d116642"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["100"], "100", "cc2831ae5494be8d"], "submit": [2, "wrong_answer", ["01"], "10", "8108dd939296bc29"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["01101"], "00111", "91928da063e46aad"], "submit": [6, "wrong_answer", ["1110"], "0111", "f04b06777d116642"]}},
+ "asked": true
 }

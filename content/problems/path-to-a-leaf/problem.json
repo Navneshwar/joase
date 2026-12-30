@@ -33,11 +33,12 @@
   "Subtract the value of each node on the way down. At a leaf, check whether its value is exactly what is left."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 112. Path Sum", "url": "https://leetcode.com/problems/path-sum/"},
+ "link": null,
  "kinds": ["tree", null],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2], 1], true, "73ac9bc040000cf2"], "submit": [9, "wrong_answer", [[1, 2], 1], true, "f5775b2baa00eb5c"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

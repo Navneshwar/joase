@@ -36,6 +36,7 @@
   "Rotate the first letter only for a consonant. Append ma, then as many extra a letters as the one-based position."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/goat-latin/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["Oak Drum"], "akOmaa rumDmaaa", "3ae2287fbf34df2f"], "submit": [9, "wrong_answer", ["Ink"], "nkImaa", "1db54346d1524c20"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["Oak Drum"], "akOmaa rumDmaaa", "3ae2287fbf34df2f"], "submit": [9, "wrong_answer", ["Ink"], "nkImaa", "1db54346d1524c20"]}},
+ "asked": true
 }

@@ -33,9 +33,10 @@
   "Go from left to right and give one more than the left neighbour if the grade is better. Then go from right to left for the right neighbours, and keep the larger number."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 135. Candy", "url": "https://leetcode.com/problems/candy/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[9, 1, 8, 2, 4, 8, 9, 8, 3, 4, 8, 1, 4, 7, 9, 4, 3, 9, 5, 4]], 39, "75a1ced7211420bf"]}},
  "method": "farthest-reach",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

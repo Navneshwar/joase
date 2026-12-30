@@ -4,7 +4,7 @@ const WRONG = 'class Solution:\n    def two_price_tags(self, prices, gift):\n   
 
 async function open(page: Page) {
   await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Questions', exact: true }).click()
-  await page.getByRole('searchbox', { name: 'Search questions' }).fill('Two Sum')
+  await page.getByRole('searchbox', { name: 'Search questions' }).fill('Two Price Tags')
   await page.locator('.problems button').first().click()
   await expect(page.getByRole('textbox', { name: /^Your Python code/ })).toBeVisible()
 }

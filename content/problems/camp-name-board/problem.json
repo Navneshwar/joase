@@ -33,8 +33,9 @@
   "Number the names of each camp alphabetically. Group by that number, and pick the name of each camp with a `CASE` inside of `MAX`."
  ],
  "wrong": {"wrong_1.sql": "wrong_group"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/students-report-by-geography/"},
+ "link": null,
  "tables": [{"name": "Guest", "columns": [["name", "TEXT"], ["camp", "TEXT"]], "note": "`camp` is `East`, `North` or `West`. No name appears twice in the same camp."}],
  "columns": ["east", "north", "west"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [["Mia", "East"], ["Bo", "West"], ["Ann", "East"], ["Zed", "North"]]}], [["Ann", null, null], [null, null, "Bo"], ["Mia", null, null], [null, "Zed", null]], "196c5bb19708f79f"], "submit": [3, "wrong_answer", [{"Guest": [["Lu", "West"], ["Ida", "East"], ["Jo", "East"]]}], [["Ida", null, null], ["Jo", null, null], [null, null, "Lu"]], "e763b0e6a9596172"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [["Mia", "East"], ["Bo", "West"], ["Ann", "East"], ["Zed", "North"]]}], [["Ann", null, null], [null, null, "Bo"], ["Mia", null, null], [null, "Zed", null]], "196c5bb19708f79f"], "submit": [3, "wrong_answer", [{"Guest": [["Lu", "West"], ["Ida", "East"], ["Jo", "East"]]}], [["Ida", null, null], ["Jo", null, null], [null, null, "Lu"]], "e763b0e6a9596172"]}},
+ "asked": true
 }

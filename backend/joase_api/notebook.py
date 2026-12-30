@@ -46,7 +46,7 @@ def notebook(db, catalog, methods):
         for p in items:
             count += 1
             method = methods.get(p.get("method"))
-            facts = [p["difficulty"].capitalize() if p["difficulty"] != "own" else "", p.get("asked") or "", method["title"] if method else "", f"Time {p['time']}, memory {p['space']}" if p.get("time") and p["id"] in solved else ""]
+            facts = [p["difficulty"].capitalize() if p["difficulty"] != "own" else "", method["title"] if method else "", f"Time {p['time']}, memory {p['space']}" if p.get("time") and p["id"] in solved else ""]
             parts.append(f"<article><h3>{escape(p['title'])}</h3><p class='soft'>{escape(', '.join(f for f in facts if f))}</p>{prose(p['statement'])}"
                          + (f"<pre>{escape(code[p['id']].strip())}</pre>" if p["id"] in code else "")
                          + (f"<p><b>My notes</b></p><div class='note'>{escape(remarks[p['id']])}</div>" if p["id"] in remarks else "")

@@ -37,6 +37,7 @@
   "Add both places of every row. If the size is odd, the two places are the same in the middle row, so take it away once."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/matrix-diagonal-sum/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4, 1, 7], [2, 5, 3], [6, 8, 9]]], 36, "fad446c824cd2c26"], "submit": [6, "wrong_answer", [[[8]]], 16, "1246581fcbfa1d90"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[4, 1, 7], [2, 5, 3], [6, 8, 9]]], 28, "feb38dfec5cad260"], "submit": [4, "wrong_answer", [[[0, 0], [0, 1]]], 2, "442f1ab7de889699"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4, 1, 7], [2, 5, 3], [6, 8, 9]]], 36, "fad446c824cd2c26"], "submit": [6, "wrong_answer", [[[8]]], 16, "1246581fcbfa1d90"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[4, 1, 7], [2, 5, 3], [6, 8, 9]]], 28, "feb38dfec5cad260"], "submit": [4, "wrong_answer", [[[0, 0], [0, 1]]], 2, "442f1ab7de889699"]}},
+ "asked": true
 }

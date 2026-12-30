@@ -31,10 +31,11 @@
   "Take the next value of the first list as the root. Find it in the second list: what stands before it is the left side, what follows is the right. Build the left side first."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 105. Construct Binary Tree from Preorder and Inorder Traversal", "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "error", [[6, 2, 9, 7, 12], [2, 6, 7, 9, 12]], null, "8c085cdd121a1250"], "submit": [2, "error", [[7, 14, 21], [14, 7, 21]], null, "3b5ce1c6c281665e"]}},
  "nodes_out": true,
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

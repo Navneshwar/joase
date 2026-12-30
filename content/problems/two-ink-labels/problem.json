@@ -38,6 +38,7 @@
   "For each label, update both budgets from large to small. This keeps the entry from supplying itself twice."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/ones-and-zeroes/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [["0"], 4, 4], 4, "627784d3bc1c9d8c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [["0"], 4, 4], 4, "627784d3bc1c9d8c"]}},
+ "asked": true
 }

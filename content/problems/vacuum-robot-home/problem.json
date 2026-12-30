@@ -38,6 +38,7 @@
   "Follow the robot with x and y, or simply count: as many U as D and as many L as R."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/robot-return-to-origin/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["UL"], true, "747320e68862494a"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["U"], true, "2cd4206eae14f618"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["UL"], true, "747320e68862494a"]}, "wrong_2.py": {"run": null, "submit": [11, "wrong_answer", ["U"], true, "2cd4206eae14f618"]}},
+ "asked": true
 }

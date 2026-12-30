@@ -37,6 +37,7 @@
   "Try every x from 0 to n and count the numbers that are at least x. It can be faster with a binary search, because a larger x never has a larger count."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/special-array-with-x-elements-greater-than-or-equal-x/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[0]], 0, "ab1fe28f18869883"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 6, 4, 0, 8]], -1, "48a167ed1a06b808"], "submit": [10, "wrong_answer", [[5]], -1, "cdf2c26bc37e08dc"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[0]], 0, "ab1fe28f18869883"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 6, 4, 0, 8]], -1, "48a167ed1a06b808"], "submit": [10, "wrong_answer", [[5]], -1, "cdf2c26bc37e08dc"]}},
+ "asked": true
 }

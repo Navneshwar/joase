@@ -35,9 +35,10 @@
   "Look at one book at a time. Swap red to the front border and blue to the back border. After a swap with the back, check the same place again."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 75. Sort Colors", "url": "https://leetcode.com/problems/sort-colors/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[2, 0, 1]], [1, 0, 2], "42c88234ce6b77e0"]}},
  "method": "same-direction",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

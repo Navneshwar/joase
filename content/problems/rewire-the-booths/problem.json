@@ -37,6 +37,7 @@
   "A connected network needs at least one fewer cord than booths. Given enough cords, each move can merge two components."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5, [[0, 1], [1, 2], [2, 0], [3, 4]]], -1, "48a167ed1a06b808"], "submit": [9, "wrong_answer", [1, []], -1, "d1a827d151e318d1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5, [[0, 1], [1, 2], [2, 0], [3, 4]]], -1, "48a167ed1a06b808"], "submit": [9, "wrong_answer", [1, []], -1, "d1a827d151e318d1"]}},
+ "asked": true
 }

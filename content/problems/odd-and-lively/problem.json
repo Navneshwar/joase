@@ -30,8 +30,9 @@
   "`id % 2 = 1` keeps odd numbers. Add the condition on the review with AND and sort by score from high to low."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/not-boring-movies/"},
+ "link": null,
  "tables": [{"name": "Play", "columns": [["id", "INT"], ["title", "TEXT"], ["review", "TEXT"], ["score", "FLOAT"]], "note": "`id` is unique. `score` goes from 0 to 10 and differs for each play."}],
  "columns": ["id", "title", "review", "score"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Play": [[1, "Harbor", "warm", 7.4], [3, "Lantern", "boring", 9.0], [4, "Echo", "witty", 8.2], [7, "Comet", "witty", 7.9]]}], [[4, "Echo", "witty", 8.2]], "8a7e582f3c20da62"], "submit": [2, "wrong_answer", [{"Play": [[7, "X", "not boring", 1.5]]}], [], "0d09d204bd3ed5e3"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Play": [[1, "Harbor", "warm", 7.4], [3, "Lantern", "boring", 9.0], [4, "Echo", "witty", 8.2], [7, "Comet", "witty", 7.9]]}], [[1, "Harbor", "warm", 7.4], [7, "Comet", "witty", 7.9]], "4a714775e5e36910"], "submit": [3, "wrong_answer", [{"Play": [[1, "Harbor", "warm", 7.4], [3, "Lantern", "boring", 9.0], [4, "Echo", "witty", 8.2], [7, "Comet", "witty", 7.9]]}], [[1, "Harbor", "warm", 7.4], [7, "Comet", "witty", 7.9]], "32a36b0bb671ba20"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Play": [[1, "Harbor", "warm", 7.4], [3, "Lantern", "boring", 9.0], [4, "Echo", "witty", 8.2], [7, "Comet", "witty", 7.9]]}], [[4, "Echo", "witty", 8.2]], "8a7e582f3c20da62"], "submit": [2, "wrong_answer", [{"Play": [[7, "X", "not boring", 1.5]]}], [], "0d09d204bd3ed5e3"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Play": [[1, "Harbor", "warm", 7.4], [3, "Lantern", "boring", 9.0], [4, "Echo", "witty", 8.2], [7, "Comet", "witty", 7.9]]}], [[1, "Harbor", "warm", 7.4], [7, "Comet", "witty", 7.9]], "4a714775e5e36910"], "submit": [3, "wrong_answer", [{"Play": [[1, "Harbor", "warm", 7.4], [3, "Lantern", "boring", 9.0], [4, "Echo", "witty", 8.2], [7, "Comet", "witty", 7.9]]}], [[1, "Harbor", "warm", 7.4], [7, "Comet", "witty", 7.9]], "32a36b0bb671ba20"]}},
+ "asked": true
 }

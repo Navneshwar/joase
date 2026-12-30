@@ -35,7 +35,8 @@
   "Keep each node alongside its slot. The two end slots give the width without filling the gaps."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-width-of-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 8, 3, 9, null, null, 1]], 2, "4668d0b70e7b0bf4"], "submit": [9, "wrong_answer", [[4, 8, 3, 9, null, null, 1]], 2, "c2e7bfb25b040abc"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 8, 3, 9, null, null, 1]], 2, "4668d0b70e7b0bf4"], "submit": [9, "wrong_answer", [[4, 8, 3, 9, null, null, 1]], 2, "c2e7bfb25b040abc"]}},
+ "asked": true
 }

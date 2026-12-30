@@ -33,8 +33,9 @@
   "Now every member has one row per friend. Count them, and divide by the number of different members. Use 100.0, so that SQL does not cut off the decimals."
  ],
  "wrong": {"wrong_1.sql": "wrong_duplicates", "wrong_2.sql": "sql_slip"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/popularity-percentage/"},
+ "link": null,
  "tables": [{"name": "Friend", "columns": [["one", "INT"], ["two", "INT"]], "note": "Each pair is unique, and a friendship appears in one direction only."}],
  "columns": ["member", "percentage"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Friend": [[1, 5], [5, 2], [5, 3], [1, 2]]}], [[1, 25], [2, 25], [3, 12.5], [5, 37.5]], "2f2173c36ceed0a3"], "submit": [3, "wrong_answer", [{"Friend": [[9, 8], [7, 2], [6, 2]]}], [[2, 33.33], [6, 16.67], [7, 16.67], [8, 16.67], [9, 16.67]], "faeb3d3011deaa73"]}, "wrong_2.sql": {"run": null, "submit": [8, "wrong_answer", [{"Friend": [[7, 5], [2, 3], [9, 10], [1, 9], [3, 5]]}], [[1, 14], [2, 14], [3, 28], [5, 28], [7, 14], [9, 28], [10, 14]], "956219cd36626cab"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Friend": [[1, 5], [5, 2], [5, 3], [1, 2]]}], [[1, 25], [2, 25], [3, 12.5], [5, 37.5]], "2f2173c36ceed0a3"], "submit": [3, "wrong_answer", [{"Friend": [[9, 8], [7, 2], [6, 2]]}], [[2, 33.33], [6, 16.67], [7, 16.67], [8, 16.67], [9, 16.67]], "faeb3d3011deaa73"]}, "wrong_2.sql": {"run": null, "submit": [8, "wrong_answer", [{"Friend": [[7, 5], [2, 3], [9, 10], [1, 9], [3, 5]]}], [[1, 14], [2, 14], [3, 28], [5, 28], [7, 14], [9, 28], [10, 14]], "956219cd36626cab"]}},
+ "asked": true
 }

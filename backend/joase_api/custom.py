@@ -63,7 +63,7 @@ def filled(text):
 
 
 def design(made):
-    """A question that asks for a whole class. Its tests are a list of calls and a list of their values, as on LeetCode."""
+    """A question that asks for a whole class. Its tests are a list of calls and a list of their values."""
     methods = []
     for fn in (n for n in made.body if isinstance(n, ast.FunctionDef)):
         args = [a for a in fn.args.args if a.arg != "self"]

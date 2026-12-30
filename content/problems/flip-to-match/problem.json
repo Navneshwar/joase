@@ -37,6 +37,7 @@
   "Compare the digits one by one. If the lamp should be on and both switches are off, one flip is enough. If it should be off, every switch that is on costs one flip."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [7, 7, 0], 3, "8a5fe944b5dc2e75"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [7, 7, 0], 3, "8a5fe944b5dc2e75"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [7, 7, 0], 3, "8a5fe944b5dc2e75"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [7, 7, 0], 3, "8a5fe944b5dc2e75"]}},
+ "asked": true
 }

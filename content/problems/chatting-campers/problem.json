@@ -36,6 +36,7 @@
   "Count the tents of each row and each column first. Then a tent can chat if its row or its column has more than one."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-servers-that-communicate/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 0, 1], [0, 1, 0], [0, 0, 0]]], 0, "d501047485906ffa"], "submit": [4, "wrong_answer", [[[1, 1]]], 0, "b36ca014681b4327"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[0, 1, 0], [1, 0, 0]]], 2, "cf3f9dffc7bd6226"], "submit": [6, "wrong_answer", [[[1]]], 1, "2cdefa20720729da"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 0, 1], [0, 1, 0], [0, 0, 0]]], 0, "d501047485906ffa"], "submit": [4, "wrong_answer", [[[1, 1]]], 0, "b36ca014681b4327"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[0, 1, 0], [1, 0, 0]]], 2, "cf3f9dffc7bd6226"], "submit": [6, "wrong_answer", [[[1]]], 1, "2cdefa20720729da"]}},
+ "asked": true
 }

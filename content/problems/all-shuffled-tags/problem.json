@@ -36,6 +36,7 @@
   "Slide a window as long as the tag. Add the letter that enters, remove the one that leaves, and compare the counts with those of the tag."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aaaa", "aa"], [-1, 0, 1], "5debb8703bfa1dd5"], "submit": [2, "wrong_answer", ["a", "a"], [-1], "5ebab0e4ba7fecc3"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["aaaa", "aa"], [0], "79315b1178c52aa4"], "submit": [3, "wrong_answer", ["aaaa", "aa"], [0], "4a463983fb18621c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aaaa", "aa"], [-1, 0, 1], "5debb8703bfa1dd5"], "submit": [2, "wrong_answer", ["a", "a"], [-1], "5ebab0e4ba7fecc3"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["aaaa", "aa"], [0], "79315b1178c52aa4"], "submit": [3, "wrong_answer", ["aaaa", "aa"], [0], "4a463983fb18621c"]}},
+ "asked": true
 }

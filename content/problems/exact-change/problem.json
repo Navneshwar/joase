@@ -31,9 +31,10 @@
   "Try each coin from the current position on. After using a coin, you may use the same one again. Stop when the rest is 0 or the coin is too large."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 39. Combination Sum", "url": "https://leetcode.com/problems/combination-sum/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 3, 5], 8], [[3, 5]], "e0518e1de9067b7e"], "submit": [1, "wrong_answer", [[2], 4], [], "c3fc9933d3185b60"]}},
  "method": "choose-or-skip",
  "time": "O(2^(target / smallest))",
- "space": "O(target / smallest)"
+ "space": "O(target / smallest)",
+ "asked": true
 }

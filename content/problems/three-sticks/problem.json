@@ -37,6 +37,7 @@
   "Sort. For each longest stick put fingers on the smallest and the next largest. If they are long enough together, so is every pair with the right finger and something between. Count them all at once."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/valid-triangle-number/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3]], 1, "c4eb0e407269c6cb"], "submit": [4, "wrong_answer", [[1, 2, 3]], 1, "239950b959417a73"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3, 4, 6]], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", [[3, 3, 4, 6]], 2, "1026765f227afc9e"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3]], 1, "c4eb0e407269c6cb"], "submit": [4, "wrong_answer", [[1, 2, 3]], 1, "239950b959417a73"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3, 4, 6]], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", [[3, 3, 4, 6]], 2, "1026765f227afc9e"]}},
+ "asked": true
 }

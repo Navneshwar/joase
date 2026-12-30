@@ -37,6 +37,7 @@
   "Repeat the removal until the part is gone. Or build the result letter by letter on a stack and remove the part whenever it stands at the end."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-all-occurrences-of-a-substring/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["xaabcbcy", "abc"], "xabcy", "752576b4ca148a35"], "submit": [9, "wrong_answer", ["aabb", "ab"], "ab", "95986f08c65496c7"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["xaabcbcy", "abc"], "xabcy", "752576b4ca148a35"], "submit": [9, "wrong_answer", ["aabb", "ab"], "ab", "95986f08c65496c7"]}},
+ "asked": true
 }

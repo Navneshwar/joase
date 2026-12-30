@@ -34,6 +34,7 @@
   "One diagonal family has constant row minus column and the other has constant row plus column. Undo all three marks before trying the next choice."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/n-queens/"},
- "signs": {"wrong_1.py": {"run": [0, "error", [4], null, "ddf2c1b3345dc551"], "submit": [2, "error", [4], null, "270a4dab1df008ed"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "error", [4], null, "ddf2c1b3345dc551"], "submit": [2, "error", [4], null, "270a4dab1df008ed"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Save the units digit of each total. Move its tens digit into the next column and reverse the saved digits at the end."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/add-strings/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["95", "905"], "000", "82102ac2d03a565a"], "submit": [10, "wrong_answer", ["8", "9"], "7", "48de224fbd013c69"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["95", "905"], "000", "82102ac2d03a565a"], "submit": [10, "wrong_answer", ["8", "9"], "7", "48de224fbd013c69"]}},
+ "asked": true
 }

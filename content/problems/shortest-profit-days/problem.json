@@ -37,6 +37,7 @@
   "Work with sums from the start. For each day you want the latest start whose sum is at least k smaller. Keep the possible starts in a queue with rising sums. Take good ones off the front, and drop those at the end that are not smaller than the new sum."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, -3, 6, 2, -1, 5], 8], 4, "77df6df5ef4af096"], "submit": [3, "wrong_answer", [[-5, 9], 9], -1, "50f9b61a25c8790a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, -3, 6, 2, -1, 5], 8], 4, "77df6df5ef4af096"], "submit": [3, "wrong_answer", [[-5, 9], 9], -1, "50f9b61a25c8790a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, -3, 6, 2, -1, 5], 8], 4, "77df6df5ef4af096"], "submit": [3, "wrong_answer", [[-5, 9], 9], -1, "50f9b61a25c8790a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, -3, 6, 2, -1, 5], 8], 4, "77df6df5ef4af096"], "submit": [3, "wrong_answer", [[-5, 9], 9], -1, "50f9b61a25c8790a"]}},
+ "asked": true
 }

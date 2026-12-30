@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
  "link": null,
- "also": "lonely-balloon",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["red", "blue", "red", "green", "red"]], "blue", "152cbe2beedb4da7"], "submit": [8, "wrong_answer", [["r", "r", "r", "r", "g", "g", "g"]], "All are even", "7e4707150fd176c5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["red", "blue", "red", "green", "red"]], "blue", "152cbe2beedb4da7"], "submit": [11, "wrong_answer", [["z", "a"]], "a", "423abde4cbd23984"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["red", "blue", "red", "green", "red"]], "blue", "152cbe2beedb4da7"], "submit": [8, "wrong_answer", [["r", "r", "r", "r", "g", "g", "g"]], "All are even", "7e4707150fd176c5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["red", "blue", "red", "green", "red"]], "blue", "152cbe2beedb4da7"], "submit": [11, "wrong_answer", [["z", "a"]], "a", "423abde4cbd23984"]}},
+ "asked": true
 }

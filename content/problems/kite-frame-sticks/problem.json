@@ -38,6 +38,7 @@
   "Sort from long to short. Check three neighbours at a time. The first three that work have the largest sum."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/largest-perimeter-triangle/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 7, 10]], 20, "b498f1ae10f93c16"], "submit": [11, "wrong_answer", [[1, 1, 2]], 4, "f863ba7af7200e14"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 7, 10]], 20, "9b57bddadd0c82dc"], "submit": [3, "wrong_answer", [[1, 1, 2]], 4, "09615e8e9f0098a6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 7, 10]], 20, "b498f1ae10f93c16"], "submit": [11, "wrong_answer", [[1, 1, 2]], 4, "f863ba7af7200e14"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 7, 10]], 20, "9b57bddadd0c82dc"], "submit": [3, "wrong_answer", [[1, 1, 2]], 4, "09615e8e9f0098a6"]}},
+ "asked": true
 }

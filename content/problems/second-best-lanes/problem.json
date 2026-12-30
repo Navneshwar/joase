@@ -40,6 +40,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
  "link": null,
- "also": "second-best-lanes",
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[-5, 6, -7, 8, 9]], 1, "f3c69d38d2898b63"]}, "wrong_2.py": {"run": [1, "error", [[7, 1, 2]], null, "3f83d95d43356758"], "submit": [11, "error", [[]], null, "00f2ec82c4194567"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[-5, 6, -7, 8, 9]], 1, "f3c69d38d2898b63"]}, "wrong_2.py": {"run": [1, "error", [[7, 1, 2]], null, "3f83d95d43356758"], "submit": [11, "error", [[]], null, "00f2ec82c4194567"]}},
+ "asked": true
 }

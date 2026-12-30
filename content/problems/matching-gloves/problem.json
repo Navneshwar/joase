@@ -38,6 +38,7 @@
   "Count the gloves of each pattern. If every count can be divided by 2, all gloves find a partner."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/divide-array-into-equal-pairs/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1, 4, 4, 1, 4]], false, "680a8168a4d5faaf"], "submit": [9, "wrong_answer", [[3, 3, 3, 3]], false, "7b22daa0b9047253"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 4, 4, 1, 4]], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [[3, 3, 3, 3]], false, "a0cb4b22678f20e5"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1, 4, 4, 1, 4]], false, "680a8168a4d5faaf"], "submit": [9, "wrong_answer", [[3, 3, 3, 3]], false, "7b22daa0b9047253"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 4, 4, 1, 4]], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [[3, 3, 3, 3]], false, "a0cb4b22678f20e5"]}},
+ "asked": true
 }

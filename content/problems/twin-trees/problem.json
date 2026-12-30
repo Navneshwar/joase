@@ -32,11 +32,12 @@
   "If both are empty they match. If only one is empty they do not. Otherwise compare the values and then both pairs of children."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 100. Same Tree", "url": "https://leetcode.com/problems/same-tree/"},
+ "link": null,
  "kinds": ["tree", "tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 8], [3, null, 8]], true, "f1483dae6407968a"], "submit": [6, "wrong_answer", [[1], []], true, "906be6a428e48c18"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

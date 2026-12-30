@@ -37,6 +37,7 @@
   "Keep the list so far and one pointer for each of 2, 3 and 5. The next number is the smallest of the three products. Move all pointers that give this product, so nothing appears twice. A heap with a set works too."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/ugly-number-ii/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [4], 5, "d8ade80f12433377"], "submit": [0, "wrong_answer", [4], 5, "2754e963cf9ee8a5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [13], 12, "f96922d6966bc2c3"], "submit": [5, "wrong_answer", [7], 6, "d5853050a8fabf5c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [4], 5, "d8ade80f12433377"], "submit": [0, "wrong_answer", [4], 5, "2754e963cf9ee8a5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [13], 12, "f96922d6966bc2c3"], "submit": [5, "wrong_answer", [7], 6, "d5853050a8fabf5c"]}},
+ "asked": true
 }

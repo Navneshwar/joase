@@ -35,6 +35,7 @@
   "The overlap goes from the later start to the earlier end, if that is not backwards. Then move the finger whose stretch ends first."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "pointer_not_moved"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/interval-list-intersections/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 5]], [[5, 8]]], [], "e44db17941061375"], "submit": [6, "wrong_answer", [[[1, 5]], [[5, 8]]], [], "e19ab4aac253f6a6"]}, "wrong_2.py": {"run": null, "submit": [5, "wrong_answer", [[[1, 9]], [[2, 3], [5, 6]]], [[2, 3]], "246ef4fc277df9bb"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 5]], [[5, 8]]], [], "e44db17941061375"], "submit": [6, "wrong_answer", [[[1, 5]], [[5, 8]]], [], "e19ab4aac253f6a6"]}, "wrong_2.py": {"run": null, "submit": [5, "wrong_answer", [[[1, 9]], [[2, 3], [5, 6]]], [[2, 3]], "246ef4fc277df9bb"]}},
+ "asked": true
 }

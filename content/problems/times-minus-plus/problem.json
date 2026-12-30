@@ -37,6 +37,7 @@
   "Take the digits off with divmod(n, 10). Multiply each one into the product and add it to the sum. Return the difference."
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [352], -10, "45538223dcb3049f"], "submit": [5, "wrong_answer", [1], -1, "220460146fc8a7c3"]}, "wrong_2.py": {"run": [0, "wrong_answer", [70], 7, "2095b0511cbc3f98"], "submit": [3, "wrong_answer", [70], 7, "7853613dbfd66dca"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [352], -10, "45538223dcb3049f"], "submit": [5, "wrong_answer", [1], -1, "220460146fc8a7c3"]}, "wrong_2.py": {"run": [0, "wrong_answer", [70], 7, "2095b0511cbc3f98"], "submit": [3, "wrong_answer", [70], 7, "7853613dbfd66dca"]}},
+ "asked": true
 }

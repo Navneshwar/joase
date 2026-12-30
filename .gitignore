@@ -16,3 +16,6 @@ docs/superpowers/
 *.jks
 # The key that signs updates for Windows.
 app/src-tauri/joase-update.key
+# Real names of the exercises and the sources they are built from. They stay on this PC.
+private/
+backend/tools/packs/

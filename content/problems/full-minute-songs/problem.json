@@ -37,6 +37,7 @@
   "Count how often each rest came so far. A song with rest 25 needs one with rest 35. Rests 0 and 30 pair with themselves. Look first, then count the song."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[45, 75, 120, 60, 15]], 2, "4668d0b70e7b0bf4"], "submit": [8, "wrong_answer", [[60, 60, 60]], 0, "5e659d58e00dd7ef"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[45, 75, 120, 60, 15]], 5, "b640b2a698579644"], "submit": [2, "wrong_answer", [[60]], 1, "4ab5289ba0d63054"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[45, 75, 120, 60, 15]], 2, "4668d0b70e7b0bf4"], "submit": [8, "wrong_answer", [[60, 60, 60]], 0, "5e659d58e00dd7ef"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[45, 75, 120, 60, 15]], 5, "b640b2a698579644"], "submit": [2, "wrong_answer", [[60]], 1, "4ab5289ba0d63054"]}},
+ "asked": true
 }

@@ -31,9 +31,10 @@
   "Put every stand in a heap with its squared distance in front. Take out the k smallest."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 973. K Closest Points to Origin", "url": "https://leetcode.com/problems/k-closest-points-to-origin/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[[0, 5], [3, 3]], 1], [[0, 5]], "11a6a0e6d64f320c"]}},
  "method": "top-k",
  "time": "O(n log k)",
- "space": "O(k)"
+ "space": "O(k)",
+ "asked": true
 }

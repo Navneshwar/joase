@@ -37,9 +37,10 @@
   "Find the middle with a slow and a fast walker. Reverse everything from there. Walk from both ends and compare until the reversed part runs out."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 234. Palindrome Linked List", "url": "https://leetcode.com/problems/palindrome-linked-list/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 4, 4]], true, "f1483dae6407968a"], "submit": [11, "wrong_answer", [[4, 7, 4, 4]], true, "ddd8753164811046"]}},
  "method": "fast-and-slow",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

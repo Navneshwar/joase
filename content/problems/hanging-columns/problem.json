@@ -35,7 +35,8 @@
   "Within each level collect values by column and sort each tied group. Append each group to that column's running list."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 4, 7, null, 9, 2]], [[4], [5, 9, 2], [7]], "24c51fc3095b77f3"], "submit": [8, "wrong_answer", [[5, 4, 7, null, 9, 2]], [[4], [5, 9, 2], [7]], "ed3b473224c46ffa"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 4, 7, null, 9, 2]], [[4], [5, 9, 2], [7]], "24c51fc3095b77f3"], "submit": [8, "wrong_answer", [[5, 4, 7, null, 9, 2]], [[4], [5, 9, 2], [7]], "ed3b473224c46ffa"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Count the kinds inside a window. When a third kind enters, drop trees on the left until one kind is completely gone."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/fruit-into-baskets/"},
- "signs": {"wrong_1.py": {"run": [1, "error", [[1, 2, 1, 3, 3, 1]], null, "8c085cdd121a1250"], "submit": [4, "error", [[1, 2, 3]], null, "20a37b740f28b660"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2, 1, 3, 3, 1]], 5, "b640b2a698579644"], "submit": [7, "wrong_answer", [[1, 2, 1, 3, 3, 1]], 5, "b2ccae544606a897"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "error", [[1, 2, 1, 3, 3, 1]], null, "8c085cdd121a1250"], "submit": [4, "error", [[1, 2, 3]], null, "20a37b740f28b660"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2, 1, 3, 3, 1]], 5, "b640b2a698579644"], "submit": [7, "wrong_answer", [[1, 2, 1, 3, 3, 1]], 5, "b2ccae544606a897"]}},
+ "asked": true
 }

@@ -31,8 +31,9 @@
   "Match that set to the full signup list. Divide the number of matches by the list size."
  ],
  "wrong": {"wrong_1.sql": "wrong_duplicates"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/signup-confirmation-rate"},
+ "link": null,
  "tables": [{"name": "Signup", "columns": [["id", "INT"]], "note": "Unique signup id. All columns are non-NULL."}, {"name": "CheckLog", "columns": [["signup", "INT"], ["result", "TEXT"]], "note": "One check per row for a listed signup. Result is pass or retry. All columns are non-NULL."}],
  "columns": ["share"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Signup": [[1], [2], [3]], "CheckLog": [[1, "retry"], [1, "pass"], [1, "pass"], [2, "retry"]]}], [[0.5]], "f83e8fe502f644fc"], "submit": [3, "wrong_answer", [{"Signup": [[0], [1], [2]], "CheckLog": [[2, "pass"], [2, "pass"], [2, "pass"]]}], [[0.6]], "153b5b1144fa369d"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Signup": [[1], [2], [3]], "CheckLog": [[1, "retry"], [1, "pass"], [1, "pass"], [2, "retry"]]}], [[0.5]], "f83e8fe502f644fc"], "submit": [3, "wrong_answer", [{"Signup": [[0], [1], [2]], "CheckLog": [[2, "pass"], [2, "pass"], [2, "pass"]]}], [[0.6]], "153b5b1144fa369d"]}},
+ "asked": true
 }

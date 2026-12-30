@@ -42,6 +42,7 @@
   "Write a helper for numbers below 1000: hundreds, then tens, then the rest, with own names below 20. Use it for billions, millions, thousands and the rest, and skip groups that are 0."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/integer-to-english-words/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [16, "error", [20], null, "87a56ab1fb4d2d0d"]}, "wrong_2.py": {"run": null, "submit": [17, "wrong_answer", [0], "", "17e319ee0715128f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [16, "error", [20], null, "87a56ab1fb4d2d0d"]}, "wrong_2.py": {"run": null, "submit": [17, "wrong_answer", [0], "", "17e319ee0715128f"]}},
+ "asked": true
 }

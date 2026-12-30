@@ -37,8 +37,9 @@
   "The direct way: find the largest value, build both sides by calling the function again. The fast way keeps a stack of falling heights: smaller ones become the left child of a new larger one, and the new one is the right child of the last larger one."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-binary-tree/"},
+ "link": null,
  "kinds": [null],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 2, 9, 5]], [9, null, 5], "292371b3b964d887"], "submit": [3, "wrong_answer", [[1, 2]], [2, null, 1], "f54e668199f362b5"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 2, 1]], [3, 2, null, 1], "4e2a246d09d3e51c"], "submit": [3, "wrong_answer", [[2, 1]], [2, 1], "07652db2c0a32ead"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 2, 9, 5]], [9, null, 5], "292371b3b964d887"], "submit": [3, "wrong_answer", [[1, 2]], [2, null, 1], "f54e668199f362b5"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 2, 1]], [3, 2, null, 1], "4e2a246d09d3e51c"], "submit": [3, "wrong_answer", [[2, 1]], [2, 1], "07652db2c0a32ead"]}},
+ "asked": true
 }

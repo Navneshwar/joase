@@ -36,8 +36,9 @@
   "Start with an extra node in front. During the walk, hang each node on the right of the last one and remove its left link. The answer is the node behind the extra one."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/increasing-order-search-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 1]], [2], "6f77c0ebd72014c0"], "submit": [2, "wrong_answer", [[2, 1]], [2], "14d848acbb578f5b"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2, 1]], [0, null, 1, null, 2], "86d9cfdd2a1d4c4d"], "submit": [0, "wrong_answer", [[1]], [0, null, 1], "ce7f351e82a19927"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 1]], [2], "6f77c0ebd72014c0"], "submit": [2, "wrong_answer", [[2, 1]], [2], "14d848acbb578f5b"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2, 1]], [0, null, 1, null, 2], "86d9cfdd2a1d4c4d"], "submit": [0, "wrong_answer", [[1]], [0, null, 1], "ce7f351e82a19927"]}},
+ "asked": true
 }

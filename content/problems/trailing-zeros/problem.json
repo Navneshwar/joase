@@ -1,6 +1,6 @@
 {
  "id": "trailing-zeros",
- "title": "Trailing Zeros",
+ "title": "Zeros at the End",
  "topic": "others",
  "order": 9,
  "difficulty": "medium",
@@ -37,5 +37,5 @@
  "method": "number-theory",
  "time": "O(log n)",
  "space": "O(1)",
- "also": "factorial-trailing-zeroes"
+ "asked": true
 }

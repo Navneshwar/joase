@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
  "link": null,
- "also": "two-diaries-rising",
- "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", [[3, 2, 1], [3, 2, 1]], 3, "f5305994d95f635c"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", [[6, 8, 1, 7, 8, 2, 8, 7], [8, 8, 8, 8, 3, 7, 1, 3]], 0, "ec50b3ba827e65cd"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", [[3, 2, 1], [3, 2, 1]], 3, "f5305994d95f635c"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", [[6, 8, 1, 7, 8, 2, 8, 7], [8, 8, 8, 8, 3, 7, 1, 3]], 0, "ec50b3ba827e65cd"]}},
+ "asked": true
 }

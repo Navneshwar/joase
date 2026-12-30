@@ -34,9 +34,10 @@
   "Compare the middle with its right neighbour. Going up: search to the right. Going down: the top is here or to the left."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 852. Peak Index in a Mountain Array", "url": "https://leetcode.com/problems/peak-index-in-a-mountain-array/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 8, 5]], 2, "cf3f9dffc7bd6226"], "submit": [3, "wrong_answer", [[3, 8, 5]], 2, "481e2e02383a72b5"]}},
  "method": "binary-search",
  "time": "O(log n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

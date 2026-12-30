@@ -1,6 +1,6 @@
 {
  "id": "exponentiation",
- "title": "Exponentiation",
+ "title": "Huge Powers, Short Way",
  "topic": "others",
  "order": 15,
  "difficulty": "medium",
@@ -38,5 +38,5 @@
  "method": "fast-power",
  "time": "O(q log b)",
  "space": "O(1)",
- "also": "powx-n"
+ "asked": true
 }

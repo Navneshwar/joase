@@ -38,6 +38,7 @@
   "Move the left finger until it is on a vowel, then the right one. Swap them, move both on, and repeat until they meet."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-vowels-of-a-string/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["Apple Tree"], "Apple Tree", "0fb2afbcc78d4f31"], "submit": [8, "wrong_answer", ["Ae"], "Ae", "c7bbb238277a9619"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["Apple Tree"], "Apple Tree", "0fb2afbcc78d4f31"], "submit": [8, "wrong_answer", ["Ae"], "Ae", "c7bbb238277a9619"]}},
+ "asked": true
 }

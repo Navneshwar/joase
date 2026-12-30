@@ -30,8 +30,9 @@
   "WHERE keeps the orders of February. Use `< '2026-03-01'` so you need not know the last day. Then group by plant and keep totals of at least 100 with HAVING."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/list-the-products-ordered-in-a-period/"},
+ "link": null,
  "tables": [{"name": "Plant", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique, and so is `name`."}, {"name": "PlantOrder", "columns": [["plant_id", "INT"], ["day", "TEXT"], ["units", "INT"]], "note": "Rows can repeat."}],
  "columns": ["name", "units"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Plant": [[1, "Ivy"], [2, "Lily"]], "PlantOrder": [[2, "2026-02-03", 80], [2, "2026-02-21", 45], [1, "2026-02-14", 99], [1, "2026-03-02", 50]]}], [["Ivy", 149], ["Lily", 125]], "cdc9818ed1672de3"], "submit": [1, "wrong_answer", [{"Plant": [[1, "A"], [2, "B"]], "PlantOrder": [[1, "2026-02-01", 50], [1, "2026-02-28", 50], [2, "2026-01-31", 100], [2, "2025-02-10", 100]]}], [["A", 100], ["B", 200]], "f4c7c77dced4ec7b"]}, "wrong_2.sql": {"run": null, "submit": [6, "wrong_answer", [{"Plant": [[1, "A"], [2, "B"]], "PlantOrder": [[1, "2026-02-01", 50], [1, "2026-02-28", 50], [2, "2026-01-31", 100], [2, "2025-02-10", 100]]}], [], "2062bea92c598ed6"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Plant": [[1, "Ivy"], [2, "Lily"]], "PlantOrder": [[2, "2026-02-03", 80], [2, "2026-02-21", 45], [1, "2026-02-14", 99], [1, "2026-03-02", 50]]}], [["Ivy", 149], ["Lily", 125]], "cdc9818ed1672de3"], "submit": [1, "wrong_answer", [{"Plant": [[1, "A"], [2, "B"]], "PlantOrder": [[1, "2026-02-01", 50], [1, "2026-02-28", 50], [2, "2026-01-31", 100], [2, "2025-02-10", 100]]}], [["A", 100], ["B", 200]], "f4c7c77dced4ec7b"]}, "wrong_2.sql": {"run": null, "submit": [6, "wrong_answer", [{"Plant": [[1, "A"], [2, "B"]], "PlantOrder": [[1, "2026-02-01", 50], [1, "2026-02-28", 50], [2, "2026-01-31", 100], [2, "2025-02-10", 100]]}], [], "2062bea92c598ed6"]}},
+ "asked": true
 }

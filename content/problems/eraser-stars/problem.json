@@ -37,6 +37,7 @@
   "Put each letter on a stack. A star takes the top one off. At the end the stack holds the rest in the right order."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/removing-stars-from-a-string/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab**"], "a", "b90f8d0143a52564"], "submit": [7, "wrong_answer", ["ab**"], "a", "38238e6a2bf2c68d"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab**"], "a", "b90f8d0143a52564"], "submit": [7, "wrong_answer", ["ab**"], "a", "38238e6a2bf2c68d"]}},
+ "asked": true
 }

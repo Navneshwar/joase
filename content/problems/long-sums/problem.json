@@ -34,9 +34,10 @@
   "Go on while either number has digits or a carry is left. Add the digits that exist and the carry. Write the last digit of the result and carry the rest."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 2. Add Two Numbers", "url": "https://leetcode.com/problems/add-two-numbers/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[9, 9], [1]], [0, 0], "2a589bbfe94e12b5"], "submit": [5, "wrong_answer", [[5], [5]], [0], "26edb80f0f178661"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[0], [3, 7]], [3], "84f204db4cc36a9b"]}},
  "method": "dummy-head",
  "time": "O(n + m)",
- "space": "O(n + m)"
+ "space": "O(n + m)",
+ "asked": true
 }

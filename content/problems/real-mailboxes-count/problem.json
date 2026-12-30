@@ -36,6 +36,7 @@
   "Split at the @. Cut the name at the first + and remove its dots. Put name and domain into a set and count the entries."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/unique-email-addresses/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [["a@b.c.com", "a@bc.com"]], 1, "68839cca2093715a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["a.nna@shop.com", "anna+x@shop.com", "anna@sh.op.com"]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [["a+b@c.com", "a+c@c.com", "a@c.com"]], 3, "c17a247ad02a116c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [["a@b.c.com", "a@bc.com"]], 1, "68839cca2093715a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["a.nna@shop.com", "anna+x@shop.com", "anna@sh.op.com"]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [["a+b@c.com", "a+c@c.com", "a@c.com"]], 3, "c17a247ad02a116c"]}},
+ "asked": true
 }

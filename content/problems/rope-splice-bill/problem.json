@@ -38,6 +38,7 @@
   "Keep the lengths in a min-heap. After each splice, charge its length and put the new rope back."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-cost-to-connect-sticks/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 4, 2]], 17, "f7f29b6cfc875153"], "submit": [5, "wrong_answer", [[1, 100, 1]], 102, "fc9463e0a9735309"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 4, 2]], 17, "f7f29b6cfc875153"], "submit": [5, "wrong_answer", [[1, 100, 1]], 102, "fc9463e0a9735309"]}},
+ "asked": true
 }

@@ -3,7 +3,7 @@
  "title": "Twin Spools",
  "topic": "two-pointers",
  "order": 8,
- "difficulty": "medium",
+ "difficulty": "easy",
  "statement": "Two bins list spool lengths as positive integers in increasing order, with ties allowed. A kit needs one red and one blue spool of the same length. Each spool can go into one kit. Return the largest possible number of kits. Either bin may be empty.",
  "examples": [
   {"input": [[2], [2, 2]], "output": 1, "why": "The red bin supplies just one partner."},
@@ -36,10 +36,11 @@
   "Skip the shorter front when they differ. When equal, form one kit and move past both spools. Stop when either bin runs out."
  ],
  "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 350. Intersection of Two Arrays II", "url": "https://leetcode.com/problems/intersection-of-two-arrays-ii/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2], [2, 2]], 2, "fbb7966e34a14d7e"], "submit": [14, "wrong_answer", [[2], [2, 2]], 2, "ffbd710eaa1af255"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2], [2, 2]], 0, "1d7360296916c433"], "submit": [14, "wrong_answer", [[2], [2, 2]], 0, "7804c025622e017e"]}},
  "method": "counting",
  "time": "O(n + m)",
  "space": "O(min(n, m))",
- "constraints": ["0 <= len(red) <= 32", "1 <= red[i] <= 6", "0 <= len(blue) <= 5", "1 <= blue[i] <= 5"]
+ "constraints": ["0 <= len(red) <= 32", "1 <= red[i] <= 6", "0 <= len(blue) <= 5", "1 <= blue[i] <= 5"],
+ "asked": true
 }

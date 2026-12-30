@@ -32,9 +32,10 @@
   "Try each length for the next piece. If it is a mirror, keep it and go on behind it. At the end of the text, save the list."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 131. Palindrome Partitioning", "url": "https://leetcode.com/problems/palindrome-partitioning/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["x"], [], "0a56ef3eb81e9ec6"], "submit": [0, "wrong_answer", ["x"], [], "a039bf5119681236"]}},
  "method": "choose-or-skip",
  "time": "O(n · 2ⁿ)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

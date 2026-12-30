@@ -36,6 +36,7 @@
   "Try all pairs i < j. Check both rules: equal codes, and i * j % k == 0. Place 0 always works, because 0 can be divided by everything."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-equal-and-divisible-pairs-in-an-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1, 4, 4, 1], 2], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[5, 5], 9], 0, "2a4ae526e7dfcaf9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 4, 4, 1], 2], 3, "468e3586580d700f"], "submit": [4, "wrong_answer", [[5, 5], 9], 0, "10e6074ce9e04069"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1, 4, 4, 1], 2], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[5, 5], 9], 0, "2a4ae526e7dfcaf9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 1, 4, 4, 1], 2], 3, "468e3586580d700f"], "submit": [4, "wrong_answer", [[5, 5], 9], 0, "10e6074ce9e04069"]}},
+ "asked": true
 }

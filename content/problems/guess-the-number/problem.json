@@ -36,6 +36,7 @@
   "Guess the middle. If the secret is higher, the lower end moves to one above the guess. If it is lower, the upper end moves to one below it. A million numbers need at most 20 guesses."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/guess-number-higher-or-lower/"},
- "signs": {"wrong_1.py": {"run": [1, "memory", [10, 6], null, "ac7fd81c7e4daa7e"], "submit": [2, "memory", [2, 2], null, null]}, "wrong_2.py": {"run": [1, "wrong_answer", [1, 1], [0, 1], "275c507b0634e70c"], "submit": [6, "wrong_answer", [1, 1], [0, 1], "a1b11eb5c9b93330"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "memory", [10, 6], null, "ac7fd81c7e4daa7e"], "submit": [2, "memory", [2, 2], null, null]}, "wrong_2.py": {"run": [1, "wrong_answer", [1, 1], [0, 1], "275c507b0634e70c"], "submit": [6, "wrong_answer", [1, 1], [0, 1], "a1b11eb5c9b93330"]}},
+ "asked": true
 }

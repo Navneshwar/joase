@@ -36,6 +36,7 @@
   "For each place, look at all smaller values before it. If one gives a longer choice, take over its length and its count. If it gives the same length, add its count. At the end add the counts of all places with the longest length."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[1, 2, 3, 1, 2, 3]], 3, "23c458d33c1cb404"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 3, 3]], 1, "8a92c587c1e4f6b3"], "submit": [5, "wrong_answer", [[2, 1]], 1, "902891466c4eced2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[1, 2, 3, 1, 2, 3]], 3, "23c458d33c1cb404"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 3, 3]], 1, "8a92c587c1e4f6b3"], "submit": [5, "wrong_answer", [[2, 1]], 1, "902891466c4eced2"]}},
+ "asked": true
 }

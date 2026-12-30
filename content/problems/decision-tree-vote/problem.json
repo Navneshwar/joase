@@ -36,7 +36,8 @@
   "A leaf answers directly. For other nodes ask both sides first and combine the answers with or for 2 and with and for 3."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/evaluate-boolean-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[2, 0, 1]], false, "61c6e90a90b7eef4"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 0, 0]], true, "73ac9bc040000cf2"], "submit": [6, "wrong_answer", [[0]], true, "c016ecbbc6ad2fd2"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[2, 0, 1]], false, "61c6e90a90b7eef4"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 0, 0]], true, "73ac9bc040000cf2"], "submit": [6, "wrong_answer", [[0]], true, "c016ecbbc6ad2fd2"]}},
+ "asked": true
 }

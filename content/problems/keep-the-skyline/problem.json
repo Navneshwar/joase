@@ -38,8 +38,9 @@
   "Prepend each building that matches or exceeds that maximum. This restores the original order of survivors."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-nodes-from-linked-list/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 3, 5, 5, 2]], [6, 5, 2], "9b48a97c7533a5ad"], "submit": [7, "wrong_answer", [[4, 4, 4]], [4], "caba698b6cc0d30a"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 3, 5, 5, 2]], [6, 5, 2], "9b48a97c7533a5ad"], "submit": [7, "wrong_answer", [[4, 4, 4]], [4], "caba698b6cc0d30a"]}},
+ "asked": true
 }

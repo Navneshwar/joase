@@ -36,6 +36,7 @@
   "Associate each score with its label as you walk the sorted list. Look up labels in the original order."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/relative-ranks/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[27, 54, 13, 48]], ["Silver Medal", "4", "Gold Medal", "Bronze Medal"], "28587d1e8d5ed8fb"], "submit": [1, "wrong_answer", [[27, 54, 13, 48]], ["Silver Medal", "4", "Gold Medal", "Bronze Medal"], "825ef34d37924673"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[27, 54, 13, 48]], ["Silver Medal", "4", "Gold Medal", "Bronze Medal"], "28587d1e8d5ed8fb"], "submit": [1, "wrong_answer", [[27, 54, 13, 48]], ["Silver Medal", "4", "Gold Medal", "Bronze Medal"], "825ef34d37924673"]}},
+ "asked": true
 }

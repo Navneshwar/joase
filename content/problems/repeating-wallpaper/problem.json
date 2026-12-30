@@ -36,6 +36,7 @@
   "If a shared pattern exists, joining the strips in either order gives the same text. Then the pattern's length is the greatest common divisor of both lengths."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/greatest-common-divisor-of-strings/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["MOON", "STAR"], "MOON", "46e0e7b9e46b3c0c"], "submit": [7, "wrong_answer", ["A", "B"], "A", "0772a7c08e1616af"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["XYXYXY", "XYXY"], "XYXY", "835849aa597b55a9"], "submit": [7, "wrong_answer", ["XYXYXY", "XYXY"], "XYXY", "a61f2b6e54ccb903"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["MOON", "STAR"], "MOON", "46e0e7b9e46b3c0c"], "submit": [7, "wrong_answer", ["A", "B"], "A", "0772a7c08e1616af"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["XYXYXY", "XYXY"], "XYXY", "835849aa597b55a9"], "submit": [7, "wrong_answer", ["XYXYXY", "XYXY"], "XYXY", "a61f2b6e54ccb903"]}},
+ "asked": true
 }

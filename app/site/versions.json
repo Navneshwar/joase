@@ -1,9 +1,18 @@
 [
   {
+    "version": "0.7.1",
+    "date": "30 December 2026",
+    "changes": [
+      "Every question now has a title of our own. Names, numbers and links of other practice websites are gone.",
+      "Three study lists picked by JOASE itself take the place of the well-known ones: First 75, Core 150 and SQL 50. They go round all methods, easy questions first. If you had chosen a list, the one of the same size is set for you.",
+      "Your progress, your code and your practice tests stay as they are."
+    ]
+  },
+  {
     "version": "0.7.0",
     "date": "30 December 2026",
     "changes": [
-      "1,033 interview questions instead of 598. New are 374 more from LeetCode, with their real names, numbers and levels, 17 of them in SQL, and 61 from college placement tests. They are in the topics you already know.",
+      "1,033 interview questions instead of 598. 17 of the new ones are in SQL, and 61 are exercises from college placement tests. They are in the topics you already know.",
       "An update button in Settings, on Windows, on Android and in the browser. JOASE looks for a new version only when you press it. One press downloads and installs everything, and your progress stays.",
       "Challenge a friend: after a test you get a short code. Your friend gets the same three questions and the same time, and JOASE says who won. It needs no internet and no accounts.",
       "The mistake hydra: a monster with five heads, made of the mistake you make most often. Every question you solve cleanly cuts off a head.",

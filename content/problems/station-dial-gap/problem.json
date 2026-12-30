@@ -36,6 +36,7 @@
   "The short pointer gains half a degree per minute. Measure the gap and take the shorter of the two arcs."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/angle-between-hands-of-a-clock/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [8, 20], 120, "6d555a4325425f1d"], "submit": [4, "wrong_answer", [8, 20], 120, "3030756333e7e766"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [8, 20], 120, "6d555a4325425f1d"], "submit": [4, "wrong_answer", [8, 20], 120, "3030756333e7e766"]}},
+ "asked": true
 }

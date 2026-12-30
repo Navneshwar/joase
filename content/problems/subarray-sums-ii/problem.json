@@ -1,6 +1,6 @@
 {
  "id": "subarray-sums-ii",
- "title": "Subarray Sums II",
+ "title": "Hit the Sum, Minus Allowed",
  "topic": "hashing",
  "order": 6,
  "difficulty": "medium",
@@ -37,5 +37,5 @@
  "method": "prefix-sum",
  "time": "O(n)",
  "space": "O(n)",
- "also": "subarray-sum-equals-k"
+ "asked": true
 }

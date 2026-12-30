@@ -36,6 +36,7 @@
   "For each number, take its digits off with divmod. If a digit is 0 or does not divide the whole number, it is not polite. Check for 0 first, because you cannot divide by 0."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/self-dividing-numbers/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [1, 1], [], "84056b85cad4a6e4"]}, "wrong_2.py": {"run": [1, "wrong_answer", [30, 50], [31, 33, 41, 42, 44], "7da398184461bd85"], "submit": [4, "wrong_answer", [1, 22], [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 21, 22], "ff59c44e85cf8988"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [1, 1], [], "84056b85cad4a6e4"]}, "wrong_2.py": {"run": [1, "wrong_answer", [30, 50], [31, 33, 41, 42, 44], "7da398184461bd85"], "submit": [4, "wrong_answer", [1, 22], [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 21, 22], "ff59c44e85cf8988"]}},
+ "asked": true
 }

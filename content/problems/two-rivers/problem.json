@@ -31,9 +31,10 @@
   "From each river, mark all fields you can reach by going to fields that are at least as high. The answer is the fields marked from both rivers."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 417. Pacific Atlantic Water Flow", "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[[1, 2, 0], [4, 2, 2]]], [[0, 1], [0, 2], [1, 0], [1, 2]], "c581a6adfffba4c1"]}},
  "method": "flood-fill",
  "time": "O(rows · columns)",
- "space": "O(rows · columns)"
+ "space": "O(rows · columns)",
+ "asked": true
 }

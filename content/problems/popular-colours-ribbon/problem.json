@@ -37,6 +37,7 @@
   "Count the colours. If one is too rare, split the ribbon at it and solve every part in the same way. If no colour is too rare, the whole ribbon is good."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aabbbcaa", 2], 3, "468e3586580d700f"], "submit": [6, "wrong_answer", ["a", 1], 0, "6fd70fe5dd8ac97b"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabbbcaa", 2], 7, "527bae6fa94b0316"], "submit": [7, "wrong_answer", ["aabbbcaa", 2], 7, "f557c7a6db87840c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aabbbcaa", 2], 3, "468e3586580d700f"], "submit": [6, "wrong_answer", ["a", 1], 0, "6fd70fe5dd8ac97b"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabbbcaa", 2], 7, "527bae6fa94b0316"], "submit": [7, "wrong_answer", ["aabbbcaa", 2], 7, "f557c7a6db87840c"]}},
+ "asked": true
 }

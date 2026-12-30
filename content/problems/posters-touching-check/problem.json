@@ -42,6 +42,7 @@
   "The common part goes from the larger left side to the smaller right side. Do the same for the height. Both must be larger than 0."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/rectangle-overlap/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 0, 2, 2], [2, 0, 5, 2]], true, "f1483dae6407968a"], "submit": [14, "wrong_answer", [[0, 0, 2, 2], [2, 0, 5, 2]], true, "38ae1ff16496b4ec"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[0, 0, 1, 1], [5, 5, 6, 6]], true, "6cf3cdcd46867c6f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 0, 2, 2], [2, 0, 5, 2]], true, "f1483dae6407968a"], "submit": [14, "wrong_answer", [[0, 0, 2, 2], [2, 0, 5, 2]], true, "38ae1ff16496b4ec"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[0, 0, 1, 1], [5, 5, 6, 6]], true, "6cf3cdcd46867c6f"]}},
+ "asked": true
 }

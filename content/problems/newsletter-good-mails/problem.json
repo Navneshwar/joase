@@ -30,8 +30,9 @@
   "The part before the @ must have no character outside of letters, digits and _. The part after it must end in .com, and what stands before the .com must be only letters. A second @ would then be a forbidden character."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-valid-emails/"},
+ "link": null,
  "tables": [{"name": "Readers", "columns": [["reader_id", "INT"], ["email", "TEXT"]], "note": "`reader_id` is unique."}],
  "columns": ["reader_id", "email"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [[2, "chi.tra@garden.com"], [3, "asha_7@garden.com"], [4, "dev@gar2den.com"]], "d56b3f668c89ba0b"], "submit": [2, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [[2, "chi.tra@garden.com"], [3, "asha_7@garden.com"], [4, "dev@gar2den.com"]], "9021e67890bce808"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [], "e44db17941061375"], "submit": [1, "wrong_answer", [{"Readers": [[0, "ny@shopXcom"], [1, "o_o@b.com"], [2, "ed@shop.org"]]}], [], "96968c30a59c3b43"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [[2, "chi.tra@garden.com"], [3, "asha_7@garden.com"], [4, "dev@gar2den.com"]], "d56b3f668c89ba0b"], "submit": [2, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [[2, "chi.tra@garden.com"], [3, "asha_7@garden.com"], [4, "dev@gar2den.com"]], "9021e67890bce808"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [], "e44db17941061375"], "submit": [1, "wrong_answer", [{"Readers": [[0, "ny@shopXcom"], [1, "o_o@b.com"], [2, "ed@shop.org"]]}], [], "96968c30a59c3b43"]}},
+ "asked": true
 }

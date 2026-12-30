@@ -1,6 +1,6 @@
 {
  "id": "static-range-sum-queries",
- "title": "Static Range Sum Queries",
+ "title": "Quick Sums of a Stretch",
  "topic": "others",
  "order": 5,
  "difficulty": "easy",
@@ -35,5 +35,5 @@
  "method": "prefix-sum",
  "time": "O(n + q)",
  "space": "O(n)",
- "also": "range-sum-query-immutable"
+ "asked": true
 }

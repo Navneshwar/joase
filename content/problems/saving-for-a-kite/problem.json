@@ -40,6 +40,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
  "link": null,
- "also": "saving-for-a-kite",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [40, 10, 6], 5, "4a4b636cbb6a877c"], "submit": [10, "wrong_answer", [1, 0, 1], 2, "41f2cfc4c4efb2ab"]}, "wrong_2.py": {"run": [1, "wrong_answer", [100, 30, 5], 9, "a3bc2816bb41810f"], "submit": [8, "wrong_answer", [31, 0, 1], 8, "df44e12e51c5fdce"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [40, 10, 6], 5, "4a4b636cbb6a877c"], "submit": [10, "wrong_answer", [1, 0, 1], 2, "41f2cfc4c4efb2ab"]}, "wrong_2.py": {"run": [1, "wrong_answer", [100, 30, 5], 9, "a3bc2816bb41810f"], "submit": [8, "wrong_answer", [31, 0, 1], 8, "df44e12e51c5fdce"]}},
+ "asked": true
 }

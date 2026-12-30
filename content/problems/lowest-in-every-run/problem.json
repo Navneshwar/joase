@@ -37,6 +37,7 @@
   "Use a stack of values that rise, each with the number of runs it is the minimum of. A smaller value takes over the runs of all larger ones on top. Correct the sum of the current place and add it to the total."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-subarray-minimums/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 4]], 14, "6c61fbafb1da901e"], "submit": [5, "wrong_answer", [[2, 2]], 4, "46fe7efb53afe86d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 4]], 30, "432b263aac0a9a1e"], "submit": [5, "wrong_answer", [[2, 2]], 8, "be01cd5bfd56007f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 4]], 14, "6c61fbafb1da901e"], "submit": [5, "wrong_answer", [[2, 2]], 4, "46fe7efb53afe86d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 4]], 30, "432b263aac0a9a1e"], "submit": [5, "wrong_answer", [[2, 2]], 8, "be01cd5bfd56007f"]}},
+ "asked": true
 }

@@ -36,8 +36,9 @@
   "While there is a node and it is not the wanted one, go left if the wanted value is smaller, otherwise right. What you hold at the end is the answer, also if it is nothing."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/"},
+ "link": null,
  "kinds": ["tree", null],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 10, 1, 6], 3], [], "2062bea92c598ed6"], "submit": [6, "wrong_answer", [[8, 3, 10, 1, 6], 3], [], "b5ba4b16ead30ac6"]}, "wrong_2.py": {"run": [1, "error", [[4, 2, 7], 5], null, "3f83d95d43356758"], "submit": [7, "error", [[], 1], null, "d866ee210094588b"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 3, 10, 1, 6], 3], [], "2062bea92c598ed6"], "submit": [6, "wrong_answer", [[8, 3, 10, 1, 6], 3], [], "b5ba4b16ead30ac6"]}, "wrong_2.py": {"run": [1, "error", [[4, 2, 7], 5], null, "3f83d95d43356758"], "submit": [7, "error", [[], 1], null, "d866ee210094588b"]}},
+ "asked": true
 }

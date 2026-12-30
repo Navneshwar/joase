@@ -38,6 +38,7 @@
   "For each start add the smaller of two values: the duration and the time to the next start. The last start always counts in full."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/teemo-attacking/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 5, 11], 4], 12, "f96922d6966bc2c3"], "submit": [6, "wrong_answer", [[1, 1], 2], 4, "03857a00c5dcfcfc"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2], 1], 1, "7e1daaa0b28a14e2"], "submit": [2, "wrong_answer", [[5], 3], 0, "f23c7fc1fefb3191"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 5, 11], 4], 12, "f96922d6966bc2c3"], "submit": [6, "wrong_answer", [[1, 1], 2], 4, "03857a00c5dcfcfc"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2], 1], 1, "7e1daaa0b28a14e2"], "submit": [2, "wrong_answer", [[5], 3], 0, "f23c7fc1fefb3191"]}},
+ "asked": true
 }

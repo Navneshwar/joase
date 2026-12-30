@@ -36,6 +36,7 @@
   "Treat equal values at separate positions as separate entries. Subtract the product of the low pair from that of the high pair."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-product-difference-between-two-pairs/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[12, 4, 2, 9]], 104, "bf5a908f55d24ab1"], "submit": [3, "wrong_answer", [[9, 8, 7, 6]], 36, "7656d3a86694e913"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[12, 4, 2, 9]], 104, "bf5a908f55d24ab1"], "submit": [3, "wrong_answer", [[9, 8, 7, 6]], 36, "7656d3a86694e913"]}},
+ "asked": true
 }

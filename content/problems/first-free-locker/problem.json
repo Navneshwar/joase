@@ -34,9 +34,10 @@
   "Swap every number between 1 and n to its own position. Then the first position with a wrong number gives the answer. If all are right, it is n + 1."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 41. First Missing Positive", "url": "https://leetcode.com/problems/first-missing-positive/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3]], 3, "17986914b3b458f6"], "submit": [9, "wrong_answer", [[]], 0, "6a2bf097535d120e"]}},
  "method": "rewrite-in-place",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

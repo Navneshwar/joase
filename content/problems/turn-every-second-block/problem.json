@@ -37,6 +37,7 @@
   "Go through the starts in steps of 2 * k and reverse the k characters from there. Slices never fail at the end of the text, so the short last block needs no special case."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-string-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["marigold", 3], "ramogidl", "ba14e6cc0c3b69ee"], "submit": [5, "wrong_answer", ["abcd", 2], "badc", "2aa70c780ef04abc"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["xy", 5], "xy", "7c28dec1dca276b3"], "submit": [9, "wrong_answer", ["xy", 5], "xy", "4a8a77b20b9bcd5f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["marigold", 3], "ramogidl", "ba14e6cc0c3b69ee"], "submit": [5, "wrong_answer", ["abcd", 2], "badc", "2aa70c780ef04abc"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["xy", 5], "xy", "7c28dec1dca276b3"], "submit": [9, "wrong_answer", ["xy", 5], "xy", "4a8a77b20b9bcd5f"]}},
+ "asked": true
 }

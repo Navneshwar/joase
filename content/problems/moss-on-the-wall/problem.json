@@ -36,6 +36,7 @@
   "For each tile, add up the 3 by 3 square around it, cut off at the edges, and leave out the tile itself. Apply the two rules and store the result in a new grid."
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "changed_while_looping"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/game-of-life/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[0, 1, 0], [0, 1, 0], [0, 1, 0]]], [[0, 1, 0], [1, 1, 1], [0, 1, 0]], "cea5a8f2fb59a9d3"], "submit": [4, "wrong_answer", [[[1, 1, 1]]], [[1, 1, 1]], "6c85afdba2bc9c3b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[0, 1, 0], [0, 1, 0], [0, 1, 0]]], [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "eb06bc823fdc4c25"], "submit": [4, "wrong_answer", [[[1, 1, 1]]], [[0, 0, 0]], "bf00935bd4dfb875"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[0, 1, 0], [0, 1, 0], [0, 1, 0]]], [[0, 1, 0], [1, 1, 1], [0, 1, 0]], "cea5a8f2fb59a9d3"], "submit": [4, "wrong_answer", [[[1, 1, 1]]], [[1, 1, 1]], "6c85afdba2bc9c3b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[0, 1, 0], [0, 1, 0], [0, 1, 0]]], [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "eb06bc823fdc4c25"], "submit": [4, "wrong_answer", [[[1, 1, 1]]], [[0, 0, 0]], "bf00935bd4dfb875"]}},
+ "asked": true
 }

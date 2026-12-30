@@ -33,9 +33,10 @@
   "Keep ready machines in a heap by jobs left, and cooling ones in a queue with the minute they are ready again. Go minute by minute."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 621. Task Scheduler", "url": "https://leetcode.com/problems/task-scheduler/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["AAAB", 2], 9, "a3bc2816bb41810f"], "submit": [2, "wrong_answer", ["AA", 0], 3, "a8762b6802d9f4c1"]}},
  "method": "top-k",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

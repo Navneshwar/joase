@@ -4,7 +4,7 @@
  "topic": "backtracking",
  "method": "choose-or-skip",
  "order": 146,
- "difficulty": "easy",
+ "difficulty": "medium",
  "statement": "A label machine reads `stamp`, a string of ASCII letters and decimal digits. Each letter position can independently print in uppercase or lowercase. Digits print as given. Return all distinct printed strings in any order, including the original spelling. An empty stamp produces one empty string.",
  "examples": [
   {"input": ["K4p"], "output": ["k4p", "k4P", "K4p", "K4P"], "why": "The K and p each have two forms, giving four strings."},
@@ -38,6 +38,7 @@
   "Keep digits fixed as you advance. Emit the completed string when all positions are filled."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/letter-case-permutation/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["K4p"], ["K4p", "K4P"], "85a787f299d529c9"], "submit": [5, "wrong_answer", ["M"], ["M"], "c2d252edb3c9cbb7"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["K4p"], ["K4p", "K4P"], "85a787f299d529c9"], "submit": [5, "wrong_answer", ["M"], ["M"], "c2d252edb3c9cbb7"]}},
+ "asked": true
 }

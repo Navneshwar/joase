@@ -37,6 +37,7 @@
   "Each node is a dictionary from a letter to the next node, with a mark where a word ends. To search, follow the letters. At a dot, try all branches and answer True if one of them works. At the end of the pattern the mark must be there."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["add", "sun"], ["add", "fan"], ["find", "fun"], ["find", "f.n"], ["find", "..n"], ["find", "su"]]], [false, true, true, true], "660205975239badc"], "submit": [6, "wrong_answer", [[["add", "ab"], ["find", "a"], ["add", "a"], ["find", "a"]]], [true, true], "930bcf07ce66497e"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["add", "a"], ["find", "."], ["find", ".."], ["find", "a"]]], [true, true, true], "63e89a336091c7d8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[["add", "sun"], ["add", "fan"], ["find", "fun"], ["find", "f.n"], ["find", "..n"], ["find", "su"]]], [false, true, true, true], "660205975239badc"], "submit": [6, "wrong_answer", [[["add", "ab"], ["find", "a"], ["add", "a"], ["find", "a"]]], [true, true], "930bcf07ce66497e"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[["add", "a"], ["find", "."], ["find", ".."], ["find", "a"]]], [true, true, true], "63e89a336091c7d8"]}},
+ "asked": true
 }

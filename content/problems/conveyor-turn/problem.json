@@ -36,6 +36,7 @@
   "Take k modulo the length. Reverse the whole list, then reverse the first k boxes and the rest separately. No second list is needed."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/rotate-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 8], 3], [7, 8], "c1b72776d871566a"], "submit": [5, "wrong_answer", [[7, 8], 3], [7, 8], "22e5aa442e407a58"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[7, 8], 3], [7, 8], "3f9103d1eaf5e1b8"], "submit": [3, "wrong_answer", [[7, 8], 3], [7, 8], "ab7677dd583dc4f8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 8], 3], [7, 8], "c1b72776d871566a"], "submit": [5, "wrong_answer", [[7, 8], 3], [7, 8], "22e5aa442e407a58"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[7, 8], 3], [7, 8], "3f9103d1eaf5e1b8"], "submit": [3, "wrong_answer", [[7, 8], 3], [7, 8], "ab7677dd583dc4f8"]}},
+ "asked": true
 }

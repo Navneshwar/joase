@@ -36,6 +36,7 @@
   "Sort the spots. To test a distance, put the first tent on the first spot and each next one on the first spot far enough away. Search between 1 and the full width for the largest distance that fits all tents."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/magnetic-force-between-two-balls/"},
- "signs": {"wrong_1.py": {"run": [0, "timeout", [[5, 1], 2], null, null], "submit": [0, "timeout", [[5, 1], 2], null, null]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 1], 2], 1, "8a92c587c1e4f6b3"], "submit": [3, "wrong_answer", [[5, 1], 2], 1, "f2e15b1ed98eebce"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "timeout", [[5, 1], 2], null, null], "submit": [0, "timeout", [[5, 1], 2], null, null]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 1], 2], 1, "8a92c587c1e4f6b3"], "submit": [3, "wrong_answer", [[5, 1], 2], 1, "f2e15b1ed98eebce"]}},
+ "asked": true
 }

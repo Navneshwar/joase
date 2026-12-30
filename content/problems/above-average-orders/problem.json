@@ -31,8 +31,9 @@
   "Use WITH to name that small table. Then compare each largest line with the highest average in it. One named step can be used twice."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/orders-with-maximum-quantity-above-average/"},
+ "link": null,
  "tables": [{"name": "OrderLine", "columns": [["order_id", "INT"], ["item_id", "INT"], ["units", "INT"]], "note": "`order_id` and `item_id` together are unique."}],
  "columns": ["order_id"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"OrderLine": [[1, 1, 4], [1, 2, 10], [2, 1, 6], [2, 3, 7], [3, 2, 20], [3, 3, 2], [3, 4, 5]]}], [[1], [2], [3]], "dbb51327e26fb2ed"], "submit": [2, "wrong_answer", [{"OrderLine": [[1, 1, 5], [2, 1, 5], [2, 2, 4]]}], [[2]], "a9af534aec842336"]}, "wrong_2.sql": {"run": null, "submit": [6, "wrong_answer", [{"OrderLine": [[1, 1, 5]]}], [[1]], "e004e7c492d48fa1"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"OrderLine": [[1, 1, 4], [1, 2, 10], [2, 1, 6], [2, 3, 7], [3, 2, 20], [3, 3, 2], [3, 4, 5]]}], [[1], [2], [3]], "dbb51327e26fb2ed"], "submit": [2, "wrong_answer", [{"OrderLine": [[1, 1, 5], [2, 1, 5], [2, 2, 4]]}], [[2]], "a9af534aec842336"]}, "wrong_2.sql": {"run": null, "submit": [6, "wrong_answer", [{"OrderLine": [[1, 1, 5]]}], [[1]], "e004e7c492d48fa1"]}},
+ "asked": true
 }

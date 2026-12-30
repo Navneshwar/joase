@@ -36,6 +36,7 @@
   "Find the largest and the second largest number in one walk. A new record pushes the old one to second place. Then subtract 1 from both and multiply."
  ],
  "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[1, 9]], -8, "45e278305f8f08d3"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[7, 7]], 49, "6595b41cc77abd8b"], "submit": [0, "wrong_answer", [[7, 7]], 49, "9e41c5264398ec18"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[1, 9]], -8, "45e278305f8f08d3"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[7, 7]], 49, "6595b41cc77abd8b"], "submit": [0, "wrong_answer", [[7, 7]], 49, "9e41c5264398ec18"]}},
+ "asked": true
 }

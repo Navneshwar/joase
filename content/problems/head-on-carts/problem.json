@@ -34,9 +34,10 @@
   "A cart rolling left fights the top of the pile as long as that one rolls right. It stops when it is destroyed or no opponent is left."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 735. Asteroid Collision", "url": "https://leetcode.com/problems/asteroid-collision/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[-2, -1, 1, 2]], [-1, 1, 2], "9e3244766e00a54f"]}},
  "method": "matching-stack",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

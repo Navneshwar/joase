@@ -38,6 +38,7 @@
   "Store the place of every letter in the alphabet. Turn each word into a list of places. Then compare neighbours: Python compares lists exactly like a dictionary does."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/verifying-an-alien-dictionary/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["bob", "ab", "abc"], "bacdefghijklmnopqrstuvwxyz"], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [["b", "a"], "zyxwvutsrqponmlkjihgfedcba"], false, "d836838b6d59b118"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["art", "ar"], "abcdefghijklmnopqrstuvwxyz"], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [["ab", "aa"], "abcdefghijklmnopqrstuvwxyz"], true, "f59e200734db0d2b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["bob", "ab", "abc"], "bacdefghijklmnopqrstuvwxyz"], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [["b", "a"], "zyxwvutsrqponmlkjihgfedcba"], false, "d836838b6d59b118"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["art", "ar"], "abcdefghijklmnopqrstuvwxyz"], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [["ab", "aa"], "abcdefghijklmnopqrstuvwxyz"], true, "f59e200734db0d2b"]}},
+ "asked": true
 }

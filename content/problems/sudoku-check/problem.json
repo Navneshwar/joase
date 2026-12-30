@@ -31,9 +31,10 @@
   "For each digit, build a mark for its row, its column and its box. The box is the row and the column divided by 3. A mark seen before breaks the rule."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 36. Valid Sudoku", "url": "https://leetcode.com/problems/valid-sudoku/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["5........", ".5.......", ".........", ".........", ".........", ".........", ".........", ".........", "........."]], true, "f1483dae6407968a"], "submit": [9, "wrong_answer", [["5........", ".5.......", ".........", ".........", ".........", ".........", ".........", ".........", "........."]], true, "f1483dae6407968a"]}},
  "method": "hash-lookup",
  "time": "O(1)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Cut the list in the middle. Walk through both halves at the same time and add one person from each."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/shuffle-the-array/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, 2], 1], [2, 5], "72da0ec528e425d1"], "submit": [1, "wrong_answer", [[5, 2], 1], [2, 5], "0ddd987b3bcfe2f8"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 8, 1, 6, 4, 9], 3], [3, 1, 4, 8, 6, 9], "8cb8973f33c89c61"], "submit": [4, "wrong_answer", [[3, 8, 1, 6, 4, 9], 3], [3, 1, 4, 8, 6, 9], "76df94ac437a3820"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, 2], 1], [2, 5], "72da0ec528e425d1"], "submit": [1, "wrong_answer", [[5, 2], 1], [2, 5], "0ddd987b3bcfe2f8"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 8, 1, 6, 4, 9], 3], [3, 1, 4, 8, 6, 9], "8cb8973f33c89c61"], "submit": [4, "wrong_answer", [[3, 8, 1, 6, 4, 9], 3], [3, 1, 4, 8, 6, 9], "76df94ac437a3820"]}},
+ "asked": true
 }

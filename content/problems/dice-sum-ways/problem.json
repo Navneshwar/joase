@@ -37,6 +37,7 @@
   "Start with no dice: one way for the sum 0. For each die, the new number of ways for a sum is the sum of the old values for sum - 1 to sum - k. Take everything modulo."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, 6, 9], 2, "fbb7966e34a14d7e"], "submit": [3, "wrong_answer", [2, 6, 9], 2, "4c31e0389f4296c2"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [3, 2, 2], 6, "d07f35cef910bb10"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, 6, 9], 2, "fbb7966e34a14d7e"], "submit": [3, "wrong_answer", [2, 6, 9], 2, "4c31e0389f4296c2"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [3, 2, 2], 6, "d07f35cef910bb10"]}},
+ "asked": true
 }

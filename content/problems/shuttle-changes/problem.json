@@ -36,6 +36,7 @@
   "Index the shuttles serving each stop. Expand a shuttle only the first time you board it."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/bus-routes/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[8, 4, 9], [5, 9], [2, 7]], 4, 5], 1, "1dc9faa8827ee02c"], "submit": [3, "wrong_answer", [[[2, 1]], 1, 2], 0, "e720b89e61da39f5"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[8, 4, 9], [5, 9], [2, 7]], 4, 5], 1, "1dc9faa8827ee02c"], "submit": [3, "wrong_answer", [[[2, 1]], 1, 2], 0, "e720b89e61da39f5"]}},
+ "asked": true
 }

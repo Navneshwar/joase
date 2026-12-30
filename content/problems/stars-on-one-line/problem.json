@@ -41,6 +41,7 @@
   "Write each direction as a pair (dx, dy) divided by their greatest common divisor, with a fixed sign. Equal pairs lie on the same line. The largest count plus the fixed star is the best line through it. Fractions as decimals can be slightly wrong, so avoid them."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/max-points-on-a-line/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [13, "wrong_answer", [[[2, 2], [1, 1], [3, 3], [0, 5]]], 2, "9977fe96d99131cf"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[[0, 0], [94911151, 94911150], [94911152, 94911151]]], 3, "228f36613c611652"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [13, "wrong_answer", [[[2, 2], [1, 1], [3, 3], [0, 5]]], 2, "9977fe96d99131cf"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[[0, 0], [94911151, 94911150], [94911152, 94911151]]], 3, "228f36613c611652"]}},
+ "asked": true
 }

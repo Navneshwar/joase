@@ -38,6 +38,7 @@
   "Stop when a prefix is absent or a square is already on the trail. Remove a completed word's marker so other trails cannot report it again."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/word-search-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["aa"], ["a", "aa", "aaa"]], ["a", "aa", "a", "aa"], "698be8311789c514"], "submit": [5, "wrong_answer", [["aa"], ["a", "aa", "aaa"]], ["a", "aa", "a", "aa"], "a56d39f944f0d61f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["aa"], ["a", "aa", "aaa"]], ["a", "aa", "a", "aa"], "698be8311789c514"], "submit": [5, "wrong_answer", [["aa"], ["a", "aa", "aaa"]], ["a", "aa", "a", "aa"], "a56d39f944f0d61f"]}},
+ "asked": true
 }

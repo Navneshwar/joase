@@ -38,8 +38,9 @@
   "Reverse links up to the next bundle's boundary. The old first node becomes the predecessor for the next bundle."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/"},
+ "link": null,
  "kinds": ["list", null],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 9], 3], [9, 4], "63467f2781b7d69b"], "submit": [8, "wrong_answer", [[4, 9], 3], [9, 4], "cb3217eab2f007ba"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 9], 3], [9, 4], "63467f2781b7d69b"], "submit": [8, "wrong_answer", [[4, 9], 3], [9, 4], "cb3217eab2f007ba"]}},
+ "asked": true
 }

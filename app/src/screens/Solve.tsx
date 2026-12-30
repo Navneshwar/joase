@@ -205,7 +205,7 @@ export function Solve({ id, review, from, interview, state, go, say, still, refr
       <section className="brief" aria-label="Problem">
         {!small && <div className="row"><button className="plain" onClick={leave}>{interview ? 'Back to the interview' : from === 'today' ? 'Back to today’s plan' : 'Leave this problem'}</button>{interview && <Clock ends={interview.ends} done={() => go({ screen: 'interview' })} />}</div>}
         <h1>{problem.title}</h1>
-        <p className="soft">{[LEVEL[problem.difficulty], problem.asked, review && !interview && 'from your review list'].filter(Boolean).join(', ')}</p>
+        <p className="soft">{[LEVEL[problem.difficulty], review && !interview && 'from your review list'].filter(Boolean).join(', ')}</p>
         <Prose text={problem.statement} />
         {problem.tables && <Schema tables={problem.tables} />}
         {problem.examples.map((x, i) => problem.tables

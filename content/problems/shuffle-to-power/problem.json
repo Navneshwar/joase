@@ -1,6 +1,6 @@
 {
  "id": "shuffle-to-power",
- "title": "Shuffle to a Power of Two",
+ "title": "Shuffle to a Doubling Number",
  "topic": "others",
  "method": "bit-tricks",
  "order": 116,
@@ -42,6 +42,7 @@
   "Sort the digits of n. Sort the digits of every power of two up to a billion and compare. Zeros in front solve themselves, because the powers have none."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reordered-power-of-2/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [61], false, "da06f447faa6ad97"]}, "wrong_2.py": {"run": null, "submit": [17, "wrong_answer", [965387021], false, "f1358a720c8819ba"]}, "wrong_3.py": {"run": null, "submit": [17, "wrong_answer", [635356], true, "7db7f853947333d8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [61], false, "da06f447faa6ad97"]}, "wrong_2.py": {"run": null, "submit": [17, "wrong_answer", [965387021], false, "f1358a720c8819ba"]}, "wrong_3.py": {"run": null, "submit": [17, "wrong_answer", [635356], true, "7db7f853947333d8"]}},
+ "asked": true
 }

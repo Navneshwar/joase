@@ -37,6 +37,7 @@
   "Count all patterns. Then walk through the list again and lower k for each single sock. When k reaches 0, this is the sock."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/kth-distinct-string-in-an-array/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["a", "a"], 1], "a", "198b47b168c2a036"], "submit": [5, "wrong_answer", [["a", "a"], 1], "a", "1c2d82c67f800462"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["dots", "red", "stripes", "red", "blue"], 2], "blue", "152cbe2beedb4da7"], "submit": [3, "wrong_answer", [["a"], 1], "", "5dfc66694656043a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["a", "a"], 1], "a", "198b47b168c2a036"], "submit": [5, "wrong_answer", [["a", "a"], 1], "a", "1c2d82c67f800462"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["dots", "red", "stripes", "red", "blue"], 2], "blue", "152cbe2beedb4da7"], "submit": [3, "wrong_answer", [["a"], 1], "", "5dfc66694656043a"]}},
+ "asked": true
 }

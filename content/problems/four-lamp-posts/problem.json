@@ -36,6 +36,7 @@
   "A post is an opposite corner if it is equally far away in x and in y, and not at distance 0. The other two corners are then fixed. Multiply the numbers of posts at all three points."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/detect-squares/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [3, "wrong_answer", [[["add", 1, 1], ["add", 1, 1], ["add", 1, 1], ["count", 1, 1]]], [27], "3d4c7ad2ad3bbf95"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[["add", 1, 1], ["add", 1, 4], ["add", 4, 1], ["count", 4, 4], ["count", 2, 3], ["add", 4, 1], ["count", 4, 4]]], [1, 0, 1], "01e0d69b69f31223"], "submit": [5, "wrong_answer", [[["add", 1, 1], ["add", 1, 4], ["add", 4, 1], ["count", 4, 4], ["count", 2, 3], ["add", 4, 1], ["count", 4, 4]]], [1, 0, 1], "a4148cc39bd9b5a8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [3, "wrong_answer", [[["add", 1, 1], ["add", 1, 1], ["add", 1, 1], ["count", 1, 1]]], [27], "3d4c7ad2ad3bbf95"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[["add", 1, 1], ["add", 1, 4], ["add", 4, 1], ["count", 4, 4], ["count", 2, 3], ["add", 4, 1], ["count", 4, 4]]], [1, 0, 1], "01e0d69b69f31223"], "submit": [5, "wrong_answer", [[["add", 1, 1], ["add", 1, 4], ["add", 4, 1], ["count", 4, 4], ["count", 2, 3], ["add", 4, 1], ["count", 4, 4]]], [1, 0, 1], "a4148cc39bd9b5a8"]}},
+ "asked": true
 }

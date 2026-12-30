@@ -36,6 +36,7 @@
   "Hold the values of three years in a row. In every step drop the oldest and add the sum of all three. After n steps the first variable holds year n."
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/n-th-tribonacci-number/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4], 6, "0fc65cb8acec2a75"], "submit": [2, "wrong_answer", [4], 6, "41af015ab802c5a9"]}, "wrong_2.py": {"run": [0, "wrong_answer", [4], 13, "f4ebf879413fa19f"], "submit": [0, "wrong_answer", [4], 13, "adbb235f195bde83"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4], 6, "0fc65cb8acec2a75"], "submit": [2, "wrong_answer", [4], 6, "41af015ab802c5a9"]}, "wrong_2.py": {"run": [0, "wrong_answer", [4], 13, "f4ebf879413fa19f"], "submit": [0, "wrong_answer", [4], 13, "adbb235f195bde83"]}},
+ "asked": true
 }

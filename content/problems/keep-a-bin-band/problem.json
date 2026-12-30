@@ -36,8 +36,9 @@
   "Follow only the possible branch for an out-of-band root. Trim both children of an accepted root."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/trim-a-binary-search-tree/"},
+ "link": null,
  "kinds": ["tree", null, null],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 9, 1, 4, 8, 12], 4, 9], [6, null, 9, 8], "7eb68d38ea9cb1c7"], "submit": [5, "wrong_answer", [[0], 0, 0], [], "a88f260bd0410991"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 9, 1, 4, 8, 12], 4, 9], [6, null, 9, 8], "7eb68d38ea9cb1c7"], "submit": [5, "wrong_answer", [[0], 0, 0], [], "a88f260bd0410991"]}},
+ "asked": true
 }

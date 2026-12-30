@@ -37,8 +37,9 @@
   "Save the next unsorted node before changing any links. Find the insertion point and splice the current node there."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/insertion-sort-list/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[14, 5]], [14, 5], "c5cda4cf0ae5897a"], "submit": [3, "wrong_answer", [[14, 5]], [14, 5], "cd7e6ab8869c97b3"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[14, 5]], [14, 5], "c5cda4cf0ae5897a"], "submit": [3, "wrong_answer", [[14, 5]], [14, 5], "cd7e6ab8869c97b3"]}},
+ "asked": true
 }

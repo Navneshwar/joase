@@ -1,6 +1,6 @@
 {
  "id": "minimizing-coins",
- "title": "Minimizing Coins",
+ "title": "As Few Coins as Possible",
  "topic": "dynamic-programming",
  "order": 5,
  "difficulty": "medium",
@@ -36,5 +36,5 @@
  "method": "knapsack",
  "time": "O(n · target)",
  "space": "O(target)",
- "also": "coin-change"
+ "asked": true
 }

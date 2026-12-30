@@ -38,6 +38,7 @@
   "Queue a visit when it improves the best allowance seen at that square. The first destination removed from the queue has minimum distance."
  ],
  "wrong": {"wrong_1.py": "wrong_structure"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[0, 0, 0, 1, 1], [1, 0, 0, 1, 1], [1, 1, 0, 1, 0]], 1], -1, "95c06b2a0e387035"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[0, 0, 0, 1, 1], [1, 0, 0, 1, 1], [1, 1, 0, 1, 0]], 1], -1, "95c06b2a0e387035"]}},
+ "asked": true
 }

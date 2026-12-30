@@ -37,6 +37,7 @@
   "Keep a stack of places without a partner, with -1 at the bottom. A closing bracket removes the top. What is then on top is the border, and the distance to it is the length. If the stack is empty, this bracket becomes the new border."
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-valid-parentheses/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["()"], 1, "6502fedde0c91d8e"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["())(())"], 6, "5ec4fc0da8fe27db"], "submit": [6, "wrong_answer", ["()(()"], 4, "1dd1351ec7e17667"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["()"], 1, "6502fedde0c91d8e"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["())(())"], 6, "5ec4fc0da8fe27db"], "submit": [6, "wrong_answer", ["()(()"], 4, "1dd1351ec7e17667"]}},
+ "asked": true
 }

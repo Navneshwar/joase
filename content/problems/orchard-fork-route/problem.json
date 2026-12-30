@@ -37,7 +37,8 @@
   "Every remaining step on the start path must be undone with U. Then append the remaining left and right steps on the destination path."
  ],
  "wrong": {"wrong_1.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/"},
+ "link": null,
  "kinds": ["tree", null, null],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 2, 1, 3, 5], 3, 5], "UUR", "5da738e41955292a"], "submit": [8, "wrong_answer", [[4, 2, 1, 3, 5], 3, 5], "UUR", "c93456dcdcf9802b"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 2, 1, 3, 5], 3, 5], "UUR", "5da738e41955292a"], "submit": [8, "wrong_answer", [[4, 2, 1, 3, 5], 3, 5], "UUR", "c93456dcdcf9802b"]}},
+ "asked": true
 }

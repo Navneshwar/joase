@@ -37,6 +37,7 @@
   "Read the digits up to the next #. Take exactly that many characters as the label. Go on right behind it. Because you jump over the label, it may hold any characters. Packing works the other way round: write the length, a # and the label."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/encode-and-decode-strings/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["3#cat3#a#1"], ["cat", "a", ""], "0ec6a0f668f2dcb9"], "submit": [5, "wrong_answer", ["1##"], ["", ""], "cfa8e04c61035709"]}, "wrong_2.py": {"run": [0, "error", ["0#2#hi"], null, "ddf2c1b3345dc551"], "submit": [2, "error", ["0#"], null, "7f198731f071ed25"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["3#cat3#a#1"], ["cat", "a", ""], "0ec6a0f668f2dcb9"], "submit": [5, "wrong_answer", ["1##"], ["", ""], "cfa8e04c61035709"]}, "wrong_2.py": {"run": [0, "error", ["0#2#hi"], null, "ddf2c1b3345dc551"], "submit": [2, "error", ["0#"], null, "7f198731f071ed25"]}},
+ "asked": true
 }

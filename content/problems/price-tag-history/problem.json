@@ -36,6 +36,7 @@
   "Halve the list of tags. If the middle tag is not after the question, the border lies to the right, else to the left. The tag just before the border is the answer. If there is none, return -1."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/time-based-key-value-store/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[5, 10]], [2]], [10], "c3b1a839c4447f2a"], "submit": [5, "error", [[], [1]], null, "fd0af561b29e6faa"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 20], [4, 25]], [3, 4, 9]], [20, 20, 25], "2f0c3b96d1df00c2"], "submit": [4, "wrong_answer", [[[1, 20], [4, 25]], [3, 4, 9]], [20, 20, 25], "310dd07225245d9f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[5, 10]], [2]], [10], "c3b1a839c4447f2a"], "submit": [5, "error", [[], [1]], null, "fd0af561b29e6faa"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 20], [4, 25]], [3, 4, 9]], [20, 20, 25], "2f0c3b96d1df00c2"], "submit": [4, "wrong_answer", [[[1, 20], [4, 25]], [3, 4, 9]], [20, 20, 25], "310dd07225245d9f"]}},
+ "asked": true
 }

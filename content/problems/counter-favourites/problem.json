@@ -37,6 +37,7 @@
   "Count sales first. Rank by negative sales and then by the name itself."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/top-k-frequent-words/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["tea", "bun", "jam", "tea", "jam"], 2], ["bun", "jam"], "449961d06d91565e"], "submit": [6, "wrong_answer", [["rye", "rye", "yam", "pea"], 2], ["pea", "yam"], "81ee78b3b557e184"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["tea", "bun", "jam", "tea", "jam"], 2], ["bun", "jam"], "449961d06d91565e"], "submit": [6, "wrong_answer", [["rye", "rye", "yam", "pea"], 2], ["pea", "yam"], "81ee78b3b557e184"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Count the votes per candidate. Put the totals in a set. If the set is smaller than the number of candidates, two totals were equal."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/unique-number-of-occurrences/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 4, 4, 7, 9, 9]], false, "680a8168a4d5faaf"], "submit": [9, "wrong_answer", [[5, 5]], false, "8ccf073631339880"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 4, 4, 7, 9, 9]], false, "680a8168a4d5faaf"], "submit": [9, "wrong_answer", [[5, 5]], false, "8ccf073631339880"]}},
+ "asked": true
 }

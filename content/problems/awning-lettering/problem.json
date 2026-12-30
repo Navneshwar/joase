@@ -37,6 +37,7 @@
   "Take the earliest available match for each letter. Compare every completed name with the current winner by length and then alphabetically."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["marigold", ["gold", "grid", "mild", "maid"]], "mild", "39625620c676b85d"], "submit": [10, "wrong_answer", ["pearl", ["ear", "pea"]], "pea", "abba4cfa46d684d3"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["marigold", ["gold", "grid", "mild", "maid"]], "mild", "39625620c676b85d"], "submit": [10, "wrong_answer", ["pearl", ["ear", "pea"]], "pea", "abba4cfa46d684d3"]}},
+ "asked": true
 }

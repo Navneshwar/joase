@@ -38,6 +38,7 @@
   "The middle of row n is place 2 to the power of n - 1, and it is always 1 except in row 1. For a place on the right, look at the mirrored place on the left and turn the answer round. Every step makes the row shorter."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-kth-bit-in-nth-binary-string/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [2, 3], "0", "de377951bad22cbd"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 5], "1", "a67c45e8eb9b488e"], "submit": [5, "wrong_answer", [3, 5], "1", "deed125f6f7f4b8a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [2, 3], "0", "de377951bad22cbd"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 5], "1", "a67c45e8eb9b488e"], "submit": [5, "wrong_answer", [3, 5], "1", "deed125f6f7f4b8a"]}},
+ "asked": true
 }

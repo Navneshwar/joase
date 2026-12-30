@@ -30,8 +30,9 @@
   "Write one comparison for each column and join them with AND. A row stays only if both are true."
  ],
  "wrong": {"wrong_1.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/recyclable-and-low-fat-products/"},
+ "link": null,
  "tables": [{"name": "Garment", "columns": [["id", "INT"], ["cold", "TEXT"], ["washable", "TEXT"]], "note": "`id` is unique. `cold` and `washable` are 'Y' or 'N'."}],
  "columns": ["id"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Garment": [[1, "Y", "N"], [2, "Y", "Y"], [3, "N", "Y"], [4, "Y", "Y"]]}], [[1], [2], [3], [4]], "dd784b1e062c58f4"], "submit": [3, "wrong_answer", [{"Garment": [[1, "Y", "N"], [2, "Y", "Y"], [3, "N", "Y"], [4, "Y", "Y"]]}], [[1], [2], [3], [4]], "12afed62a008935e"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Garment": [[1, "Y", "N"], [2, "Y", "Y"], [3, "N", "Y"], [4, "Y", "Y"]]}], [[1], [2], [3], [4]], "dd784b1e062c58f4"], "submit": [3, "wrong_answer", [{"Garment": [[1, "Y", "N"], [2, "Y", "Y"], [3, "N", "Y"], [4, "Y", "Y"]]}], [[1], [2], [3], [4]], "12afed62a008935e"]}},
+ "asked": true
 }

@@ -32,9 +32,10 @@
   "Sort the letters of each word. Use the result as the key in a dictionary, and collect the words under it."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 49. Group Anagrams", "url": "https://leetcode.com/problems/group-anagrams/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["aab", "ab"]], [["aab", "ab"]], "4f1c5511cb8767d8"], "submit": [7, "wrong_answer", [["aab", "ab"]], [["aab", "ab"]], "ce011e930d559e13"]}},
  "method": "group-by-key",
  "time": "O(total letters · log)",
- "space": "O(total letters)"
+ "space": "O(total letters)",
+ "asked": true
 }

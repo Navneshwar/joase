@@ -36,6 +36,7 @@
   "Go through the words and carry the set of letters on the banner. Skipping is always possible. Taking is possible if the word has no repeated letter and shares none with the banner. Return the larger result."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["pop"]], 2, "fbb7966e34a14d7e"], "submit": [8, "wrong_answer", [["pop"]], 2, "d4187e5675a7d19f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["sun", "at", "nail", "tub"]], 5, "b640b2a698579644"], "submit": [9, "wrong_answer", [["sun", "at", "nail", "tub"]], 5, "10db559c0d4fe380"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["pop"]], 2, "fbb7966e34a14d7e"], "submit": [8, "wrong_answer", [["pop"]], 2, "d4187e5675a7d19f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["sun", "at", "nail", "tub"]], 5, "b640b2a698579644"], "submit": [9, "wrong_answer", [["sun", "at", "nail", "tub"]], 5, "10db559c0d4fe380"]}},
+ "asked": true
 }

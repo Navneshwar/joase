@@ -39,6 +39,7 @@
   "Fill both heaps up to the size of the view, taking people from the ends of the part nobody has looked at yet. Hire the cheaper top. On a tie take the front one, who stands further left. Refill before the next round."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/total-cost-to-hire-k-workers/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 6, 3], 2, 3], 4, "5bd8ecd0c20f4ce2"], "submit": [11, "wrong_answer", [[2, 6, 3], 2, 3], 4, "f7677c580c9425b4"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 4, 12, 3, 8, 5, 6], 2, 2], 7, "527bae6fa94b0316"], "submit": [12, "wrong_answer", [[9, 1, 9], 1, 1], 1, "21659ce99adc7276"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 6, 3], 2, 3], 4, "5bd8ecd0c20f4ce2"], "submit": [11, "wrong_answer", [[2, 6, 3], 2, 3], 4, "f7677c580c9425b4"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 4, 12, 3, 8, 5, 6], 2, 2], 7, "527bae6fa94b0316"], "submit": [12, "wrong_answer", [[9, 1, 9], 1, 1], 1, "21659ce99adc7276"]}},
+ "asked": true
 }

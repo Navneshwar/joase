@@ -34,9 +34,10 @@
   "Start both at the first wagon. Move the slow one by one and the fast one by two. When the fast one cannot move on, the slow one is in the middle."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 876. Middle of the Linked List", "url": "https://leetcode.com/problems/middle-of-the-linked-list/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 8, 2, 9]], [8, 2, 9], "1ef0cb0e551845c9"], "submit": [5, "wrong_answer", [[5, 11]], [5, 11], "c4c36a0c455213ed"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 8, 2, 9]], 2, "6ca7eac633782829"], "submit": [0, "wrong_answer", [[15]], 15, "8e31ecaf3583d1ff"]}},
  "method": "fast-and-slow",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

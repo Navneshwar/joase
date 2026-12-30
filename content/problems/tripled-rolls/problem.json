@@ -37,6 +37,7 @@
   "Divide while the positive reading is divisible by three. Check whether you reach the initial reading."
  ],
  "wrong": {"wrong_1.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/power-of-three/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [1], false, "680a8168a4d5faaf"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [1], false, "680a8168a4d5faaf"]}},
+ "asked": true
 }

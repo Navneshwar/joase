@@ -36,6 +36,7 @@
   "Append a station to the reverse route after exhausting its stubs. Reverse the finished list to splice the detours into travel order."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reconstruct-itinerary/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[["B", "C"], ["C", "B"], ["A", "C"], ["C", "A"]], "C"], ["C", "B", "C", "A", "C"], "7f65fe6f192cf77c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[["B", "C"], ["C", "B"], ["A", "C"], ["C", "A"]], "C"], ["C", "B", "C", "A", "C"], "7f65fe6f192cf77c"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Buy the cheapest complete removals first. Once the next cost exceeds the remaining budget, giving away the remaining jars cannot erase another variety."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/least-number-of-unique-integers-after-k-removals/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[1], 1], 1, "8e90619dccc1f3dd"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[1], 1], 1, "8e90619dccc1f3dd"]}},
+ "asked": true
 }

@@ -30,8 +30,9 @@
   "Dividing two whole numbers drops the part after the point, so multiply by 1.0 first. Compare with 0.6 and sort."
  ],
  "wrong": {"wrong_1.sql": "python_slip", "wrong_2.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/low-quality-problems/"},
+ "link": null,
  "tables": [{"name": "Riddle", "columns": [["id", "INT"], ["likes", "INT"], ["dislikes", "INT"]], "note": "`id` is unique. Each riddle has at least one vote."}],
  "columns": ["id"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Riddle": [[4, 30, 10], [7, 12, 8], [2, 5, 9], [9, 0, 4]]}], [[2], [4], [7], [9]], "13431434f1e0b059"], "submit": [2, "wrong_answer", [{"Riddle": [[2, 3, 2], [1, 2, 2]]}], [[1], [2]], "87329923c4bd5320"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Riddle": [[4, 30, 10], [7, 12, 8], [2, 5, 9], [9, 0, 4]]}], [[2], [7], [9]], "b24f6f9258cd00ba"], "submit": [3, "wrong_answer", [{"Riddle": [[2, 3, 2], [1, 2, 2]]}], [[1], [2]], "960a75f629f03cbe"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Riddle": [[4, 30, 10], [7, 12, 8], [2, 5, 9], [9, 0, 4]]}], [[2], [4], [7], [9]], "13431434f1e0b059"], "submit": [2, "wrong_answer", [{"Riddle": [[2, 3, 2], [1, 2, 2]]}], [[1], [2]], "87329923c4bd5320"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Riddle": [[4, 30, 10], [7, 12, 8], [2, 5, 9], [9, 0, 4]]}], [[2], [7], [9]], "b24f6f9258cd00ba"], "submit": [3, "wrong_answer", [{"Riddle": [[2, 3, 2], [1, 2, 2]]}], [[1], [2]], "960a75f629f03cbe"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Walk from the left and count the steps since the letter was seen last. Do the same from the right. For every place keep the smaller number."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/shortest-distance-to-a-character/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["orange tree", "e"], "list", "a5e2105207c1cfc0"], "submit": [3, "wrong_answer", ["ba", "a"], "list", "b98b32a5d8d753af"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["zz", "z"], [0, 1], "fd1fe005accdffa7"], "submit": [5, "wrong_answer", ["zz", "z"], [0, 1], "73e5ce10d8baead8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["orange tree", "e"], "list", "a5e2105207c1cfc0"], "submit": [3, "wrong_answer", ["ba", "a"], "list", "b98b32a5d8d753af"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["zz", "z"], [0, 1], "fd1fe005accdffa7"], "submit": [5, "wrong_answer", ["zz", "z"], [0, 1], "73e5ce10d8baead8"]}},
+ "asked": true
 }

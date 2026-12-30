@@ -38,6 +38,7 @@
   "One way: try every border and count the bananas before it and the apples behind it. In one walk: for each apple take the cheaper choice, remove it or all bananas so far."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-deletions-to-make-string-balanced/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aabb"], 2, "cf3f9dffc7bd6226"], "submit": [6, "wrong_answer", ["a"], 1, "4b0570463bcbbcd0"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["aabb"], -1, "14a3515e3c4c259d"], "submit": [2, "wrong_answer", ["a"], -1, "db7589b32d17aea1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aabb"], 2, "cf3f9dffc7bd6226"], "submit": [6, "wrong_answer", ["a"], 1, "4b0570463bcbbcd0"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["aabb"], -1, "14a3515e3c4c259d"], "submit": [2, "wrong_answer", ["a"], -1, "db7589b32d17aea1"]}},
+ "asked": true
 }

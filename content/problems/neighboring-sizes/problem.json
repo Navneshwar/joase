@@ -37,6 +37,7 @@
   "For each pair one apart, keep every occurrence of both. Take the largest combined count."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-harmonious-subsequence/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-4, 0, -4]], 2, "fbb7966e34a14d7e"], "submit": [9, "wrong_answer", [[1]], 1, "47e6ebb16f5098ee"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-4, 0, -4]], 2, "fbb7966e34a14d7e"], "submit": [9, "wrong_answer", [[1]], 1, "47e6ebb16f5098ee"]}},
+ "asked": true
 }

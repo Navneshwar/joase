@@ -38,6 +38,7 @@
   "Count the characters. Sort the different characters by their count, largest first. Then write each one as often as it appears."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sort-characters-by-frequency/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["abab"], "abab", "204b5e55f41842b5"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["bananas"], "bsnnaaa", "a6b29bfd412ecebf"], "submit": [6, "wrong_answer", ["zzyx"], "yxzz", "8eb24d4980d304d0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["abab"], "abab", "204b5e55f41842b5"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["bananas"], "bsnnaaa", "a6b29bfd412ecebf"], "submit": [6, "wrong_answer", ["zzyx"], "yxzz", "8eb24d4980d304d0"]}},
+ "asked": true
 }

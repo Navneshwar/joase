@@ -35,7 +35,8 @@
   "Visit left side, node, right side: this gives the values in rising order. Compare each value with the one before and keep the smallest difference."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "python_slip"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-distance-between-bst-nodes/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "979fd4157a7b230b"], "submit": [9, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "21fae7a67762f1df"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[5, 0, 90]], 85, "af725b5d37232e08"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "979fd4157a7b230b"], "submit": [9, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "21fae7a67762f1df"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[5, 0, 90]], 85, "af725b5d37232e08"]}},
+ "asked": true
 }

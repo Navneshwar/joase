@@ -37,6 +37,7 @@
   "Assign the opposite shift when you first reach a neighbor. If two neighbors already share a shift, the assignments are impossible. Start again at each unassigned member."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/possible-bipartition/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5, [[2, 3], [3, 5], [2, 5]]], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", [5, [[2, 3], [3, 5], [2, 5]]], true, "0d72d0695e8a02b9"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5, [[2, 3], [3, 5], [2, 5]]], true, "73ac9bc040000cf2"], "submit": [12, "wrong_answer", [5, [[2, 3], [3, 5], [2, 5]]], true, "0d72d0695e8a02b9"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Check successive occupied slots and the gap around midnight. A repeated slot settles the answer immediately."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-time-difference/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["00:04", "16:45", "23:52"]], 427, "0d38bba0899cd1ea"], "submit": [11, "wrong_answer", [["23:00", "00:00"]], 1380, "d3782909905e5f4c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["00:04", "16:45", "23:52"]], 427, "0d38bba0899cd1ea"], "submit": [11, "wrong_answer", [["23:00", "00:00"]], 1380, "d3782909905e5f4c"]}},
+ "asked": true
 }

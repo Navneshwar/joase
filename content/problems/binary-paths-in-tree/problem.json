@@ -35,7 +35,8 @@
   "Walk down and carry the number. At each node double it and add the bit. At a leaf the number is complete, so return it. Otherwise add the results of both sides."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-root-to-leaf-binary-numbers/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, null, 0]], 16, "5c95cb7834556f6f"], "submit": [4, "wrong_answer", [[1, 1]], 4, "556f39c69b344272"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, null, 0]], 211, "22dc5d8a5ee7de61"], "submit": [3, "wrong_answer", [[1, 1]], 11, "df6914f99c349aa9"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, null, 0]], 16, "5c95cb7834556f6f"], "submit": [4, "wrong_answer", [[1, 1]], 4, "556f39c69b344272"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, null, 0]], 211, "22dc5d8a5ee7de61"], "submit": [3, "wrong_answer", [[1, 1]], 11, "df6914f99c349aa9"]}},
+ "asked": true
 }

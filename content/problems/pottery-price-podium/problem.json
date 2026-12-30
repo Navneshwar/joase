@@ -37,6 +37,7 @@
   "Insert each new candidate in rank order. Drop fourth place as soon as it appears."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/third-maximum-number/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[6, 11, 6]], 6, "616167d4718e8ec5"], "submit": [8, "wrong_answer", [[6, 11, 6]], 6, "4243e9ab52f688ff"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[6, 11, 6]], 6, "616167d4718e8ec5"], "submit": [8, "wrong_answer", [[6, 11, 6]], 6, "4243e9ab52f688ff"]}},
+ "asked": true
 }

@@ -39,6 +39,7 @@
   "Each center can grow while the two outer letters agree. Count each successful expansion once."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/palindromic-substrings/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aaa"], 4, "6f85e99919051472"], "submit": [5, "wrong_answer", ["aaa"], 4, "041cb4f192308a2b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["aaa"], 4, "6f85e99919051472"], "submit": [5, "wrong_answer", ["aaa"], 4, "041cb4f192308a2b"]}},
+ "asked": true
 }

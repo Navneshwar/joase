@@ -37,6 +37,7 @@
   "A notice starts with one word. Each space introduces one more word, so take the largest count plus one."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["open", "stop"]], 0, "67ae692c33ae8959"], "submit": [0, "wrong_answer", [["a"]], 0, "94e4840e8c883891"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["open", "stop"]], 0, "67ae692c33ae8959"], "submit": [0, "wrong_answer", [["a"]], 0, "94e4840e8c883891"]}},
+ "asked": true
 }

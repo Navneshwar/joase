@@ -34,11 +34,12 @@
   "Add up the values on the way down. An earlier total that is smaller by exactly the target marks a way. Remove a total again when you leave its node."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 437. Path Sum III", "url": "https://leetcode.com/problems/path-sum-iii/"},
+ "link": null,
  "kinds": ["tree", null],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[0, 0, 0], 0], 6, "38ef551dcf76a4ed"]}},
  "method": "prefix-sum",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

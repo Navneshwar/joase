@@ -37,10 +37,11 @@
   "Write a helper that finds how many ribbons are shorter than a value. For the wanted length, that is the first position. For the wanted length plus one, it is one past the last position. If the two are equal, there is no such ribbon."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode: 34. Find First and Last Position of Element in Sorted Array", "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 3, 3, 3, 8], 3], [1, 4], "9e98532ff6026021"], "submit": [3, "wrong_answer", [[4], 4], [0, 1], "ad3ecd192147418a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 3, 3, 3, 8], 3], [2, 2], "f3cff1dd277cae24"], "submit": [9, "wrong_answer", [[7, 7], 7], [0, 0], "a95d81956ec7cd6c"]}},
  "method": "binary-search",
  "time": "O(log n)",
  "space": "O(1)",
- "constraints": ["0 <= len(lengths) <= 30", "0 <= lengths[i] <= 8", "0 <= wanted <= 7"]
+ "constraints": ["0 <= len(lengths) <= 30", "0 <= lengths[i] <= 8", "0 <= wanted <= 7"],
+ "asked": true
 }

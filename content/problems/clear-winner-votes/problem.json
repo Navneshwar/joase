@@ -37,6 +37,7 @@
   "Find the largest number and its index. Check that it is at least twice the second largest. Return the index, not the number."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one", "wrong_3.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/largest-number-at-least-twice-of-others/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], -1, "48a167ed1a06b808"], "submit": [6, "wrong_answer", [[0, 1]], -1, "878b8f7df9e3d2bb"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], -1, "48a167ed1a06b808"], "submit": [11, "wrong_answer", [[3, 8, 1, 4]], -1, "ac3b6500e49b986b"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], 8, "ee1d6c63d33a7fee"], "submit": [7, "wrong_answer", [[1, 0]], 1, "22f9c0bd9e32ad8a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], -1, "48a167ed1a06b808"], "submit": [6, "wrong_answer", [[0, 1]], -1, "878b8f7df9e3d2bb"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], -1, "48a167ed1a06b808"], "submit": [11, "wrong_answer", [[3, 8, 1, 4]], -1, "ac3b6500e49b986b"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], 8, "ee1d6c63d33a7fee"], "submit": [7, "wrong_answer", [[1, 0]], 1, "22f9c0bd9e32ad8a"]}},
+ "asked": true
 }

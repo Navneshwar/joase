@@ -30,8 +30,9 @@
   "Give the two copies different short names. Then use CASE: for each sign, check the matching comparison. Everything else is false."
  ],
  "wrong": {"wrong_1.sql": "wrong_join"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/evaluate-boolean-expression/"},
+ "link": null,
  "tables": [{"name": "Thing", "columns": [["name", "TEXT"], ["value", "INT"]], "note": "`name` is unique."}, {"name": "Claim", "columns": [["left_name", "TEXT"], ["sign", "TEXT"], ["right_name", "TEXT"]], "note": "The three columns together are unique. `sign` is '<', '>' or '='. Both names exist in `Thing`."}],
  "columns": ["left_name", "sign", "right_name", "verdict"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Thing": [["a", 12], ["b", 30]], "Claim": [["a", ">", "b"], ["a", "<", "b"], ["b", "=", "b"]]}], [["a", ">", "b", "false"], ["a", "<", "b", "false"], ["b", "=", "b", "true"]], "01397e91eb266c85"], "submit": [2, "wrong_answer", [{"Thing": [["a", 12], ["b", 30]], "Claim": [["a", ">", "b"], ["a", "<", "b"], ["b", "=", "b"]]}], [["a", ">", "b", "false"], ["a", "<", "b", "false"], ["b", "=", "b", "true"]], "50f71028c328029e"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Thing": [["a", 12], ["b", 30]], "Claim": [["a", ">", "b"], ["a", "<", "b"], ["b", "=", "b"]]}], [["a", ">", "b", "false"], ["a", "<", "b", "false"], ["b", "=", "b", "true"]], "01397e91eb266c85"], "submit": [2, "wrong_answer", [{"Thing": [["a", 12], ["b", 30]], "Claim": [["a", ">", "b"], ["a", "<", "b"], ["b", "=", "b"]]}], [["a", ">", "b", "false"], ["a", "<", "b", "false"], ["b", "=", "b", "true"]], "50f71028c328029e"]}},
+ "asked": true
 }

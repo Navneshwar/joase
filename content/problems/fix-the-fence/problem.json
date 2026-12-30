@@ -4,7 +4,7 @@
  "topic": "stack",
  "method": "matching-stack",
  "order": 120,
- "difficulty": "easy",
+ "difficulty": "medium",
  "statement": "A fence is drawn as text with `(` and `)`. It is complete when every `(` has a later `)` as its partner and the other way round. You may add single brackets anywhere. Return the smallest number you must add to complete the fence.",
  "examples": [
   {"input": [")()("], "output": 2, "why": ""},
@@ -37,6 +37,7 @@
   "Count open brackets. A closing one uses up an open one if there is any, otherwise you must add a partner. At the end every bracket that is still open needs one too."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [")("], 0, "026f44eb2e9ba3f2"], "submit": [8, "wrong_answer", [")("], 0, "2f1059923b4eb4eb"]}, "wrong_2.py": {"run": [0, "wrong_answer", [")("], 1, "8a92c587c1e4f6b3"], "submit": [5, "wrong_answer", ["("], 0, "bcf7331dce178d6b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [")("], 0, "026f44eb2e9ba3f2"], "submit": [8, "wrong_answer", [")("], 0, "2f1059923b4eb4eb"]}, "wrong_2.py": {"run": [0, "wrong_answer", [")("], 1, "8a92c587c1e4f6b3"], "submit": [5, "wrong_answer", ["("], 0, "bcf7331dce178d6b"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Try deleting each position of a word. Look up the best chain ending at the resulting shorter word."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-string-chain/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["tin", "in", "thin", "thins", "it"]], 2, "4668d0b70e7b0bf4"], "submit": [9, "wrong_answer", [["a", "aa", "aa", "baa", "baab"]], 3, "f7836f155aac0bd0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["tin", "in", "thin", "thins", "it"]], 2, "4668d0b70e7b0bf4"], "submit": [9, "wrong_answer", [["a", "aa", "aa", "baa", "baab"]], 3, "f7836f155aac0bd0"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Look at the first two spokes. The point that is on both is the hub."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-center-of-star-graph/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4, 2], [2, 7], [1, 2], [3, 2], [5, 2], [2, 6]]], 4, "77df6df5ef4af096"], "submit": [2, "wrong_answer", [[[3, 2], [1, 2]]], 3, "89b355946414d608"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, 2], [3, 1]]], 2, "b125a9c0b3eb5058"], "submit": [5, "wrong_answer", [[[1, 2], [3, 1]]], 2, "cc336eeb99bad994"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4, 2], [2, 7], [1, 2], [3, 2], [5, 2], [2, 6]]], 4, "77df6df5ef4af096"], "submit": [2, "wrong_answer", [[[3, 2], [1, 2]]], 3, "89b355946414d608"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, 2], [3, 1]]], 2, "b125a9c0b3eb5058"], "submit": [5, "wrong_answer", [[[1, 2], [3, 1]]], 2, "cc336eeb99bad994"]}},
+ "asked": true
 }

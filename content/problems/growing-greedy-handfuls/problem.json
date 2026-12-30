@@ -35,6 +35,7 @@
   "If a player takes X piles, the other one gets the best result of what is left. So the player gets all coins from here on minus this result. Try every X and remember the results."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/stone-game-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6, 3, 8, 5]], 7, "527bae6fa94b0316"], "submit": [2, "wrong_answer", [[1, 1, 9]], 1, "ff17c3e9fa6883ec"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [[14, 22, 30, 3, 22, 16, 18, 21, 18, 26, 10, 2, 5, 23]], 125, "e02db69189d18baa"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6, 3, 8, 5]], 7, "527bae6fa94b0316"], "submit": [2, "wrong_answer", [[1, 1, 9]], 1, "ff17c3e9fa6883ec"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [[14, 22, 30, 3, 22, 16, 18, 21, 18, 26, 10, 2, 5, 23]], 125, "e02db69189d18baa"]}},
+ "asked": true
 }

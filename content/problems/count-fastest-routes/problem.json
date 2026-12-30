@@ -37,6 +37,7 @@
   "When you find a faster way to a crossing, take over the number of ways from where you came. When you find an equally fast one, add the number. Crossings leave the heap in the order of time, so the numbers are complete when you use them."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4, [[0, 1, 2], [0, 2, 3], [1, 3, 4], [2, 3, 3], [1, 2, 1]]], 2, "4668d0b70e7b0bf4"], "submit": [12, "wrong_answer", [4, [[0, 1, 2], [0, 2, 3], [1, 3, 4], [2, 3, 3], [1, 2, 1]]], 2, "c90c2c1113d819fb"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", [5, [[0, 1, 1], [0, 2, 1], [1, 3, 1], [2, 3, 1], [3, 4, 1]]], 1, "475c70b400964f4b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4, [[0, 1, 2], [0, 2, 3], [1, 3, 4], [2, 3, 3], [1, 2, 1]]], 2, "4668d0b70e7b0bf4"], "submit": [12, "wrong_answer", [4, [[0, 1, 2], [0, 2, 3], [1, 3, 4], [2, 3, 3], [1, 2, 1]]], 2, "c90c2c1113d819fb"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", [5, [[0, 1, 1], [0, 2, 1], [1, 3, 1], [2, 3, 1], [3, 4, 1]]], 1, "475c70b400964f4b"]}},
+ "asked": true
 }

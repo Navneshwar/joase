@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_loop", "wrong_3.py": "missed_empty"},
  "link": null,
- "also": "shortest-rainy-stretch",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5], 10], 2, "fbb7966e34a14d7e"], "submit": [10, "wrong_answer", [[3], 3], 1, "5342660df1a4708e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 9, 2, 8, 7, 1], 14], 3, "468e3586580d700f"], "submit": [8, "wrong_answer", [[0, 0, 5, 0], 4], 3, "f91ce15bdcd2c0b6"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[5, 5], 10], "float", "22e52a418c7959da"], "submit": [9, "wrong_answer", [[3], 3], "float", "69ade0b38bb09680"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5], 10], 2, "fbb7966e34a14d7e"], "submit": [10, "wrong_answer", [[3], 3], 1, "5342660df1a4708e"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 9, 2, 8, 7, 1], 14], 3, "468e3586580d700f"], "submit": [8, "wrong_answer", [[0, 0, 5, 0], 4], 3, "f91ce15bdcd2c0b6"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[5, 5], 10], "float", "22e52a418c7959da"], "submit": [9, "wrong_answer", [[3], 3], "float", "69ade0b38bb09680"]}},
+ "asked": true
 }

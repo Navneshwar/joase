@@ -37,8 +37,9 @@
   "Find their greatest common divisor and link it between them. Continue from the original right neighbour."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[24, 36, 15]], [24, 24, 36, 15, 15], "89c39613ac6bcfab"], "submit": [6, "wrong_answer", [[9, 10]], [9, 9, 10], "76dcc8bfade34ce2"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[24, 36, 15]], [24, 24, 36, 15, 15], "89c39613ac6bcfab"], "submit": [6, "wrong_answer", [[9, 10]], [9, 9, 10], "76dcc8bfade34ce2"]}},
+ "asked": true
 }

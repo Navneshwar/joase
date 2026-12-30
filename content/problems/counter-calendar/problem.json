@@ -37,6 +37,7 @@
   "Start at day zero. Advance the pair once per day."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/fibonacci-number/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [7], 21, "721fc680316c1b57"], "submit": [1, "wrong_answer", [7], 21, "05f03518a7d78a03"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [7], 21, "721fc680316c1b57"], "submit": [1, "wrong_answer", [7], 21, "05f03518a7d78a03"]}},
+ "asked": true
 }

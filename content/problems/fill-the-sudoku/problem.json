@@ -31,9 +31,10 @@
   "Keep the used digits of each row, column and box. Pick the empty field with the fewest options and try them one by one. If nothing fits later, undo the digit."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 37. Sudoku Solver", "url": "https://leetcode.com/problems/sudoku-solver/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[".4..3..7.", "86.5.9.43", ".1..2..6.", "15.378...", "2.6...5..", "..3......", "......9..", "..5...3.8", "...245.16"]], ["548632179", "862519743", "719823465", "154378692", "276981534", "683794251", "321456987", "495167328", "937245816"], "936e5191140a6585"], "submit": [5, "wrong_answer", [[".4..3..7.", "86.5.9.43", ".1..2..6.", "15.378...", "2.6...5..", "..3......", "......9..", "..5...3.8", "...245.16"]], ["548632179", "862519743", "719823465", "154378692", "276981534", "683794251", "321456987", "495167328", "937245816"], "cfd7c98801847baf"]}},
  "method": "constraint-search",
  "time": "O(9^(empty cells))",
- "space": "O(empty cells)"
+ "space": "O(empty cells)",
+ "asked": true
 }

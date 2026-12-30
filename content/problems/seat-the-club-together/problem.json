@@ -32,9 +32,10 @@
   "Slide a block as long as the number of members around the table. The block with the fewest guests needs the fewest swaps. Let positions wrap around with the remainder."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 2134. Minimum Swaps to Group All 1's Together II", "url": "https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 0, 0, 1]], 1, "b49b8574f3ed26bd"], "submit": [8, "wrong_answer", [[1, 0, 0, 1]], 1, "1b15111969cf526a"]}},
  "method": "fixed-window",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

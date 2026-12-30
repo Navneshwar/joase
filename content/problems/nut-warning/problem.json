@@ -30,8 +30,9 @@
   "Use LIKE twice: once for a text that starts with the code, once for a space followed by the code. `%` stands for anything."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/patients-with-a-condition/"},
+ "link": null,
  "tables": [{"name": "Guest", "columns": [["id", "INT"], ["name", "TEXT"], ["notes", "TEXT"]], "note": "`id` is unique. `notes` holds codes separated by single spaces, and can be empty."}],
  "columns": ["id", "name", "notes"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]], "13d9ed96ad2e6d3f"], "submit": [2, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]], "3b553eafdbae8930"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"]], "a9bda404e037a357"], "submit": [2, "wrong_answer", [{"Guest": [[1, "A", "NUT2 NUT1"], [2, "B", "NUT21"]]}], [], "37783ee6179d8f80"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]], "13d9ed96ad2e6d3f"], "submit": [2, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]], "3b553eafdbae8930"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", "MILK5 EGG"], [2, "Bo", ""], [3, "Cy", "NUT100 MILK5"], [4, "Dee", "EGG NUT1"], [5, "Eli", "DONUT1"]]}], [[3, "Cy", "NUT100 MILK5"]], "a9bda404e037a357"], "submit": [2, "wrong_answer", [{"Guest": [[1, "A", "NUT2 NUT1"], [2, "B", "NUT21"]]}], [], "37783ee6179d8f80"]}},
+ "asked": true
 }

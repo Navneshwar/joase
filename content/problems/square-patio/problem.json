@@ -38,6 +38,7 @@
   "Search the side between 1 and the number of tiles. Multiply the middle by itself, and go lower or higher until you hit the number or run out of sides."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/valid-perfect-square/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [1], false, "d3366b0ea021f93f"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [1], false, "29d15d2c417ea887"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [1], false, "d3366b0ea021f93f"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [1], false, "29d15d2c417ea887"]}},
+ "asked": true
 }

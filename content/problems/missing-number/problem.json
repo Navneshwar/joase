@@ -1,6 +1,6 @@
 {
  "id": "missing-number",
- "title": "Missing Number",
+ "title": "Who Is Not Here?",
  "topic": "others",
  "order": 2,
  "difficulty": "easy",
@@ -37,5 +37,5 @@
  "method": "bit-tricks",
  "time": "O(n)",
  "space": "O(1)",
- "also": "missing-number"
+ "asked": true
 }

@@ -4,7 +4,7 @@
  "topic": "sql-joins",
  "method": "self-join",
  "order": 113,
- "difficulty": "easy",
+ "difficulty": "medium",
  "statement": "A rigging crew forms a forest. A person with NULL lead is a 'head', even if working alone. Among the rest, a person with any direct reports is a 'branch' and everyone else is a 'tip'. Label every person. Return `id`, `kind` in that column order.",
  "examples": [
   {"input": [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [12, null, 20], [13, 3, 30]]}], "output": [[1, "tip"], [2, "tip"], [3, "branch"], [9, "head"], [12, "head"], [13, "tip"]], "why": "Member 12 is a head despite working alone. Member 3 is a branch because member 13 reports to them."}
@@ -31,8 +31,9 @@
   "Check for a missing lead first. For the others, count matching reports to distinguish branches from tips."
  ],
  "wrong": {"wrong_1.sql": "wrong_group"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/tree-node/"},
+ "link": null,
  "tables": [{"name": "Crew", "columns": [["id", "INT"], ["lead", "INT"], ["pay", "INT"]], "note": "Unique id. A lead is another crew member or NULL. All other columns are non-NULL."}],
  "columns": ["id", "kind"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [12, null, 20], [13, 3, 30]]}], [[1, "branch"], [2, "branch"], [3, "branch"], [9, "head"], [12, "head"], [13, "branch"]], "8cb856069bf21a53"], "submit": [2, "wrong_answer", [{"Crew": [[0, null, 15], [2, 0, 10], [1, 0, 20]]}], [[0, "head"], [1, "branch"], [2, "branch"]], "6649ec420888530a"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crew": [[9, null, 40], [3, 9, 55], [1, 9, 40], [2, 9, 20], [12, null, 20], [13, 3, 30]]}], [[1, "branch"], [2, "branch"], [3, "branch"], [9, "head"], [12, "head"], [13, "branch"]], "8cb856069bf21a53"], "submit": [2, "wrong_answer", [{"Crew": [[0, null, 15], [2, 0, 10], [1, 0, 20]]}], [[0, "head"], [1, "branch"], [2, "branch"]], "6649ec420888530a"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Sort the words, so each beginning comes before its longer words. A word can be built if the word without its last letter could be built. Keep the longest one. Sorting also puts equal lengths in dictionary order."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread", "wrong_3.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-word-in-dictionary/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["p", "pl", "pla", "plan", "plant", "plane", "tree"]], "plant", "3f7fc323766d790e"], "submit": [6, "wrong_answer", [["a", "b"]], "b", "f6028c41e6b68e65"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["s", "st", "sto", "ston", "stone"]], "s", "b055bcc06fce2641"], "submit": [4, "wrong_answer", [["b", "ba", "a", "ab"]], "a", "02bceb30287c1e78"]}, "wrong_3.py": {"run": null, "submit": [7, "wrong_answer", [["ab"]], "ab", "1649c946cb7245c9"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["p", "pl", "pla", "plan", "plant", "plane", "tree"]], "plant", "3f7fc323766d790e"], "submit": [6, "wrong_answer", [["a", "b"]], "b", "f6028c41e6b68e65"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["s", "st", "sto", "ston", "stone"]], "s", "b055bcc06fce2641"], "submit": [4, "wrong_answer", [["b", "ba", "a", "ab"]], "a", "02bceb30287c1e78"]}, "wrong_3.py": {"run": null, "submit": [7, "wrong_answer", [["ab"]], "ab", "1649c946cb7245c9"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Measure the blocks of equal signs. Two neighbouring blocks with the lengths a and b give min(a, b) pieces. Do not forget the last pair of blocks."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-binary-substrings/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["0011101"], 3, "468e3586580d700f"], "submit": [2, "wrong_answer", ["01"], 0, "0ed6d171426b5b4d"]}, "wrong_2.py": {"run": null, "submit": [3, "wrong_answer", ["01"], 2, "16e356054e7afb5c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["0011101"], 3, "468e3586580d700f"], "submit": [2, "wrong_answer", ["01"], 0, "0ed6d171426b5b4d"]}, "wrong_2.py": {"run": null, "submit": [3, "wrong_answer", ["01"], 2, "16e356054e7afb5c"]}},
+ "asked": true
 }

@@ -41,6 +41,7 @@
   "Walk and look for falls. At the second fall, return False. At the first one, lower the left height if the one before it allows this. Otherwise raise the right one to the left one."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/non-decreasing-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 2, 3]], true, "f1483dae6407968a"], "submit": [14, "wrong_answer", [[4, 7, 2, 3]], true, "c028171daf1f3800"]}, "wrong_2.py": {"run": null, "submit": [15, "wrong_answer", [[3, 4, 8, 10, 15, 18, 20, 25, 27, 52, 27, 31, 33, 33, 33, 34, 37, 38, 42, 42, 43, 43, 45, 48, 53, 53, 54, 54, 54, 55]], false, "8b8a4bca4237e2c6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 2, 3]], true, "f1483dae6407968a"], "submit": [14, "wrong_answer", [[4, 7, 2, 3]], true, "c028171daf1f3800"]}, "wrong_2.py": {"run": null, "submit": [15, "wrong_answer", [[3, 4, 8, 10, 15, 18, 20, 25, 27, 52, 27, 31, 33, 33, 33, 34, 37, 38, 42, 42, 43, 43, 45, 48, 53, 53, 54, 54, 54, 55]], false, "8b8a4bca4237e2c6"]}},
+ "asked": true
 }

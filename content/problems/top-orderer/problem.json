@@ -30,8 +30,9 @@
   "Group by guest, sort by the number of rows from large to small, and keep the first row with LIMIT 1."
  ],
  "wrong": {"wrong_1.sql": "wrong_order", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/"},
+ "link": null,
  "tables": [{"name": "Meal", "columns": [["order_id", "INT"], ["guest_id", "INT"]], "note": "`order_id` is unique. Exactly one guest has the most orders."}],
  "columns": ["guest_id"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Meal": [[1, 4], [2, 6], [3, 4], [4, 9]]}], [[6]], "d818e992c906bd7b"], "submit": [1, "wrong_answer", [{"Meal": [[1, 4], [2, 6], [3, 4], [4, 9]]}], [[6]], "374b12b3d11a6452"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Meal": [[1, 4], [2, 6], [3, 4], [4, 9]]}], [[9]], "59c1675aa316292e"], "submit": [2, "wrong_answer", [{"Meal": [[1, 4], [2, 6], [3, 4], [4, 9]]}], [[9]], "0f7d29e65912679d"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Meal": [[1, 4], [2, 6], [3, 4], [4, 9]]}], [[6]], "d818e992c906bd7b"], "submit": [1, "wrong_answer", [{"Meal": [[1, 4], [2, 6], [3, 4], [4, 9]]}], [[6]], "374b12b3d11a6452"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Meal": [[1, 4], [2, 6], [3, 4], [4, 9]]}], [[9]], "59c1675aa316292e"], "submit": [2, "wrong_answer", [{"Meal": [[1, 4], [2, 6], [3, 4], [4, 9]]}], [[9]], "0f7d29e65912679d"]}},
+ "asked": true
 }

@@ -38,6 +38,7 @@
   "A prefix ending at index i holds i+1 different numbers. If its maximum is i, every one belongs there and a cut is safe."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/max-chunks-to-make-sorted/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 3, 0, 2]], 0, "1d7360296916c433"], "submit": [6, "wrong_answer", [[1, 0]], 0, "9bcd0645993a8ef0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 3, 0, 2]], 0, "1d7360296916c433"], "submit": [6, "wrong_answer", [[1, 0]], 0, "9bcd0645993a8ef0"]}},
+ "asked": true
 }

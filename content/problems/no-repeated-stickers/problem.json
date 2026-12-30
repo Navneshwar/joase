@@ -36,6 +36,7 @@
   "Remember the last place of every sticker. If the next one is already inside the window, move the start just past its earlier copy. The start never moves back."
  ],
  "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", ["abba"], 3, "4204c23cfa2d5ccb"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", ["bdffeeb"], 4, "11274146c24910c4"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", ["abba"], 3, "4204c23cfa2d5ccb"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", ["bdffeeb"], 4, "11274146c24910c4"]}},
+ "asked": true
 }

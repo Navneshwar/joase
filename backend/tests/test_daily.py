@@ -17,11 +17,11 @@ def configure(c, **more):
 
 
 def test_today_is_done_step_by_step(client, monkeypatch):  # noqa: F811
-    configure(client, goal=1, focus="blind-75")
+    configure(client, goal=1, focus="first-75")
     s = steps(client)
     assert "review" not in s and not s["new"]["done"] and not s["cards"]["done"]
     pid = s["new"]["place"]["problem"]
-    assert "blind-75" in client.app.state.catalog.problems[pid]["lists"]
+    assert "first-75" in client.app.state.catalog.problems[pid]["lists"]
     client.post(f"/api/problems/{pid}/hint", json=dict(step=1))
     assert run(client, solution(client, pid), pid=pid)["passed"]
     assert steps(client)["new"]["done"]
@@ -52,7 +52,7 @@ def test_every_day_has_a_plan_that_works(client, monkeypatch):  # noqa: F811
 def test_pace_until_the_interview(client):  # noqa: F811
     assert client.get("/api/today").json()["plan"] is None
     day = (date.today() + timedelta(30)).isoformat()
-    configure(client, exam=day, focus="blind-75", goal=2)
+    configure(client, exam=day, focus="first-75", goal=2)
     plan = client.get("/api/today").json()["plan"]
     assert plan["left"] == plan["total"] == 75 and plan["days"] == 30 and plan["need"] == 4 and plan["finish"] > day
     assert client.put("/api/settings", json=dict(client.get("/api/settings").json(), exam="2027-02-31")).status_code == 422
@@ -106,7 +106,7 @@ def test_notebook_holds_code_and_notes_safely(client):  # noqa: F811
     run(client, solution(client, PID) + "# <script>alert(1)</script>")
     client.put(f"/api/problems/{PID}/remark", json=dict(text="ask <b>twice</b>"))
     page = client.get("/api/notebook").text
-    assert "Two Sum" in page and "seen = {}" in page and "ask &lt;b&gt;twice" in page and "<script>" not in page and "1 question," in page
+    assert "Two Price Tags" in page and "seen = {}" in page and "ask &lt;b&gt;twice" in page and "<script>" not in page and "1 question," in page
 
 
 def test_a_saved_copy_brings_everything_back(client):  # noqa: F811
@@ -114,7 +114,7 @@ def test_a_saved_copy_brings_everything_back(client):  # noqa: F811
     run(client, solution(client, PID))
     run(client, "def twice(n): return 2 * n", pid=own)
     client.post("/api/notes", json=dict(text="class note"))
-    configure(client, goal=7, focus="blind-75")
+    configure(client, goal=7, focus="first-75")
     client.post(f"/api/cards/{client.get('/api/cards').json()['cards'][0]['id']}", json=dict(grade="good"))
     copy = client.get("/api/export").json()
     client.request("DELETE", "/api/data", json=dict(confirm=True))
@@ -191,3 +191,9 @@ def test_report_compares_two_weeks(client, monkeypatch):  # noqa: F811
     travel(monkeypatch, 8)
     run(client, solution(client, "mixed-fridge-magnets"), pid="mixed-fridge-magnets")
     assert client.get("/api/report").json()["week"] == [dict(solved=1, days=1), dict(solved=1, days=1)]
+
+
+def test_an_old_study_list_becomes_the_new_one_of_the_same_size(client):
+    for old, new in (("grind-75", "first-75"), ("top-150", "core-150"), ("top-sql-50", "sql-50"), ("core-150", "core-150"), ("", "")):
+        configure(client, focus=old)
+        assert client.get("/api/settings").json()["focus"] == new

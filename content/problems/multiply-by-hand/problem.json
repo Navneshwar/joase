@@ -31,9 +31,10 @@
   "Collect the products in a list of columns and pass on what is above 9 to the next column. Remove the zeros in front at the end, but keep one for 0."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 43. Multiply Strings", "url": "https://leetcode.com/problems/multiply-strings/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["0", "99"], "", "17e319ee0715128f"], "submit": [8, "wrong_answer", ["0", "99"], "", "a0243f06fcfcbd72"]}},
  "method": "simulation",
  "time": "O(n · m)",
- "space": "O(n + m)"
+ "space": "O(n + m)",
+ "asked": true
 }

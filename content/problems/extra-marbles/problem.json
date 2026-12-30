@@ -36,6 +36,7 @@
   "Find the largest number once. A child gets True if its own marbles plus the extra ones reach that number."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 1], 0], [false, false], "0914938f025d56bd"], "submit": [3, "wrong_answer", [[7], 0], [false], "943caff07707efe6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 1], 0], [false, false], "0914938f025d56bd"], "submit": [3, "wrong_answer", [[7], 0], [false], "943caff07707efe6"]}},
+ "asked": true
 }

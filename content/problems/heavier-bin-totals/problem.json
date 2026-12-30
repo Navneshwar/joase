@@ -35,8 +35,9 @@
   "Keep a running total of the numbers already visited. Add the current number before storing its replacement."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/convert-bst-to-greater-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, -2, 7, null, 1]], [7, 12, 0, null, 11], "3f4178fea83438f5"], "submit": [2, "wrong_answer", [[-5]], [0], "3214dcba61a3a736"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, -2, 7, null, 1]], [7, 12, 0, null, 11], "3f4178fea83438f5"], "submit": [2, "wrong_answer", [[-5]], [0], "3214dcba61a3a736"]}},
+ "asked": true
 }

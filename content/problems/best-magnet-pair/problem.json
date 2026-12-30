@@ -41,6 +41,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "pointer_not_moved"},
  "link": null,
- "also": "best-magnet-pair",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, -9, 2, -6, 7]], 28, "feb38dfec5cad260"], "submit": [10, "wrong_answer", [[-7, -7, 6]], -42, "1f50229816795407"]}, "wrong_2.py": {"run": null, "submit": [15, "wrong_answer", [[1, 2, 3]], 2, "8e22a54256a0ed1f"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, -9, 2, -6, 7]], 28, "feb38dfec5cad260"], "submit": [10, "wrong_answer", [[-7, -7, 6]], -42, "1f50229816795407"]}, "wrong_2.py": {"run": null, "submit": [15, "wrong_answer", [[1, 2, 3]], 2, "8e22a54256a0ed1f"]}},
+ "asked": true
 }

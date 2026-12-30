@@ -37,6 +37,7 @@
   "Different remainders can never meet. For equal remainders, a median minimizes the sum of distances, and each adjustment covers one step of distance."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-operations-to-make-a-uni-value-grid/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[7, 19, 13], [4, 10, 7]], 3], 12, "f96922d6966bc2c3"], "submit": [5, "wrong_answer", [[[2, 5], [5, 5]], 3], 3, "d9749e75aea35358"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[7, 19, 13], [4, 10, 7]], 3], 12, "f96922d6966bc2c3"], "submit": [5, "wrong_answer", [[[2, 5], [5, 5]], 3], 3, "d9749e75aea35358"]}},
+ "asked": true
 }

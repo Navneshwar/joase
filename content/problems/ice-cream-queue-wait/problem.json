@@ -36,6 +36,7 @@
   "Playing the queue works. Faster: for everybody up to k add min(want, wants[k]), and for everybody behind k add min(want, wants[k] - 1)."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/time-needed-to-buy-tickets/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 2, 4], 2], 7, "527bae6fa94b0316"], "submit": [7, "wrong_answer", [[1, 1], 0], 2, "07e3c6eda8815579"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5], 0], 4, "0dd843c2d6ef1578"], "submit": [0, "wrong_answer", [[5], 0], 4, "95a7c9ab625e7805"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 2, 4], 2], 7, "527bae6fa94b0316"], "submit": [7, "wrong_answer", [[1, 1], 0], 2, "07e3c6eda8815579"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5], 0], 4, "0dd843c2d6ef1578"], "submit": [0, "wrong_answer", [[5], 0], 4, "95a7c9ab625e7805"]}},
+ "asked": true
 }

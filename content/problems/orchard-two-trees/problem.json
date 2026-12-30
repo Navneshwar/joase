@@ -36,7 +36,8 @@
   "Walk through the tree in any order. If k minus the current price is in the set, you have the pair. Check before you add the current price, so that no tree is used twice."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/"},
+ "link": null,
  "kinds": ["tree", null],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 4, 9], 12], true, "73ac9bc040000cf2"], "submit": [9, "wrong_answer", [[5], 10], true, "e6dec05370cef36e"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 4, 9], 12], true, "73ac9bc040000cf2"], "submit": [9, "wrong_answer", [[5], 10], true, "e6dec05370cef36e"]}},
+ "asked": true
 }

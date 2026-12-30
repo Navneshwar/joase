@@ -37,6 +37,7 @@
   "Walk through the list and carry the lowest height. If the new height is larger, compare the difference with the best one. Equal heights do not count."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-difference-between-increasing-elements/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[9, 5, 5, 3]], 0, "32fdbaeb1dd712a6"], "submit": [11, "wrong_answer", [[3, 3]], 0, "ade1b42e3d8219e0"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[9, 5, 5, 3]], 6, "fe04e672ddea00c1"], "submit": [6, "wrong_answer", [[2, 1]], 1, "14892e947a586bd1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[9, 5, 5, 3]], 0, "32fdbaeb1dd712a6"], "submit": [11, "wrong_answer", [[3, 3]], 0, "ade1b42e3d8219e0"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[9, 5, 5, 3]], 6, "fe04e672ddea00c1"], "submit": [6, "wrong_answer", [[2, 1]], 1, "14892e947a586bd1"]}},
+ "asked": true
 }

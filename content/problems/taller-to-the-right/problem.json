@@ -36,6 +36,7 @@
   "Go along the row with a stack of children who wait. A new child answers for everyone smaller on top of the stack. Then this child waits too. Look up the asked heights at the end."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/next-greater-element-i/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[6], [6, 2, 4, 8, 3]], [-1], "b574a21038b40596"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[3, 24, 12, 35, 9], [18, 35, 12, 5, 3, 24, 38, 7, 9, 1, 2, 41, 23, 39]], [41, 41, 41, 41, 41], "9f774e9925b349dd"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[6], [6, 2, 4, 8, 3]], [-1], "b574a21038b40596"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[3, 24, 12, 35, 9], [18, 35, 12, 5, 3, 24, 38, 7, 9, 1, 2, 41, 23, 39]], [41, 41, 41, 41, 41], "9f774e9925b349dd"]}},
+ "asked": true
 }

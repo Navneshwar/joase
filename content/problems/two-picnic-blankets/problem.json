@@ -39,6 +39,7 @@
   "Work out both areas. The overlap goes from the larger left side to the smaller right side, and the same for the height. If one of these is negative, there is no overlap. Subtract the overlap once."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/rectangle-area/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", [-7, -19, 10, 6, 11, -10, 12, 4], 453, "0211415cd7dc2a22"]}, "wrong_2.py": {"run": [1, "wrong_answer", [0, 0, 4, 3, 2, 1, 6, 5], 28, "80da6dd81135f329"], "submit": [9, "wrong_answer", [0, 0, 4, 3, 2, 1, 6, 5], 28, "2a505c7d8a044743"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", [-7, -19, 10, 6, 11, -10, 12, 4], 453, "0211415cd7dc2a22"]}, "wrong_2.py": {"run": [1, "wrong_answer", [0, 0, 4, 3, 2, 1, 6, 5], 28, "80da6dd81135f329"], "submit": [9, "wrong_answer", [0, 0, 4, 3, 2, 1, 6, 5], 28, "2a505c7d8a044743"]}},
+ "asked": true
 }

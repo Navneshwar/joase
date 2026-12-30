@@ -37,7 +37,8 @@
   "Double the running value to make room. Add the next switch value and advance."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/"},
+ "link": null,
  "kinds": ["list"],
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[0, 1, 1, 0]], 2, "cf3f9dffc7bd6226"], "submit": [4, "wrong_answer", [[1, 0]], 1, "b34ad1a0e9785509"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[0, 1, 1, 0]], 2, "cf3f9dffc7bd6226"], "submit": [4, "wrong_answer", [[1, 0]], 1, "b34ad1a0e9785509"]}},
+ "asked": true
 }

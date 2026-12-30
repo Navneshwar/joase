@@ -33,8 +33,9 @@
   "Count the purchases of each visit, zero included. Build the numbers from 0 to the largest count with a recursive query. Join the counts to them and keep empty numbers."
  ],
  "wrong": {"wrong_1.sql": "wrong_join", "wrong_2.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-transactions-per-visit/"},
+ "link": null,
  "tables": [{"name": "Visit", "columns": [["member", "INT"], ["day", "TEXT"]], "note": "Each pair is unique."}, {"name": "Purchase", "columns": [["member", "INT"], ["day", "TEXT"], ["amount", "INT"]], "note": "A purchase happens only on a day on which the member visited."}],
  "columns": ["purchases", "visits"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Visit": [[1, "2026-03-01"], [2, "2026-03-01"], [3, "2026-03-02"]], "Purchase": [[1, "2026-03-01", 5], [1, "2026-03-01", 9], [1, "2026-03-01", 2]]}], [[0, 2], [3, 1]], "0cf3063332642481"], "submit": [4, "wrong_answer", [{"Visit": [], "Purchase": []}], [], "bfc1507d50d91bdc"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Visit": [[1, "2026-03-01"], [2, "2026-03-01"], [3, "2026-03-02"]], "Purchase": [[1, "2026-03-01", 5], [1, "2026-03-01", 9], [1, "2026-03-01", 2]]}], [[0, 0], [1, 2], [2, 0], [3, 1]], "b494d78699550efd"], "submit": [3, "wrong_answer", [{"Visit": [[8, "2026-03-02"], [4, "2026-03-05"]], "Purchase": [[8, "2026-03-02", 9], [8, "2026-03-02", 9]]}], [[0, 0], [1, 1], [2, 1]], "59d3034403854ec1"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Visit": [[1, "2026-03-01"], [2, "2026-03-01"], [3, "2026-03-02"]], "Purchase": [[1, "2026-03-01", 5], [1, "2026-03-01", 9], [1, "2026-03-01", 2]]}], [[0, 2], [3, 1]], "0cf3063332642481"], "submit": [4, "wrong_answer", [{"Visit": [], "Purchase": []}], [], "bfc1507d50d91bdc"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Visit": [[1, "2026-03-01"], [2, "2026-03-01"], [3, "2026-03-02"]], "Purchase": [[1, "2026-03-01", 5], [1, "2026-03-01", 9], [1, "2026-03-01", 2]]}], [[0, 0], [1, 2], [2, 0], [3, 1]], "b494d78699550efd"], "submit": [3, "wrong_answer", [{"Visit": [[8, "2026-03-02"], [4, "2026-03-05"]], "Purchase": [[8, "2026-03-02", 9], [8, "2026-03-02", 9]]}], [[0, 0], [1, 1], [2, 1]], "59d3034403854ec1"]}},
+ "asked": true
 }

@@ -38,6 +38,7 @@
   "Walk from the right and keep a carry. If bit plus carry is 1, the number is odd: two steps, and the carry becomes 1. Otherwise one step. If a carry is left at the first bit, one more step is needed."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "pointer_not_moved"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["1010"], 5, "b640b2a698579644"], "submit": [4, "wrong_answer", ["11"], 2, "35419e4e25f9a4e8"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["1010"], 4, "77df6df5ef4af096"], "submit": [6, "wrong_answer", ["11"], 2, "16965ceb5ffa268b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["1010"], 5, "b640b2a698579644"], "submit": [4, "wrong_answer", ["11"], 2, "35419e4e25f9a4e8"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["1010"], 4, "77df6df5ef4af096"], "submit": [6, "wrong_answer", ["11"], 2, "16965ceb5ffa268b"]}},
+ "asked": true
 }

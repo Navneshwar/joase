@@ -31,8 +31,9 @@
   "Match stamps by visit id. Count the unmatched visits for each guest."
  ],
  "wrong": {"wrong_1.sql": "missed_null"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/"},
+ "link": null,
  "tables": [{"name": "Visit", "columns": [["id", "INT"], ["guest", "INT"]], "note": "Unique visit id. Each visit belongs to one guest. All columns are non-NULL."}, {"name": "Stamp", "columns": [["visit", "INT"]], "note": "Each stamp belongs to a recorded visit. Several stamps may record the same visit. All columns are non-NULL."}],
  "columns": ["guest", "unstamped"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Visit": [[1, 7], [2, 7], [3, 7], [4, 8]], "Stamp": [[1], [1], [4]]}], [[7, 2], [8, 1]], "ef83eb6c06951467"], "submit": [1, "wrong_answer", [{"Visit": [[0, 1]], "Stamp": [[0]]}], [[1, 1]], "486a2291c62c0646"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Visit": [[1, 7], [2, 7], [3, 7], [4, 8]], "Stamp": [[1], [1], [4]]}], [[7, 2], [8, 1]], "ef83eb6c06951467"], "submit": [1, "wrong_answer", [{"Visit": [[0, 1]], "Stamp": [[0]]}], [[1, 1]], "486a2291c62c0646"]}},
+ "asked": true
 }

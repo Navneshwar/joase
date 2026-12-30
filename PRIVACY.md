@@ -20,7 +20,7 @@ JOASE works offline. It goes online only when you do one of these things. As wit
 | Open the website or the browser version | [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), which hosts it. If you use a copy on Cloudflare Pages, then [Cloudflare](https://www.cloudflare.com/privacypolicy/) |
 | Download JOASE, or press "Update JOASE" | GitHub |
 | Download the AI on Android | [Hugging Face](https://huggingface.co/privacy) |
-| Open a link, for example to a question on LeetCode | That website |
+| Open a link, for example to the source of an adapted question | That website |
 
 The maker of JOASE receives nothing of this. GitHub only shows how often a file was downloaded.
 

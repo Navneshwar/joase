@@ -31,8 +31,9 @@
   "Accept a marked posting immediately. Also accept a posting if its worker has no other yard."
  ],
  "wrong": {"wrong_1.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/primary-department-for-each-employee/"},
+ "link": null,
  "tables": [{"name": "Posting", "columns": [["worker", "INT"], ["yard", "INT"], ["main", "TEXT"]], "note": "Unique (worker, yard). A worker with several yards has exactly one Y flag. Other flags are N. All columns are non-NULL."}],
  "columns": ["worker", "yard"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Posting": [[3, 1, "N"], [8, 1, "N"], [8, 2, "Y"], [4, 3, "Y"]]}], [[4, 3]], "f4d70240806c6912"], "submit": [1, "wrong_answer", [{"Posting": [[0, 0, "N"], [0, 1, "N"], [0, 2, "Y"]]}], [], "89dfcfd994f12329"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Posting": [[3, 1, "N"], [8, 1, "N"], [8, 2, "Y"], [4, 3, "Y"]]}], [[4, 3]], "f4d70240806c6912"], "submit": [1, "wrong_answer", [{"Posting": [[0, 0, "N"], [0, 1, "N"], [0, 2, "Y"]]}], [], "89dfcfd994f12329"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Go through the rows, add up each one and keep the largest sum."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/richest-customer-wealth/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4, 9, 1], [8, 8, 0]]], 9, "a3bc2816bb41810f"], "submit": [3, "wrong_answer", [[[1, 2, 3]]], 3, "8c7c6d565d4e3a0e"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[5], [3]]], 8, "e14ff62aab8e7f27"], "submit": [2, "wrong_answer", [[[5], [3]]], 8, "c6f8b81e73d4e126"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4, 9, 1], [8, 8, 0]]], 9, "a3bc2816bb41810f"], "submit": [3, "wrong_answer", [[[1, 2, 3]]], 3, "8c7c6d565d4e3a0e"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[5], [3]]], 8, "e14ff62aab8e7f27"], "submit": [2, "wrong_answer", [[[5], [3]]], 8, "c6f8b81e73d4e126"]}},
+ "asked": true
 }

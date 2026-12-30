@@ -37,6 +37,7 @@
   "A one consumes two bits and a zero consumes one. Check whether a jump lands exactly on the last bit."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/1-bit-and-2-bit-characters/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 1, 0, 1, 0]], true, "f1483dae6407968a"], "submit": [8, "wrong_answer", [[1, 0]], true, "9f6945d6ed615d1f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 1, 0, 1, 0]], true, "f1483dae6407968a"], "submit": [8, "wrong_answer", [[1, 0]], true, "9f6945d6ed615d1f"]}},
+ "asked": true
 }

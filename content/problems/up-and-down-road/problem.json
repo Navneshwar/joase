@@ -37,6 +37,7 @@
   "Keep two lengths: the best zigzag that ends with a step up, and one that ends with a step down. A rise extends the one that ended down, a fall extends the one that ended up."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/wiggle-subsequence/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3, 4]], 4, "6f85e99919051472"], "submit": [6, "wrong_answer", [[1, 2, 3, 4]], 4, "e706eaca5078f68f"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[5, 5]], 2, "6f9fdbe153e7dfdb"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 3, 4]], 4, "6f85e99919051472"], "submit": [6, "wrong_answer", [[1, 2, 3, 4]], 4, "e706eaca5078f68f"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [[5, 5]], 2, "6f9fdbe153e7dfdb"]}},
+ "asked": true
 }

@@ -38,6 +38,7 @@
   "Split the text at the spaces. Take the last character of each part as the place and put the rest of the word there. Join the words with spaces."
  ],
  "wrong": {"wrong_1.py": "wrong_return", "wrong_2.py": "misread", "wrong_3.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sorting-the-sentence/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cup2 a4 One1 is3"], "Onecupisa", "78694ba16a9372bc"], "submit": [2, "wrong_answer", ["b2 a1"], "ab", "4eec46f819d4fc38"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["go1"], "go1", "644cb7836330831c"], "submit": [0, "wrong_answer", ["x1"], "x1", "06961958c7fd7d32"]}, "wrong_3.py": {"run": [1, "wrong_answer", ["cup2 a4 One1 is3"], "One a cup is", "2f73339142739c23"], "submit": [5, "wrong_answer", ["cup2 a4 One1 is3"], "One a cup is", "36d969af26de7ed7"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cup2 a4 One1 is3"], "Onecupisa", "78694ba16a9372bc"], "submit": [2, "wrong_answer", ["b2 a1"], "ab", "4eec46f819d4fc38"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["go1"], "go1", "644cb7836330831c"], "submit": [0, "wrong_answer", ["x1"], "x1", "06961958c7fd7d32"]}, "wrong_3.py": {"run": [1, "wrong_answer", ["cup2 a4 One1 is3"], "One a cup is", "2f73339142739c23"], "submit": [5, "wrong_answer", ["cup2 a4 One1 is3"], "One a cup is", "36d969af26de7ed7"]}},
+ "asked": true
 }

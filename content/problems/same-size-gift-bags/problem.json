@@ -36,6 +36,7 @@
   "Replace the pair (a, b) by (b % a, a) until a is 0. Then b is the greatest common divisor."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-greatest-common-divisor-of-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[18, 7, 24, 12, 30]], 6, "5ec4fc0da8fe27db"], "submit": [8, "wrong_answer", [[9, 6, 12]], 3, "8e2f92e81b7493de"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 8]], 5, "1a772b7957f24855"], "submit": [7, "wrong_answer", [[5, 8]], 5, "a3502b8179f1a93b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[18, 7, 24, 12, 30]], 6, "5ec4fc0da8fe27db"], "submit": [8, "wrong_answer", [[9, 6, 12]], 3, "8e2f92e81b7493de"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5, 8]], 5, "1a772b7957f24855"], "submit": [7, "wrong_answer", [[5, 8]], 5, "a3502b8179f1a93b"]}},
+ "asked": true
 }

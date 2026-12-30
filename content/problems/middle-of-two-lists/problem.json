@@ -34,9 +34,10 @@
   "Search for the number taken from the shorter list. The split is right when the last on each left side is not taller than the first on the other right side."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 4. Median of Two Sorted Arrays", "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 5], [3]], 5.0, "d9e470694de01d91"], "submit": [7, "wrong_answer", [[], [8]], "float", "0c214cb8357dfc14"]}},
  "method": "binary-search",
  "time": "O(log(min(n, m)))",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

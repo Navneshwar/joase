@@ -31,9 +31,10 @@
   "Work from the bottom to the top. For each place, compare the way over one step with the way over two, each plus the toll you pay there."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 746. Min Cost Climbing Stairs", "url": "https://leetcode.com/problems/min-cost-climbing-stairs/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 9]], 0, "5e2fa1ff13d03237"], "submit": [1, "wrong_answer", [[1, 9]], 0, "470753241f48716c"]}},
  "method": "linear-dp",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

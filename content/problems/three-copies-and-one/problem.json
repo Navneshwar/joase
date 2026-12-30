@@ -36,6 +36,7 @@
   "Digits from numbers that come three times add up to a multiple of 3 in every column. What is left belongs to the single number. Two helper numbers can keep these counts for all columns at once."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/single-number-ii/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, 8, 5, 5]], 13, "00e3c2ef22d6b6d7"], "submit": [2, "wrong_answer", [[5, 8, 5, 5]], 13, "74adb3017ebbc9b1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, 8, 5, 5]], 13, "00e3c2ef22d6b6d7"], "submit": [2, "wrong_answer", [[5, 8, 5, 5]], 13, "74adb3017ebbc9b1"]}},
+ "asked": true
 }

@@ -30,8 +30,9 @@
   "`SUBSTR(name, 1, 1)` is the first letter and `SUBSTR(name, 2)` the rest, because counting starts at 1. Change each part and join them with `||`. MySQL uses CONCAT instead."
  ],
  "wrong": {"wrong_1.sql": "off_by_one", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/fix-names-in-a-table/"},
+ "link": null,
  "tables": [{"name": "Card", "columns": [["id", "INT"], ["name", "TEXT"]], "note": "`id` is unique. Names hold only letters and have at least one."}],
  "columns": ["id", "name"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "Ttom"], [7, "Mmia"]], "25ddf98a162439c2"], "submit": [1, "wrong_answer", [{"Card": [[1, "x"]]}], [[1, "Xx"]], "a7efd458db2efdcb"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "TOM"], [7, "MIA"]], "66cc653d5243295a"], "submit": [2, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "TOM"], [7, "MIA"]], "58cc4665a5248362"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "Ttom"], [7, "Mmia"]], "25ddf98a162439c2"], "submit": [1, "wrong_answer", [{"Card": [[1, "x"]]}], [[1, "Xx"]], "a7efd458db2efdcb"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "TOM"], [7, "MIA"]], "66cc653d5243295a"], "submit": [2, "wrong_answer", [{"Card": [[7, "mIA"], [3, "tOM"]]}], [[3, "TOM"], [7, "MIA"]], "58cc4665a5248362"]}},
+ "asked": true
 }

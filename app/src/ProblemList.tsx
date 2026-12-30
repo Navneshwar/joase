@@ -6,7 +6,7 @@ export const WORD = { new: 'New', tried: 'Tried', solved: 'Solved', due: 'Due fo
 export const ProblemList = ({ rows, open }: { rows: ProblemRow[]; open: (p: ProblemRow) => void }) => (
   <ul className="problems">{rows.map(p => (
     <li key={p.id}><button onClick={() => open(p)}>
-      <span>{p.title}{p.asked && <small className="asked">{p.asked}</small>}</span><small>{LEVEL[p.difficulty]}</small><small className={`status ${p.status}`}>{WORD[p.status]}</small>
+      <span>{p.title}</span><small>{LEVEL[p.difficulty]}</small><small className={`status ${p.status}`}>{WORD[p.status]}</small>
     </button></li>
   ))}</ul>
 )

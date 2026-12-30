@@ -36,6 +36,7 @@
   "Count all pairs with a sum of at most high, and subtract those with a sum below low. For one limit: if the smallest and the largest price fit together, the smallest also fits with everything in between."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-the-number-of-fair-pairs/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 8, 1, 6], 7, 9], 2, "4668d0b70e7b0bf4"], "submit": [4, "wrong_answer", [[1, 1], 2, 2], 0, "c7bc7a1ae85af92f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 8, 1, 6], 7, 9], 1, "1dc9faa8827ee02c"], "submit": [4, "wrong_answer", [[0, 0, 0], 0, 0], 2, "67bcd688c9480425"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 8, 1, 6], 7, 9], 2, "4668d0b70e7b0bf4"], "submit": [4, "wrong_answer", [[1, 1], 2, 2], 0, "c7bc7a1ae85af92f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 8, 1, 6], 7, 9], 1, "1dc9faa8827ee02c"], "submit": [4, "wrong_answer", [[0, 0, 0], 0, 0], 2, "67bcd688c9480425"]}},
+ "asked": true
 }

@@ -39,6 +39,7 @@
   "Go through the guests with one candidate. If the candidate knows the next person, this person becomes the candidate. At the end one candidate is left. Check them against everybody."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-celebrity/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [1, 1]]], 1, "b49b8574f3ed26bd"], "submit": [9, "wrong_answer", [[[1, 1], [1, 1]]], 1, "0f460ccfbbd65908"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[[1, 0], [0, 1]]], 0, "048d9893b24f07c7"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [1, 1]]], 1, "b49b8574f3ed26bd"], "submit": [9, "wrong_answer", [[[1, 1], [1, 1]]], 1, "0f460ccfbbd65908"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[[1, 0], [0, 1]]], 0, "048d9893b24f07c7"]}},
+ "asked": true
 }

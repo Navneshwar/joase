@@ -37,8 +37,9 @@
   "Read the list once and give every call an upper limit. If the next value is above the limit, there is no node here. Otherwise take it, build the left side with this value as the limit and the right side with the old limit."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/"},
+ "link": null,
  "kinds": [null],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 5]], [3, 5], "abe2c1852320fd79"], "submit": [3, "wrong_answer", [[3, 5]], [3, 5], "b31b1de9d74153db"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 5]], [3, 5], "abe2c1852320fd79"], "submit": [3, "wrong_answer", [[3, 5]], [3, 5], "b31b1de9d74153db"]}},
+ "asked": true
 }

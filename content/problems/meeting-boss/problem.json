@@ -32,11 +32,12 @@
   "Start at the root. Go left if both are smaller and right if both are larger. The first node where neither is true is the answer."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 235. Lowest Common Ancestor of a Binary Search Tree", "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"},
+ "link": null,
  "kinds": ["tree", null, null],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[9, 5, 12], 5, 9], 5, "804c8f4885215bda"], "submit": [3, "wrong_answer", [[5, 4], 4, 5], 4, "406c4785f36c8279"]}},
  "method": "search-tree-order",
  "time": "O(height)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

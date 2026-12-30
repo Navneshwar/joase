@@ -31,9 +31,10 @@
   "Start with the last row. Move up row by row and add the smaller of the two sums below to each number. The top holds the answer."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 120. Triangle", "url": "https://leetcode.com/problems/triangle/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4], [1, 6], [7, 3, 2]]], 12, "f96922d6966bc2c3"], "submit": [2, "wrong_answer", [[[4], [1, 6], [7, 3, 2]]], 12, "e4cc0272761e8e45"]}},
  "method": "grid-dp",
  "time": "O(n²)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

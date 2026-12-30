@@ -37,10 +37,11 @@
   "Compare the outside letters. Stop on a mismatch. Otherwise move both ends inward. If they meet or cross, all pairs matched."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 125. Valid Palindrome", "url": "https://leetcode.com/problems/valid-palindrome/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["saps"], true, "f1483dae6407968a"], "submit": [14, "wrong_answer", ["eo"], true, "ddad618bc741034e"]}, "wrong_2.py": {"run": [0, "error", ["vttv"], null, "ddf2c1b3345dc551"], "submit": [1, "error", ["a"], null, "4e217c3e1b90ad85"]}},
  "method": "opposite-ends",
  "time": "O(n)",
  "space": "O(1)",
- "constraints": ["0 <= len(text) <= 32"]
+ "constraints": ["0 <= len(text) <= 32"],
+ "asked": true
 }

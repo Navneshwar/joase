@@ -4,7 +4,7 @@
  "topic": "trees",
  "method": "tree-depth-first",
  "order": 126,
- "difficulty": "easy",
+ "difficulty": "medium",
  "statement": "In this binary tree every level is full, except perhaps the last one, and the nodes of the last level stand as far left as possible. Return the number of nodes. Try to look at far fewer nodes than there are.",
  "examples": [
   {"input": [[7, 3, 9, 1, 4, 8, 12, 5]], "output": 8, "why": ""},
@@ -41,7 +41,8 @@
   "Compare the length of the left edge and the right edge. If they are equal, the tree is full and has 2 to the power of its height, minus 1, nodes. Otherwise find out which subtree is full, count it with the formula and go on in the other one. Counting every node also works, but looks at all of them."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-complete-tree-nodes/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 3, 9, 1, 4, 8, 12, 5]], 9, "a3bc2816bb41810f"], "submit": [1, "wrong_answer", [[33]], 2, "1f5a02cf0bfa7aef"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [[19, 1, 29, 30, 48, 41, 96, 74, 39, 40, 1, 84]], 11, "a185ccb0edd99156"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 3, 9, 1, 4, 8, 12, 5]], 9, "a3bc2816bb41810f"], "submit": [1, "wrong_answer", [[33]], 2, "1f5a02cf0bfa7aef"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [[19, 1, 29, 30, 48, 41, 96, 74, 39, 40, 1, 84]], 11, "a185ccb0edd99156"]}},
+ "asked": true
 }

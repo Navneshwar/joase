@@ -37,6 +37,7 @@
   "Sort the paths. A path belongs to the last kept box if it starts with that box and a slash. Otherwise keep it."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["/toys", "/toys/cars", "/books/old", "/toy"]], ["/books/old", "/toy"], "ecf8f6c0a5d658e3"], "submit": [7, "wrong_answer", [["/ab", "/a"]], ["/a"], "e133321df23dca5d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["/toys", "/toys/cars", "/books/old", "/toy"]], ["/toys", "/books/old", "/toy"], "f758cc7a96382845"], "submit": [3, "wrong_answer", [["/ab", "/a"]], ["/ab", "/a"], "c32f40a32d5df3aa"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["/toys", "/toys/cars", "/books/old", "/toy"]], ["/books/old", "/toy"], "ecf8f6c0a5d658e3"], "submit": [7, "wrong_answer", [["/ab", "/a"]], ["/a"], "e133321df23dca5d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["/toys", "/toys/cars", "/books/old", "/toy"]], ["/toys", "/books/old", "/toy"], "f758cc7a96382845"], "submit": [3, "wrong_answer", [["/ab", "/a"]], ["/ab", "/a"], "c32f40a32d5df3aa"]}},
+ "asked": true
 }

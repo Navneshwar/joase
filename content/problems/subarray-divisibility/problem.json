@@ -1,6 +1,6 @@
 {
  "id": "subarray-divisibility",
- "title": "Subarray Divisibility",
+ "title": "Stretches That Divide Evenly",
  "topic": "hashing",
  "order": 7,
  "difficulty": "medium",
@@ -37,5 +37,5 @@
  "method": "prefix-sum",
  "time": "O(n)",
  "space": "O(n)",
- "also": "subarray-sums-divisible-by-k"
+ "asked": true
 }

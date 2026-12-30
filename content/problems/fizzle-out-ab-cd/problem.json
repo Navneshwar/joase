@@ -37,6 +37,7 @@
   "Read the text letter by letter with a stack. If the top and the new letter form AB or CD, remove the top. Otherwise add the letter. The size of the stack is the answer."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-string-length-after-removing-substrings/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["XCABDY"], 4, "77df6df5ef4af096"], "submit": [8, "wrong_answer", ["AABB"], 2, "76370674782b666d"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["BA"], "BA", "4e9ed4d846f23bc6"], "submit": [0, "wrong_answer", ["A"], "A", "5e04f8bf283d2221"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["XCABDY"], 4, "77df6df5ef4af096"], "submit": [8, "wrong_answer", ["AABB"], 2, "76370674782b666d"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["BA"], "BA", "4e9ed4d846f23bc6"], "submit": [0, "wrong_answer", ["A"], "A", "5e04f8bf283d2221"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Release a job when its last prerequisite finishes. If the heap empties early, a cycle remains."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/course-schedule-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4, [[1, 0], [0, 3]]], [2, 1, 0, 3], "8cbf90bdab699291"], "submit": [6, "wrong_answer", [2, []], [1, 0], "40c77e2b6ac4e3c1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4, [[1, 0], [0, 3]]], [2, 1, 0, 3], "8cbf90bdab699291"], "submit": [6, "wrong_answer", [2, []], [1, 0], "40c77e2b6ac4e3c1"]}},
+ "asked": true
 }

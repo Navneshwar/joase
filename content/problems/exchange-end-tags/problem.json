@@ -37,8 +37,9 @@
   "Start the leader at the chosen front tag and the follower at the head. When the leader reaches the tail, swap the chosen tag's value with the follower's."
  ],
  "wrong": {"wrong_1.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/swapping-nodes-in-a-linked-list/"},
+ "link": null,
  "kinds": ["list", null],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7, 5, 8], 2], [7, 8, 5], "4145842552e2175e"], "submit": [4, "wrong_answer", [[4, -3], 2], [4, -3], "64b6812f9e11310d"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7, 5, 8], 2], [7, 8, 5], "4145842552e2175e"], "submit": [4, "wrong_answer", [[4, -3], 2], [4, -3], "64b6812f9e11310d"]}},
+ "asked": true
 }

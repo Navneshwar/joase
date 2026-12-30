@@ -36,6 +36,7 @@
   "Try each legal hop and apply its landing instruction once. A position first reached this way uses the fewest turns."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/snakes-and-ladders/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[-1, -1, -1, -1, -1, -1, -1]], 2, "c5b9c6027cdc3d8a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[-1, -1, -1, -1, -1, -1, -1]], 2, "c5b9c6027cdc3d8a"]}},
+ "asked": true
 }

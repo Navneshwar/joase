@@ -33,9 +33,10 @@
   "For each beginning of the text, check whether it ends with a known word and whether the part before that can be split. The empty text can."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 139. Word Break", "url": "https://leetcode.com/problems/word-break/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["icetea", ["ice", "ea", "et"]], true, "3b69172e12888774"]}},
  "method": "linear-dp",
  "time": "O(n · longest word)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

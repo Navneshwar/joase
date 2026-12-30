@@ -1,6 +1,6 @@
 {
  "id": "maximum-subarray-sum",
- "title": "Maximum Subarray Sum",
+ "title": "The Best Stretch",
  "topic": "arrays",
  "order": 12,
  "difficulty": "medium",
@@ -37,5 +37,5 @@
  "method": "kadane",
  "time": "O(n)",
  "space": "O(1)",
- "also": "maximum-subarray"
+ "asked": true
 }

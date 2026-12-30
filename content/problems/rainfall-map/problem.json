@@ -34,6 +34,7 @@
   "Store the total above and left of every point. A rectangle is the big total minus the part above minus the part on the left, plus the corner that was taken away twice."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/range-sum-query-2d-immutable/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [[[7, -6, -3], [6, 4, -6], [-7, -3, 0]], [[0, 1, 1, 2], [0, 0, 0, 2], [0, 0, 2, 1], [2, 2, 2, 2], [1, 1, 1, 2], [0, 1, 2, 2]]], [-11, -2, 1, -11, -9, -14], "303226b2fc3236bc"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[5]], [[0, 0, 0, 0]]], [0], "c77d474d4e8fd693"], "submit": [0, "wrong_answer", [[[5]], [[0, 0, 0, 0]]], [0], "bc9a4594b5eb78ee"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [[[7, -6, -3], [6, 4, -6], [-7, -3, 0]], [[0, 1, 1, 2], [0, 0, 0, 2], [0, 0, 2, 1], [2, 2, 2, 2], [1, 1, 1, 2], [0, 1, 2, 2]]], [-11, -2, 1, -11, -9, -14], "303226b2fc3236bc"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[5]], [[0, 0, 0, 0]]], [0], "c77d474d4e8fd693"], "submit": [0, "wrong_answer", [[[5]], [[0, 0, 0, 0]]], [0], "bc9a4594b5eb78ee"]}},
+ "asked": true
 }

@@ -31,9 +31,10 @@
   "Count the songs. Put pairs of negative count and song number in a heap, so the most frequent comes out first and ties go to the lower number."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 347. Top K Frequent Elements", "url": "https://leetcode.com/problems/top-k-frequent-elements/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 3, 2, 1, 3], 2], [2, 1], "fd42fef641d89b36"], "submit": [3, "wrong_answer", [[3, 1, 3, 4, 4], 3], [1, 3, 4], "f67295414b8b0268"]}},
  "method": "top-k",
  "time": "O(n log k)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

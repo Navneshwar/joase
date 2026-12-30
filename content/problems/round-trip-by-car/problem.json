@@ -35,9 +35,10 @@
   "If there is less fuel than cost in total, it is impossible. Otherwise drive once around. Each time the tank would drop below zero, begin again at the next station."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 134. Gas Station", "url": "https://leetcode.com/problems/gas-station/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 4, 2], [2, 3, 2]], 0, "d501047485906ffa"], "submit": [11, "wrong_answer", [[1, 4, 2], [2, 3, 2]], 0, "041fe92e0fae177e"]}},
  "method": "farthest-reach",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

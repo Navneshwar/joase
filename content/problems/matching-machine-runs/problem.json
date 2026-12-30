@@ -39,6 +39,7 @@
   "A match extends the previous diagonal suffix by one. A mismatch resets it to zero."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-length-of-repeated-subarray/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 5, 4], [2, 4]], 2, "fbb7966e34a14d7e"], "submit": [11, "wrong_answer", [[2, 5, 4], [2, 4]], 2, "2b07f39e443366cf"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 5, 4], [2, 4]], 2, "fbb7966e34a14d7e"], "submit": [11, "wrong_answer", [[2, 5, 4], [2, 4]], 2, "2b07f39e443366cf"]}},
+ "asked": true
 }

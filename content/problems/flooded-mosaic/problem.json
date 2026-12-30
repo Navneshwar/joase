@@ -4,7 +4,7 @@
  "topic": "graphs",
  "method": "dijkstra",
  "order": 107,
- "difficulty": "medium",
+ "difficulty": "hard",
  "statement": "A rectangular mosaic slowly floods. At minute t you can enter any square whose height in `tiles` is at most t. Moving between flooded squares that share a side takes no time. Return the earliest nonnegative integer minute you can travel from the top left to the bottom right, including both endpoints.",
  "examples": [
   {"input": [[[8, 2], [6, 3]]], "output": 8, "why": "The starting square first floods at minute eight."},
@@ -40,6 +40,7 @@
   "Extend a route by taking the larger of its cost and the new requirement. The first time the destination comes out, its cost is minimal."
  ],
  "wrong": {"wrong_1.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/swim-in-rising-water/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[8, 2], [6, 3]]], 3, "17986914b3b458f6"], "submit": [13, "wrong_answer", [[[12]]], 0, "329d484af8085e2f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[8, 2], [6, 3]]], 3, "17986914b3b458f6"], "submit": [13, "wrong_answer", [[[12]]], 0, "329d484af8085e2f"]}},
+ "asked": true
 }

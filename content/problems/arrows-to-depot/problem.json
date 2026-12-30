@@ -35,6 +35,7 @@
   "Mark which way each lane points relative to that traversal. Count lanes that point from parent to child."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, [[0, 1]]], 0, "32fdbaeb1dd712a6"], "submit": [2, "wrong_answer", [2, [[0, 1]]], 0, "d69057eed24396a7"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, [[0, 1]]], 0, "32fdbaeb1dd712a6"], "submit": [2, "wrong_answer", [2, [[0, 1]]], 0, "d69057eed24396a7"]}},
+ "asked": true
 }

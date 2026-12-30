@@ -39,6 +39,7 @@
   "Keep a set of texts, so that no text appears twice. If some of them are correct, these are the answer. Otherwise remove one bracket from each text in every possible way and look again."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-invalid-parentheses/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [")("], [")("], "383b998649f6baac"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["(a))b)"], ["(a)b"], "9b64e709176a4d5f"], "submit": [12, "wrong_answer", ["(a))b)"], ["(a)b"], "50668f2f422bc4c2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [")("], [")("], "383b998649f6baac"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["(a))b)"], ["(a)b"], "9b64e709176a4d5f"], "submit": [12, "wrong_answer", ["(a))b)"], ["(a)b"], "50668f2f422bc4c2"]}},
+ "asked": true
 }

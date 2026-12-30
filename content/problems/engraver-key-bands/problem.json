@@ -36,6 +36,7 @@
   "Look up the band for the first letter. Keep the name when every letter uses that band."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/keyboard-row/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["Pepper", "Sash", "Mint"]], ["pepper", "sash"], "6585c6200b9fe38d"], "submit": [5, "wrong_answer", [["Z"]], ["z"], "f4c134b95f26e698"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["Pepper", "Sash", "Mint"]], ["pepper", "sash"], "6585c6200b9fe38d"], "submit": [5, "wrong_answer", [["Z"]], ["z"], "f4c134b95f26e698"]}},
+ "asked": true
 }

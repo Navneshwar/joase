@@ -37,6 +37,7 @@
   "Look for the longest piece with the sum total - x. All numbers are positive, so a window that grows and shrinks finds it. The answer is the length of the list minus the length of the piece."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "error", [[1], 2], null, "bfbf385b6bb7b2f1"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[8, 6, 4, 2, 5], 18], -1, "99a55a053bc852a9"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "error", [[1], 2], null, "bfbf385b6bb7b2f1"]}, "wrong_2.py": {"run": null, "submit": [9, "wrong_answer", [[8, 6, 4, 2, 5], 18], -1, "99a55a053bc852a9"]}},
+ "asked": true
 }

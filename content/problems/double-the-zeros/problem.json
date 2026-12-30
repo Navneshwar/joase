@@ -36,6 +36,7 @@
   "Count the zeros. Walk from the back to the front and move every number to its new place, if this is still inside the list. A zero is written twice. An easy way uses a second list and copies it back with numbers[:] =."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/duplicate-zeros/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 0, 7, 0, 5]], [4, 0, 0, 0, 0], "e03a1752c08a5be0"], "submit": [6, "wrong_answer", [[4, 0, 7, 0, 5]], [4, 0, 0, 0, 0], "e6b2c442408af30c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 0, 7, 0, 5]], [4, 0, 7, 0, 5], "7baf30b1ea134067"], "submit": [5, "wrong_answer", [[0, 1]], [0, 1], "6961076048e805ba"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 0, 7, 0, 5]], [4, 0, 0, 0, 0], "e03a1752c08a5be0"], "submit": [6, "wrong_answer", [[4, 0, 7, 0, 5]], [4, 0, 0, 0, 0], "e6b2c442408af30c"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 0, 7, 0, 5]], [4, 0, 7, 0, 5], "7baf30b1ea134067"], "submit": [5, "wrong_answer", [[0, 1]], [0, 1], "6961076048e805ba"]}},
+ "asked": true
 }

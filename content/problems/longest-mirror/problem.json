@@ -32,9 +32,10 @@
   "For each letter and each gap between two letters, grow outwards while both sides match. Keep the longest stretch you find."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 5. Longest Palindromic Substring", "url": "https://leetcode.com/problems/longest-palindromic-substring/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["abba"], "a", "b90f8d0143a52564"], "submit": [6, "wrong_answer", ["aab"], "a", "10aedecfd877e742"]}},
  "method": "interval-dp",
  "time": "O(n²)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

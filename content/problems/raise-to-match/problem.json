@@ -36,6 +36,7 @@
   "Slide a window over the sorted heights. Lifting it to its highest pot costs that height times the size, minus the sum. While this is more than the soil you have, drop the lowest pot."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/frequency-of-the-most-frequent-element/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 9, 6], 2], 2, "4668d0b70e7b0bf4"], "submit": [6, "wrong_answer", [[3, 9, 6], 2], 2, "557b5bfe3f9038c3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2, 4], 5], 2, "fbb7966e34a14d7e"], "submit": [8, "error", [[4], 0], null, "d21ad1b042d3c41e"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 9, 6], 2], 2, "4668d0b70e7b0bf4"], "submit": [6, "wrong_answer", [[3, 9, 6], 2], 2, "557b5bfe3f9038c3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2, 4], 5], 2, "fbb7966e34a14d7e"], "submit": [8, "error", [[4], 0], null, "d21ad1b042d3c41e"]}},
+ "asked": true
 }

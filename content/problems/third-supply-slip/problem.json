@@ -31,8 +31,9 @@
   "Sort by date and then id. Keep the slip numbered three in each partition."
  ],
  "wrong": {"wrong_1.sql": "wrong_order"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/sql-third-transaction"},
+ "link": null,
  "tables": [{"name": "Entry", "columns": [["id", "INT"], ["member", "INT"], ["day", "TEXT"], ["units", "INT"]], "note": "Unique entry id. Dates use YYYY-MM-DD. Members can have several entries per day. All columns are non-NULL."}],
  "columns": ["member", "id", "units"],
- "signs": {"wrong_1.sql": {"run": null, "submit": [4, "wrong_answer", [{"Entry": [[9, 1, "2026-03-12", 4], [5, 3, "2026-03-11", 3], [1, 3, "2026-03-10", 2], [3, 1, "2026-03-06", 4], [4, 3, "2026-03-10", 5], [7, 1, "2026-03-03", 8], [2, 3, "2026-03-09", 1], [8, 2, "2026-03-08", 8], [0, 1, "2026-03-11", 2], [6, 1, "2026-03-05", 4]]}], [[1, 6, 4], [3, 4, 5]], "6a8fa682cc1bfa21"]}}
+ "signs": {"wrong_1.sql": {"run": null, "submit": [4, "wrong_answer", [{"Entry": [[9, 1, "2026-03-12", 4], [5, 3, "2026-03-11", 3], [1, 3, "2026-03-10", 2], [3, 1, "2026-03-06", 4], [4, 3, "2026-03-10", 5], [7, 1, "2026-03-03", 8], [2, 3, "2026-03-09", 1], [8, 2, "2026-03-08", 8], [0, 1, "2026-03-11", 2], [6, 1, "2026-03-05", 4]]}], [[1, 6, 4], [3, 4, 5]], "6a8fa682cc1bfa21"]}},
+ "asked": true
 }

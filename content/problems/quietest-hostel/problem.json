@@ -37,6 +37,7 @@
   "Allow one more hostel as an intermediate at each stage. Count distances within budget and apply the tie rule."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3, [], 9], 0, "32fdbaeb1dd712a6"], "submit": [6, "wrong_answer", [3, [], 9], 0, "248191514be00c6d"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3, [], 9], 0, "32fdbaeb1dd712a6"], "submit": [6, "wrong_answer", [3, [], 9], 0, "248191514be00c6d"]}},
+ "asked": true
 }

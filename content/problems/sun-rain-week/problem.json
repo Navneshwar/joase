@@ -37,6 +37,7 @@
   "Count all sunny days first. Then move the split from left to right: a rainy day adds one on the left, a sunny day is lost on the right. Keep the best score."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "pointer_not_moved"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-score-after-splitting-a-string/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["00"], 2, "b999d1494e85e56a"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["11"], 2, "3d49c5c43e606761"], "submit": [3, "wrong_answer", ["11"], 2, "09ae57251ea74e44"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["00"], 2, "b999d1494e85e56a"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["11"], 2, "3d49c5c43e606761"], "submit": [3, "wrong_answer", ["11"], 2, "09ae57251ea74e44"]}},
+ "asked": true
 }

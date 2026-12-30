@@ -37,6 +37,7 @@
   "Use merge sort. When both halves are sorted, walk through the left half and move a pointer in the right half as long as the rule holds. Add the pointer for each number. Then merge."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-pairs/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 2]], 1, "f7115c2b5e4190e6"], "submit": [5, "wrong_answer", [[4, 2]], 1, "0340fe2f675acd5a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 2, 5, 4, 1]], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", [[9, 2, 5, 4, 1]], 2, "6c0142696237af01"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 2]], 1, "f7115c2b5e4190e6"], "submit": [5, "wrong_answer", [[4, 2]], 1, "0340fe2f675acd5a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[9, 2, 5, 4, 1]], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", [[9, 2, 5, 4, 1]], 2, "6c0142696237af01"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Count the books of each kind. Go through the counts from large to small and add them up until half of the books are gone."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reduce-array-size-to-the-half/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 8, 8, 8, 1, 5, 2]], 4, "77df6df5ef4af096"], "submit": [4, "wrong_answer", [[1, 1, 2, 3]], 2, "d8b8324d9f8f2d0a"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", [[1, 2]], 2, "917494904e2848ec"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 8, 8, 8, 1, 5, 2]], 4, "77df6df5ef4af096"], "submit": [4, "wrong_answer", [[1, 1, 2, 3]], 2, "d8b8324d9f8f2d0a"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", [[1, 2]], 2, "917494904e2848ec"]}},
+ "asked": true
 }

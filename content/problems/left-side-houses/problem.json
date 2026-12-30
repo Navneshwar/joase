@@ -37,6 +37,7 @@
   "Count the odd numbers up to high, and take away those below low. Below low there are low // 2 odd numbers."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-odd-numbers-in-an-interval-range/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4, 11], 3, "468e3586580d700f"], "submit": [4, "wrong_answer", [1, 1], 0, "a6063f20589d5e59"]}, "wrong_2.py": {"run": [1, "wrong_answer", [4, 11], 3, "468e3586580d700f"], "submit": [6, "wrong_answer", [1, 1], 0, "b5087c2801154a7f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4, 11], 3, "468e3586580d700f"], "submit": [4, "wrong_answer", [1, 1], 0, "a6063f20589d5e59"]}, "wrong_2.py": {"run": [1, "wrong_answer", [4, 11], 3, "468e3586580d700f"], "submit": [6, "wrong_answer", [1, 1], 0, "b5087c2801154a7f"]}},
+ "asked": true
 }

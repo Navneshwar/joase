@@ -33,11 +33,12 @@
   "Compare two nodes. Then compare the left child of one with the right child of the other, and the other way round."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 101. Symmetric Tree", "url": "https://leetcode.com/problems/symmetric-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 2, 2, 3, null, null, 3]], false, "7ab257f6f091e1ac"], "submit": [7, "wrong_answer", [[1, 2, 2, 3, null, null, 3]], false, "2572aeae525f659f"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": null,
- "also": "forbidden-letters",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["garden gate", "ae"], "garden gate", "ffb2c6376a70ef7c"], "submit": [7, "wrong_answer", ["abcabc", "ca"], "abbc", "34a9fb9e2d845512"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["garden gate", "ae"], "grdn gate", "1d73536c17258294"], "submit": [7, "wrong_answer", ["aaaa", "a"], "aaa", "1f9e44c96938f56b"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["garden gate", "ae"], "garden gate", "ffb2c6376a70ef7c"], "submit": [7, "wrong_answer", ["abcabc", "ca"], "abbc", "34a9fb9e2d845512"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["garden gate", "ae"], "grdn gate", "1d73536c17258294"], "submit": [7, "wrong_answer", ["aaaa", "a"], "aaa", "1f9e44c96938f56b"]}},
+ "asked": true
 }

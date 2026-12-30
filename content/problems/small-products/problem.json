@@ -34,9 +34,10 @@
   "Multiply on the right and divide on the left while the product is too large. Each right end adds as many runs as the window is long."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 713. Subarray Product Less Than K", "url": "https://leetcode.com/problems/subarray-product-less-than-k/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "error", [[3], 1], null, "3f83d95d43356758"], "submit": [10, "error", [[3], 1], null, "b9f0985a63a0f7da"]}},
  "method": "stretching-window",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

@@ -32,11 +32,12 @@
   "Remember the first child of the second group. Let each group point past the other one. At the end, link the last child of the first group to that remembered child."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 328. Odd Even Linked List", "url": "https://leetcode.com/problems/odd-even-linked-list/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 8, 1, 9, 4]], [5, 1, 4], "981278f92f407186"], "submit": [4, "wrong_answer", [[44, 33, 33]], [44, 33], "a28fd585458ea5d5"]}},
  "method": "rewire-links",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

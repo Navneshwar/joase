@@ -31,8 +31,9 @@
   "Every positive mass increases the load. Take the latest slot whose total still fits."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/last-person-to-fit-in-the-bus/"},
+ "link": null,
  "tables": [{"name": "Crate", "columns": [["slot", "INT"], ["mass", "INT"]], "note": "Unique positive slot. Mass is a positive integer. All columns are non-NULL."}],
  "columns": ["slot"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crate": [[8, 3], [2, 12], [5, 13], [9, 1]]}], [[2]], "199e0e5c751e0502"], "submit": [6, "wrong_answer", [{"Crate": [[8, 3], [2, 12], [5, 13], [9, 1]]}], [[2]], "c8acf1942158a743"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Crate": [[8, 3], [2, 12], [5, 13], [9, 1]]}], [[2]], "199e0e5c751e0502"], "submit": [6, "wrong_answer", [{"Crate": [[8, 3], [2, 12], [5, 13], [9, 1]]}], [[2]], "c8acf1942158a743"]}},
+ "asked": true
 }

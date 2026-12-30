@@ -36,6 +36,7 @@
   "Join every row with every column that has a stone in common. Each group that comes out keeps one stone. So the answer is the number of stones minus the number of groups."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[[0, 1], [1, 0]]], 1, "169fa23011142e4f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 1], [2, 2]]], 2, "fbb7966e34a14d7e"], "submit": [2, "wrong_answer", [[[0, 0]]], 1, "99333fe227ef5b2a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[[0, 1], [1, 0]]], 1, "169fa23011142e4f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 1], [2, 2]]], 2, "fbb7966e34a14d7e"], "submit": [2, "wrong_answer", [[[0, 0]]], 1, "99333fe227ef5b2a"]}},
+ "asked": true
 }

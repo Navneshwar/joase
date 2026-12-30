@@ -36,6 +36,7 @@
   "Check each receiver against the set. Only the final receiver never sends the parcel onward."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/destination-city/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[["West Wing", "East Wing"]]], "West Wing", "0709e88a2b8e9e36"], "submit": [0, "wrong_answer", [[["Desk AA", "Desk AB"]]], "Desk AA", "9fe06f96ea0da6bc"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[["West Wing", "East Wing"]]], "West Wing", "0709e88a2b8e9e36"], "submit": [0, "wrong_answer", [[["Desk AA", "Desk AB"]]], "Desk AA", "9fe06f96ea0da6bc"]}},
+ "asked": true
 }

@@ -31,9 +31,10 @@
   "Go through the sorted cards. At the same depth, skip a card that has the same value as the one before. After using a card, continue with the next one."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 40. Combination Sum II", "url": "https://leetcode.com/problems/combination-sum-ii/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 1, 2, 5, 6], 8], [[1, 1, 6], [1, 2, 5], [1, 2, 5], [2, 6]], "3b655db952ee4ad4"], "submit": [3, "wrong_answer", [[1, 1, 2, 5, 6], 8], [[1, 1, 6], [1, 2, 5], [1, 2, 5], [2, 6]], "5052f3fa52e1fcc6"]}},
  "method": "choose-or-skip",
  "time": "O(2ⁿ)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

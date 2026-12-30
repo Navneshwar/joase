@@ -31,8 +31,9 @@
   "Restrict the matching rows to Quarry. Keep drivers for whom that match fails."
  ],
  "wrong": {"wrong_1.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sales-person/"},
+ "link": null,
  "tables": [{"name": "Member", "columns": [["id", "INT"]], "note": "Unique member id. All columns are non-NULL."}, {"name": "Run", "columns": [["member", "INT"], ["route", "TEXT"]], "note": "Each row is a trip by a listed member. Routes may repeat. All columns are non-NULL."}],
  "columns": ["id"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Member": [[1], [2], [3]], "Run": [[1, "Quarry"], [1, "Pier"], [2, "Pier"]]}], [[3]], "526ad264904565f4"], "submit": [1, "wrong_answer", [{"Member": [[0]], "Run": [[0, "Pier"]]}], [], "97dc77c877b41bc5"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Member": [[1], [2], [3]], "Run": [[1, "Quarry"], [1, "Pier"], [2, "Pier"]]}], [[3]], "526ad264904565f4"], "submit": [1, "wrong_answer", [{"Member": [[0]], "Run": [[0, "Pier"]]}], [], "97dc77c877b41bc5"]}},
+ "asked": true
 }

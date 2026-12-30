@@ -36,6 +36,7 @@
   "Sets drop repeats and can be subtracted: `a - b` holds what is only in a. Sort both results."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-difference-of-two-arrays/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[1, 1], []], [[1, 1], []], "aa1a865273522e69"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[1, 1], []], [[1, 1], []], "aa1a865273522e69"]}},
+ "asked": true
 }

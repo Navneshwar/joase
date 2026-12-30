@@ -37,6 +37,7 @@
   "Count how often each row appears, as a tuple. Then build each column as a tuple and add up how often it is among the rows."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/equal-row-and-column-pairs/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [1, 1]]], 2, "fbb7966e34a14d7e"], "submit": [11, "wrong_answer", [[[1, 1], [1, 1]]], 2, "07bc8090fff9ec7a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 4, 2], [4, 6, 5], [3, 5, 7]]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[[1, 2], [3, 4]]], 2, "246aa65601f55f79"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [1, 1]]], 2, "fbb7966e34a14d7e"], "submit": [11, "wrong_answer", [[[1, 1], [1, 1]]], 2, "07bc8090fff9ec7a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 4, 2], [4, 6, 5], [3, 5, 7]]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[[1, 2], [3, 4]]], 2, "246aa65601f55f79"]}},
+ "asked": true
 }

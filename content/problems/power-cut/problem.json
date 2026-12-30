@@ -31,9 +31,10 @@
   "Collect the rows and columns that contain a 0 in the original grid. In a second pass, darken every house in one of them."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 73. Set Matrix Zeroes", "url": "https://leetcode.com/problems/set-matrix-zeroes/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[3, 0, 5], [2, 4, 6]]], [[3, 0, 5], [2, 4, 6]], "e5f9c2db9ea391f0"], "submit": [4, "wrong_answer", [[[1, 0]]], [[1, 0]], "d3dbf40a5aae118b"]}},
  "method": "matrix-walk",
  "time": "O(rows · columns)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

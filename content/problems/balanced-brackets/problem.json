@@ -31,9 +31,10 @@
   "Add an opening bracket while fewer than n are used. Add a closing one while more are open than closed. Save the text at full length."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 22. Generate Parentheses", "url": "https://leetcode.com/problems/generate-parentheses/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [2], ["(())", "()()", "())(", ")(()", ")()(", "))(("], "db0b7881c085e213"], "submit": [1, "wrong_answer", [2], ["(())", "()()", "())(", ")(()", ")()(", "))(("], "03aedd7485e406b6"]}},
  "method": "constraint-search",
  "time": "O(4ⁿ / √n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

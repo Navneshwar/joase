@@ -31,8 +31,9 @@
   "First collect each printer's work by date. Average only daily rows within two days of the current date."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/rolling-average-tweets"},
+ "link": null,
  "tables": [{"name": "Entry", "columns": [["id", "INT"], ["member", "INT"], ["day", "TEXT"], ["units", "INT"]], "note": "Unique entry id. Dates use YYYY-MM-DD. Members can have several entries per day. All columns are non-NULL."}],
  "columns": ["member", "day", "mean_units"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Entry": [[6, 1, "2026-03-01", 4], [2, 1, "2026-03-01", 7], [7, 1, "2026-03-03", 2], [9, 1, "2026-03-06", 8], [3, 2, "2026-03-03", 6]]}], [[1, "2026-03-01", 11], [1, "2026-03-03", 6.5], [1, "2026-03-06", 7], [2, "2026-03-03", 6]], "0920be74fbb5b9c7"], "submit": [3, "wrong_answer", [{"Entry": [[6, 1, "2026-03-01", 4], [2, 1, "2026-03-01", 7], [7, 1, "2026-03-03", 2], [9, 1, "2026-03-06", 8], [3, 2, "2026-03-03", 6]]}], [[1, "2026-03-01", 11], [1, "2026-03-03", 6.5], [1, "2026-03-06", 7], [2, "2026-03-03", 6]], "655a1512466e8171"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Entry": [[6, 1, "2026-03-01", 4], [2, 1, "2026-03-01", 7], [7, 1, "2026-03-03", 2], [9, 1, "2026-03-06", 8], [3, 2, "2026-03-03", 6]]}], [[1, "2026-03-01", 11], [1, "2026-03-03", 6.5], [1, "2026-03-06", 7], [2, "2026-03-03", 6]], "0920be74fbb5b9c7"], "submit": [3, "wrong_answer", [{"Entry": [[6, 1, "2026-03-01", 4], [2, 1, "2026-03-01", 7], [7, 1, "2026-03-03", 2], [9, 1, "2026-03-06", 8], [3, 2, "2026-03-03", 6]]}], [[1, "2026-03-01", 11], [1, "2026-03-03", 6.5], [1, "2026-03-06", 7], [2, "2026-03-03", 6]], "655a1512466e8171"]}},
+ "asked": true
 }

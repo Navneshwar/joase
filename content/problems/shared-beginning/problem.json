@@ -30,9 +30,10 @@
   "Take the letters of the first word one at a time. As soon as a word ends or differs, return what you have so far."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 14. Longest Common Prefix", "url": "https://leetcode.com/problems/longest-common-prefix/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [8, "error", [["abc", "ab", "abcd"]], null, "de29315f814d070a"]}},
  "method": "one-pass",
  "time": "O(total letters)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

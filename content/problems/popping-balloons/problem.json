@@ -32,9 +32,10 @@
   "For a stretch between two borders, the last balloon has exactly those borders as neighbours. Try each as the last one and add the best results of the stretches on both sides. Go from short to long."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 312. Burst Balloons", "url": "https://leetcode.com/problems/burst-balloons/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 5]], 23, "be658bc5a3e7b859"], "submit": [3, "wrong_answer", [[3, 2]], 12, "ebef1baf86cd8821"]}},
  "method": "interval-dp",
  "time": "O(n³)",
- "space": "O(n²)"
+ "space": "O(n²)",
+ "asked": true
 }

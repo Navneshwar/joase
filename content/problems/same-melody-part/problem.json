@@ -1,6 +1,6 @@
 {
  "id": "same-melody-part",
- "title": "The Longest Common Tune",
+ "title": "The Tune They Share",
  "topic": "dynamic-programming",
  "method": "two-text-dp",
  "order": 110,
@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
  "link": null,
- "also": "same-melody-part",
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", ["abcde", "abfde"], 4, "9cf8edb497626ae5"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["cdefgab", "xxefgay"], 0, "d501047485906ffa"], "submit": [7, "wrong_answer", ["ab", "ba"], 0, "25dfa04b4705eda6"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", ["abcde", "abfde"], 4, "9cf8edb497626ae5"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["cdefgab", "xxefgay"], 0, "d501047485906ffa"], "submit": [7, "wrong_answer", ["ab", "ba"], 0, "25dfa04b4705eda6"]}},
+ "asked": true
 }

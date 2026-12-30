@@ -36,6 +36,7 @@
   "Halve the list. If the middle letter is after yours, the answer is there or to the left. Otherwise it is to the right. If you run off the end, take the first letter."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-smallest-letter-greater-than-target/"},
- "signs": {"wrong_1.py": {"run": [1, "error", [["b", "d"], "z"], null, "3f83d95d43356758"], "submit": [9, "error", [["a"], "a"], null, "29f52db170131f6d"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [["a", "b"], "a"], "a", "c9a909a0a768cf60"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "error", [["b", "d"], "z"], null, "3f83d95d43356758"], "submit": [9, "error", [["a"], "a"], null, "29f52db170131f6d"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [["a", "b"], "a"], "a", "c9a909a0a768cf60"]}},
+ "asked": true
 }

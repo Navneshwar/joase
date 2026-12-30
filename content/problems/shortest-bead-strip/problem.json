@@ -37,6 +37,7 @@
   "At each occurrence, measure back to the first occurrence of that color. Replace the best width on a higher degree and minimize it on a tie."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/degree-of-an-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 3, 9, 9, 7]], 5, "4a4b636cbb6a877c"], "submit": [11, "wrong_answer", [[7, 3, 9, 9, 7]], 5, "14b9f24ff6e2f76e"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, 3, 9, 9, 7]], 5, "4a4b636cbb6a877c"], "submit": [11, "wrong_answer", [[7, 3, 9, 9, 7]], 5, "14b9f24ff6e2f76e"]}},
+ "asked": true
 }

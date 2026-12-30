@@ -36,6 +36,7 @@
   "Join all kits into one need: for each letter the maximum over the kits. Then compare every word with this single need."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/word-subsets/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["pepper", "paper", "grape"], ["pe", "pp"]], ["pepper"], "8a10dbdde9dbfd6c"], "submit": [8, "wrong_answer", [["pepper", "paper", "grape"], ["pe", "pp"]], ["pepper"], "b10f390f0ac2c3d1"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["pepper", "paper", "grape"], ["pe", "pp"]], ["pepper", "paper", "grape"], "8bbdd419f009cd11"], "submit": [9, "wrong_answer", [["a"], ["aa"]], ["a"], "4ff2b6c4a40d4096"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["pepper", "paper", "grape"], ["pe", "pp"]], ["pepper"], "8a10dbdde9dbfd6c"], "submit": [8, "wrong_answer", [["pepper", "paper", "grape"], ["pe", "pp"]], ["pepper"], "b10f390f0ac2c3d1"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["pepper", "paper", "grape"], ["pe", "pp"]], ["pepper", "paper", "grape"], "8bbdd419f009cd11"], "submit": [9, "wrong_answer", [["a"], ["aa"]], ["a"], "4ff2b6c4a40d4096"]}},
+ "asked": true
 }

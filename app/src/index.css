@@ -124,7 +124,6 @@ main .switch button { border: 0; padding: 5px 14px; border-radius: 13px; font-we
 .search { flex: 1 1 260px; min-width: 0; padding: 9px 14px; border: 2px solid transparent; border-radius: 14px; background: var(--panel); color: var(--ink); font: inherit } .sheet .search, .lookup .search { background: var(--deep) } input.search:focus-visible { outline-offset: 0 }
 .filters { gap: 8px 18px }
 .page .problems li > button { background: var(--panel) } .sheet .problems li > button { background: var(--deep) }
-.asked { display: block; font-size: 13px }
 .links { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 7px } .page > section > .links { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) }
 .shelf { list-style: none; padding: 0; margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px }
 main .shelf button { position: relative; overflow: hidden; width: 100%; height: 100%; display: grid; gap: 4px; align-content: start; text-align: left; font-weight: 400; border: 0; border-radius: 14px; padding: 14px 16px 18px; background: var(--panel) } .shelf strong { font-size: 17px } .shelf span { font-size: 15px; line-height: 1.35 } .shelf small { color: var(--soft) } .shelf i { position: absolute; left: 0; bottom: 0; height: 5px; background: #2e9e6b }

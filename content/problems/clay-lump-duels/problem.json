@@ -38,6 +38,7 @@
   "Track the sums achievable by putting each lump in one group or the other. Choose the reachable sum nearest half the total."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/last-stone-weight-ii/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[8, 8]], 8, "b7d576f97c3a3bd4"], "submit": [3, "wrong_answer", [[8, 8]], 8, "3695db81762e7ed0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[8, 8]], 8, "b7d576f97c3a3bd4"], "submit": [3, "wrong_answer", [[8, 8]], 8, "3695db81762e7ed0"]}},
+ "asked": true
 }

@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "wrong_return"},
  "link": null,
- "also": "joint-ranking",
- "signs": {"wrong_1.py": {"run": [1, "error", [[1, 2], [8], 3], null, "3f83d95d43356758"], "submit": [8, "error", [[1], [2], 2], null, "1c1a8b7136d366ef"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2], [8], 3], 2, "3d49c5c43e606761"], "submit": [2, "wrong_answer", [[1], [2], 1], "float", "cc723dfed19fe93a"]}}
+ "signs": {"wrong_1.py": {"run": [1, "error", [[1, 2], [8], 3], null, "3f83d95d43356758"], "submit": [8, "error", [[1], [2], 2], null, "1c1a8b7136d366ef"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2], [8], 3], 2, "3d49c5c43e606761"], "submit": [2, "wrong_answer", [[1], [2], 1], "float", "cc723dfed19fe93a"]}},
+ "asked": true
 }

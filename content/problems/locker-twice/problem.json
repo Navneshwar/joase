@@ -37,6 +37,7 @@
   "Send a slow walker one jump and a fast walker two jumps at a time until they meet. Start a new walker at place 0 and move both one jump at a time. They meet at the repeated number."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-duplicate-number/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 2, 2]], 3, "17986914b3b458f6"], "submit": [11, "wrong_answer", [[2, 2, 2]], 3, "87aca25b80ee734b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 2, 2]], 3, "17986914b3b458f6"], "submit": [11, "wrong_answer", [[2, 2, 2]], 3, "87aca25b80ee734b"]}},
+ "asked": true
 }

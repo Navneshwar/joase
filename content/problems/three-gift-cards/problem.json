@@ -40,6 +40,6 @@
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "wrong_order"},
  "link": null,
- "also": "three-gift-cards",
- "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", [[30, 10, 40], 50], true, "3b69172e12888774"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[15, 40, 5, 25, 10], 50], false, "680a8168a4d5faaf"], "submit": [13, "wrong_answer", [[15, 40, 5, 25, 10], 50], false, "553d349b670980ca"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", [[30, 10, 40], 50], true, "3b69172e12888774"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[15, 40, 5, 25, 10], 50], false, "680a8168a4d5faaf"], "submit": [13, "wrong_answer", [[15, 40, 5, 25, 10], 50], false, "553d349b670980ca"]}},
+ "asked": true
 }

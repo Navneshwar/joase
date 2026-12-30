@@ -32,9 +32,10 @@
   "Count the letters of the word and of the first window. Each step adds one letter and removes one. If the counts are equal, you found it."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 567. Permutation in String", "url": "https://leetcode.com/problems/permutation-in-string/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["a", "a"], false, "32b268ee28a072c3"]}},
  "method": "fixed-window",
  "time": "O(n)",
- "space": "O(alphabet)"
+ "space": "O(alphabet)",
+ "asked": true
 }

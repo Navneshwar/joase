@@ -37,6 +37,7 @@
   "Add up the distances for each box. To be faster, walk from the left and carry two numbers: how many balls you have passed and how many steps they needed so far. Do the same from the right and add both."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-number-of-operations-to-move-all-balls-to-each-box/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["1010"], [0, 1, 2, 4], "46128d7a9e40bb02"], "submit": [3, "wrong_answer", ["11"], [0, 1], "8c2c1b9e745f5acb"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["000"], [2, 2, 2], "e2a5d2fc168a8bdc"], "submit": [4, "wrong_answer", ["01"], [1, 1], "87f335e07664609a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["1010"], [0, 1, 2, 4], "46128d7a9e40bb02"], "submit": [3, "wrong_answer", ["11"], [0, 1], "8c2c1b9e745f5acb"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["000"], [2, 2, 2], "e2a5d2fc168a8bdc"], "submit": [4, "wrong_answer", ["01"], [1, 1], "87f335e07664609a"]}},
+ "asked": true
 }

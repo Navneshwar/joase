@@ -30,8 +30,9 @@
   "Keep the rows with another number than 2, and add the rows without a number with `IS NULL`."
  ],
  "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "missed_null"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-customer-referee/"},
+ "link": null,
  "tables": [{"name": "Guest", "columns": [["id", "INT"], ["name", "TEXT"], ["invited_by", "INT"]], "note": "`id` is unique. `invited_by` is the id of another guest, or NULL if nobody invited this guest."}],
  "columns": ["name"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", null], [2, "Bo", null], [3, "Cy", 2], [4, "Dee", 1]]}], [["Dee"]], "44efad8718bb2b3e"], "submit": [2, "wrong_answer", [{"Guest": [[7, "Ann", null]]}], [], "232de1704cc58b51"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", null], [2, "Bo", null], [3, "Cy", 2], [4, "Dee", 1]]}], [["Dee"]], "44efad8718bb2b3e"], "submit": [2, "wrong_answer", [{"Guest": [[7, "Ann", null]]}], [], "232de1704cc58b51"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", null], [2, "Bo", null], [3, "Cy", 2], [4, "Dee", 1]]}], [["Dee"]], "44efad8718bb2b3e"], "submit": [2, "wrong_answer", [{"Guest": [[7, "Ann", null]]}], [], "232de1704cc58b51"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Guest": [[1, "Ann", null], [2, "Bo", null], [3, "Cy", 2], [4, "Dee", 1]]}], [["Dee"]], "44efad8718bb2b3e"], "submit": [2, "wrong_answer", [{"Guest": [[7, "Ann", null]]}], [], "232de1704cc58b51"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "For each seat look at place seat - 1. If the number there is positive, make it negative as a mark. If it is already negative, the seat came before. Read numbers with abs, because they may carry a mark."
  ],
  "wrong": {"wrong_1.py": "python_slip", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-all-duplicates-in-an-array/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1, 5, 4, 1]], [-4, -1], "2d44182defe02c0e"], "submit": [4, "error", [[2, 2]], null, "73899d98a4c1bc4c"]}, "wrong_2.py": {"run": null, "submit": [5, "wrong_answer", [[1, 1]], [-1], "24a462ee2aabee34"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1, 5, 4, 1]], [-4, -1], "2d44182defe02c0e"], "submit": [4, "error", [[2, 2]], null, "73899d98a4c1bc4c"]}, "wrong_2.py": {"run": null, "submit": [5, "wrong_answer", [[1, 1]], [-1], "24a462ee2aabee34"]}},
+ "asked": true
 }

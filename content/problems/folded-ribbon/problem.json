@@ -34,9 +34,10 @@
   "Find the middle, cut there and reverse the second half. Then take one node from each half in turn until the second half runs out."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "pointer_not_moved"},
- "link": {"title": "Similar on LeetCode: 143. Reorder List", "url": "https://leetcode.com/problems/reorder-list/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [10, "error", [[]], null, "3f83d95d43356758"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1, 2]], [1, 2, "loop"], "a7f58cbd8299d9c5"], "submit": [2, "wrong_answer", [[1, 2]], [1, 2, "loop"], "295d643bc29ec14b"]}},
  "method": "fast-and-slow",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Put all exits in one queue. The wave reaches every room first from its nearest exit, so the first number written is the right one. Rooms the wave never reaches keep the mark."
  ],
  "wrong": {"wrong_1.py": "wrong_structure", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/walls-and-gates/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[[0, 1, 1, 1, 0]]], [[0, 3, 2, 1, 0]], "5734aa2d730dfa6e"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, -1, 0]]], [[2, 1, 0]], "1663f6d07eb86c81"], "submit": [8, "wrong_answer", [[[1, -1, 0]]], [[2, 1, 0]], "c786094062271482"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[[0, 1, 1, 1, 0]]], [[0, 3, 2, 1, 0]], "5734aa2d730dfa6e"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, -1, 0]]], [[2, 1, 0]], "1663f6d07eb86c81"], "submit": [8, "wrong_answer", [[[1, -1, 0]]], [[2, 1, 0]], "c786094062271482"]}},
+ "asked": true
 }

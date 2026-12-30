@@ -38,6 +38,7 @@
   "Clean the text first. The first group has len % k characters, if that is not 0. Then cut the rest into groups of k and join everything with dashes."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/license-key-formatting/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["x7-kk", 2], "-X7-KK", "701674e03899100d"], "submit": [9, "wrong_answer", ["a", 1], "-A", "ca2f1b5251e8e983"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["ab-9c4-d", 4], "AB9C-4D", "d034c7def2ab43d9"], "submit": [7, "wrong_answer", ["4999-b", 2], "49-99-B", "abdaa519faa89cda"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["x7-kk", 2], "-X7-KK", "701674e03899100d"], "submit": [9, "wrong_answer", ["a", 1], "-A", "ca2f1b5251e8e983"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["ab-9c4-d", 4], "AB9C-4D", "d034c7def2ab43d9"], "submit": [7, "wrong_answer", ["4999-b", 2], "49-99-B", "abdaa519faa89cda"]}},
+ "asked": true
 }

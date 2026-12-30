@@ -31,9 +31,10 @@
   "Assign the opposite side for each known letter. Preserve the unknown side."
  ],
  "wrong": {"wrong_1.sql": "missed_null"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/swap-sex-of-employees/"},
+ "link": null,
  "tables": [{"name": "Lamp", "columns": [["id", "INT"], ["side", "TEXT"]], "note": "Unique id. Side is L, R or NULL. All other columns are non-NULL."}],
  "after": "SELECT id,side FROM Lamp",
  "columns": ["id", "side"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Lamp": [[8, "L"], [2, "R"], [4, null]]}], [[8, "R"], [2, "L"], [4, "L"]], "582251b441d944ed"], "submit": [2, "wrong_answer", [{"Lamp": [[8, "L"], [2, "R"], [4, null]]}], [[8, "R"], [2, "L"], [4, "L"]], "5d88652110859d4d"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Lamp": [[8, "L"], [2, "R"], [4, null]]}], [[8, "R"], [2, "L"], [4, "L"]], "582251b441d944ed"], "submit": [2, "wrong_answer", [{"Lamp": [[8, "L"], [2, "R"], [4, null]]}], [[8, "R"], [2, "L"], [4, "L"]], "5d88652110859d4d"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Go through the places up to the longer length. At each place take the letter of the first text if it has one, then of the second."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/merge-strings-alternately/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab", "xyzw"], "axby", "a787bc4a89b011b8"], "submit": [3, "wrong_answer", ["a", ""], "", "b4141170f1e965a3"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab", "xyzw"], "axby", "a787bc4a89b011b8"], "submit": [3, "wrong_answer", ["a", ""], "", "b4141170f1e965a3"]}},
+ "asked": true
 }

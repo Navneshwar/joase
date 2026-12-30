@@ -40,6 +40,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
  "link": null,
- "also": "two-kinds-of-bread",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [10, 2], 4, "77df6df5ef4af096"], "submit": [11, "wrong_answer", [0, 9], 3, "2eaa110c6856ccb0"]}, "wrong_2.py": {"run": [0, "wrong_answer", [7, 5], 2, "802a2a17120dc36d"], "submit": [4, "wrong_answer", [7, 5], 2, "7068c4e470704d46"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [10, 2], 4, "77df6df5ef4af096"], "submit": [11, "wrong_answer", [0, 9], 3, "2eaa110c6856ccb0"]}, "wrong_2.py": {"run": [0, "wrong_answer", [7, 5], 2, "802a2a17120dc36d"], "submit": [4, "wrong_answer", [7, 5], 2, "7068c4e470704d46"]}},
+ "asked": true
 }

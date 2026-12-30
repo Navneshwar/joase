@@ -1,6 +1,6 @@
 {
  "id": "factory-machines",
- "title": "Factory Machines",
+ "title": "When Is the Order Done?",
  "topic": "binary-search",
  "order": 9,
  "difficulty": "medium",
@@ -36,5 +36,5 @@
  "method": "search-the-answer",
  "time": "O(n log(time))",
  "space": "O(1)",
- "also": "minimum-time-to-complete-trips"
+ "asked": true
 }

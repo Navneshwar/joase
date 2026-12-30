@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread", "wrong_3.py": "wrong_return"},
  "link": null,
- "also": "warm-enough-days",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[21, 14, 25, 30, 19], 22, 3], 1, "1dc9faa8827ee02c"], "submit": [6, "wrong_answer", [[5], 5, 0], -1, "00ed346d7f445dd9"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2, 35], 20, 5], 1, "c4eb0e407269c6cb"], "submit": [4, "wrong_answer", [[5], 6, 0], 1, "95d34ef0bc605b3b"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[2, 35], 20, 5], 0, "32fdbaeb1dd712a6"], "submit": [9, "wrong_answer", [[], 5, 5], 0, "671dfa1d8f96ea90"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[21, 14, 25, 30, 19], 22, 3], 1, "1dc9faa8827ee02c"], "submit": [6, "wrong_answer", [[5], 5, 0], -1, "00ed346d7f445dd9"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2, 35], 20, 5], 1, "c4eb0e407269c6cb"], "submit": [4, "wrong_answer", [[5], 6, 0], 1, "95d34ef0bc605b3b"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[2, 35], 20, 5], 0, "32fdbaeb1dd712a6"], "submit": [9, "wrong_answer", [[], 5, 5], 0, "671dfa1d8f96ea90"]}},
+ "asked": true
 }

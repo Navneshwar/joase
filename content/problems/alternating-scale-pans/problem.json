@@ -31,8 +31,9 @@
   "Use the entry id to determine position. Split the daily sum by the parity of that position."
  ],
  "wrong": {"wrong_1.sql": "wrong_group"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/odd-even-measurements"},
+ "link": null,
  "tables": [{"name": "Entry", "columns": [["id", "INT"], ["member", "INT"], ["day", "TEXT"], ["units", "INT"]], "note": "Unique entry id. Dates use YYYY-MM-DD. Members can have several entries per day. All columns are non-NULL."}],
  "columns": ["day", "odd_units", "even_units"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Entry": [[6, 1, "2026-03-01", 4], [2, 1, "2026-03-01", 7], [7, 1, "2026-03-03", 2], [9, 1, "2026-03-06", 8], [3, 2, "2026-03-03", 6]]}], [["2026-03-01", 11, 0], ["2026-03-03", 0, 8], ["2026-03-06", 8, 0]], "f0fb4004cfaef403"], "submit": [2, "wrong_answer", [{"Entry": [[0, 3, "2026-03-02", 2], [1, 1, "2026-03-06", 4], [2, 2, "2026-03-09", 2]]}], [["2026-03-02", 2, 0], ["2026-03-06", 0, 4], ["2026-03-09", 2, 0]], "5b43317d05ad973a"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Entry": [[6, 1, "2026-03-01", 4], [2, 1, "2026-03-01", 7], [7, 1, "2026-03-03", 2], [9, 1, "2026-03-06", 8], [3, 2, "2026-03-03", 6]]}], [["2026-03-01", 11, 0], ["2026-03-03", 0, 8], ["2026-03-06", 8, 0]], "f0fb4004cfaef403"], "submit": [2, "wrong_answer", [{"Entry": [[0, 3, "2026-03-02", 2], [1, 1, "2026-03-06", 4], [2, 2, "2026-03-09", 2]]}], [["2026-03-02", 2, 0], ["2026-03-06", 0, 4], ["2026-03-09", 2, 0]], "5b43317d05ad973a"]}},
+ "asked": true
 }

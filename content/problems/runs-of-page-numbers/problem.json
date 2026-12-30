@@ -31,8 +31,9 @@
   "Number the pages in order. In an unbroken run both numbers grow by one, so their difference stays the same and jumps after a gap. Group by this difference and take the smallest and largest page. This trick is called gaps and islands."
  ],
  "wrong": {"wrong_1.sql": "wrong_group"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/"},
+ "link": null,
  "tables": [{"name": "Page", "columns": [["number", "INT"]], "note": "`number` is unique."}],
  "columns": ["first_page", "last_page"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Page": [[4], [5], [9], [11], [12], [13]]}], [[4, 13]], "28d983899b26dce6"], "submit": [3, "wrong_answer", [{"Page": [[1], [7], [2], [4], [9]]}], [[1, 9]], "60ac4385a54a274c"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Page": [[4], [5], [9], [11], [12], [13]]}], [[4, 13]], "28d983899b26dce6"], "submit": [3, "wrong_answer", [{"Page": [[1], [7], [2], [4], [9]]}], [[1, 9]], "60ac4385a54a274c"]}},
+ "asked": true
 }

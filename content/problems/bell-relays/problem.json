@@ -36,6 +36,7 @@
   "Process arrivals in increasing time. The last first arrival gives the time all posts have heard."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/network-delay-time/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3, [[2, 0, 8], [2, 1, 2], [1, 0, 3]], 2], 7, "527bae6fa94b0316"], "submit": [9, "wrong_answer", [3, [[2, 0, 8], [2, 1, 2], [1, 0, 3]], 2], 7, "54913f7f6cd4ae6f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3, [[2, 0, 8], [2, 1, 2], [1, 0, 3]], 2], 7, "527bae6fa94b0316"], "submit": [9, "wrong_answer", [3, [[2, 0, 8], [2, 1, 2], [1, 0, 3]], 2], 7, "54913f7f6cd4ae6f"]}},
+ "asked": true
 }

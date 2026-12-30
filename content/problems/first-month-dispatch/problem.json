@@ -31,8 +31,9 @@
   "Start with the earliest month. Read the units from that same row."
  ],
  "wrong": {"wrong_1.sql": "wrong_order"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/card-launch-success"},
+ "link": null,
  "tables": [{"name": "Batch", "columns": [["model", "INT"], ["month", "TEXT"], ["units", "INT"]], "note": "One row per model and recorded month. Month is YYYY-MM. All columns are non-NULL."}],
  "columns": ["model", "month", "units"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Batch": [[2, "2025-12", 4], [2, "2026-01", 9], [4, "2026-02", 6]]}], [[2, "2026-01", 9], [4, "2026-02", 6]], "076f97afb7fb933d"], "submit": [3, "wrong_answer", [{"Batch": [[2, "2025-12", 4], [2, "2026-01", 9], [4, "2026-02", 6]]}], [[2, "2026-01", 9], [4, "2026-02", 6]], "ef7db231e4094924"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Batch": [[2, "2025-12", 4], [2, "2026-01", 9], [4, "2026-02", 6]]}], [[2, "2026-01", 9], [4, "2026-02", 6]], "076f97afb7fb933d"], "submit": [3, "wrong_answer", [{"Batch": [[2, "2025-12", 4], [2, "2026-01", 9], [4, "2026-02", 6]]}], [[2, "2026-01", 9], [4, "2026-02", 6]], "ef7db231e4094924"]}},
+ "asked": true
 }

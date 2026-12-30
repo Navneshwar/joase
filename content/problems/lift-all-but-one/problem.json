@@ -37,6 +37,7 @@
   "All flags must come down to the lowest one. So add up how far each flag is above the lowest."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 5]], 5, "b640b2a698579644"], "submit": [4, "wrong_answer", [[4, 7, 5]], 5, "255860e8832e6d1a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 7, 5]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[4, 7, 5]], 3, "369d4e841207c1bc"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 7, 5]], 5, "b640b2a698579644"], "submit": [4, "wrong_answer", [[4, 7, 5]], 5, "255860e8832e6d1a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 7, 5]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[4, 7, 5]], 3, "369d4e841207c1bc"]}},
+ "asked": true
 }

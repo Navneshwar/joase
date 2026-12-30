@@ -1,6 +1,6 @@
 {
  "id": "customers-per-month",
- "title": "Customers per Month",
+ "title": "Shoppers, Month by Month",
  "topic": "sql-dates-text",
  "method": "date-work",
  "order": 140,
@@ -30,8 +30,9 @@
   "`STRFTIME('%Y-%m', day)` or `SUBSTR(day, 1, 7)` gives the month with the year. Filter the value first. Group by month and count rows and different customers. PostgreSQL uses TO_CHAR or DATE_TRUNC."
  ],
  "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/unique-orders-and-customers-per-month/"},
+ "link": null,
  "tables": [{"name": "Parcel", "columns": [["id", "INT"], ["day", "TEXT"], ["customer_id", "INT"], ["value", "INT"]], "note": "`id` is unique."}],
  "columns": ["month", "parcels", "customers"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Parcel": [[1, "2026-04-03", 7, 50], [2, "2026-04-19", 7, 22], [3, "2026-05-02", 4, 20], [4, "2026-05-11", 9, 45], [5, "2026-05-30", 4, 60]]}], [["04", 2, 1], ["05", 2, 2]], "391094e757ca9a63"], "submit": [1, "wrong_answer", [{"Parcel": [[1, "2025-05-01", 1, 50], [2, "2026-05-01", 1, 50]]}], [["05", 2, 1]], "e8a520198a4056a7"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Parcel": [[1, "2026-04-03", 7, 50], [2, "2026-04-19", 7, 22], [3, "2026-05-02", 4, 20], [4, "2026-05-11", 9, 45], [5, "2026-05-30", 4, 60]]}], [["2026-04", 2, 2], ["2026-05", 2, 2]], "0991a679f671dfc1"], "submit": [2, "wrong_answer", [{"Parcel": [[1, "2026-04-03", 7, 50], [2, "2026-04-19", 7, 22], [3, "2026-05-02", 4, 20], [4, "2026-05-11", 9, 45], [5, "2026-05-30", 4, 60]]}], [["2026-04", 2, 2], ["2026-05", 2, 2]], "39d62419baeec9f8"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Parcel": [[1, "2026-04-03", 7, 50], [2, "2026-04-19", 7, 22], [3, "2026-05-02", 4, 20], [4, "2026-05-11", 9, 45], [5, "2026-05-30", 4, 60]]}], [["04", 2, 1], ["05", 2, 2]], "391094e757ca9a63"], "submit": [1, "wrong_answer", [{"Parcel": [[1, "2025-05-01", 1, 50], [2, "2026-05-01", 1, 50]]}], [["05", 2, 1]], "e8a520198a4056a7"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Parcel": [[1, "2026-04-03", 7, 50], [2, "2026-04-19", 7, 22], [3, "2026-05-02", 4, 20], [4, "2026-05-11", 9, 45], [5, "2026-05-30", 4, 60]]}], [["2026-04", 2, 2], ["2026-05", 2, 2]], "0991a679f671dfc1"], "submit": [2, "wrong_answer", [{"Parcel": [[1, "2026-04-03", 7, 50], [2, "2026-04-19", 7, 22], [3, "2026-05-02", 4, 20], [4, "2026-05-11", 9, 45], [5, "2026-05-30", 4, 60]]}], [["2026-04", 2, 2], ["2026-05", 2, 2]], "39d62419baeec9f8"]}},
+ "asked": true
 }

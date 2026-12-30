@@ -31,8 +31,9 @@
   "Aggregate harvests before comparing them. Use the earlier total only if the years are adjacent."
  ],
  "wrong": {"wrong_1.sql": "misread"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/yoy-growth-rate"},
+ "link": null,
  "tables": [{"name": "Harvest", "columns": [["grove", "INT"], ["yr", "INT"], ["kilos", "INT"]], "note": "Each row records a positive weight. A grove may have several rows per year. All columns are non-NULL."}],
  "columns": ["grove", "yr", "growth_pct"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Harvest": [[1, 2022, 4], [1, 2022, 2], [1, 2023, 5], [1, 2025, 7]]}], [[1, 2022, null], [1, 2023, -16.67], [1, 2025, 40]], "3c486631e6dba4c2"], "submit": [2, "wrong_answer", [{"Harvest": [[1, 2022, 2], [2, 2025, 7], [2, 2020, 6]]}], [[1, 2022, null], [2, 2020, null], [2, 2025, 16.67]], "b843643fd024aff5"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Harvest": [[1, 2022, 4], [1, 2022, 2], [1, 2023, 5], [1, 2025, 7]]}], [[1, 2022, null], [1, 2023, -16.67], [1, 2025, 40]], "3c486631e6dba4c2"], "submit": [2, "wrong_answer", [{"Harvest": [[1, 2022, 2], [2, 2025, 7], [2, 2020, 6]]}], [[1, 2022, null], [2, 2020, null], [2, 2025, 16.67]], "b843643fd024aff5"]}},
+ "asked": true
 }

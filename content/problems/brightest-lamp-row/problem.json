@@ -36,6 +36,7 @@
   "Find the largest number. Then look for the longest row of this number without a gap."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "pointer_not_moved"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 7, 7, 5, 7]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[5, 5, 3, 5]], 3, "01c583b91c411cb6"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 7, 7, 5, 7]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[5, 5, 3, 5]], 3, "01c583b91c411cb6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 7, 7, 5, 7]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[5, 5, 3, 5]], 3, "01c583b91c411cb6"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 7, 7, 5, 7]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[5, 5, 3, 5]], 3, "01c583b91c411cb6"]}},
+ "asked": true
 }

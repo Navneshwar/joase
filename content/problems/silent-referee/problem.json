@@ -37,6 +37,7 @@
   "A member can receive at most n minus one nominations. Only a member with all of them and no outgoing nomination can reach that score."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-town-judge/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, [[1, 2], [2, 1]]], 1, "b49b8574f3ed26bd"], "submit": [12, "wrong_answer", [2, [[1, 2], [2, 1]]], 1, "862da7b5556dcbc3"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, [[1, 2], [2, 1]]], 1, "b49b8574f3ed26bd"], "submit": [12, "wrong_answer", [2, [[1, 2], [2, 1]]], 1, "862da7b5556dcbc3"]}},
+ "asked": true
 }

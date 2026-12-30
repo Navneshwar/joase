@@ -1,6 +1,6 @@
 {
  "id": "sorted-squares",
- "title": "Sorted Squares",
+ "title": "Plates by Size",
  "topic": "two-pointers",
  "order": 5,
  "difficulty": "easy",
@@ -32,9 +32,10 @@
   "Compare the two ends by size without the sign. Write the larger square at the last free place and move that pointer inwards."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 977. Squares of a Sorted Array", "url": "https://leetcode.com/problems/squares-of-a-sorted-array/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-4, -1, 0, 3]], [16, 1, 0, 9], "e79eb9d9baadbb60"], "submit": [5, "wrong_answer", [[-3, -2, -1]], [9, 4, 1], "e1084d04cc10ecc1"]}},
  "method": "opposite-ends",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread", "wrong_3.py": "misread"},
  "link": null,
- "also": "odd-neighbour-gaps",
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[1, 9], 1, 8], [[1, 9]], "89171b9821fb388f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[10, 14, 60, 260, 200], 5, 100], [[10, 14], [60, 260], [260, 200]], "93af5b5f7da3f762"], "submit": [6, "wrong_answer", [[9, 1], 1, 8], [[9, 1]], "9ffb892f4ae09c45"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[10, 14, 60, 260, 200], 5, 100], [], "2062bea92c598ed6"], "submit": [4, "wrong_answer", [[1, 1], 1, 1], [], "c7891100b4666687"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[1, 9], 1, 8], [[1, 9]], "89171b9821fb388f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[10, 14, 60, 260, 200], 5, 100], [[10, 14], [60, 260], [260, 200]], "93af5b5f7da3f762"], "submit": [6, "wrong_answer", [[9, 1], 1, 8], [[9, 1]], "9ffb892f4ae09c45"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[10, 14, 60, 260, 200], 5, 100], [], "2062bea92c598ed6"], "submit": [4, "wrong_answer", [[1, 1], 1, 1], [], "c7891100b4666687"]}},
+ "asked": true
 }

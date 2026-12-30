@@ -36,6 +36,7 @@
   "Add one for a vowel before the fold. Subtract one for a vowel after it and check the final balance."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/determine-if-string-halves-are-alike/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["AEzz"], true, "73ac9bc040000cf2"], "submit": [6, "wrong_answer", ["Az"], true, "aa88db4a41048408"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["AEzz"], true, "73ac9bc040000cf2"], "submit": [6, "wrong_answer", ["Az"], true, "aa88db4a41048408"]}},
+ "asked": true
 }

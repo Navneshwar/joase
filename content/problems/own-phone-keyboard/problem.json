@@ -36,6 +36,7 @@
   "Count the letters and sort the counts from large to small. The first 8 cost 1 push each time, the next 8 cost 2, and so on."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-number-of-pushes-to-type-word-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["abcdefghii"], 12, "f96922d6966bc2c3"], "submit": [7, "wrong_answer", ["abcdefghii"], 12, "ae1587561276569e"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["abcdefghii"], 12, "f96922d6966bc2c3"], "submit": [3, "wrong_answer", ["abcdefgh"], 9, "7cb2f325af76053f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["abcdefghii"], 12, "f96922d6966bc2c3"], "submit": [7, "wrong_answer", ["abcdefghii"], 12, "ae1587561276569e"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["abcdefghii"], 12, "f96922d6966bc2c3"], "submit": [3, "wrong_answer", ["abcdefgh"], 9, "7cb2f325af76053f"]}},
+ "asked": true
 }

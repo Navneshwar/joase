@@ -36,6 +36,7 @@
   "Join both lists with zip, with the height first. Sort the pairs from large to small and take the names out again."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sort-the-people/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["Ravi", "Mia", "Tom"], [171, 180, 165]], ["Tom", "Ravi", "Mia"], "43ae505ff3aabdd1"], "submit": [2, "wrong_answer", [["a", "b"], [1, 2]], ["a", "b"], "973c11e16ccacc10"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["Al"], [150]], [150], "d8cec9a3dd898707"], "submit": [0, "wrong_answer", [["Al"], [150]], [150], "c68a4259de113966"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["Ravi", "Mia", "Tom"], [171, 180, 165]], ["Tom", "Ravi", "Mia"], "43ae505ff3aabdd1"], "submit": [2, "wrong_answer", [["a", "b"], [1, 2]], ["a", "b"], "973c11e16ccacc10"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["Al"], [150]], [150], "d8cec9a3dd898707"], "submit": [0, "wrong_answer", [["Al"], [150]], [150], "c68a4259de113966"]}},
+ "asked": true
 }

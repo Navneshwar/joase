@@ -36,6 +36,7 @@
   "Walk through the visits and keep a set. The first guest who is already in the set is the answer."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/n-repeated-element-in-size-2n-array/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[8, 3, 5, 3]], 8, "b7d576f97c3a3bd4"], "submit": [0, "wrong_answer", [[8, 3, 5, 3]], 8, "5626713735dab7fd"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[8, 3, 5, 3]], 8, "2ad322f321016852"], "submit": [9, "wrong_answer", [[8, 3, 5, 3]], 8, "0ff94656c5f79077"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[8, 3, 5, 3]], 8, "b7d576f97c3a3bd4"], "submit": [0, "wrong_answer", [[8, 3, 5, 3]], 8, "5626713735dab7fd"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[8, 3, 5, 3]], 8, "2ad322f321016852"], "submit": [9, "wrong_answer", [[8, 3, 5, 3]], 8, "0ff94656c5f79077"]}},
+ "asked": true
 }

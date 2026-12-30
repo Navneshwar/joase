@@ -37,8 +37,9 @@
   "Splice out a bin immediately when it has at most one child. For two children, find the successor and delete its original occurrence."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/delete-node-in-a-bst/"},
+ "link": null,
  "kinds": ["tree", null],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 9, null, null, 7, 11, null, 8], 6], [7, 2, 9, null, null, null, 11], "4bdf35486d1ab8a9"], "submit": [11, "wrong_answer", [[6, null, 8], 6], [], "d91932dd2ec632ad"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 9, null, null, 7, 11, null, 8], 6], [7, 2, 9, null, null, null, 11], "4bdf35486d1ab8a9"], "submit": [11, "wrong_answer", [[6, null, 8], 6], [], "d91932dd2ec632ad"]}},
+ "asked": true
 }

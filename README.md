@@ -17,7 +17,7 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 
 ![Roadmap, question, code and replay on a phone](docs/pictures/phone.webp)
 
-- **Questions**: 1,033 known interview questions (885 Python, 148 SQL) with their real names, plus 45 classics from CSES. These lists are complete: Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50.
+- **Questions**: 1,033 interview questions (885 Python, 148 SQL), each in a story of our own, plus 45 classics adapted from CSES. If time is short, start with the lists First 75, Core 150 or SQL 50.
 - **Learn**: 81 method pages with moving pictures, and a quiz: which method fits?
 - **Replay**: watch your own code or query work, step by step.
 - **Today**: a short plan for the day from your interview date, your study list, the reviews and flashcards.
@@ -33,7 +33,7 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 - **Your data**: a printable notebook of what you solved, and a copy that can be loaded again.
 - **My report**: your level, what the next one needs, and what to improve first.
 - **Hang out**: talk with the knight for fun, with a roast meter made of your real numbers.
-- **My problems**: paste a question (functions, whole classes such as LRU Cache, or SQL), or type quick notes in class and let the AI write the question.
+- **My problems**: paste a question (functions, whole classes, or SQL), or type quick notes in class and let the AI write the question.
 - **Updates**: a button in Settings gets the newest version. JOASE never looks for one by itself. [What is new](https://navneshwar.github.io/joase/#new)
 - **Help**: 62 pages, and a question box answered by the AI on your device.
 
@@ -75,10 +75,11 @@ cd backend; .venv\Scripts\python -m pytest -q                      # backend tes
 cd backend; .venv\Scripts\python -m joase_api.check_content         # every solution passes, every wrong one fails
 cd app; npm test                                                   # the real app in a browser, needs: npx playwright install chromium
 ```
-GitHub runs these checks after every push. To add questions, read `backend/tools/packs/GUIDE.md`. These tools check them:
+GitHub runs these checks after every push. To add questions, read the start of `backend/tools/build_pack.py`. These tools check them:
 ```powershell
 cd backend
 .venv\Scripts\python tools\build_pack.py          # builds new problems, each answer worked out by two solutions
+.venv\Scripts\python tools\lists.py               # picks the three study lists again
 .venv\Scripts\python tools\mutate.py report.json  # small mistakes in each solution: do the tests notice?
 .venv\Scripts\python tools\another.py candidates.json # picks and checks second solutions
 .venv\Scripts\python tools\sharpen.py report.json # adds tests for those that slipped through
@@ -98,4 +99,4 @@ The apps bring other people's work with them: Python (PSF), FastAPI and llama.cp
 
 The AI models for the PC are not part of JOASE and have their own terms. Qwen2.5-Coder 3B may only be used for non-commercial purposes ([licence](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE)).
 
-JOASE is not connected with LeetCode, NeetCode, DataLemur, GeeksforGeeks, HackerRank or CSES. All names belong to their owners. How to ask for a change or a removal: [NOTICE.md](NOTICE.md). JOASE collects no personal data: [PRIVACY.md](PRIVACY.md).
+JOASE is not connected with CSES, with any other practice website or with any company. How to ask for a change or a removal: [NOTICE.md](NOTICE.md). JOASE collects no personal data: [PRIVACY.md](PRIVACY.md).

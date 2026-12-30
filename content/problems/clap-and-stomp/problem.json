@@ -36,6 +36,7 @@
   "Add Clap if 3 divides the number and Stomp if 5 does. If the word is still empty, use the number itself."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/fizz-buzz/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [5], ["1", "2", "Clap", "4"], "07ffc18023c2e931"], "submit": [0, "wrong_answer", [5], ["1", "2", "Clap", "4"], "fefcfa3adf96c7bd"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [15], ["1", "2", "Clap", "4", "Stomp", "Clap", "7", "8", "Clap", "Stomp", "11", "Clap", "13", "14", "Clap"], "a2f7ad3b4df492f4"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [5], ["1", "2", "Clap", "4"], "07ffc18023c2e931"], "submit": [0, "wrong_answer", [5], ["1", "2", "Clap", "4"], "fefcfa3adf96c7bd"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [15], ["1", "2", "Clap", "4", "Stomp", "Clap", "7", "8", "Clap", "Stomp", "11", "Clap", "13", "14", "Clap"], "a2f7ad3b4df492f4"]}},
+ "asked": true
 }

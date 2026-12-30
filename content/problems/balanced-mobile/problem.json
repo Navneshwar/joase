@@ -32,11 +32,12 @@
   "Let each node return its number of floors, or -1 if it is out of balance or one of its children reported -1."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 110. Balanced Binary Tree", "url": "https://leetcode.com/problems/balanced-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[1, 2, 2, 3, null, null, 3, 4, null, null, 4]], true, "5e8ddd626d6cf2c7"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

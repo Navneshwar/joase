@@ -31,9 +31,10 @@
   "Walk through the seats. Swap each passenger into the first free place and move that place one step on."
  ],
  "wrong": {"wrong_1.py": "pointer_not_moved"},
- "link": {"title": "Similar on LeetCode: 283. Move Zeroes", "url": "https://leetcode.com/problems/move-zeroes/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 4, 0, 1, 7]], [0, 4, 0, 1, 7], "3bc7c5ec69d3167f"], "submit": [4, "wrong_answer", [[0, 1]], [0, 1], "806647611b9a878d"]}},
  "method": "rewrite-in-place",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

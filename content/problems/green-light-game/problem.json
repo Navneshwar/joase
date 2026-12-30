@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_order"},
  "link": null,
- "also": "green-light-game",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[1, 1], [1, 1]]], 4, "0dd843c2d6ef1578"], "submit": [4, "wrong_answer", [[[1]]], 1, "988d09f367023d17"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 0, 1, 1], [1, 0, 0, 1], [0, 0, 0, 0], [1, 0, 1, 1]]], 5, "b640b2a698579644"], "submit": [9, "wrong_answer", [[[1, 0, 1, 1], [1, 0, 0, 1], [0, 0, 0, 0], [1, 0, 1, 1]]], 5, "f2289887b6a86a03"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[1, 1], [1, 1]]], 4, "0dd843c2d6ef1578"], "submit": [4, "wrong_answer", [[[1]]], 1, "988d09f367023d17"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 0, 1, 1], [1, 0, 0, 1], [0, 0, 0, 0], [1, 0, 1, 1]]], 5, "b640b2a698579644"], "submit": [9, "wrong_answer", [[[1, 0, 1, 1], [1, 0, 0, 1], [0, 0, 0, 0], [1, 0, 1, 1]]], 5, "f2289887b6a86a03"]}},
+ "asked": true
 }

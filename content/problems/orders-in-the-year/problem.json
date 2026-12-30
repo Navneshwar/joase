@@ -30,8 +30,9 @@
   "Use LEFT JOIN with the year inside ON. Then readers without a match stay, with NULL. `COUNT(o.id)` does not count NULL, so it gives 0."
  ],
  "wrong": {"wrong_1.sql": "wrong_join", "wrong_2.sql": "missed_null"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/market-analysis-i/"},
+ "link": null,
  "tables": [{"name": "Reader", "columns": [["id", "INT"], ["joined", "TEXT"]], "note": "`id` is unique."}, {"name": "BookOrder", "columns": [["id", "INT"], ["day", "TEXT"], ["reader_id", "INT"]], "note": "`id` is unique."}],
  "columns": ["id", "joined", "orders"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Reader": [[3, "2024-05-06"], [5, "2025-11-20"], [8, "2026-03-02"]], "BookOrder": [[1, "2026-04-01", 8], [2, "2025-12-30", 5], [3, "2026-04-09", 3], [4, "2026-07-15", 8]]}], [[3, "2024-05-06", 1], [8, "2026-03-02", 2]], "f14bc89bb5d3b83d"], "submit": [2, "wrong_answer", [{"Reader": [[1, "2026-01-01"]], "BookOrder": []}], [], "9f0dcc7c043ebd6a"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Reader": [[3, "2024-05-06"], [5, "2025-11-20"], [8, "2026-03-02"]], "BookOrder": [[1, "2026-04-01", 8], [2, "2025-12-30", 5], [3, "2026-04-09", 3], [4, "2026-07-15", 8]]}], [[3, "2024-05-06", 1], [5, "2025-11-20", 1], [8, "2026-03-02", 2]], "d4f615562f52bf9e"], "submit": [2, "wrong_answer", [{"Reader": [[1, "2026-01-01"]], "BookOrder": []}], [[1, "2026-01-01", 1]], "66a5ce48cf445a65"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Reader": [[3, "2024-05-06"], [5, "2025-11-20"], [8, "2026-03-02"]], "BookOrder": [[1, "2026-04-01", 8], [2, "2025-12-30", 5], [3, "2026-04-09", 3], [4, "2026-07-15", 8]]}], [[3, "2024-05-06", 1], [8, "2026-03-02", 2]], "f14bc89bb5d3b83d"], "submit": [2, "wrong_answer", [{"Reader": [[1, "2026-01-01"]], "BookOrder": []}], [], "9f0dcc7c043ebd6a"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Reader": [[3, "2024-05-06"], [5, "2025-11-20"], [8, "2026-03-02"]], "BookOrder": [[1, "2026-04-01", 8], [2, "2025-12-30", 5], [3, "2026-04-09", 3], [4, "2026-07-15", 8]]}], [[3, "2024-05-06", 1], [5, "2025-11-20", 1], [8, "2026-03-02", 2]], "d4f615562f52bf9e"], "submit": [2, "wrong_answer", [{"Reader": [[1, "2026-01-01"]], "BookOrder": []}], [[1, "2026-01-01", 1]], "66a5ce48cf445a65"]}},
+ "asked": true
 }

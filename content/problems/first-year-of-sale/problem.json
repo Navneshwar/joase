@@ -30,8 +30,9 @@
   "A subquery in WHERE can look at the current row outside. It finds the smallest year for this toy. GROUP BY alone would merge rows that you still need."
  ],
  "wrong": {"wrong_1.sql": "wrong_group", "wrong_2.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/product-sales-analysis-iii/"},
+ "link": null,
  "tables": [{"name": "YearSale", "columns": [["id", "INT"], ["toy_id", "INT"], ["year", "INT"], ["units", "INT"], ["price", "INT"]], "note": "`id` and `year` together are unique. A toy can have several rows in one year."}],
  "columns": ["toy_id", "first_year", "units", "price"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"YearSale": [[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]]}], [[30, 2024, 5, 12], [41, 2026, 7, 25]], "06d0e1c7eb973ae3"], "submit": [3, "wrong_answer", [{"YearSale": [[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]]}], [[30, 2024, 5, 12], [41, 2026, 7, 25]], "71f10ab74dd28d28"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"YearSale": [[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]]}], [[30, 2024, 5, 12], [30, 2024, 8, 11]], "4b792636f1db0274"], "submit": [3, "wrong_answer", [{"YearSale": [[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]]}], [[30, 2024, 5, 12], [30, 2024, 8, 11]], "04e51996c0fd4877"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"YearSale": [[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]]}], [[30, 2024, 5, 12], [41, 2026, 7, 25]], "06d0e1c7eb973ae3"], "submit": [3, "wrong_answer", [{"YearSale": [[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]]}], [[30, 2024, 5, 12], [41, 2026, 7, 25]], "71f10ab74dd28d28"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"YearSale": [[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]]}], [[30, 2024, 5, 12], [30, 2024, 8, 11]], "4b792636f1db0274"], "submit": [3, "wrong_answer", [{"YearSale": [[1, 30, 2024, 5, 12], [2, 30, 2024, 8, 11], [3, 30, 2025, 9, 12], [4, 41, 2026, 7, 25]]}], [[30, 2024, 5, 12], [30, 2024, 8, 11]], "04e51996c0fd4877"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "If the sum is too small, move the left finger up. If it is too large, move the right finger down. Every move rules out one item for good."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 3], 6], [0, 1], "29a869b3ac99351a"], "submit": [0, "wrong_answer", [[3, 3], 6], [0, 1], "d967153a5e9e80fb"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3], 6], [1, 1], "a53a3126a7bcb25a"], "submit": [11, "wrong_answer", [[3, 3], 6], [1, 1], "480faf50e046fd0a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 3], 6], [0, 1], "29a869b3ac99351a"], "submit": [0, "wrong_answer", [[3, 3], 6], [0, 1], "d967153a5e9e80fb"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3], 6], [1, 1], "a53a3126a7bcb25a"], "submit": [11, "wrong_answer", [[3, 3], 6], [1, 1], "480faf50e046fd0a"]}},
+ "asked": true
 }

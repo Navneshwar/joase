@@ -37,6 +37,7 @@
   "Repeat: work out the sum without carries and the carries, then add these two the same way, until no carry is left. Python's numbers have no fixed length, so cut everything to 32 binary digits. If the highest digit is 1, the result is negative."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-two-integers/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [0, -7], 4294967289, "2ff08bb33b0c720a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [5, 3], 7, "d87ef52a1448e926"], "submit": [4, "wrong_answer", [5, 3], 7, "7dc130140312ebf8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [0, -7], 4294967289, "2ff08bb33b0c720a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [5, 3], 7, "d87ef52a1448e926"], "submit": [4, "wrong_answer", [5, 3], 7, "7dc130140312ebf8"]}},
+ "asked": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "edit-distance",
- "title": "Edit Distance",
+ "title": "From One Word to the Other",
  "topic": "dynamic-programming",
  "order": 11,
  "difficulty": "medium",
@@ -37,5 +37,5 @@
  "method": "two-text-dp",
  "time": "O(n · m)",
  "space": "O(m)",
- "also": "edit-distance"
+ "asked": true
 }

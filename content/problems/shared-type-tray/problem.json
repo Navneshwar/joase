@@ -36,6 +36,7 @@
   "Intersect the counts using the smaller count for each letter. Expand the final counts into tiles."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-common-characters/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["spool", "loops", "pool"]], ["p", "o", "l"], "19d1bd1dea648648"], "submit": [8, "wrong_answer", [["tattoo"]], ["t", "a", "o"], "a26799abe7852fb5"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["spool", "loops", "pool"]], ["p", "o", "l"], "19d1bd1dea648648"], "submit": [8, "wrong_answer", [["tattoo"]], ["t", "a", "o"], "a26799abe7852fb5"]}},
+ "asked": true
 }

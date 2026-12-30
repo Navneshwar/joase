@@ -36,6 +36,7 @@
   "Turn each tune into its list of steps, taken modulo 26 because z leads to a. Tunes with the same length and the same steps belong together. Use the steps as a dictionary key."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/group-shifted-strings/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["abc", "xyz", "az", "ba", "k"]], [["abc", "xyz"], ["az"], ["ba"], ["k"]], "66b5e4c7815cb007"], "submit": [7, "wrong_answer", [["ab", "za", "ac"]], [["ab"], ["za"], ["ac"]], "28272a8180d017a0"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["abc", "xyz", "az", "ba", "k"]], [["abc", "xyz"], ["az"], ["ba"], ["k"]], "66b5e4c7815cb007"], "submit": [7, "wrong_answer", [["ab", "za", "ac"]], [["ab"], ["za"], ["ac"]], "28272a8180d017a0"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Two running totals with the same remainder have a multiple of the size between them. Store the first day each remainder appeared and check that at least two days lie between. The empty start has remainder 0."
  ],
  "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/continuous-subarray-sum/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[0, 0], 7], false, "ecd17fcf1af127bd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 1], 6], true, "73ac9bc040000cf2"], "submit": [8, "wrong_answer", [[6], 6], true, "7df7577b44626bbd"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[0, 0], 7], false, "ecd17fcf1af127bd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 1], 6], true, "73ac9bc040000cf2"], "submit": [8, "wrong_answer", [[6], 6], true, "7df7577b44626bbd"]}},
+ "asked": true
 }

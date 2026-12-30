@@ -37,6 +37,7 @@
   "Every later position has two choices. Subtract whole blocks until the requested rank falls inside one, then choose its next mark."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3, 4], "bab", "3eb1c642ed41a624"], "submit": [3, "wrong_answer", [3, 4], "bab", "f95d6469994549c7"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3, 4], "bab", "3eb1c642ed41a624"], "submit": [3, "wrong_answer", [3, 4], "bab", "f95d6469994549c7"]}},
+ "asked": true
 }

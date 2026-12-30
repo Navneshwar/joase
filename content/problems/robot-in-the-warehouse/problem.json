@@ -37,6 +37,7 @@
   "Put the boxes into a set. Walk one step at a time and stop in front of a box. After each command compare the distance with the largest one so far."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/walking-robot-simulation/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, -1, -1, 5], []], 0, "32fdbaeb1dd712a6"], "submit": [9, "wrong_answer", [[5, -1, -1, 5], []], 0, "0132128d9dad055b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, -1, 4, -2, 2], [[2, 3]]], 10, "979fd4157a7b230b"], "submit": [8, "wrong_answer", [[3, -1, 4, -2, 2], [[2, 3]]], 10, "eab6e95b33bd1cb8"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, -1, -1, 5], []], 0, "32fdbaeb1dd712a6"], "submit": [9, "wrong_answer", [[5, -1, -1, 5], []], 0, "0132128d9dad055b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, -1, 4, -2, 2], [[2, 3]]], 10, "979fd4157a7b230b"], "submit": [8, "wrong_answer", [[3, -1, 4, -2, 2], [[2, 3]]], 10, "eab6e95b33bd1cb8"]}},
+ "asked": true
 }

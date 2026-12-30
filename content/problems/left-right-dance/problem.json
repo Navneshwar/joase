@@ -37,6 +37,7 @@
   "Count L as +1 and R as -1. Each time the sum is 0, a part can end. Cutting early never hurts, because the rest is balanced again."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/split-a-string-in-balanced-strings/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", ["LRLR"], 3, "3976a6a8ee0b5552"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["LLRRRL"], 5, "11a2695d8b81283e"], "submit": [1, "wrong_answer", ["LR"], 2, "7da6556512ce84bf"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", ["LRLR"], 3, "3976a6a8ee0b5552"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["LLRRRL"], 5, "11a2695d8b81283e"], "submit": [1, "wrong_answer", ["LR"], 2, "7da6556512ce84bf"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "For each row add up the widths to get the place of every gap. Count how many rows have a gap at each place. The answer is the number of rows minus the highest count."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/brick-wall/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[4], [4]]], 0, "026f44eb2e9ba3f2"], "submit": [2, "wrong_answer", [[[5]]], 0, "1bc78df692e7ebff"]}, "wrong_2.py": {"run": [1, "error", [[[4], [4]]], null, "3f83d95d43356758"], "submit": [10, "error", [[[5]]], null, "0773debf49ff2d32"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[4], [4]]], 0, "026f44eb2e9ba3f2"], "submit": [2, "wrong_answer", [[[5]]], 0, "1bc78df692e7ebff"]}, "wrong_2.py": {"run": [1, "error", [[[4], [4]]], null, "3f83d95d43356758"], "submit": [10, "error", [[[5]]], null, "0773debf49ff2d32"]}},
+ "asked": true
 }

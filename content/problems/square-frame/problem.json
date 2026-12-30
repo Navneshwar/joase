@@ -32,9 +32,10 @@
   "The side is a quarter of the total. Place the longest sticks first. Try each side with enough room, go on, and take the stick back if it does not work out."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 473. Matchsticks to Square", "url": "https://leetcode.com/problems/matchsticks-to-square/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5, 5, 5, 4]], true, "f1483dae6407968a"], "submit": [9, "wrong_answer", [[5, 5, 5, 5, 4]], true, "6059da8b26fde8ad"]}},
  "method": "constraint-search",
  "time": "O(4ⁿ)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

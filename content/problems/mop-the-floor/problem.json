@@ -35,6 +35,7 @@
   "For each sum of row and column, collect the tiles on that diagonal from top to bottom. Read the even diagonals backwards."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/diagonal-traverse/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[1, 2], [3, 4], [5, 6]]], [1, 3, 2, 4, 5, 6], "71adbb82f32f94f9"], "submit": [3, "wrong_answer", [[[17, 69], [32, 38]]], [17, 32, 69, 38], "cb443fcb1d239f8f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[1, 2], [3, 4], [5, 6]]], [1, 3, 2, 4, 5, 6], "71adbb82f32f94f9"], "submit": [3, "wrong_answer", [[[17, 69], [32, 38]]], [17, 32, 69, 38], "cb443fcb1d239f8f"]}},
+ "asked": true
 }

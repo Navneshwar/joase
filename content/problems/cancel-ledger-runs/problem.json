@@ -38,8 +38,9 @@
   "Walk again from a dummy zero. At each surviving prefix, skip to the successor of its last matching total to remove the longest possible run there."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 3, -5, 4, 1]], [2, 3, -5, 4, 1], "30b4cf4b006f75d7"], "submit": [5, "wrong_answer", [[0, 0, 0]], [0], "67e98c8039014401"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 3, -5, 4, 1]], [2, 3, -5, 4, 1], "30b4cf4b006f75d7"], "submit": [5, "wrong_answer", [[0, 0, 0]], [0], "67e98c8039014401"]}},
+ "asked": true
 }

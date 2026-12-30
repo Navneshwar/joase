@@ -36,7 +36,8 @@
   "Keep one crate per stop, then pass the net balance up. Its absolute value counts the moves across that edge."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/distribute-coins-in-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 0, 3]], 1, "1dc9faa8827ee02c"], "submit": [7, "wrong_answer", [[0, 0, 3]], 1, "4c1887f3bb8c6e84"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 0, 3]], 1, "1dc9faa8827ee02c"], "submit": [7, "wrong_answer", [[0, 0, 3]], 1, "4c1887f3bb8c6e84"]}},
+ "asked": true
 }

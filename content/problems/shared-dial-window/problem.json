@@ -37,6 +37,7 @@
   "Track the largest current setting and heap-order the smallest ones. After recording a window, advance a channel holding its low end."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[2, 8], [4, 10], [3, 9]]], [8, 10], "16ddeceed2e900e9"], "submit": [11, "wrong_answer", [[[2, 8], [4, 10], [3, 9]]], [8, 10], "fafc41e78d042be1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[2, 8], [4, 10], [3, 9]]], [8, 10], "16ddeceed2e900e9"], "submit": [11, "wrong_answer", [[[2, 8], [4, 10], [3, 9]]], [8, 10], "fafc41e78d042be1"]}},
+ "asked": true
 }

@@ -33,9 +33,10 @@
   "Number the boxes from 0 across all shelves. Position p is on shelf p divided by the width, at the remainder. Then search as usual."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 74. Search a 2D Matrix", "url": "https://leetcode.com/problems/search-a-2d-matrix/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[[5]], 5], false, "db6efd72aeeed115"]}},
  "method": "binary-search",
  "time": "O(log(rows · columns))",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

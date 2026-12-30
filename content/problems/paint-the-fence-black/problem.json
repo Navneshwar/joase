@@ -37,6 +37,7 @@
   "Slide a window of k boards along the fence and keep the number of white ones. The smallest number is the answer."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["WWB", 1], 1, "c6fbbacd848c3681"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["WBBWWBWB", 4], 0, "d501047485906ffa"], "submit": [8, "wrong_answer", ["WBBWWBWB", 4], 0, "24a74bcf1fc8ab78"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["WWB", 1], 1, "c6fbbacd848c3681"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["WBBWWBWB", 4], 0, "d501047485906ffa"], "submit": [8, "wrong_answer", ["WBBWWBWB", 4], 0, "24a74bcf1fc8ab78"]}},
+ "asked": true
 }

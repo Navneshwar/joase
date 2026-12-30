@@ -36,6 +36,7 @@
   "Count the magnets once. For each word count its letters and compare. Add the length if nothing is missing."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["zoo"], "zo"], 3, "17986914b3b458f6"], "submit": [5, "wrong_answer", [["aa"], "a"], 2, "16699a25a93a5d63"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["tea", "eat", "tree", "at"], "aet"], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [["ab", "ba"], "ab"], 2, "e5b0ed7534c8359c"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["zoo"], "zo"], 3, "17986914b3b458f6"], "submit": [5, "wrong_answer", [["aa"], "a"], 2, "16699a25a93a5d63"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["tea", "eat", "tree", "at"], "aet"], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [["ab", "ba"], "ab"], 2, "e5b0ed7534c8359c"]}},
+ "asked": true
 }

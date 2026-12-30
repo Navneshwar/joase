@@ -36,7 +36,8 @@
   "A left step can continue with the right-first length at its child. Keep the best length found anywhere."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 3, null, 4, null, null, 5, 6]], 2, "4668d0b70e7b0bf4"], "submit": [8, "wrong_answer", [[2, 2, 2, 2]], 2, "9dfad7c236fa3e91"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 3, null, 4, null, null, 5, 6]], 2, "4668d0b70e7b0bf4"], "submit": [8, "wrong_answer", [[2, 2, 2, 2]], 2, "9dfad7c236fa3e91"]}},
+ "asked": true
 }

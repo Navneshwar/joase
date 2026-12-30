@@ -36,6 +36,7 @@
   "For each row, count how many lit windows stand on top of each other up to there. Then solve the billboard problem for these heights with a stack. The best result of all rows is the answer."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximal-rectangle/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[[1, 1, 0, 0], [1, 0, 1, 1], [1, 1, 1, 1], [1, 1, 0, 1]]], 8, "7ec5e57245c42ce3"]}, "wrong_2.py": {"run": null, "submit": [5, "wrong_answer", [[[1]]], 0, "11505512fb3dcd96"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[[1, 1, 0, 0], [1, 0, 1, 1], [1, 1, 1, 1], [1, 1, 0, 1]]], 8, "7ec5e57245c42ce3"]}, "wrong_2.py": {"run": null, "submit": [5, "wrong_answer", [[[1]]], 0, "11505512fb3dcd96"]}},
+ "asked": true
 }

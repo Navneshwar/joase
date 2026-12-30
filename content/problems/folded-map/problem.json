@@ -37,6 +37,7 @@
   "Write a function for a square with a given corner and size. A single field is its number. Otherwise fold the four quarters. If all four give the same number, return this number, else the list of four."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/construct-quad-tree/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [0, 1]]], [1, 0, 1, 1], "1d98df27001ee1e0"], "submit": [4, "wrong_answer", [[[1, 1], [0, 1]]], [1, 0, 1, 1], "e0cfe261443ac9a9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 1], [1, 1]]], [1, 1, 1, 1], "4496b305e6148ca0"], "submit": [7, "wrong_answer", [[[1, 1], [1, 1]]], [1, 1, 1, 1], "c30677c5e821c309"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [0, 1]]], [1, 0, 1, 1], "1d98df27001ee1e0"], "submit": [4, "wrong_answer", [[[1, 1], [0, 1]]], [1, 0, 1, 1], "e0cfe261443ac9a9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 1], [1, 1]]], [1, 1, 1, 1], "4496b305e6148ca0"], "submit": [7, "wrong_answer", [[[1, 1], [1, 1]]], [1, 1, 1, 1], "c30677c5e821c309"]}},
+ "asked": true
 }

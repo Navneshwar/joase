@@ -32,9 +32,10 @@
   "For each number, both new values come from the same three options: the number alone, times the old largest, times the old smallest."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 152. Maximum Product Subarray", "url": "https://leetcode.com/problems/maximum-product-subarray/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-2, 3, -4]], 3, "17986914b3b458f6"], "submit": [7, "wrong_answer", [[-2, 3, -4]], 3, "8d1ab3a830ecfc97"]}},
  "method": "kadane",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

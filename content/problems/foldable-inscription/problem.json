@@ -37,6 +37,7 @@
   "Keep one row of interval lengths. Save the old diagonal entry before overwriting it so a matching pair can surround that inner result."
  ],
  "wrong": {"wrong_1.py": "wrong_structure"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-palindromic-subsequence/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", ["aaaaa"], 9, "4cbed319184e8f41"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", ["aaaaa"], 9, "4cbed319184e8f41"]}},
+ "asked": true
 }

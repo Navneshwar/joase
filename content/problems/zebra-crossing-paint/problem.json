@@ -37,6 +37,7 @@
   "Count how many places differ from 0101 and so on. The number for the other text is the length minus this count. Take the smaller one."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-changes-to-make-alternating-binary-string/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["10"], 2, "73b9537ad28bf72c"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", ["1111"], 3, "97714e1d742805a2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["10"], 2, "73b9537ad28bf72c"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", ["1111"], 3, "97714e1d742805a2"]}},
+ "asked": true
 }

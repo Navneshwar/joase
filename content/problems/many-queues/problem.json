@@ -34,9 +34,10 @@
   "Put the front of each queue in a min heap, with the queue's number to break ties. Take the lowest, add it to the result, and push the next person from the same queue."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 23. Merge k Sorted Lists", "url": "https://leetcode.com/problems/merge-k-sorted-lists/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "error", [[[], [4]]], null, "3f83d95d43356758"], "submit": [7, "error", [[[], [4]]], null, "5f646438f140c663"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[], [4]]], [0, 4], "8ce61e455cd16d2a"], "submit": [0, "wrong_answer", [[]], [0], "a8e3555c0594a2f7"]}},
  "method": "k-way-merge",
  "time": "O(n log k)",
- "space": "O(k)"
+ "space": "O(k)",
+ "asked": true
 }

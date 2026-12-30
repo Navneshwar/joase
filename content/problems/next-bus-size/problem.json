@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "missed_empty"},
  "link": null,
- "also": "next-bus-size",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[36, 38, 38, 41, 44], 38], 38, "026e3b2aae32ea17"], "submit": [11, "wrong_answer", [[36, 38, 38, 41, 44], 38], 38, "14881e9423e4bccd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[36, 40], 40], 36, "b9fa354a70af2e1a"], "submit": [11, "wrong_answer", [[5], 9], 5, "109461855c9d2158"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[36, 38, 38, 41, 44], 38], 38, "026e3b2aae32ea17"], "submit": [11, "wrong_answer", [[36, 38, 38, 41, 44], 38], 38, "14881e9423e4bccd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[36, 40], 40], 36, "b9fa354a70af2e1a"], "submit": [11, "wrong_answer", [[5], 9], 5, "109461855c9d2158"]}},
+ "asked": true
 }

@@ -31,11 +31,12 @@
   "Pass the largest number so far to the children. A node counts if its value is at least that number."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 1448. Count Good Nodes in Binary Tree", "url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [[7, 6, 2, 2, -3, -4, -3, null, null, null, null, null, 6]], 2, "c9d9616cf7041ed1"]}},
  "method": "tree-depth-first",
  "time": "O(n)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

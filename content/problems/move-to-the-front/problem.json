@@ -43,6 +43,6 @@
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
  "link": null,
- "also": "move-to-the-front",
- "signs": {"wrong_1.py": {"run": [2, "wrong_answer", ["cat", "dog"], 3, "17986914b3b458f6"], "submit": [14, "wrong_answer", ["a", "b"], 1, "4265d3940509b833"]}, "wrong_2.py": {"run": [2, "wrong_answer", ["trace", "crtae"], 3, "b8cc66cc9f3bb35c"], "submit": [8, "wrong_answer", ["ab", "ba"], 2, "dcbbf4ca3ac31c9b"]}}
+ "signs": {"wrong_1.py": {"run": [2, "wrong_answer", ["cat", "dog"], 3, "17986914b3b458f6"], "submit": [14, "wrong_answer", ["a", "b"], 1, "4265d3940509b833"]}, "wrong_2.py": {"run": [2, "wrong_answer", ["trace", "crtae"], 3, "b8cc66cc9f3bb35c"], "submit": [8, "wrong_answer", ["ab", "ba"], 2, "dcbbf4ca3ac31c9b"]}},
+ "asked": true
 }

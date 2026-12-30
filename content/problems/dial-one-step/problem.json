@@ -36,6 +36,7 @@
   "If you repeat the list in the same order, the join changes several lamps. Backwards, the pattern at the join is the same except for the new lamp."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/gray-code/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2], [0, 1, 2, 3], "72af0626f9e0c2bc"], "submit": [2, "wrong_answer", [2], [0, 1, 2, 3], "ce73fcc8a792bf15"]}, "wrong_2.py": {"run": [0, "wrong_answer", [2], [0, 2, 6, 4], "cb590d3e4ce133ce"], "submit": [1, "wrong_answer", [2], [0, 2, 6, 4], "6131f069b2d0c509"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2], [0, 1, 2, 3], "72af0626f9e0c2bc"], "submit": [2, "wrong_answer", [2], [0, 1, 2, 3], "ce73fcc8a792bf15"]}, "wrong_2.py": {"run": [0, "wrong_answer", [2], [0, 2, 6, 4], "cb590d3e4ce133ce"], "submit": [1, "wrong_answer", [2], [0, 2, 6, 4], "6131f069b2d0c509"]}},
+ "asked": true
 }

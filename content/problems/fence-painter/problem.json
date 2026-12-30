@@ -37,10 +37,11 @@
   "Search speeds from 1 to the longest fence. For the middle speed, add up the hours for each fence, rounding each up to a whole hour. If the total fits, try slower but keep this speed. If not, go faster."
  ],
  "wrong": {"wrong_1.py": "too_slow", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode: 875. Koko Eating Bananas", "url": "https://leetcode.com/problems/koko-eating-bananas/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [9, "timeout", [[987654321987], 2], null, null]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 7, 10], 3], 7, "527bae6fa94b0316"], "submit": [10, "wrong_answer", [[23, 21], 3], 15, "d120ad99037bda19"]}},
  "method": "search-the-answer",
  "time": "O(n log(largest))",
  "space": "O(1)",
- "constraints": ["1 <= len(fences) <= 9", "1 <= fences[i] <= 1000000000000", "1 <= hours <= 52"]
+ "constraints": ["1 <= len(fences) <= 9", "1 <= fences[i] <= 1000000000000", "1 <= hours <= 52"],
+ "asked": true
 }

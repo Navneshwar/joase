@@ -37,6 +37,7 @@
   "Keep one entry per nonempty remaining row. After removing a sample, push its right neighbor if present."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[-3, 0], [4, 9]], 4], 4, "1f7111b3321414ef"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[-3, 0], [4, 9]], 4], 4, "1f7111b3321414ef"]}},
+ "asked": true
 }

@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
  "link": null,
- "also": "few-vowels-in-a-row",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, 1], 441, "725d4d1888155227"], "submit": [3, "wrong_answer", [2, 1], 441, "8f72e18346cee9f0"]}, "wrong_2.py": {"run": [0, "wrong_answer", [2, 1], 676, "361620bcbd69b51e"], "submit": [3, "wrong_answer", [2, 1], 676, "2a5d1272d474e5e6"]}, "wrong_3.py": {"run": [1, "wrong_answer", [2, 1], 546, "4de6a44655a0db59"], "submit": [4, "wrong_answer", [2, 1], 546, "2fb70fe9b1f86261"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, 1], 441, "725d4d1888155227"], "submit": [3, "wrong_answer", [2, 1], 441, "8f72e18346cee9f0"]}, "wrong_2.py": {"run": [0, "wrong_answer", [2, 1], 676, "361620bcbd69b51e"], "submit": [3, "wrong_answer", [2, 1], 676, "2a5d1272d474e5e6"]}, "wrong_3.py": {"run": [1, "wrong_answer", [2, 1], 546, "4de6a44655a0db59"], "submit": [4, "wrong_answer", [2, 1], 546, "2fb70fe9b1f86261"]}},
+ "asked": true
 }

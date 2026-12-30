@@ -37,6 +37,7 @@
   "There are (n + 1) // 2 even places and n // 2 odd places. The answer is 5 to the first power times 4 to the second. Use fast powers: square the base and halve the exponent."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-good-numbers/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3], 20, "b498f1ae10f93c16"], "submit": [7, "wrong_answer", [3], 20, "423c74cf971a9edd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [3], 80, "99209bb033396598"], "submit": [7, "wrong_answer", [3], 80, "d6ff7f4554f287ca"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3], 20, "b498f1ae10f93c16"], "submit": [7, "wrong_answer", [3], 20, "423c74cf971a9edd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [3], 80, "99209bb033396598"], "submit": [7, "wrong_answer", [3], 80, "d6ff7f4554f287ca"]}},
+ "asked": true
 }

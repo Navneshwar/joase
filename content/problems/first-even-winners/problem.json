@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread", "wrong_3.py": "wrong_order"},
  "link": null,
- "also": "first-even-winners",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, -4, 12, 0, 6, 3, 2], 2], [12, 0], "0dd8cae55a52aad4"], "submit": [11, "wrong_answer", [[0, 2], 1], [0], "b221574cab1b273b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[7, -4, 12, 0, 6, 3, 2], 2], [-4, 12], "651570453325c935"], "submit": [5, "wrong_answer", [[0, 2], 1], [0], "a9ef1fbd79c5003d"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[7, -4, 12, 0, 6, 3, 2], 2], [2, 6], "a9ab8f519d8f9081"], "submit": [7, "wrong_answer", [[10, 8, 6, 4], 3], [4, 6, 8], "867c1f3bdd2c0d42"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[7, -4, 12, 0, 6, 3, 2], 2], [12, 0], "0dd8cae55a52aad4"], "submit": [11, "wrong_answer", [[0, 2], 1], [0], "b221574cab1b273b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[7, -4, 12, 0, 6, 3, 2], 2], [-4, 12], "651570453325c935"], "submit": [5, "wrong_answer", [[0, 2], 1], [0], "a9ef1fbd79c5003d"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[7, -4, 12, 0, 6, 3, 2], 2], [2, 6], "a9ab8f519d8f9081"], "submit": [7, "wrong_answer", [[10, 8, 6, 4], 3], [4, 6, 8], "867c1f3bdd2c0d42"]}},
+ "asked": true
 }

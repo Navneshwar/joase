@@ -38,6 +38,7 @@
   "Start a new empty text at every opening bracket. At a closing bracket take the top text off, turn it round and add it to the text below."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["(tac)"], "tac", "92c0fd61981d3951"], "submit": [6, "wrong_answer", ["(tac)"], "tac", "a469828bd3d0a050"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["a(bc(de)f)g"], "abcedfg", "aa95e65ff430d72d"], "submit": [6, "wrong_answer", ["((ab))"], "ba", "815a25ed94af1439"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["(tac)"], "tac", "92c0fd61981d3951"], "submit": [6, "wrong_answer", ["(tac)"], "tac", "a469828bd3d0a050"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["a(bc(de)f)g"], "abcedfg", "aa95e65ff430d72d"], "submit": [6, "wrong_answer", ["((ab))"], "ba", "815a25ed94af1439"]}},
+ "asked": true
 }

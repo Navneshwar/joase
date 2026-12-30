@@ -37,7 +37,8 @@
   "Visit each child before recording its parent. Start with the left child at every fork."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 4, 6, null, 1]], [6, 1, 4, 8], "f4bf1ea343c715ef"], "submit": [8, "wrong_answer", [[7, 5, 9]], [9, 5, 7], "1d633360955e9d12"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 4, 6, null, 1]], [6, 1, 4, 8], "f4bf1ea343c715ef"], "submit": [8, "wrong_answer", [[7, 5, 9]], [9, 5, 7], "1d633360955e9d12"]}},
+ "asked": true
 }

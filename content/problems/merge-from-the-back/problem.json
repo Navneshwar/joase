@@ -32,9 +32,10 @@
   "Compare the last book of each group. Put the taller one at the last open place and move back in that group. Stop when no new books are left."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 88. Merge Sorted Array", "url": "https://leetcode.com/problems/merge-sorted-array/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[9, 0], 1, [6]], [9, 9], "4951145e366f6dcc"]}},
  "method": "merge-sorted",
  "time": "O(n + m)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

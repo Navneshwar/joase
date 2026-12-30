@@ -3,7 +3,7 @@
  "title": "K-th Tallest",
  "topic": "heap",
  "order": 2,
- "difficulty": "easy",
+ "difficulty": "medium",
  "statement": "Return the `k`-th largest height. Equal heights count separately. Sorting everything works, but try to keep only `k` numbers in memory.",
  "examples": [
   {"input": [[170, 155, 180, 162], 2], "output": 170, "why": "180 is first, 170 second."},
@@ -32,9 +32,10 @@
   "Use a min heap of size k. Push each height and remove the lowest when there are too many. At the end the lowest one is the k-th tallest."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 215. Kth Largest Element in an Array", "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[170, 155, 180, 162], 2], 180, "0cd1ef6c19a6ae9f"], "submit": [2, "error", [[72, 26], 1], null, "5ec2593920a9c7f7"]}},
  "method": "top-k",
  "time": "O(n log k)",
- "space": "O(k)"
+ "space": "O(k)",
+ "asked": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "increasing-subsequence",
- "title": "Increasing Subsequence",
+ "title": "The Longest Climb",
  "topic": "binary-search",
  "order": 12,
  "difficulty": "medium",
@@ -37,5 +37,5 @@
  "method": "binary-search",
  "time": "O(n log n)",
  "space": "O(n)",
- "also": "longest-increasing-subsequence"
+ "asked": true
 }

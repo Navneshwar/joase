@@ -38,6 +38,7 @@
   "Make a list of yes for all numbers below n. For each number that is still yes, starting with 2, set its multiples to no, beginning with its square. Count what remains. This is the sieve of Eratosthenes."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one", "wrong_3.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-primes/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [10], 2, "4668d0b70e7b0bf4"], "submit": [4, "wrong_answer", [4], 1, "97e762757d3f1811"]}, "wrong_2.py": {"run": [1, "wrong_answer", [10], 5, "b640b2a698579644"], "submit": [3, "wrong_answer", [3], 2, "5e0c6d77717818e0"]}, "wrong_3.py": {"run": null, "submit": [12, "error", [0], null, "9ae272b92730164b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [10], 2, "4668d0b70e7b0bf4"], "submit": [4, "wrong_answer", [4], 1, "97e762757d3f1811"]}, "wrong_2.py": {"run": [1, "wrong_answer", [10], 5, "b640b2a698579644"], "submit": [3, "wrong_answer", [3], 2, "5e0c6d77717818e0"]}, "wrong_3.py": {"run": null, "submit": [12, "error", [0], null, "9ae272b92730164b"]}},
+ "asked": true
 }

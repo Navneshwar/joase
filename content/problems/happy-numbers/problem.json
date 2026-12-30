@@ -1,6 +1,6 @@
 {
  "id": "happy-numbers",
- "title": "Happy Numbers",
+ "title": "Does It End at One?",
  "topic": "others",
  "order": 8,
  "difficulty": "easy",
@@ -31,9 +31,10 @@
   "Remember every number you have seen. Stop with True at 1, and with False when a number appears again."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 202. Happy Number", "url": "https://leetcode.com/problems/happy-number/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2], true, "73ac9bc040000cf2"], "submit": [5, "wrong_answer", [2], true, "23b36f6372578b63"]}},
  "method": "simulation",
  "time": "O(log n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

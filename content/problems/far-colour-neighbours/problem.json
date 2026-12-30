@@ -36,6 +36,7 @@
   "Look for the last house that differs from the first one, and for the first house that differs from the last one. The larger of the two distances is the answer."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/two-furthest-houses-with-different-colors/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 5, 3, 3, 3]], 2, "4668d0b70e7b0bf4"], "submit": [9, "wrong_answer", [[3, 3, 5, 3, 3, 3]], 2, "f6a32fedd1580080"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3, 5, 3, 3, 3]], 2, "4668d0b70e7b0bf4"], "submit": [9, "wrong_answer", [[3, 3, 5, 3, 3, 3]], 2, "f6a32fedd1580080"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 5, 3, 3, 3]], 2, "4668d0b70e7b0bf4"], "submit": [9, "wrong_answer", [[3, 3, 5, 3, 3, 3]], 2, "f6a32fedd1580080"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 3, 5, 3, 3, 3]], 2, "4668d0b70e7b0bf4"], "submit": [9, "wrong_answer", [[3, 3, 5, 3, 3, 3]], 2, "f6a32fedd1580080"]}},
+ "asked": true
 }

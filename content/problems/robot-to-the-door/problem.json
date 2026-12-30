@@ -36,6 +36,7 @@
   "All tiles in the first row and first column have exactly one way. Fill the others row by row. One row is enough: before you change an entry, it still holds the value from above."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/unique-paths/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [3, 7], 84, "ef3734b55b58b8c7"], "submit": [2, "wrong_answer", [3, 7], 84, "fde88413990b6bdd"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 7], 0, "026f44eb2e9ba3f2"], "submit": [0, "wrong_answer", [3, 7], 0, "dab968d6961aa64d"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [3, 7], 84, "ef3734b55b58b8c7"], "submit": [2, "wrong_answer", [3, 7], 84, "fde88413990b6bdd"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 7], 0, "026f44eb2e9ba3f2"], "submit": [0, "wrong_answer", [3, 7], 0, "dab968d6961aa64d"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Take an even middle place and compare it with the next glove. If they are equal, everything up to there is complete, so go right. If not, the lonely glove is here or on the left."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/single-element-in-a-sorted-array/"},
- "signs": {"wrong_1.py": {"run": [1, "error", [[4, 5, 5]], null, "3f83d95d43356758"], "submit": [6, "error", [[4, 5, 5]], null, "a2179bafc606c28f"]}, "wrong_2.py": {"run": [1, "timeout", [[1, 1, 2, 3, 3]], null, null], "submit": [2, "timeout", [[1, 1, 9]], null, null]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "error", [[4, 5, 5]], null, "3f83d95d43356758"], "submit": [6, "error", [[4, 5, 5]], null, "a2179bafc606c28f"]}, "wrong_2.py": {"run": [1, "timeout", [[1, 1, 2, 3, 3]], null, null], "submit": [2, "timeout", [[1, 1, 9]], null, null]}},
+ "asked": true
 }

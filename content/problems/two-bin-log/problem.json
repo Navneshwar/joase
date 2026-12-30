@@ -37,6 +37,7 @@
   "Scan from the start. Seeing an a after a b proves the order is wrong, and reaching the end proves it is valid."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["a"], false, "32b268ee28a072c3"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["a"], false, "32b268ee28a072c3"]}},
+ "asked": true
 }

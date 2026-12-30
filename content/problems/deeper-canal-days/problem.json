@@ -31,8 +31,9 @@
   "Find yesterday's row for each reading. Compare depths only when that row exists."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/rising-temperature/"},
+ "link": null,
  "tables": [{"name": "Gauge", "columns": [["day", "TEXT"], ["depth", "INT"]], "note": "One integer reading per recorded date (YYYY-MM-DD). All columns are non-NULL."}],
  "columns": ["day"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Gauge": [["2026-03-01", 5], ["2026-03-02", 7], ["2026-03-04", 12], ["2026-03-05", 12]]}], [["2026-03-02"], ["2026-03-05"]], "d618f7abd4024350"], "submit": [4, "wrong_answer", [{"Gauge": [["2026-03-01", 5], ["2026-03-02", 7], ["2026-03-04", 12], ["2026-03-05", 12]]}], [["2026-03-02"], ["2026-03-05"]], "04ddc53ec6f6b817"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Gauge": [["2026-03-01", 5], ["2026-03-02", 7], ["2026-03-04", 12], ["2026-03-05", 12]]}], [["2026-03-02"], ["2026-03-05"]], "d618f7abd4024350"], "submit": [4, "wrong_answer", [{"Gauge": [["2026-03-01", 5], ["2026-03-02", 7], ["2026-03-04", 12], ["2026-03-05", 12]]}], [["2026-03-02"], ["2026-03-05"]], "04ddc53ec6f6b817"]}},
+ "asked": true
 }

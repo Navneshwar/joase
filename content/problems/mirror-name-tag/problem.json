@@ -37,6 +37,7 @@
   "Go through the tags in order. Move two pointers towards each other while the letters are equal. If they meet, this is the answer."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-first-palindromic-string-in-the-array/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [["a"]], "", "fe13b745affdea63"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["kim", "lea"]], "kim", "e3249b23d5e8f198"], "submit": [10, "wrong_answer", [["ab"]], "ab", "c1577c2684b89836"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [["a"]], "", "fe13b745affdea63"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["kim", "lea"]], "kim", "e3249b23d5e8f198"], "submit": [10, "wrong_answer", [["ab"]], "ab", "c1577c2684b89836"]}},
+ "asked": true
 }

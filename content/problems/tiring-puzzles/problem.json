@@ -36,6 +36,7 @@
   "Go from the last puzzle to the first. For each one compare two choices: skip it and take the best from i + 1, or solve it and add the best from i + rest + 1."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/solving-questions-with-brainpower/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [9, 5]]], 10, "73ab897606aa16e8"], "submit": [3, "wrong_answer", [[[1, 1], [9, 5]]], 10, "45b7134153cfa12c"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, 1], [9, 5]]], 1, "6fce22f35bb7f777"], "submit": [5, "wrong_answer", [[[1, 1], [9, 5]]], 1, "ceaf72c906707443"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 1], [9, 5]]], 10, "73ab897606aa16e8"], "submit": [3, "wrong_answer", [[[1, 1], [9, 5]]], 10, "45b7134153cfa12c"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[1, 1], [9, 5]]], 1, "6fce22f35bb7f777"], "submit": [5, "wrong_answer", [[[1, 1], [9, 5]]], 1, "ceaf72c906707443"]}},
+ "asked": true
 }

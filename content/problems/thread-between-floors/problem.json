@@ -36,6 +36,7 @@
   "Count the hooks of each floor. If there are any, multiply with the last count that was not 0, add it to the answer and remember the new count."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-laser-beams-in-a-bank/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["0110", "0000", "1101"]], 0, "d501047485906ffa"], "submit": [6, "wrong_answer", [["0110", "0000", "1101"]], 0, "673a486b038c5ffe"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["10", "00"]], 1, "7e1daaa0b28a14e2"], "submit": [1, "wrong_answer", [["1"]], 1, "9f29fa02401827aa"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["0110", "0000", "1101"]], 0, "d501047485906ffa"], "submit": [6, "wrong_answer", [["0110", "0000", "1101"]], 0, "673a486b038c5ffe"]}, "wrong_2.py": {"run": [0, "wrong_answer", [["10", "00"]], 1, "7e1daaa0b28a14e2"], "submit": [1, "wrong_answer", [["1"]], 1, "9f29fa02401827aa"]}},
+ "asked": true
 }

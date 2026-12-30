@@ -3,7 +3,7 @@ import { PHONE, phoneCall } from './phone/host'
 
 export type Move = 'block' | 'think' | 'point' | 'slash' | 'combo' | 'cheer'
 export type Status = 'new' | 'tried' | 'solved' | 'due'
-export interface ProblemRow { id: string; title: string; scene: string | null; topic: string | null; method: string | null; asked: string | null; lists: string[]; lang: 'python' | 'sql'; difficulty: string; solved: boolean; status: Status }
+export interface ProblemRow { id: string; title: string; topic: string | null; method: string | null; asked: boolean; lists: string[]; lang: 'python' | 'sql'; difficulty: string; solved: boolean; status: Status }
 export type Track = 'python' | 'sql'
 export interface MistakeType { id: string; title: string; langs: Track[] }
 export interface TopicRow { id: string; title: string; track: Track; available: boolean; solved: number; total: number; need: number; gold: boolean }

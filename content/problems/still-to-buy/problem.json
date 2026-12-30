@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
  "link": null,
- "also": "still-to-buy",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 4, 9], [9]], [4], "6945ee80117c93dd"], "submit": [5, "wrong_answer", [[2, 1], [3]], [1, 2], "392e1827b2f5d0b1"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 4, 9], [9]], [4], "6945ee80117c93dd"], "submit": [5, "wrong_answer", [[2, 1], [3]], [1, 2], "392e1827b2f5d0b1"]}},
+ "asked": true
 }

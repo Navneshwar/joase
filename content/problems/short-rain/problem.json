@@ -36,10 +36,11 @@
   "Add minutes until the total reaches the goal. Record its length, then remove left minutes while it still qualifies. Keep the shortest qualifying length."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 209. Minimum Size Subarray Sum", "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 1, 6], 6], 0, "d501047485906ffa"], "submit": [4, "wrong_answer", [[1], 1], 0, "d2c9c900fbb50e97"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 1, 6], 6], 3, "468e3586580d700f"], "submit": [11, "wrong_answer", [[1, 1, 6], 6], 3, "36c6b803c6c41834"]}},
  "method": "stretching-window",
  "time": "O(n)",
  "space": "O(1)",
- "constraints": ["0 <= len(drops) <= 32", "0 <= drops[i] <= 6", "1 <= goal <= 9"]
+ "constraints": ["0 <= len(drops) <= 32", "0 <= drops[i] <= 6", "1 <= goal <= 9"],
+ "asked": true
 }

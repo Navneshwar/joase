@@ -36,6 +36,7 @@
   "Count the different kinds with a set. The answer is the smaller of this number and half of the sweets."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/distribute-candies/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3, 4]], 4, "5bd8ecd0c20f4ce2"], "submit": [7, "wrong_answer", [[1, 2]], 2, "49c76cca5c6305a5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 4, 4, 9, 4, 4]], 3, "468e3586580d700f"], "submit": [7, "wrong_answer", [[5, 5, 5, 5]], 2, "d673ac017fc7bd10"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 2, 3, 4]], 4, "5bd8ecd0c20f4ce2"], "submit": [7, "wrong_answer", [[1, 2]], 2, "49c76cca5c6305a5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 4, 4, 9, 4, 4]], 3, "468e3586580d700f"], "submit": [7, "wrong_answer", [[5, 5, 5, 5]], 2, "d673ac017fc7bd10"]}},
+ "asked": true
 }

@@ -35,9 +35,10 @@
   "Count the unfinished requirements of each course. Take the courses with none, and lower the count of those that depend on them. If you finish all n, it works. If you get stuck, the rules run in a circle."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 207. Course Schedule", "url": "https://leetcode.com/problems/course-schedule/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [4, [[0, 3], [0, 2], [0, 2]]], false, null]}},
  "method": "topological-sort",
  "time": "O(n + m)",
- "space": "O(n + m)"
+ "space": "O(n + m)",
+ "asked": true
 }

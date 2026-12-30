@@ -38,6 +38,7 @@
   "Subtract 1 first. Then the remainder by 26 is the last letter, counted from A = 0. Divide by 26 and repeat for the letters before it."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/excel-sheet-column-title/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [28], "BC", "99a2f9e4b048843c"], "submit": [0, "wrong_answer", [1], "B", "7b491278e459ae21"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [28], "BC", "99a2f9e4b048843c"], "submit": [0, "wrong_answer", [1], "B", "7b491278e459ae21"]}},
+ "asked": true
 }

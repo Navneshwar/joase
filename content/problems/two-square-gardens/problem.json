@@ -39,6 +39,7 @@
   "Start with one side 0 and the other at the square root. If the sum is too small, make the small side longer. If it is too large, make the large side shorter."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-square-numbers/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [0], false, "3d26d723415d81b6"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", [0], false, "22f232b39157fd40"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [0], false, "3d26d723415d81b6"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", [0], false, "22f232b39157fd40"]}},
+ "asked": true
 }

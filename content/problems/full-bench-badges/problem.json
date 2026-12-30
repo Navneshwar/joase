@@ -32,8 +32,9 @@
   "Within each member's history, each new bench increases coverage by one. Select the event where coverage reaches the catalog size."
  ],
  "wrong": {"wrong_1.sql": "wrong_order"},
- "link": {"title": "Similar on DataLemur", "url": "https://datalemur.com/questions/supercloud-customer"},
+ "link": null,
  "tables": [{"name": "Bench", "columns": [["id", "INT"]], "note": "One row per bench, with unique id. All columns are non-NULL."}, {"name": "Tryout", "columns": [["seq", "INT"], ["member", "INT"], ["bench", "INT"]], "note": "Unique sequence number. Every tryout uses a listed bench. All columns are non-NULL."}],
  "columns": ["member", "seq"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Bench": [[1], [3]], "Tryout": [[2, 7, 1], [3, 7, 1], [6, 8, 3], [9, 7, 3], [10, 7, 3]]}], [[7, 10]], "a0268943e22b7d1b"], "submit": [4, "wrong_answer", [{"Bench": [[4], [5]], "Tryout": [[1, 2, 5], [4, 2, 4], [8, 2, 4], [12, 2, 5]]}], [[2, 12]], "3d7afe3c2de76d2a"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Bench": [[1], [3]], "Tryout": [[2, 7, 1], [3, 7, 1], [6, 8, 3], [9, 7, 3], [10, 7, 3]]}], [[7, 10]], "a0268943e22b7d1b"], "submit": [4, "wrong_answer", [{"Bench": [[4], [5]], "Tryout": [[1, 2, 5], [4, 2, 4], [8, 2, 4], [12, 2, 5]]}], [[2, 12]], "3d7afe3c2de76d2a"]}},
+ "asked": true
 }

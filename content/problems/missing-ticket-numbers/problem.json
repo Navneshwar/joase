@@ -31,8 +31,9 @@
   "Start with 1 and keep adding 1 while the number is below the largest id. That gives all numbers. Then keep those that are not in the table."
  ],
  "wrong": {"wrong_1.sql": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-missing-ids/"},
+ "link": null,
  "tables": [{"name": "Ticket", "columns": [["id", "INT"], ["holder", "TEXT"]], "note": "`id` is unique and positive."}],
  "columns": ["id"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Ticket": [[2, "Ida"], [3, "Max"], [6, "Eli"]]}], [[4]], "f70c3d3447facffc"], "submit": [3, "wrong_answer", [{"Ticket": [[3, "A"]]}], [], "d8e92c81b5c5e33a"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Ticket": [[2, "Ida"], [3, "Max"], [6, "Eli"]]}], [[4]], "f70c3d3447facffc"], "submit": [3, "wrong_answer", [{"Ticket": [[3, "A"]]}], [], "d8e92c81b5c5e33a"]}},
+ "asked": true
 }

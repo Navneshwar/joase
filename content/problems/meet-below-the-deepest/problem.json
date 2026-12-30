@@ -37,8 +37,9 @@
   "Let the function return two things: the depth and the answer. If both sides are equally deep, the node itself is the answer. Otherwise take over the answer of the deeper side."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/"},
+ "link": null,
  "kinds": ["tree"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7, 8]], [], "af805ca02e531796"], "submit": [4, "wrong_answer", [[7, 8]], [], "eb0943d70e8cce73"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 9, 1, 4, null, null, null, null, 3, 5]], [3], "d6bde40e6eb0fe69"], "submit": [4, "wrong_answer", [[1, 2, 3]], [2], "3922ea93dae05492"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7, 8]], [], "af805ca02e531796"], "submit": [4, "wrong_answer", [[7, 8]], [], "eb0943d70e8cce73"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[6, 2, 9, 1, 4, null, null, null, null, 3, 5]], [3], "d6bde40e6eb0fe69"], "submit": [4, "wrong_answer", [[1, 2, 3]], [2], "3922ea93dae05492"]}},
+ "asked": true
 }

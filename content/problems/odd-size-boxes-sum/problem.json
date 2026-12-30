@@ -1,6 +1,6 @@
 {
  "id": "odd-size-boxes-sum",
- "title": "The Sum of All Odd Pieces",
+ "title": "Boxes of One, Three and Five",
  "topic": "arrays",
  "method": "prefix-sum",
  "order": 112,
@@ -37,6 +37,7 @@
   "The simple way adds up every odd piece. The fast way counts for each place how many pieces contain it: (i + 1) * (n - i). Half of these, rounded up, have an odd length."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-all-odd-length-subarrays/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 6, 3]], 17, "f7f29b6cfc875153"], "submit": [7, "wrong_answer", [[7]], 0, "8c4bd9ce27513c0d"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[4, 5]], 18, "a6fef38297d53ea1"], "submit": [1, "wrong_answer", [[4, 5]], 18, "6768e3d2ffdf9e0b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 6, 3]], 17, "f7f29b6cfc875153"], "submit": [7, "wrong_answer", [[7]], 0, "8c4bd9ce27513c0d"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[4, 5]], 18, "a6fef38297d53ea1"], "submit": [1, "wrong_answer", [[4, 5]], 18, "6768e3d2ffdf9e0b"]}},
+ "asked": true
 }

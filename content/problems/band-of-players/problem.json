@@ -36,6 +36,7 @@
   "At each musician, everyone before has at least this skill. So the best band with this lowest skill takes the loudest ones seen so far. Keep them in a heap of the wanted size and drop the quietest."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-subsequence-score/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[7, 8, 6, 1, 0], [9, 3, 9, 2, 4], 3], 117, "0619b9c1c866a7b9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 2, 4, 1], [5, 2, 4, 6], 3], 54, "da0a7247d4fdb277"], "submit": [2, "wrong_answer", [[1, 9], [9, 1], 1], 81, "0e0e9469e4c2ccc2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[7, 8, 6, 1, 0], [9, 3, 9, 2, 4], 3], 117, "0619b9c1c866a7b9"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 2, 4, 1], [5, 2, 4, 6], 3], 54, "da0a7247d4fdb277"], "submit": [2, "wrong_answer", [[1, 9], [9, 1], 1], 81, "0e0e9469e4c2ccc2"]}},
+ "asked": true
 }

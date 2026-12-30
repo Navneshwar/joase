@@ -37,6 +37,7 @@
   "From a number go to number * 10 if this is not too large. Otherwise add 1. If the last digit is 9 or n is reached, first go up by dividing by 10."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/lexicographical-numbers/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [13], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "38dc6c9104eefe56"], "submit": [3, "wrong_answer", [13], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "159cfa2f6a7ae22a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [13], [1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 3], "91ecd56813812fd1"], "submit": [4, "wrong_answer", [13], [1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 3], "330ee27b58896a74"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [13], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "38dc6c9104eefe56"], "submit": [3, "wrong_answer", [13], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "159cfa2f6a7ae22a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [13], [1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 3], "91ecd56813812fd1"], "submit": [4, "wrong_answer", [13], [1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 3], "330ee27b58896a74"]}},
+ "asked": true
 }

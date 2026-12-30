@@ -36,6 +36,7 @@
   "Walk from the last place to the first and carry the largest height. Write it into the place first, then compare it with the height that stood there."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7]], [7], "b57152d92562f864"], "submit": [0, "wrong_answer", [[7]], [7], "5ebbf801b787d412"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[12, 18, 9, 15, 3]], [18, 9, 15, 3, -1], "3c37feda3714affa"], "submit": [5, "wrong_answer", [[1, 2, 3, 4]], [2, 3, 4, -1], "5141fe6ab6bdf17f"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7]], [7], "b57152d92562f864"], "submit": [0, "wrong_answer", [[7]], [7], "5ebbf801b787d412"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[12, 18, 9, 15, 3]], [18, 9, 15, 3, -1], "3c37feda3714affa"], "submit": [5, "wrong_answer", [[1, 2, 3, 4]], [2, 3, 4, -1], "5141fe6ab6bdf17f"]}},
+ "asked": true
 }

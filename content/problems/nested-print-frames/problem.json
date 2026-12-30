@@ -37,6 +37,7 @@
   "Sort by width ascending and break width ties by decreasing height. Maintain the smallest possible final height for each stack size."
  ],
  "wrong": {"wrong_1.py": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/russian-doll-envelopes/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[[2, 2], [2, 3], [2, 4]]], 3, "ca353e8ead040eb6"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[[2, 2], [2, 3], [2, 4]]], 3, "ca353e8ead040eb6"]}},
+ "asked": true
 }

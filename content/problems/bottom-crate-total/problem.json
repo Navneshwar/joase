@@ -38,7 +38,8 @@
   "Reset the sum at the start of each level and collect its children. When there are no children left, the sum just computed belongs to the deepest leaves."
  ],
  "wrong": {"wrong_1.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/deepest-leaves-sum/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, null, 7, 3]], 8, "79920f2a37fb5cec"], "submit": [0, "wrong_answer", [[1]], 2, "efcd61aa4474a72e"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, null, 7, 3]], 8, "79920f2a37fb5cec"], "submit": [0, "wrong_answer", [[1]], 2, "efcd61aa4474a72e"]}},
+ "asked": true
 }

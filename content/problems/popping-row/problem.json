@@ -35,6 +35,7 @@
   "Store each letter with its count on a stack. Add a bubble to the top group or start a new one. When the count reaches k, remove the group. The next bubble then meets the group before it."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aabbba", 3], "aaa", "51bc77223584a56f"], "submit": [8, "wrong_answer", ["abba", 2], "aa", "e5565ae010754bd1"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabbba", 3], "aabbba", "f1c2eba27ca78bb1"], "submit": [2, "wrong_answer", ["aa", 2], "aa", "393ae8b36699e10a"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aabbba", 3], "aaa", "51bc77223584a56f"], "submit": [8, "wrong_answer", ["abba", 2], "aa", "e5565ae010754bd1"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["aabbba", 3], "aabbba", "f1c2eba27ca78bb1"], "submit": [2, "wrong_answer", ["aa", 2], "aa", "393ae8b36699e10a"]}},
+ "asked": true
 }

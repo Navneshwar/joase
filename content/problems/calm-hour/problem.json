@@ -31,9 +31,10 @@
   "Add up the guests in good minutes. Then slide a window of k minutes and count the guests in bad minutes inside it. Add the best window."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 1052. Grumpy Bookstore Owner", "url": "https://leetcode.com/problems/grumpy-bookstore-owner/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 1, 3, 2, 6], [0, 1, 1, 0, 1], 2], 8, "ee1d6c63d33a7fee"], "submit": [5, "wrong_answer", [[8, 9, 1], [0, 1, 1], 1], 9, "886a42557cbfc3df"]}},
  "method": "fixed-window",
  "time": "O(n)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

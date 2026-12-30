@@ -36,6 +36,7 @@
   "Count the letters of both texts. One letter has a larger count in the second. Another way: XOR all character codes, then all pairs cancel and the new letter is left."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-difference/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", ["bcafcea", "aabccfae"], "e", "b7146427be2d22db"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", ["bcafcea", "aabccfae"], "e", "b7146427be2d22db"]}},
+ "asked": true
 }

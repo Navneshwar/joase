@@ -39,6 +39,7 @@
   "When more water is needed, count a stop at the largest unused supply already passed. Release all newly reachable wells before choosing again."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-number-of-refueling-stops/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", [8, 4, [[4, 4]]], -1, "78c97a8c46ec4f69"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [14, "wrong_answer", [8, 4, [[4, 4]]], -1, "78c97a8c46ec4f69"]}},
+ "asked": true
 }

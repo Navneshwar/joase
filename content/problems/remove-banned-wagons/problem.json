@@ -36,8 +36,9 @@
   "Put an extra node before the list. Look at the next node: if it is banned, link past it and stay, because the one behind it may be banned too. Otherwise move on. Use a set for the banned numbers."
  ],
  "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/"},
+ "link": null,
  "kinds": [null, "list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 9], [4, 4, 7, 9, 2]], [4, 7, 2], "646136d852824a89"], "submit": [5, "wrong_answer", [[5], [5, 5, 5, 1]], [5, 1], "426517afe5d9a774"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1], [1]], [1], "9f0846d65f7e5648"], "submit": [6, "wrong_answer", [[1], [1]], [1], "6fbffddab2424c98"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 9], [4, 4, 7, 9, 2]], [4, 7, 2], "646136d852824a89"], "submit": [5, "wrong_answer", [[5], [5, 5, 5, 1]], [5, 1], "426517afe5d9a774"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[1], [1]], [1], "9f0846d65f7e5648"], "submit": [6, "wrong_answer", [[1], [1]], [1], "6fbffddab2424c98"]}},
+ "asked": true
 }

@@ -31,9 +31,10 @@
   "Compare both the address and the id. A card without an earlier match survives."
  ],
  "wrong": {"wrong_1.sql": "wrong_order"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/delete-duplicate-emails/"},
+ "link": null,
  "tables": [{"name": "Contact", "columns": [["id", "INT"], ["address", "TEXT"]], "note": "Unique id. Address is non-NULL text with case-sensitive equality. All columns are non-NULL."}],
  "after": "SELECT id,address FROM Contact",
  "columns": ["id", "address"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Contact": [[9, "bay@pier"], [3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]]}], [[9, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]], "fb3aa1ecf6edb2e5"], "submit": [3, "wrong_answer", [{"Contact": [[9, "bay@pier"], [3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]]}], [[9, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]], "fb3745c10f1cd6b6"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Contact": [[9, "bay@pier"], [3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]]}], [[9, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]], "fb3aa1ecf6edb2e5"], "submit": [3, "wrong_answer", [{"Contact": [[9, "bay@pier"], [3, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]]}], [[9, "bay@pier"], [1, "Bay@pier"], [5, "elm@pier"]], "fb3745c10f1cd6b6"]}},
+ "asked": true
 }

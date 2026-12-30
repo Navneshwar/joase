@@ -36,6 +36,7 @@
   "You can move a minus sign to any place, step by step. With an even number of them all disappear. With an odd number one is left, and it should stand at the smallest value. A 0 swallows it."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-matrix-sum/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4, -2], [-7, -5]]], 18, "1a4fd13dcc311a00"], "submit": [8, "wrong_answer", [[[-1, 2], [3, 4]]], 10, "a51a03fec1299657"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[4, -2], [-7, -5]]], 16, "5c95cb7834556f6f"], "submit": [8, "wrong_answer", [[[-1, 2], [3, 4]]], 9, "48acab1e01480b64"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[4, -2], [-7, -5]]], 18, "1a4fd13dcc311a00"], "submit": [8, "wrong_answer", [[[-1, 2], [3, 4]]], 10, "a51a03fec1299657"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[4, -2], [-7, -5]]], 16, "5c95cb7834556f6f"], "submit": [8, "wrong_answer", [[[-1, 2], [3, 4]]], 9, "48acab1e01480b64"]}},
+ "asked": true
 }

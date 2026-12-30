@@ -31,8 +31,9 @@
   "Even seats look backward and odd seats look forward. Supply the current guest when there is no next row."
  ],
  "wrong": {"wrong_1.sql": "missed_null"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/exchange-seats/"},
+ "link": null,
  "tables": [{"name": "Stool", "columns": [["seat", "INT"], ["guest", "TEXT"]], "note": "Seats are numbered from 1 through the number of guests with no gaps. All columns are non-NULL."}],
  "columns": ["seat", "guest"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Stool": [[1, "Reed"], [2, "Lark"], [3, "Moss"]]}], [[1, "Lark"], [2, "Reed"], [3, null]], "6924b28c4cbc04f7"], "submit": [3, "wrong_answer", [{"Stool": [[1, "Moss"]]}], [[1, null]], "3d9de1946ada738c"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Stool": [[1, "Reed"], [2, "Lark"], [3, "Moss"]]}], [[1, "Lark"], [2, "Reed"], [3, null]], "6924b28c4cbc04f7"], "submit": [3, "wrong_answer", [{"Stool": [[1, "Moss"]]}], [[1, null]], "3d9de1946ada738c"]}},
+ "asked": true
 }

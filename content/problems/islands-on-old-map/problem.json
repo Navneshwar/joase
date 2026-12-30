@@ -36,6 +36,7 @@
   "Flood fill each island of the new map. For each field check the old map. One field in the water is enough to spoil the island, but keep on marking the rest."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-sub-islands/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[[1, 0, 1]], [[1, 1, 1]]], 1, "70ed3df01233e55e"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[0]], [[1]]], 1, "c477d4ea80bcc79a"], "submit": [5, "wrong_answer", [[[0]], [[1]]], 1, "1fff3aec8ddc76da"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[[1, 0, 1]], [[1, 1, 1]]], 1, "70ed3df01233e55e"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[[0]], [[1]]], 1, "c477d4ea80bcc79a"], "submit": [5, "wrong_answer", [[[0]], [[1]]], 1, "1fff3aec8ddc76da"]}},
+ "asked": true
 }

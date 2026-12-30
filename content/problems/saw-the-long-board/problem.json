@@ -35,6 +35,7 @@
   "Sort the marks and add both ends. For a piece between two places, try every mark in it as the first cut: the length plus the best cost of both parts. Remember the results."
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [10, [9, 8, 7]], 9, "6334476a768e42e3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [10, [3, 5, 8]], 22, "e8f36f40a03aeb5a"], "submit": [3, "wrong_answer", [10, [3, 5, 8]], 22, "cee24f0bb262f8bf"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [10, [9, 8, 7]], 9, "6334476a768e42e3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [10, [3, 5, 8]], 22, "e8f36f40a03aeb5a"], "submit": [3, "wrong_answer", [10, [3, 5, 8]], 22, "cee24f0bb262f8bf"]}},
+ "asked": true
 }

@@ -39,6 +39,7 @@
   "For each sign, find all results of the left part and all results of the right part, and combine each with each. A part without a sign is just a number. Remember the results of a part, because it comes up again."
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/different-ways-to-add-parentheses/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", ["2*2*2"], [8], "5fac8f2c17285fcb"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", ["2*2*2"], [8], "5fac8f2c17285fcb"]}},
+ "asked": true
 }

@@ -39,6 +39,6 @@
  ],
  "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "off_by_one"},
  "link": null,
- "also": "radio-top-songs",
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7, 2, 7, 5], 2], [[7], [7, 2], [7, 2], [7, 2]], "f59ab685777a5eaa"], "submit": [4, "wrong_answer", [[3, 2, 1], 1], [[3], [3], [3]], "bfed6640eddedd5d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[7, 2, 7, 5], 2], [[7], [2], [7], [7]], "7e6e6b08d51b7788"], "submit": [2, "wrong_answer", [[5], 1], [[]], "20571982026b374a"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7, 2, 7, 5], 2], [[7], [7, 2], [7, 2], [7, 2]], "f59ab685777a5eaa"], "submit": [4, "wrong_answer", [[3, 2, 1], 1], [[3], [3], [3]], "bfed6640eddedd5d"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[7, 2, 7, 5], 2], [[7], [2], [7], [7]], "7e6e6b08d51b7788"], "submit": [2, "wrong_answer", [[5], 1], [[]], "20571982026b374a"]}},
+ "asked": true
 }

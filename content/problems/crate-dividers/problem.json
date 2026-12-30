@@ -37,8 +37,9 @@
   "Write each completed sum into an earlier divider node. Link those nodes in order and end the last link there."
  ],
  "wrong": {"wrong_1.py": "wrong_start"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/merge-nodes-in-between-zeros/"},
+ "link": null,
  "kinds": ["list"],
  "nodes_out": true,
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 6, 2, 0, 5, 0]], [8, 13], "62bc86a3bad1c12d"], "submit": [3, "wrong_answer", [[0, 8, 0, 8, 0]], [8, 16], "f2a21c506b079bd2"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 6, 2, 0, 5, 0]], [8, 13], "62bc86a3bad1c12d"], "submit": [3, "wrong_answer", [[0, 8, 0, 8, 0]], [8, 16], "f2a21c506b079bd2"]}},
+ "asked": true
 }

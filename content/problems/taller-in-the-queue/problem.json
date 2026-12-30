@@ -37,7 +37,8 @@
   "Walk through the list and keep a stack of places without an answer. A new height answers all smaller ones on the top. Then it waits itself. Those left at the end keep 0."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/next-greater-node-in-linked-list/"},
+ "link": null,
  "kinds": ["list"],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 3, 8, 6, 7]], [0, 8, 0, 7, 0], "fdbfd9645e8a54b1"], "submit": [7, "wrong_answer", [[3, 2, 1, 4]], [0, 0, 4, 0], "f79ce702cea65780"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 4]], [4, 0], "b7cb5a531458487f"], "submit": [8, "wrong_answer", [[4, 4]], [4, 0], "3efedfd8164edcf9"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 3, 8, 6, 7]], [0, 8, 0, 7, 0], "fdbfd9645e8a54b1"], "submit": [7, "wrong_answer", [[3, 2, 1, 4]], [0, 0, 4, 0], "f79ce702cea65780"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 4]], [4, 0], "b7cb5a531458487f"], "submit": [8, "wrong_answer", [[4, 4]], [4, 0], "3efedfd8164edcf9"]}},
+ "asked": true
 }

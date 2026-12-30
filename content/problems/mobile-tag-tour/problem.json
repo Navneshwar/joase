@@ -37,7 +37,8 @@
   "Take one joint off and record its tag. Put its children on in reverse visit order."
  ],
  "wrong": {"wrong_1.py": "wrong_structure"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/"},
+ "link": null,
  "kinds": ["tree"],
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, null, -6]], [4], "e00d3e1d17f5b51a"], "submit": [5, "wrong_answer", [[4, null, -6]], [4], "30672149a786f05a"]}}
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, null, -6]], [4], "e00d3e1d17f5b51a"], "submit": [5, "wrong_answer", [[4, null, -6]], [4], "30672149a786f05a"]}},
+ "asked": true
 }

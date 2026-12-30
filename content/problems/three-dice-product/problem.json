@@ -1,6 +1,6 @@
 {
  "id": "three-dice-product",
- "title": "Three Numbers, Largest Product",
+ "title": "The Strongest Trio",
  "topic": "greedy",
  "method": "sort-then-pick",
  "order": 118,
@@ -38,6 +38,7 @@
   "Sort the list. Only two choices can win: the three largest numbers, or the two smallest together with the largest."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-product-of-three-numbers/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-8, 3, 5, -7, 2]], 30, "432b263aac0a9a1e"], "submit": [8, "wrong_answer", [[-5, -6, 1, 1]], -5, "2d53209e776069ef"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[-8, 3, 5, -7, 2]], 30, "432b263aac0a9a1e"], "submit": [8, "wrong_answer", [[-5, -6, 1, 1]], -5, "2d53209e776069ef"]}},
+ "asked": true
 }

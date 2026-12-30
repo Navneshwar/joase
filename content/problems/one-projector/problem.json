@@ -36,6 +36,7 @@
   "Sort by end time. Keep a lesson if it starts no earlier than the last kept one ended. The rest are cancelled."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/non-overlapping-intervals/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[[1, 9], [2, 3], [4, 5]]], 2, "233d61549f8179d2"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 4], [4, 6], [2, 3], [6, 9]]], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [[[1, 2], [2, 4], [1, 4]]], 2, "fddcb32c92ad1227"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [[[1, 9], [2, 3], [4, 5]]], 2, "233d61549f8179d2"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 4], [4, 6], [2, 3], [6, 9]]], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [[[1, 2], [2, 4], [1, 4]]], 2, "fddcb32c92ad1227"]}},
+ "asked": true
 }

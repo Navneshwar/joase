@@ -31,8 +31,9 @@
   "Use each next change as the end of the current price. Match the snapshot date to its interval, using the initial price if none covers it."
  ],
  "wrong": {"wrong_1.sql": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/product-price-at-a-given-date/"},
+ "link": null,
  "tables": [{"name": "Price", "columns": [["ware", "INT"], ["day", "TEXT"], ["coins", "INT"]], "note": "At most one change per ware and date. Dates use YYYY-MM-DD. All columns are non-NULL."}],
  "columns": ["ware", "coins"],
- "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Price": [[1, "2026-03-01", 18], [1, "2026-03-05", 7], [1, "2026-03-07", 20], [2, "2026-03-06", 8]]}], [[1, 10], [2, 10]], "ff2223d250e2ce2d"], "submit": [6, "wrong_answer", [{"Price": [[1, "2026-03-01", 18], [1, "2026-03-05", 7], [1, "2026-03-07", 20], [2, "2026-03-06", 8]]}], [[1, 10], [2, 10]], "7b747d23d1253fc0"]}}
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Price": [[1, "2026-03-01", 18], [1, "2026-03-05", 7], [1, "2026-03-07", 20], [2, "2026-03-06", 8]]}], [[1, 10], [2, 10]], "ff2223d250e2ce2d"], "submit": [6, "wrong_answer", [{"Price": [[1, "2026-03-01", 18], [1, "2026-03-05", 7], [1, "2026-03-07", 20], [2, "2026-03-06", 8]]}], [[1, 10], [2, 10]], "7b747d23d1253fc0"]}},
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Turn every letter into its number and join them as text. Then repeat k times: add the digits and turn the sum into text again."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-digits-of-string-after-convert/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["tea", 1], 2051, "16d854e2f59a343b"], "submit": [7, "wrong_answer", ["z", 1], 26, "6eaac213f1e7842b"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["tea", 1], 14, "4a7b527aa20de0e0"], "submit": [0, "wrong_answer", ["a", 1], 0, "2096a1bb8a3b3c85"]}, "wrong_3.py": {"run": [0, "wrong_answer", ["tea", 1], 26, "95c48b94d5ecd1df"], "submit": [9, "wrong_answer", ["z", 1], 26, "5bd01351ebf7d691"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["tea", 1], 2051, "16d854e2f59a343b"], "submit": [7, "wrong_answer", ["z", 1], 26, "6eaac213f1e7842b"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["tea", 1], 14, "4a7b527aa20de0e0"], "submit": [0, "wrong_answer", ["a", 1], 0, "2096a1bb8a3b3c85"]}, "wrong_3.py": {"run": [0, "wrong_answer", ["tea", 1], 26, "95c48b94d5ecd1df"], "submit": [9, "wrong_answer", ["z", 1], 26, "5bd01351ebf7d691"]}},
+ "asked": true
 }

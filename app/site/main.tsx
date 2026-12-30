@@ -34,7 +34,7 @@ function Downloads({ latest }: { latest: Latest | null }) {
 }
 
 const INSIDE = [
-  ['1,033 interview questions', '885 in Python and 148 in SQL. Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50 are complete.'],
+  ['1,033 interview questions', '885 in Python and 148 in SQL, each in a story of our own. If time is short, start with First 75, Core 150 or SQL 50.'],
   ['81 method pages', 'Each one shows its method step by step in moving pictures, from two pointers to window functions. There is also a quiz where you read a question and pick the method that fits.'],
   ['Practice tests', 'One easy, one medium and one hard question against the clock. Hints are off.'],
   ['Duels with friends', 'After a test you get a short code. A friend types it in, gets the same questions, and JOASE says who won. No accounts, no internet.'],
@@ -68,7 +68,7 @@ function Site() {
               <h2>See where your code goes wrong</h2>
               <p>Replay your own code or query step by step, and watch every value change.</p>
               <p>JOASE also notes what kind of mistake you made. If you make it again in another question, the knight reminds you. For example:</p>
-              <blockquote>In Two Sum on 3 March your mistake was “off by one”. You have made it 3 times now.</blockquote>
+              <blockquote>In Two Price Tags on 3 March your mistake was “off by one”. You have made it 3 times now.</blockquote>
               <p>Questions you struggled with come back the next day. Each time you pass, the wait grows, up to 30 days.</p>
             </div>
             <img src={replay} width="1600" height="956" loading="lazy" alt="A replay in JOASE: the current line is marked, and the lists below show their values at that step" />
@@ -122,7 +122,7 @@ function Site() {
       <footer className="wide">
         <p>JOASE is open source under the <a href={`${REPO}/blob/main/LICENSE`}>MIT licence</a>. The 68 problems adapted from the CSES Problem Set by Antti Laaksonen and others are under <a href={`${REPO}/blob/main/content/LICENSES.md`}>CC BY-NC-SA 4.0</a>. JOASE also uses <a href={licences}>software by other people</a>.</p>
         <p>Found a problem or have an idea? <a href={`${REPO}/issues`}>Tell me on GitHub</a>.</p>
-        <p>JOASE is not connected with LeetCode, NeetCode, DataLemur, GeeksforGeeks, HackerRank or CSES. All names belong to their owners and only say which known question an exercise is related to. <a href={`${REPO}/blob/main/NOTICE.md`}>Sources and removal requests</a>.</p>
+        <p>JOASE is not connected with CSES, with any other practice website or with any company. <a href={`${REPO}/blob/main/NOTICE.md`}>Sources and removal requests</a>.</p>
         <p id="privacy">JOASE collects no personal data. This page sets no cookies and has no tracking. Like every host, GitHub sees the IP address of its visitors. <a href={`${REPO}/blob/main/PRIVACY.md`}>All about privacy</a>.</p>
       </footer>
     </>

@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
  "link": null,
- "also": "extra-ticket",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6], [4]], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [[4, 6], [4]], 0, "6bcb3044407ae82b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 6], [4]], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [[4, 6], [4]], 0, "6bcb3044407ae82b"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6], [4]], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [[4, 6], [4]], 0, "6bcb3044407ae82b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[4, 6], [4]], 0, "32fdbaeb1dd712a6"], "submit": [8, "wrong_answer", [[4, 6], [4]], 0, "6bcb3044407ae82b"]}},
+ "asked": true
 }

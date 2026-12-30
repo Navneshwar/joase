@@ -36,6 +36,7 @@
   "Test one entry at a time against the full prefix. Add one for each match, even when another entry has the same spelling."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/counting-words-with-a-given-prefix/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["reed", "red", "greed", "reed"], "ree"], 3, "468e3586580d700f"], "submit": [9, "wrong_answer", [["abx", "xab"], "ab"], 2, "552124f2477687b7"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["reed", "red", "greed", "reed"], "ree"], 3, "468e3586580d700f"], "submit": [9, "wrong_answer", [["abx", "xab"], "ab"], 2, "552124f2477687b7"]}},
+ "asked": true
 }

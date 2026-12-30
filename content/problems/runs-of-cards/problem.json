@@ -33,9 +33,10 @@
   "Count the cards. Take the lowest one left and remove it together with the next numbers. If one of them is missing, it fails."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 846. Hand of Straights", "url": "https://leetcode.com/problems/hand-of-straights/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [[1, 1, 2, 2], 2], false, "61b449d07b5e348a"]}},
  "method": "sort-then-pick",
  "time": "O(n log n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

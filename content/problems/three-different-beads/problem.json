@@ -37,6 +37,7 @@
   "Slide over the text with three letters at a time. Count the group if no two of the letters are equal. Do not forget to compare the first with the third."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["xyx"], 1, "b49b8574f3ed26bd"], "submit": [7, "wrong_answer", ["xyx"], 1, "383bc0418ffcb691"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["rgbbgr"], 1, "1dc9faa8827ee02c"], "submit": [8, "wrong_answer", ["abc"], 0, "c59eb1c8fdf07516"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["xyx"], 1, "b49b8574f3ed26bd"], "submit": [7, "wrong_answer", ["xyx"], 1, "383bc0418ffcb691"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["rgbbgr"], 1, "1dc9faa8827ee02c"], "submit": [8, "wrong_answer", ["abc"], 0, "c59eb1c8fdf07516"]}},
+ "asked": true
 }

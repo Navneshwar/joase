@@ -45,10 +45,11 @@
   "While the part is not empty, compare its middle packet with the wanted one. Return the position on a match. Otherwise move the low end just past the middle, or the high end just before it. An empty part means it is missing."
  ],
  "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "pointer_not_moved"},
- "link": {"title": "Similar on LeetCode: 704. Binary Search", "url": "https://leetcode.com/problems/binary-search/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [13, "wrong_answer", [[4], 4], -1, "caa6de08a2b6d927"]}, "wrong_2.py": {"run": [1, "timeout", [[3, 8, 11, 20], 10], null, null], "submit": [2, "timeout", [[4], 9], null, null]}},
  "method": "binary-search",
  "time": "O(log n)",
  "space": "O(1)",
- "constraints": ["0 <= len(packets) <= 40", "-16 <= packets[i] <= 59", "-16 <= wanted <= 61"]
+ "constraints": ["0 <= len(packets) <= 40", "-16 <= packets[i] <= 59", "-16 <= wanted <= 61"],
+ "asked": true
 }

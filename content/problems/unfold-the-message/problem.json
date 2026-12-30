@@ -34,9 +34,10 @@
   "At an opening bracket, store the text so far and the number, then start fresh. At a closing bracket, repeat the current text and attach it to the stored one."
  ],
  "wrong": {"wrong_1.py": "misread"},
- "link": {"title": "Similar on LeetCode: 394. Decode String", "url": "https://leetcode.com/problems/decode-string/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", ["10[a]"], "", "c2b31e0d1b2c09bd"]}},
  "method": "matching-stack",
  "time": "O(length of the result)",
- "space": "O(length of the result)"
+ "space": "O(length of the result)",
+ "asked": true
 }

@@ -37,6 +37,7 @@
   "Start each candidate pass on the first required day of the suffix. Find the next uncovered visit by binary search."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-cost-for-tickets/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 8, 9], [4, 6, 20]], 6, "5ec4fc0da8fe27db"], "submit": [8, "wrong_answer", [[3, 10], [5, 6, 20]], 6, "49e157270ca0f67b"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 8, 9], [4, 6, 20]], 6, "5ec4fc0da8fe27db"], "submit": [8, "wrong_answer", [[3, 10], [5, 6, 20]], 6, "49e157270ca0f67b"]}},
+ "asked": true
 }

@@ -36,6 +36,7 @@
   "Take the fish from small to large. If the current one satisfies the most modest cat that is still hungry, that cat is done and you go to the next. Otherwise the fish is too small for everyone left."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/assign-cookies/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[5], [5]], 0, "c14203ef3e1a0ede"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", [[9, 4, 6], [6, 2, 5, 3]], 0, "39afcb823c7d82b2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[5], [5]], 0, "c14203ef3e1a0ede"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", [[9, 4, 6], [6, 2, 5, 3]], 0, "39afcb823c7d82b2"]}},
+ "asked": true
 }

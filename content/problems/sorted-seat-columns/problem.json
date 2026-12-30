@@ -36,6 +36,7 @@
   "For each column compare every letter with the one below. If one is larger than the next, the column is out of order. Count these columns."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/delete-columns-to-make-sorted/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["zyx"]], 1, "c477d4ea80bcc79a"], "submit": [4, "wrong_answer", [["zyx"]], 1, "3575a8d321b5e845"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["cab", "daa", "eac"]], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [["aa", "aa"]], 2, "ccd2485ba90fb2e1"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["zyx"]], 1, "c477d4ea80bcc79a"], "submit": [4, "wrong_answer", [["zyx"]], 1, "3575a8d321b5e845"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["cab", "daa", "eac"]], 2, "4668d0b70e7b0bf4"], "submit": [7, "wrong_answer", [["aa", "aa"]], 2, "ccd2485ba90fb2e1"]}},
+ "asked": true
 }

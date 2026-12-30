@@ -32,9 +32,10 @@
   "Add each new call at the back of a queue. Remove calls from the front while they are too old. The length of the queue is the answer."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 933. Number of Recent Calls", "url": "https://leetcode.com/problems/number-of-recent-calls/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[10, 30, 70, 95]], [1, 2, 2, 2], "173451c7263aab58"], "submit": [7, "wrong_answer", [[10, 30, 70, 95]], [1, 2, 2, 2], "90fe90b64d4bed8c"]}},
  "method": "matching-stack",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

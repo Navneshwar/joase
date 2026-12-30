@@ -129,8 +129,8 @@ def rows_for(db, problems, hide=False):
     found = []
     for p in problems:
         r = known.get(p["id"],empty)
-        found.append(dict(id=p["id"],title=p["title"],scene=p.get("scene"),topic=None if hide else p["topic"],method=None if hide else p.get("method"),
-                          asked=p.get("asked"),lists=p.get("lists",[]),lang="sql" if p.get("tables") else "python",difficulty=p["difficulty"],solved=bool(r["solved"]),
+        found.append(dict(id=p["id"],title=p["title"],topic=None if hide else p["topic"],method=None if hide else p.get("method"),
+                          asked=bool(p.get("asked")),lists=p.get("lists",[]),lang="sql" if p.get("tables") else "python",difficulty=p["difficulty"],solved=bool(r["solved"]),
                           status=review.status(r,p["id"] in tried or bool(r["code"] and r["code"].strip()!=p["starter"].strip()),day)))
     return found
 

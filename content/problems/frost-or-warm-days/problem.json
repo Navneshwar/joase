@@ -36,6 +36,7 @@
   "One binary search finds the first value >= 0, its place is the number of negative ones. A second one finds the first value >= 1. Everything from there on is positive."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[0, 0]], 2, "1d51282f7366ae22"], "submit": [6, "wrong_answer", [[0]], 1, "274053c012b36169"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[-7, -2, 0, 0, 3, 5, 8]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [[1]], 0, "79c28866c61facbb"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[0, 0]], 2, "1d51282f7366ae22"], "submit": [6, "wrong_answer", [[0]], 1, "274053c012b36169"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[-7, -2, 0, 0, 3, 5, 8]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [[1]], 0, "79c28866c61facbb"]}},
+ "asked": true
 }

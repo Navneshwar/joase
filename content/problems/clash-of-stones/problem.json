@@ -31,9 +31,10 @@
   "Use a heap with negative weights, so the heaviest comes out first. Push the difference back if there is one."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 1046. Last Stone Weight", "url": "https://leetcode.com/problems/last-stone-weight/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "error", [[4, 4]], null, "3f83d95d43356758"], "submit": [9, "error", [[4, 4]], null, "8c085cdd121a1250"]}},
  "method": "top-k",
  "time": "O(n log n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

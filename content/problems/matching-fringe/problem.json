@@ -38,7 +38,8 @@
   "Yield only leaves, visiting left before right. Compare the streams until a mismatch or their ends."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/leaf-similar-trees/"},
+ "link": null,
  "kinds": ["tree", "tree"],
- "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[], [0]], true, "e77762f14cdb6385"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[], [0]], true, "e77762f14cdb6385"]}},
+ "asked": true
 }

@@ -33,9 +33,10 @@
   "The cards that stay form one block of n - k neighbours. Slide that block along the row, find its smallest sum and subtract it from the total."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 1423. Maximum Points You Can Obtain from Cards", "url": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[9, 8, 1, 1], 2], 10, "012620d694d57577"]}},
  "method": "fixed-window",
  "time": "O(k)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

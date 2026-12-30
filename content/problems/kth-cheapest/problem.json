@@ -1,6 +1,6 @@
 {
  "id": "kth-cheapest",
- "title": "The k-th Cheapest Flight",
+ "title": "The Flight in Place k",
  "topic": "heap",
  "method": "top-k",
  "order": 108,
@@ -38,6 +38,6 @@
  ],
  "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
  "link": null,
- "also": "kth-cheapest",
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[60, 60, 75], 2], 75, "5e2e597fee2a7bab"], "submit": [9, "wrong_answer", [[60, 60, 75], 2], 75, "604b76e5a0c2bf2c"]}, "wrong_2.py": {"run": null, "submit": [4, "wrong_answer", [[2, 1], 1], 2, "2ca733809f9c37c6"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[60, 60, 75], 2], 75, "5e2e597fee2a7bab"], "submit": [9, "wrong_answer", [[60, 60, 75], 2], 75, "604b76e5a0c2bf2c"]}, "wrong_2.py": {"run": null, "submit": [4, "wrong_answer", [[2, 1], 1], 2, "2ca733809f9c37c6"]}},
+ "asked": true
 }

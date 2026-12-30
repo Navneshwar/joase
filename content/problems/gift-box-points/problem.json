@@ -36,6 +36,7 @@
   "Push 0 when a box opens. When it closes, take its points off the stack. An empty box gives 1, any other gives double. Add this to the box around it."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/score-of-parentheses/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["()()"], 0, "026f44eb2e9ba3f2"], "submit": [0, "wrong_answer", ["()"], 0, "dab968d6961aa64d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["(()())"], 5, "b640b2a698579644"], "submit": [3, "wrong_answer", ["(())"], 3, "8602878d5cccded2"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["()()"], 0, "026f44eb2e9ba3f2"], "submit": [0, "wrong_answer", ["()"], 0, "dab968d6961aa64d"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["(()())"], 5, "b640b2a698579644"], "submit": [3, "wrong_answer", ["(())"], 3, "8602878d5cccded2"]}},
+ "asked": true
 }

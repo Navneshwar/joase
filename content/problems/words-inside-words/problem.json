@@ -36,6 +36,7 @@
   "Compare each word with all others, but not with itself. If one of them contains it, add it once."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/string-matching-in-an-array/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["ab", "ba"]], ["ab", "ba"], "32e7946f4b29a312"], "submit": [0, "wrong_answer", [["a"]], ["a"], "1adf924d4e798a59"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["art", "party", "par", "tea"]], ["par"], "f077cae5fcdc6670"], "submit": [7, "wrong_answer", [["abc", "b"]], [], "9755bc013c3d5117"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["ab", "ba"]], ["ab", "ba"], "32e7946f4b29a312"], "submit": [0, "wrong_answer", [["a"]], ["a"], "1adf924d4e798a59"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["art", "party", "par", "tea"]], ["par"], "f077cae5fcdc6670"], "submit": [7, "wrong_answer", [["abc", "b"]], [], "9755bc013c3d5117"]}},
+ "asked": true
 }

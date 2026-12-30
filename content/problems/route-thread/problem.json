@@ -38,10 +38,11 @@
   "Scan the trail once. Advance through the requested letters only on a match. At the end check whether all were matched."
  ],
  "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode: 392. Is Subsequence", "url": "https://leetcode.com/problems/is-subsequence/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["rk", "brisk"], false, "29d15d2c417ea887"], "submit": [9, "error", ["", "abacc"], null, "4b343910554038e5"]}, "wrong_2.py": {"run": null, "submit": [16, "wrong_answer", ["ba", "ab"], true, "747320e68862494a"]}},
  "method": "same-direction",
  "time": "O(n)",
  "space": "O(1)",
- "constraints": ["0 <= len(wanted) <= 4", "0 <= len(trail) <= 13"]
+ "constraints": ["0 <= len(wanted) <= 4", "0 <= len(trail) <= 13"],
+ "asked": true
 }

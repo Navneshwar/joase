@@ -31,11 +31,12 @@
   "Walk in that order with a stack. Count the nodes you visit and stop at number k."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode: 230. Kth Smallest Element in a BST", "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"},
+ "link": null,
  "kinds": ["tree", null],
  "nodes_out": false,
  "signs": {"wrong_1.py": {"run": [0, "error", [[2], 1], null, "a16c79bd591e10d8"], "submit": [0, "error", [[2], 1], null, "38595c1768f39e10"]}},
  "method": "search-tree-order",
  "time": "O(height + k)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

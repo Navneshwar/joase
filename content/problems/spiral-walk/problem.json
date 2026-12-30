@@ -31,9 +31,10 @@
   "Walk the top row, the right column, the bottom row and the left column. Then move every border one step in. Take care when only one row or column is left."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 54. Spiral Matrix", "url": "https://leetcode.com/problems/spiral-matrix/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 2, 3, 4]]], [1, 2, 3, 4, 3, 2, 1], "7543064e9df5fada"], "submit": [7, "wrong_answer", [[[1, 2, 3, 4]]], [1, 2, 3, 4, 3, 2, 1], "5f9a48f79abcbcdf"]}},
  "method": "matrix-walk",
  "time": "O(rows · columns)",
- "space": "O(1)"
+ "space": "O(1)",
+ "asked": true
 }

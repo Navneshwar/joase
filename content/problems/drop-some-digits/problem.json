@@ -32,9 +32,10 @@
   "Build the result from left to right. While you may still remove digits and the last one is larger than the next, drop it. If digits must still go at the end, cut them off at the back."
  ],
  "wrong": {"wrong_1.py": "wrong_loop"},
- "link": {"title": "Similar on LeetCode: 402. Remove K Digits", "url": "https://leetcode.com/problems/remove-k-digits/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", ["9", 1], "9", "6152e453eacfb911"]}},
  "method": "monotonic-stack",
  "time": "O(n)",
- "space": "O(n)"
+ "space": "O(n)",
+ "asked": true
 }

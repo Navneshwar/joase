@@ -1,6 +1,6 @@
 {
  "id": "subarray-distinct-values",
- "title": "Distinct Values Subarrays II",
+ "title": "Stretches with Few Kinds",
  "topic": "sliding-window",
  "order": 6,
  "difficulty": "medium",

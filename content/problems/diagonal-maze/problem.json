@@ -34,9 +34,10 @@
   "Collect all fields one step away, then two steps, and so on. Close a field as soon as you add it. Check first that neither corner is a wall."
  ],
  "wrong": {"wrong_1.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode: 1091. Shortest Path in Binary Matrix", "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/"},
+ "link": null,
  "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [[[1]]], 1, "c062884f2c83e967"]}},
  "method": "breadth-first-search",
  "time": "O(n²)",
- "space": "O(n²)"
+ "space": "O(n²)",
+ "asked": true
 }

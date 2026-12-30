@@ -36,7 +36,8 @@
   "Go right past a number below the band and left past one above it. Otherwise add the number and inspect both branches."
  ],
  "wrong": {"wrong_1.py": "off_by_one"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/range-sum-of-bst/"},
+ "link": null,
  "kinds": ["tree", null, null],
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 9, -1, 4, 8], 4, 8], 10, "979fd4157a7b230b"], "submit": [6, "wrong_answer", [[6, null, 8], 8, 8], 0, "a4f79efc417fab9f"]}}
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 2, 9, -1, 4, 8], 4, 8], 10, "979fd4157a7b230b"], "submit": [6, "wrong_answer", [[6, null, 8], 8, 8], 0, "a4f79efc417fab9f"]}},
+ "asked": true
 }

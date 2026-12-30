@@ -37,6 +37,7 @@
   "Walk through the text and remember the character before. Start with a space, so that the first word counts too. Count every start of a word."
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-segments-in-a-string/"},
- "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["   "], 4, "0dd843c2d6ef1578"], "submit": [2, "wrong_answer", [""], 1, "d45ca5fd8ff26265"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["the  red kite, up!"], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", ["a"], 0, "25e02209fe1a9937"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["   "], 4, "0dd843c2d6ef1578"], "submit": [2, "wrong_answer", [""], 1, "d45ca5fd8ff26265"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["the  red kite, up!"], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", ["a"], 0, "25e02209fe1a9937"]}},
+ "asked": true
 }

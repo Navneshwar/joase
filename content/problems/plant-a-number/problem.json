@@ -31,11 +31,12 @@
   "Compare at each node and go left or right. Where there is no node, put the new one."
  ],
  "wrong": {"wrong_1.py": "wrong_return"},
- "link": {"title": "Similar on LeetCode: 701. Insert into a Binary Search Tree", "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/"},
+ "link": null,
  "kinds": ["tree", null],
  "nodes_out": true,
  "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 3, 8, null, 4], 7], [7], "bdbb7751731c84c5"], "submit": [1, "wrong_answer", [[2], 5], [5], "8f7ce7b977b1d993"]}},
  "method": "search-tree-order",
  "time": "O(height)",
- "space": "O(height)"
+ "space": "O(height)",
+ "asked": true
 }

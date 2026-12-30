@@ -36,6 +36,7 @@
   "Carry the time at which the last pizza is ready. For each guest the new end is max(end, arrival) + time. Add up end minus arrival and divide by the number of guests."
  ],
  "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
- "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/average-waiting-time/"},
- "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 4], [3, 2], [10, 5]]], 2.33333, "8496372b44d78001"], "submit": [1, "wrong_answer", [[[5, 1]]], -4.0, "750e66ec1f8b4970"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 4], [3, 2], [10, 5]]], 3.66667, "4e91e8814806cad9"], "submit": [3, "wrong_answer", [[[1, 9], [2, 9]]], 9.0, "eaf094298949bd90"]}}
+ "link": null,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 4], [3, 2], [10, 5]]], 2.33333, "8496372b44d78001"], "submit": [1, "wrong_answer", [[[5, 1]]], -4.0, "750e66ec1f8b4970"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 4], [3, 2], [10, 5]]], 3.66667, "4e91e8814806cad9"], "submit": [3, "wrong_answer", [[[1, 9], [2, 9]]], 9.0, "eaf094298949bd90"]}},
+ "asked": true
 }
