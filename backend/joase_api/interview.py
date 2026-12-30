@@ -161,6 +161,11 @@ def add(app, store, catalog, rows):
         with store.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             close_old(db)
+            # The answer to a challenge: this test is taken already, so only the two results are compared.
+            taken = rival and db.execute("SELECT id FROM interviews WHERE result IS NOT NULL AND rival IS NULL AND test=? AND track=? AND minutes=? ORDER BY id DESC LIMIT 1", (plan.test, plan.track, plan.minutes)).fetchone()
+            if taken:
+                db.execute("UPDATE interviews SET rival=? WHERE id=?", (json.dumps(rival), taken["id"]))
+                return shown(db, read(db, taken["id"]))
             if db.execute("SELECT 1 FROM interviews WHERE result IS NULL").fetchone():
                 raise HTTPException(409, "An interview is still running. Finish it first.")
             solved = {r["problem"] for r in db.execute("SELECT problem FROM progress WHERE solved=1 OR help>0")}

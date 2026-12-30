@@ -12,7 +12,7 @@ export function Clock({ ends, done }: { ends: string; done: () => void }) {
 
 const LEVELS = [['mixed', 'Mixed'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']] as const
 
-const VERDICT = { won: 'You beat your friend. Send your code back, so that they can see it.', lost: 'Your friend was better this time. Take your revenge with another test.', draw: 'A draw. Another test has to decide.' }
+const VERDICT = { won: 'You beat your friend.', lost: 'Your friend was better this time.', draw: 'A draw. Another test has to decide.' }
 const minute = (m: number | null) => m === null ? 'Not solved' : `Minute ${m}`
 
 /** Both results side by side. */
@@ -23,11 +23,11 @@ const Duel = ({ run }: { run: InterviewRun }) => (
 
 function Challenge({ run, say }: { run: InterviewRun; say: Say }) {
   const [open, setOpen] = useState(false)
-  const text = `I solved ${run.solved} of 3 in ${run.track === 'sql' ? 'SQL ' : ''}test ${run.test} of JOASE. Can you beat me? Open Interview, then “With a friend”, and type this code: ${run.code}. JOASE is free: https://navneshwar.github.io/joase/`
-  if (!open) return <div><button onClick={() => setOpen(true)}>Challenge a friend</button></div>
+  const text = run.rival ? `I took your JOASE test ${run.test} and solved ${run.solved} of 3. Open Interview, then “With a friend”, and type this code to see who won: ${run.code}` : `I solved ${run.solved} of 3 in ${run.track === 'sql' ? 'SQL ' : ''}test ${run.test} of JOASE. Can you beat me? Open Interview, then “With a friend”, and type this code: ${run.code}. JOASE is free: https://navneshwar.github.io/joase/`
+  if (!open) return <div><button onClick={() => setOpen(true)}>{run.rival ? 'Send the result back' : 'Challenge a friend'}</button></div>
   return (
-    <div className="challenge"><p>Send this to a friend. They get the same questions and see who won.</p>
-      <textarea readOnly rows={3} value={text} aria-label="Message for your friend" onFocus={e => e.target.select()} />
+    <div className="challenge"><p>{run.rival ? 'Send this back to your friend. When they type the code, they see the result too.' : 'Send this to a friend. They get the same questions and see who won.'}</p>
+      <textarea readOnly rows={5} value={text} aria-label="Message for your friend" onFocus={e => e.target.select()} />
       <div className="row"><button className="main" onClick={() => navigator.clipboard.writeText(text).then(() => say('cheer', 'Copied. Paste it into a message.'), () => say(null, 'Mark the text and copy it yourself.'))}>Copy the message</button></div>
     </div>
   )
@@ -57,7 +57,7 @@ export function Interview({ tests: first, go, say }: { tests?: boolean; go: Go; 
   const accept = async (e: FormEvent) => {
     e.preventDefault()
     setBusy(true)
-    try { await api('/interviews', 'POST', { code }); setCode(''); await load(); say('point', 'The same three questions, the same time. Show what you can do.') } catch (e) { say(null, (e as Error).message) } finally { setBusy(false) }
+    try { const r = await api<InterviewRun>('/interviews', 'POST', { code }); setCode(''); await load(); if (r.verdict) say(r.verdict === 'won' ? 'combo' : 'think', `You have taken this test already, so here is the result. ${VERDICT[r.verdict]}`); else say('point', 'The same three questions, the same time. Show what you can do.') } catch (e) { say(null, (e as Error).message) } finally { setBusy(false) }
   }
   const finish = async (id: number) => {
     try { const r = await api<InterviewRun>(`/interviews/${id}/finish`, 'POST'); await load(); if (r.verdict) return say(r.verdict === 'won' ? 'combo' : r.verdict === 'draw' ? 'cheer' : 'think', VERDICT[r.verdict]); say(r.solved === r.problems.length ? 'combo' : r.solved ? 'cheer' : 'think', r.solved === r.problems.length ? 'All solved. You are ready.' : `You solved ${r.solved} of ${r.problems.length}. Look at the open ones now, while you remember them.`) } catch (e) { say(null, (e as Error).message) }
@@ -94,7 +94,7 @@ export function Interview({ tests: first, go, say }: { tests?: boolean; go: Go; 
       {!live && runs && page === 'friend' && (
         <section className="sheet">
           <h2>Did a friend challenge you?</h2>
-          <p>Type the code. You get the same three questions and the same time. At the end JOASE says who won.</p>
+          <p>Type the code. You get the same three questions and the same time. At the end JOASE says who won. If you have taken this test already, you see the result at once.</p>
           <form className="row filters" onSubmit={accept}>
             <label>Code of your friend <input className="search code" value={code} onChange={e => setCode(e.target.value)} placeholder="ABCDE-FGHJK-MNPQR" autoCapitalize="characters" autoComplete="off" spellCheck={false} required /></label>
             <button className="main" disabled={busy}>Accept the challenge</button>

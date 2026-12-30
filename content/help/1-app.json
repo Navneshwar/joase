@@ -340,7 +340,7 @@
    "compete",
    "against"
   ],
-  "body": "Open Interview and take any test. When it is finished, open it in the list below and press Challenge a friend. You get a message with a short code. Send it any way you like.\n\nYour friend opens Interview, chooses With a friend and types the code. They get the same three questions and the same time. At the end JOASE shows both results side by side and says who won: more solved questions win, and with equally many the one who was finished earlier.\n\nIt works without internet and without accounts. The code holds only the number of the test, the time and your three results, no name."
+  "body": "Open Interview and take any test. When it is finished, open it in the list below and press Challenge a friend. You get a message with a short code. Send it any way you like.\n\nYour friend opens Interview, chooses With a friend and types the code. They get the same three questions and the same time. At the end JOASE shows both results side by side and says who won: more solved questions win, and with equally many the one who was finished earlier. Your friend then presses Send the result back. Type that code in the same place, and you see the result too, without taking the test again.\n\nIt works without internet and without accounts. The code holds only the number of the test, the time and your three results, no name."
  },
  {
   "id": "hydra",

@@ -36,10 +36,19 @@ def test_two_friends_take_the_same_test(client):  # noqa: F811
     done = client.post(f"/api/interviews/{mine['id']}/finish").json()
     assert interview.challenged(done["code"]) == ("python", 7, 60, [1, None, None]) and done["rival"] is None
     # The friend types the code. Whatever else is chosen on the page does not matter.
+    with client.app.state.store.connect() as db:
+        db.execute("DELETE FROM interviews")  # another device
     theirs = client.post("/api/interviews", json=dict(track="sql", minutes=15, code=done["code"].lower())).json()
     assert [p["id"] for p in theirs["problems"]] == [p["id"] for p in mine["problems"]] and theirs["minutes"] == 60 and theirs["track"] == "python"
     end = client.post(f"/api/interviews/{theirs['id']}/finish").json()
     assert end["rival"] == [1, None, None] and end["verdict"] == "lost"
+    # The answer goes back: whoever took the test already sees the result and does not start again.
+    with client.app.state.store.connect() as db:
+        db.execute("UPDATE interviews SET rival=NULL")
+    answer = client.post("/api/interviews", json=dict(code=interview.challenge("python", 7, 60, [None] * 3))).json()
+    assert answer["id"] == theirs["id"] and answer["finished"] and answer["verdict"] == "draw" and len(client.get("/api/interviews").json()) == 1
+    with client.app.state.store.connect() as db:
+        db.execute("UPDATE interviews SET rival='[1, null, null]'")
     assert client.post("/api/interviews", json=dict(code="23456-789AB-CDEFG")).status_code == 422
     assert "newer JOASE" in client.post("/api/interviews", json=dict(code=interview.challenge("python", 9999, 60, [None] * 3))).json()["detail"]
     copy = client.get("/api/export").json()
