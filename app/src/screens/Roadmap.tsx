@@ -23,7 +23,7 @@ export function Roadmap({ state, go, still }: { state: State; go: Go; still: boo
       <section className="card">
         <Switch label="Language" value={track} options={TRACKS} onChange={t => { setTrack(t); setPicked(nextCamp(campsOf(state, t))) }} />
         <h1>{camp.title}</h1>
-        <p>{camp.gold ? 'This camp is yours.' : `Solve ${Math.ceil(camp.total * 0.75) - camp.solved} more to take this camp.`} {camp.solved} of {camp.total} solved.</p>
+        <p>{camp.gold ? 'This camp is yours.' : `Solve ${camp.need - camp.solved} more to take this camp.`} {camp.solved} of {camp.total} solved.</p>
         <p className="soft">{track === 'sql' ? 'SQL' : 'Python'}: {done} of {all} solved.</p>
         <p className="goal"><progress max={state.settings.goal} value={Math.min(state.today.solved, state.settings.goal)} aria-label="Solved today" /> {state.today.solved >= state.settings.goal ? 'Goal reached' : `${state.today.solved} of ${state.settings.goal}`} today{state.today.streak > 1 && `, ${state.today.streak} days in a row`}</p>
         {next && <div className="next"><small>{next.begun ? 'You began this one' : 'Next question for you'}</small><button onClick={() => go({ screen: 'solve', problem: next.id, review: false })}>{next.title}</button></div>}

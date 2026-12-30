@@ -3,9 +3,10 @@
     "version": "0.7.0",
     "date": "30 December 2026",
     "changes": [
-      "1,016 interview questions instead of 598. New are 357 more from LeetCode, with their real names, numbers and levels, and 61 from college placement tests. They are in the topics you already know.",
+      "1,033 interview questions instead of 598. New are 374 more from LeetCode, with their real names, numbers and levels, 17 of them in SQL, and 61 from college placement tests. They are in the topics you already know.",
       "An update button in Settings, on Windows, on Android and in the browser. JOASE looks for a new version only when you press it. One press downloads and installs everything, and your progress stays.",
-      "“Another way to solve it” now shows a second idea for 657 questions instead of 355.",
+      "“Another way to solve it” now shows a second idea for 673 questions instead of 355.",
+      "A camp on the roadmap needs at most 16 solved questions, so the many new ones do not make it harder.",
       "The browser version no longer changes by itself. It waits for the same button.",
       "JOASE runs in the browser, with nothing to install.",
       "If JOASE cannot name your mistake, it asks you what went wrong and remembers your answer.",

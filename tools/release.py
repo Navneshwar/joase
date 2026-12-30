@@ -1,4 +1,4 @@
-"""Prepares the publishing of the version in tauri.conf.json, after both builds: checks that the website lists its changes, points the README at the
+"""Prepares the publishing of the version in tauri.conf.json, after both builds: freezes the practice tests, checks that the website lists its changes, points the README at the
 new files, and writes latest.json, the file the update button asks. Run: python tools/release.py
 Then: create the GitHub release with both files, and push only after that. The push puts the website online."""
 import hashlib
@@ -6,12 +6,29 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 APK_HOME = Path(os.environ.get("JOASE_MOBILE", "E:/joase-mobile"))
 
 
+def freeze_papers():
+    """A practice test keeps its number for ever, so the papers of this version are written down."""
+    sys.path.insert(0, str(ROOT / "backend"))
+    from joase_api.content import Catalog
+    from joase_api.interview import papers
+    catalog, rows = Catalog(ROOT / "content"), []
+    for track in ("python", "sql"):
+        asked = [p for p in catalog.problems.values() if p.get("asked") and p["topic"] in catalog.topics and catalog.topics[p["topic"]].get("track", "python") == track]
+        rows.append(f'"{track}": [\n' + ",\n".join(map(json.dumps, papers(asked, catalog.papers.get(track, ())))) + "\n]")
+    text, file = "{\n" + ",\n".join(rows) + "\n}\n", ROOT / "content/papers.json"
+    if not file.exists() or file.read_text(encoding="utf8") != text:
+        file.write_text(text, encoding="utf8", newline="\n")
+        raise SystemExit("New practice tests were written into content/papers.json. Build both files again.")
+
+
 def main():
+    freeze_papers()
     version = json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf8"))["version"]
     newest = json.loads((ROOT / "app/site/versions.json").read_text(encoding="utf8"))[0]
     if newest["version"] != version or not newest["changes"]:

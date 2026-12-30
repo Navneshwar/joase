@@ -1,0 +1,37 @@
+{
+ "id": "shelves-that-go-together",
+ "title": "Shelves That Go Together",
+ "topic": "sql-joins",
+ "method": "self-join",
+ "order": 109,
+ "difficulty": "hard",
+ "statement": "Find pairs of shelves from which the same customers buy. Return `shelf1` and `shelf2` with shelf1 before shelf2 in the alphabet, and the number of different customers who bought something from both shelves as `customers`. Keep only pairs with at least 3 such customers. Sort by `customers` from high to low, then by `shelf1`, then by `shelf2`.",
+ "examples": [
+  {"input": [{"Baskets": [[1, 10, 1], [1, 11, 1], [1, 12, 1], [2, 10, 1], [2, 12, 1], [3, 11, 1], [3, 12, 2]], "Goods": [[10, "Bread", 3], [11, "Bread", 2], [12, "Tea", 5]]}], "output": [["Bread", "Tea", 3]], "why": "All three customers bought bread and tea. Customer 1 counts once, in spite of two breads."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"Baskets": [], "Goods": []}], "expected": [], "visible": false},
+  {"args": [{"Baskets": [[1, 1, 1], [1, 2, 1], [2, 1, 1], [2, 2, 1], [2, 3, 1]], "Goods": [[1, "Tea", 1], [2, "Milk", 1], [3, "Milk", 1]]}], "expected": [], "visible": false},
+  {"args": [{"Baskets": [[1, 10, 1], [1, 11, 1], [1, 12, 1], [2, 10, 1], [2, 12, 1], [3, 11, 1], [3, 12, 2]], "Goods": [[10, "Bread", 3], [11, "Bread", 2], [12, "Tea", 5]]}], "expected": [["Bread", "Tea", 3]], "visible": true},
+  {"args": [{"Baskets": [[1, 4, 2], [3, 4, 3], [4, 5, 1], [1, 1, 4], [4, 2, 3], [4, 1, 3], [2, 1, 1], [2, 2, 5], [3, 5, 4], [2, 5, 3], [3, 1, 5]], "Goods": [[1, "Bread", 9], [2, "Bread", 39], [3, "Fruit", 12], [4, "Milk", 15], [5, "Fruit", 19]]}], "expected": [["Bread", "Fruit", 3]], "visible": false},
+  {"args": [{"Baskets": [[2, 2, 5], [1, 1, 1], [2, 5, 5], [5, 4, 1], [4, 5, 2], [2, 4, 3], [5, 2, 5], [1, 2, 1], [3, 6, 5], [6, 5, 4], [5, 6, 4], [1, 4, 4], [6, 2, 4], [6, 6, 1], [3, 1, 4], [3, 3, 2], [6, 3, 3], [6, 1, 4]], "Goods": [[1, "Tea", 11], [2, "Tea", 4], [3, "Fruit", 18], [4, "Bread", 1], [5, "Bread", 7], [6, "Milk", 9]]}], "expected": [["Bread", "Tea", 4], ["Milk", "Tea", 3]], "visible": false},
+  {"args": [{"Baskets": [[5, 2, 1], [1, 1, 5], [5, 3, 5], [2, 3, 4], [1, 8, 5], [5, 5, 2], [4, 2, 2], [7, 8, 3], [6, 2, 2], [4, 6, 3], [1, 6, 2], [7, 5, 1], [5, 8, 1], [6, 8, 1], [8, 7, 2], [3, 2, 5], [6, 6, 4], [3, 4, 2], [5, 1, 5], [1, 4, 5], [5, 4, 5], [6, 3, 5], [2, 8, 3], [5, 6, 3], [7, 3, 5], [7, 2, 1], [2, 1, 1], [1, 3, 3], [8, 4, 3], [1, 5, 3]], "Goods": [[1, "Tea", 33], [2, "Fruit", 35], [3, "Fruit", 9], [4, "Bread", 10], [5, "Fruit", 18], [6, "Milk", 10], [7, "Fruit", 16], [8, "Milk", 9]]}], "expected": [["Fruit", "Milk", 6], ["Bread", "Fruit", 4], ["Fruit", "Tea", 3], ["Milk", "Tea", 3]], "visible": false},
+  {"args": [{"Baskets": [[3, 9, 1], [8, 3, 1], [8, 9, 1], [8, 8, 5], [6, 8, 4], [12, 3, 3], [1, 1, 1], [11, 7, 2], [7, 4, 3], [10, 5, 5], [12, 8, 5], [2, 3, 5], [11, 8, 3], [10, 2, 5], [3, 5, 3], [7, 1, 5], [3, 2, 2], [4, 7, 4], [9, 8, 2], [11, 3, 1], [3, 1, 2], [3, 4, 3], [4, 5, 1], [6, 5, 1], [11, 6, 3], [5, 2, 1], [4, 4, 1], [5, 6, 3], [1, 4, 4], [1, 5, 4], [10, 4, 4], [5, 5, 1], [10, 9, 3], [6, 1, 2], [6, 2, 4], [7, 3, 4], [11, 9, 5], [2, 6, 5], [1, 7, 1], [7, 5, 1], [2, 2, 5], [3, 8, 3], [3, 7, 1], [5, 1, 5], [7, 9, 5], [5, 3, 2], [10, 1, 1], [1, 9, 1], [5, 7, 5], [5, 8, 3], [12, 4, 2], [12, 2, 4], [6, 3, 4], [12, 5, 2], [6, 6, 5], [11, 5, 4], [8, 7, 4], [7, 6, 5], [9, 5, 4], [5, 4, 5]], "Goods": [[1, "Milk", 6], [2, "Fruit", 5], [3, "Bread", 5], [4, "Bread", 35], [5, "Milk", 24], [6, "Tea", 2], [7, "Tea", 11], [8, "Tea", 23], [9, "Fruit", 13]]}], "expected": [["Bread", "Fruit", 10], ["Bread", "Tea", 10], ["Bread", "Milk", 9], ["Fruit", "Tea", 9], ["Milk", "Tea", 9], ["Fruit", "Milk", 8]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "off_by_one", "wrong_duplicates"],
+ "hints": [
+  "A customer buys two kinds of bread and one tea. How often may this customer count for bread and tea?",
+  "Once. So first list each customer with each shelf only once.",
+  "Make a list of customers and their shelves with DISTINCT. Join this list with itself on the customer, with the first shelf before the second. Group by both shelves and count."
+ ],
+ "wrong": {"wrong_1.sql": "wrong_duplicates", "wrong_2.sql": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-category-recommendation-pairs/"},
+ "tables": [{"name": "Baskets", "columns": [["customer_id", "INT"], ["item_id", "INT"], ["amount", "INT"]], "note": "Customer and item together are unique."}, {"name": "Goods", "columns": [["item_id", "INT"], ["shelf", "TEXT"], ["price", "INT"]], "note": "`item_id` is unique. Every item in Baskets is here."}],
+ "columns": ["shelf1", "shelf2", "customers"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Baskets": [[1, 10, 1], [1, 11, 1], [1, 12, 1], [2, 10, 1], [2, 12, 1], [3, 11, 1], [3, 12, 2]], "Goods": [[10, "Bread", 3], [11, "Bread", 2], [12, "Tea", 5]]}], [["Bread", "Tea", 4]], "dd308a7639d442b6"], "submit": [1, "wrong_answer", [{"Baskets": [[1, 1, 1], [1, 2, 1], [2, 1, 1], [2, 2, 1], [2, 3, 1]], "Goods": [[1, "Tea", 1], [2, "Milk", 1], [3, "Milk", 1]]}], [["Milk", "Tea", 3]], "e08fd5b886ed6e37"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Baskets": [[1, 10, 1], [1, 11, 1], [1, 12, 1], [2, 10, 1], [2, 12, 1], [3, 11, 1], [3, 12, 2]], "Goods": [[10, "Bread", 3], [11, "Bread", 2], [12, "Tea", 5]]}], [], "e44db17941061375"], "submit": [3, "wrong_answer", [{"Baskets": [[1, 10, 1], [1, 11, 1], [1, 12, 1], [2, 10, 1], [2, 12, 1], [3, 11, 1], [3, 12, 2]], "Goods": [[10, "Bread", 3], [11, "Bread", 2], [12, "Tea", 5]]}], [], "a1eb495a68541d35"]}}
+}

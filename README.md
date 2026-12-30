@@ -17,11 +17,11 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 
 ![Roadmap, question, code and replay on a phone](docs/pictures/phone.webp)
 
-- **Questions**: 1,016 known interview questions (885 Python, 131 SQL) with their real names, plus 45 classics from CSES. These lists are complete: Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50.
+- **Questions**: 1,033 known interview questions (885 Python, 148 SQL) with their real names, plus 45 classics from CSES. These lists are complete: Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50.
 - **Learn**: 81 method pages with moving pictures, and a quiz: which method fits?
 - **Replay**: watch your own code or query work, step by step.
 - **Today**: a short plan for the day from your interview date, your study list, the reviews and flashcards.
-- **After solving**: another way to solve it (657 questions), similar questions, and a race against the model solution.
+- **After solving**: another way to solve it (673 questions), similar questions, and a race against the model solution.
 - **Scratchpad**: run any Python or SQL from class, watch it step by step, and let the AI explain it.
 - **Tests**: papers of one easy, one medium and one hard question, with a clock and no hints. Together they hold every interview question. A free interview is there too.
 - **Core subjects**: 136 theory questions about data structures, databases, OOP, operating systems, networks and more, to read or as flashcards.

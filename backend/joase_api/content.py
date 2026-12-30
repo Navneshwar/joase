@@ -34,6 +34,8 @@ class Catalog:
         self.theory = json.loads(theory.read_text(encoding="utf8")) if theory.exists() else []
         another = root/"another.json"
         self.another = json.loads(another.read_text(encoding="utf8")) if another.exists() else {}
+        papers = root/"papers.json"
+        self.papers = json.loads(papers.read_text(encoding="utf8")) if papers.exists() else {}
         packed = root/PACKED
         if packed.exists():
             self.problems = json.loads(packed.read_text(encoding="utf8"))

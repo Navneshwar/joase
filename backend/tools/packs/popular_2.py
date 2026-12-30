@@ -78,7 +78,7 @@ def f(text):
         return depth == 0
     level = {text}
     while True:
-        good = [part for part in level if correct(part)]
+        good = [part for part in sorted(level) if correct(part)]
         # The first level with a correct text has the fewest removals.
         if good:
             return good

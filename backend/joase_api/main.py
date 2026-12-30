@@ -96,9 +96,9 @@ class Settings(BaseModel):
         return v
 
 
-def taken(solved, total):
-    """A camp turns gold at three quarters of its problems."""
-    return total>0 and solved*4>=total*3
+def camp_needs(total):
+    """A camp turns gold at three quarters of its problems, but 16 are always enough. So new questions never take a camp away."""
+    return min((total*3+3)//4,16)
 
 
 def public(cfg):
@@ -300,7 +300,7 @@ def create_app(data, content, token):
             for t in catalog.topics.values():
                 rows = [r for r in every if r["topic"]==t["id"]]
                 solved = sum(r["solved"] for r in rows)
-                topics.append(dict(id=t["id"],title=t["title"],track=t.get("track","python"),available=True,solved=solved,total=len(rows),gold=taken(solved,len(rows))))
+                topics.append(dict(id=t["id"],title=t["title"],track=t.get("track","python"),available=True,solved=solved,total=len(rows),need=camp_needs(len(rows)),gold=0<camp_needs(len(rows))<=solved))
             due = [dict(r,topic=None,method=None) for r in every if r["status"]=="due"]
             current = next((t["id"] for t in topics if not t["gold"]),topics[-1]["id"] if topics else None)
             coming = {}
@@ -498,7 +498,7 @@ def create_app(data, content, token):
                 db.execute("INSERT INTO activity VALUES(?,1) ON CONFLICT(day) DO UPDATE SET runs=runs+1",(day,))
             group = [q["id"] for q in catalog.problems.values() if q["topic"]==p["topic"]]
             solved = sum(bool(progress(db,q)["solved"]) for q in group)
-        return dict(**result,seconds=None if r["solved"] else r["seconds"]+body.seconds,attempt_id=aid,move=move,label=label_data,beaten=earned,gold=p["topic"]!=custom.TOPIC and taken(solved,len(group)))
+        return dict(**result,seconds=None if r["solved"] else r["seconds"]+body.seconds,attempt_id=aid,move=move,label=label_data,beaten=earned,gold=p["topic"]!=custom.TOPIC and solved>=camp_needs(len(group)))
 
     @app.post("/api/problems/{pid}/time")
     def spent(pid: str, body: Spent):

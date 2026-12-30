@@ -5,4 +5,4 @@ def pattern_of_ten_repeats(pattern):
         if piece in seen:
             repeated.add(piece)
         seen.add(piece)
-    return list(repeated)
+    return sorted(repeated)

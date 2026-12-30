@@ -1,0 +1,37 @@
+{
+ "id": "from-trial-to-member",
+ "title": "From Trial to Member",
+ "topic": "sql-aggregate",
+ "method": "conditional-counting",
+ "order": 107,
+ "difficulty": "medium",
+ "statement": "Find the guests who have at least one day of the kind `trial` and at least one of the kind `member`. For each of them, return `guest_id`, the average minutes of the trial days as `trial_average` and of the member days as `member_average`, both rounded to 2 decimals. Sort by `guest_id`.",
+ "examples": [
+  {"input": [{"GymDays": [[1, "2026-05-01", "trial", 40], [1, "2026-05-02", "trial", 25], [1, "2026-05-10", "member", 50], [2, "2026-05-03", "trial", 60], [2, "2026-05-08", "left", 0]]}], "output": [[1, 32.5, 50]], "why": "Guest 1 has 32.5 and 50 minutes. Guest 2 never became a member."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"GymDays": []}], "expected": [], "visible": false},
+  {"args": [{"GymDays": [[1, "2026-01-09", "member", 5]]}], "expected": [], "visible": false},
+  {"args": [{"GymDays": [[1, "2026-01-01", "trial", 0], [1, "2026-01-09", "member", 5], [1, "2026-01-12", "left", 90]]}], "expected": [[1, 0, 5]], "visible": false},
+  {"args": [{"GymDays": [[1, "2026-05-01", "trial", 40], [1, "2026-05-02", "trial", 25], [1, "2026-05-10", "member", 50], [2, "2026-05-03", "trial", 60], [2, "2026-05-08", "left", 0]]}], "expected": [[1, 32.5, 50]], "visible": true},
+  {"args": [{"GymDays": [[1, "2026-01-02", "trial", 84], [2, "2026-01-28", "left", 31], [1, "2026-01-06", "trial", 22], [1, "2026-01-03", "trial", 38], [2, "2026-01-10", "member", 88], [2, "2026-01-01", "trial", 52], [2, "2026-01-03", "trial", 9], [1, "2026-01-26", "member", 14]]}], "expected": [[1, 48, 14], [2, 30.5, 88]], "visible": false},
+  {"args": [{"GymDays": [[1, "2026-01-07", "trial", 18], [3, "2026-01-03", "trial", 19], [1, "2026-01-01", "trial", 60], [1, "2026-01-04", "trial", 78], [3, "2026-01-05", "trial", 17], [2, "2026-01-07", "trial", 68], [2, "2026-01-29", "left", 76], [1, "2026-01-03", "trial", 39], [2, "2026-01-02", "trial", 31], [1, "2026-01-02", "trial", 14], [3, "2026-01-31", "member", 5], [3, "2026-01-02", "trial", 52], [3, "2026-01-06", "trial", 27], [1, "2026-01-13", "member", 35], [2, "2026-01-16", "left", 33], [2, "2026-01-17", "left", 11], [4, "2026-01-29", "left", 13], [4, "2026-01-16", "left", 14], [4, "2026-01-05", "trial", 62], [3, "2026-01-07", "trial", 87], [3, "2026-01-04", "trial", 82]]}], "expected": [[1, 41.8, 35], [3, 47.33, 5]], "visible": false},
+  {"args": [{"GymDays": [[1, "2026-01-18", "member", 86], [10, "2026-01-05", "trial", 77], [4, "2026-01-08", "member", 20], [2, "2026-01-15", "member", 55], [2, "2026-01-04", "trial", 57], [8, "2026-01-03", "trial", 55], [3, "2026-01-04", "trial", 73], [9, "2026-01-19", "member", 58], [1, "2026-01-25", "member", 49], [8, "2026-01-17", "left", 18], [6, "2026-01-20", "member", 7], [3, "2026-01-05", "trial", 46], [4, "2026-01-01", "trial", 45], [6, "2026-01-07", "trial", 14], [1, "2026-01-05", "trial", 71], [8, "2026-01-22", "member", 87], [3, "2026-01-02", "trial", 58], [6, "2026-01-05", "trial", 83], [7, "2026-01-07", "trial", 80], [1, "2026-01-30", "member", 47], [7, "2026-01-16", "left", 81], [6, "2026-01-03", "trial", 74], [4, "2026-01-25", "member", 50], [1, "2026-01-21", "member", 50], [4, "2026-01-19", "member", 34], [9, "2026-01-01", "trial", 50], [4, "2026-01-21", "member", 61], [6, "2026-01-26", "member", 66], [5, "2026-01-01", "trial", 52], [10, "2026-01-27", "left", 14], [8, "2026-01-12", "member", 6], [9, "2026-01-08", "member", 50], [7, "2026-01-03", "trial", 62], [1, "2026-01-03", "trial", 48], [10, "2026-01-04", "trial", 46], [7, "2026-01-05", "trial", 30], [9, "2026-01-16", "left", 71], [5, "2026-01-06", "trial", 32], [1, "2026-01-16", "left", 40], [10, "2026-01-26", "left", 10], [9, "2026-01-29", "member", 12], [6, "2026-01-27", "member", 61], [6, "2026-01-23", "left", 14], [3, "2026-01-11", "left", 12], [7, "2026-01-26", "member", 61], [6, "2026-01-02", "trial", 25], [10, "2026-01-02", "trial", 50], [2, "2026-01-06", "trial", 76], [8, "2026-01-06", "trial", 15], [6, "2026-01-04", "trial", 78], [1, "2026-01-09", "left", 85], [1, "2026-01-26", "left", 6]]}], "expected": [[1, 59.5, 58], [2, 66.5, 55], [4, 45, 41.25], [6, 54.8, 44.67], [7, 57.33, 61], [8, 35, 46.5], [9, 50, 40]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread", "missed_null"],
+ "hints": [
+  "AVG ignores one kind of value. Which?",
+  "NULL. So a CASE without ELSE leaves out the other days.",
+  "Group by guest. AVG over a CASE that gives the minutes only for trial days is the trial average, and the same works for member days. HAVING keeps guests who have both kinds."
+ ],
+ "wrong": {"wrong_1.sql": "missed_null", "wrong_2.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/analyze-subscription-conversion/"},
+ "tables": [{"name": "GymDays", "columns": [["guest_id", "INT"], ["day", "TEXT"], ["kind", "TEXT"], ["minutes", "INT"]], "note": "`kind` is trial, member or left. Guest, day and kind together are unique."}],
+ "columns": ["guest_id", "trial_average", "member_average"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"GymDays": [[1, "2026-05-01", "trial", 40], [1, "2026-05-02", "trial", 25], [1, "2026-05-10", "member", 50], [2, "2026-05-03", "trial", 60], [2, "2026-05-08", "left", 0]]}], [[1, 21.67, 50]], "e77beb83681f624c"], "submit": [3, "wrong_answer", [{"GymDays": [[1, "2026-05-01", "trial", 40], [1, "2026-05-02", "trial", 25], [1, "2026-05-10", "member", 50], [2, "2026-05-03", "trial", 60], [2, "2026-05-08", "left", 0]]}], [[1, 21.67, 50]], "33060daaefb4aecb"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"GymDays": [[1, "2026-05-01", "trial", 40], [1, "2026-05-02", "trial", 25], [1, "2026-05-10", "member", 50], [2, "2026-05-03", "trial", 60], [2, "2026-05-08", "left", 0]]}], [[1, 32.5, 50], [2, 60, null]], "5336b304842b5c1f"], "submit": [4, "wrong_answer", [{"GymDays": [[1, "2026-05-01", "trial", 40], [1, "2026-05-02", "trial", 25], [1, "2026-05-10", "member", 50], [2, "2026-05-03", "trial", 60], [2, "2026-05-08", "left", 0]]}], [[1, 32.5, 50], [2, 60, null]], "2f07af60f5ab431d"]}}
+}

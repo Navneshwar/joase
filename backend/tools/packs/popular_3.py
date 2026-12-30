@@ -192,7 +192,7 @@ def f(a, b):
     return [w for w in x if x.count(w) == 1 and w not in y] + [w for w in y if y.count(w) == 1 and w not in x]''',
   ['''
 def f(a, b):
-    return list(set(a.split()) ^ set(b.split()))'''],
+    return sorted(set(a.split()) ^ set(b.split()))'''],
   ["Do you need to look at both sentences separately?", "No. Count all words together.", "Split both sentences and count the words of both lists in one counter. The words with count 1 are the answer."],
   [["the tea is hot", "the hot soup"], ["go go", "stop"]], ["the and hot were said twice.", "go was said twice by the same person."],
   lambda: [["a", "a"], ["a", "b"], ["a b", "b a"], ["a a b", "c"]] + [[" ".join(words(n, 2, "abc")), " ".join(words(m, 2, "abc"))] for n, m in ((3, 4), (6, 5), (9, 9), (20, 15), (40, 40), (60, 5))],

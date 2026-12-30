@@ -47,17 +47,22 @@ def close_old(db):
             keep_drafts(db, r)
 
 
-def papers(problems):
-    """Test papers of one easy, one medium and one hard question. Together they hold every question at least once."""
-    # shortcut: new questions renumber the papers, store the papers in a file if their numbers are ever shared
-    piles = []
+def papers(problems, kept=()):
+    """Test papers of one easy, one medium and one hard question. Together they hold every question at least once.
+    The kept ones, from content/papers.json, never change their number. New questions get new papers behind them."""
+    known = {p["id"] for p in problems}
+    kept = [paper for paper in kept if known.issuperset(paper)]
+    used = {pid for paper in kept for pid in paper}
+    piles, fresh = [], []
     for level in ("easy", "medium", "hard"):
         pile = sorted(p["id"] for p in problems if p["difficulty"] == level)
         random.Random(level).shuffle(pile)
-        piles.append(pile)
+        new = [pid for pid in pile if pid not in used]
+        fresh.append(len(new))
+        piles.append(new + [pid for pid in pile if pid in used])
     if not all(piles):
         return []
-    return [[pile[i % len(pile)] for pile in piles] for i in range(max(map(len, piles)))]
+    return kept + [[pile[i % len(pile)] for pile in piles] for i in range(max(fresh))]
 
 
 def add(app, store, catalog, rows):
@@ -71,7 +76,7 @@ def add(app, store, catalog, rows):
             best = {}
             for r in db.execute("SELECT * FROM interviews WHERE test IS NOT NULL AND track=? AND result IS NOT NULL", (track,)):
                 best[r["test"]] = max(best.get(r["test"], 0), shown(db, r)["solved"])
-        return dict(total=len(papers(asked(track))), best=best)
+        return dict(total=len(papers(asked(track), catalog.papers.get(track, ()))), best=best)
 
     def read(db, iid):
         r = db.execute("SELECT * FROM interviews WHERE id=?", (iid,)).fetchone()
@@ -104,7 +109,7 @@ def add(app, store, catalog, rows):
         pool = [p for p in asked(plan.track) if plan.level in ("mixed", p["difficulty"])]
         paper = None
         if plan.test:
-            every_paper = papers(asked(plan.track))
+            every_paper = papers(asked(plan.track), catalog.papers.get(plan.track, ()))
             if plan.test > len(every_paper):
                 raise HTTPException(404, "There is no test with this number.")
             paper = every_paper[plan.test - 1]

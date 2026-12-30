@@ -40,16 +40,19 @@ async function browser(tell: Tell) {
   if (!mine) throw new Error('Open JOASE again, then press the button once more.')
   await caches.delete(BUTTON)
   try {
-    await mine.update().catch(() => { throw new Error('JOASE could not reach its website. Check your internet and try again.') })
-    const fresh = mine.installing ?? mine.waiting
-    if (!fresh) return true
-    tell('Downloading the new version. The page then opens again by itself.')
-    await new Promise<void>((done, fail) => {
-      const look = () => { if (fresh.state === 'activated') done(); if (fresh.state === 'redundant') fail(new Error('The download did not arrive complete, so nothing was changed. Try again.')) }
-      fresh.addEventListener('statechange', look)
-      look()
-    })
-    location.reload()
-    return await new Promise<boolean>(() => {})
+    // The browser may have begun to look by itself a moment before the press. That attempt is still refused, so the second one counts.
+    for (let tries = 0; tries < 3; tries++) {
+      await mine.update().catch(() => { throw new Error('JOASE could not reach its website. Check your internet and try again.') })
+      const fresh = mine.installing ?? mine.waiting
+      if (!fresh) return true
+      tell('Downloading the new version. The page then opens again by itself.')
+      const done = await new Promise<boolean>(end => {
+        const look = () => { if (fresh.state === 'activated') end(true); if (fresh.state === 'redundant') end(false) }
+        fresh.addEventListener('statechange', look)
+        look()
+      })
+      if (done) { location.reload(); return await new Promise<boolean>(() => {}) }
+    }
+    throw new Error('The download did not arrive complete, so nothing was changed. Try again.')
   } finally { await caches.open(BUTTON) }
 }

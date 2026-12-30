@@ -34,6 +34,11 @@ def test_contract_and_data(client):
     assert client.get("/api/settings").json()==settings
 
 
+def test_new_questions_take_no_camp_away():
+    from joase_api.main import camp_needs
+    assert [camp_needs(n) for n in (0,1,4,9,21,22,138)]==[0,1,3,7,16,16,16]
+
+
 def test_review_dates(client,monkeypatch):
     day = "2027-01-01"
     monkeypatch.setattr(review,"today",lambda:day)

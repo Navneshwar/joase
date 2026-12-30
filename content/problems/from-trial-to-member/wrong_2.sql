@@ -1,0 +1,7 @@
+SELECT guest_id,
+       ROUND(AVG(CASE WHEN kind = 'trial' THEN minutes END), 2) AS trial_average,
+       ROUND(AVG(CASE WHEN kind = 'member' THEN minutes END), 2) AS member_average
+FROM GymDays
+GROUP BY guest_id
+HAVING SUM(kind = 'trial') > 0
+ORDER BY guest_id;

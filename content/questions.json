@@ -49,6 +49,11 @@
 "site": "LeetCode 1454",
 "level": "medium"
 },
+"actors-and-directors-who-cooperated-at-least-three-times": {
+"name": "Actors and Directors Who Cooperated At Least Three Times",
+"site": "LeetCode 1050",
+"level": "easy"
+},
 "add-binary": {
 "name": "Add Binary",
 "site": "LeetCode 67",
@@ -117,6 +122,16 @@
 "amount-of-time-for-binary-tree-to-be-infected": {
 "name": "Amount of Time for Binary Tree to Be Infected",
 "site": "LeetCode 2385",
+"level": "medium"
+},
+"analyze-organization-hierarchy": {
+"name": "Analyze Organization Hierarchy",
+"site": "LeetCode 3482",
+"level": "hard"
+},
+"analyze-subscription-conversion": {
+"name": "Analyze Subscription Conversion ",
+"site": "LeetCode 3497",
 "level": "medium"
 },
 "angle-between-hands-of-a-clock": {
@@ -1088,6 +1103,11 @@
 "site": "LeetCode 29",
 "level": "medium"
 },
+"dna-pattern-recognition": {
+"name": "DNA Pattern Recognition ",
+"site": "LeetCode 3475",
+"level": "medium"
+},
 "domino-and-tromino-tiling": {
 "name": "Domino and Tromino Tiling",
 "site": "LeetCode 790",
@@ -1278,10 +1298,20 @@
 "site": "LeetCode 2115",
 "level": "medium"
 },
+"find-books-with-no-available-copies": {
+"name": "Find Books with No Available Copies",
+"site": "LeetCode 3570",
+"level": "easy"
+},
 "find-bottom-left-tree-value": {
 "name": "Find Bottom Left Tree Value",
 "site": "LeetCode 513",
 "level": "medium"
+},
+"find-category-recommendation-pairs": {
+"name": "Find Category Recommendation Pairs",
+"site": "LeetCode 3554",
+"level": "hard"
 },
 "find-center-of-star-graph": {
 "name": "Find Center of Star Graph",
@@ -1293,6 +1323,16 @@
 "site": "LeetCode 1002",
 "level": "easy"
 },
+"find-consistently-improving-employees": {
+"name": "Find Consistently Improving Employees",
+"site": "LeetCode 3580",
+"level": "medium"
+},
+"find-covid-recovery-patients": {
+"name": "Find COVID Recovery Patients",
+"site": "LeetCode 3586",
+"level": "medium"
+},
 "find-cumulative-salary-of-an-employee": {
 "name": "Find Cumulative Salary of an Employee",
 "site": "LeetCode 579",
@@ -1302,6 +1342,11 @@
 "name": "Find Customer Referee",
 "site": "LeetCode 584",
 "level": "easy"
+},
+"find-drivers-with-improved-fuel-efficiency": {
+"name": "Find Drivers with Improved Fuel Efficiency",
+"site": "LeetCode 3601",
+"level": "medium"
 },
 "find-eventual-safe-states": {
 "name": "Find Eventual Safe States",
@@ -1332,6 +1377,11 @@
 "name": "Find if Path Exists in Graph",
 "site": "LeetCode 1971",
 "level": "easy"
+},
+"find-invalid-ip-addresses": {
+"name": "Find Invalid IP Addresses",
+"site": "LeetCode 3451",
+"level": "hard"
 },
 "find-k-closest-elements": {
 "name": "Find K Closest Elements",
@@ -1378,6 +1428,11 @@
 "site": "LeetCode 1295",
 "level": "easy"
 },
+"find-overbooked-employees": {
+"name": "Find Overbooked Employees",
+"site": "LeetCode 3611",
+"level": "medium"
+},
 "find-peak-element": {
 "name": "Find Peak Element",
 "site": "LeetCode 162",
@@ -1393,10 +1448,25 @@
 "site": "LeetCode 2225",
 "level": "medium"
 },
+"find-product-recommendation-pairs": {
+"name": "Find Product Recommendation Pairs",
+"site": "LeetCode 3521",
+"level": "medium"
+},
 "find-smallest-letter-greater-than-target": {
 "name": "Find Smallest Letter Greater Than Target",
 "site": "LeetCode 744",
 "level": "easy"
+},
+"find-stores-with-inventory-imbalance": {
+"name": "Find Stores with Inventory Imbalance",
+"site": "LeetCode 3626",
+"level": "medium"
+},
+"find-students-who-improved": {
+"name": "Find Students Who Improved",
+"site": "LeetCode 3421",
+"level": "medium"
 },
 "find-the-celebrity": {
 "name": "Find the Celebrity",
@@ -1491,6 +1561,11 @@
 "find-users-with-valid-e-mails": {
 "name": "Find Users With Valid E-Mails",
 "site": "LeetCode 1517",
+"level": "easy"
+},
+"find-valid-emails": {
+"name": "Find Valid Emails",
+"site": "LeetCode 3436",
 "level": "easy"
 },
 "find-words-that-can-be-formed-by-characters": {
@@ -3253,6 +3328,11 @@
 "site": "LeetCode 2348",
 "level": "medium"
 },
+"odd-and-even-transactions": {
+"name": "Odd and Even Transactions",
+"site": "LeetCode 3220",
+"level": "medium"
+},
 "odd-even-linked-list": {
 "name": "Odd Even Linked List",
 "site": "LeetCode 328",
@@ -4079,6 +4159,11 @@
 "search-suggestions-system": {
 "name": "Search Suggestions System",
 "site": "LeetCode 1268",
+"level": "medium"
+},
+"seasonal-sales-analysis": {
+"name": "Seasonal Sales Analysis",
+"site": "LeetCode 3564",
 "level": "medium"
 },
 "second-best-lanes": {

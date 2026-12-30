@@ -7,7 +7,7 @@
  "difficulty": "hard",
  "statement": "`text` holds small letters and the brackets `(` and `)`. Remove as few brackets as possible so that the brackets are correct: each one that opens is closed later, and none closes too early. Return all different texts you can get this way, in any order.",
  "examples": [
-  {"input": ["(a))b)"], "output": ["(ab)", "(a)b"], "why": "Two of the three closing brackets have to go."},
+  {"input": ["(a))b)"], "output": ["(a)b", "(ab)"], "why": "Two of the three closing brackets have to go."},
   {"input": ["((x"], "output": ["x"], "why": "Without brackets, only x is left."}
  ],
  "constraints": ["0 <= len(text) <= 20", "At most 12 brackets"],
@@ -22,7 +22,7 @@
   {"args": [")a("], "expected": ["a"], "visible": false},
   {"args": ["(()("], "expected": ["()"], "visible": false},
   {"args": ["())()"], "expected": ["()()"], "visible": false},
-  {"args": ["(a))b)"], "expected": ["(ab)", "(a)b"], "visible": true},
+  {"args": ["(a))b)"], "expected": ["(a)b", "(ab)"], "visible": true},
   {"args": [")a)(a("], "expected": ["aa"], "visible": false},
   {"args": ["((a)b))"], "expected": ["((a)b)", "((ab))"], "visible": false},
   {"args": ["aa)())(a"], "expected": ["aa()a"], "visible": false},
@@ -40,5 +40,5 @@
  ],
  "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
  "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-invalid-parentheses/"},
- "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [")("], [")("], "be2a7e89cc7a2818"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["(a))b)"], ["(ab)"], "1317933e25407b4b"], "submit": [12, "wrong_answer", ["(a))b)"], ["(ab)"], "d5f08b198663cdfd"]}}
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [")("], [")("], "383b998649f6baac"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["(a))b)"], ["(a)b"], "9b64e709176a4d5f"], "submit": [12, "wrong_answer", ["(a))b)"], ["(a)b"], "50668f2f422bc4c2"]}}
 }

@@ -395,6 +395,18 @@
 }
 ]
 },
+"bead-string-patterns": {
+"model": [],
+"ways": [
+{
+"code": "SELECT string_id, beads, colour, CASE WHEN SUBSTR(beads, 1, 3) = 'ATG' THEN 1 ELSE 0 END, CASE WHEN SUBSTR(beads, -3) IN ('TAA', 'TAG', 'TGA') AND LENGTH(beads) > 2 THEN 1 ELSE 0 END, CASE WHEN INSTR(beads, 'ATAT') > 0 THEN 1 ELSE 0 END, CASE WHEN INSTR(beads, 'GGG') > 0 THEN 1 ELSE 0 END\nFROM Strings\nORDER BY string_id\n",
+"slow": false,
+"uses": [
+"CASE"
+]
+}
+]
+},
 "bell-relays": {
 "model": [
 "a heap",
@@ -460,6 +472,30 @@
 }
 ]
 },
+"best-shelf-each-season": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"CASE"
+],
+"ways": [
+{
+"code": "WITH m AS (SELECT CAST(STRFTIME('%m', sold_on) AS INTEGER) % 12 / 3 AS q, shelf, amount, amount * price AS money FROM Sales JOIN Goods USING (item_id)), t AS (SELECT q, shelf, SUM(amount) AS n, SUM(money) AS v FROM m GROUP BY q, shelf)\nSELECT CASE q WHEN 0 THEN 'Winter' WHEN 1 THEN 'Spring' WHEN 2 THEN 'Summer' ELSE 'Fall' END AS season, shelf, n, v\nFROM t a\nWHERE NOT EXISTS (SELECT 1 FROM t b WHERE b.q = a.q AND (b.n > a.n OR b.n = a.n AND (b.v > a.v OR b.v = a.v AND b.shelf < a.shelf)))\nORDER BY season\n",
+"slow": false,
+"uses": [
+"a CTE",
+"NOT EXISTS",
+"a join",
+"grouping",
+"a subquery",
+"CASE"
+]
+}
+]
+},
 "best-winning-run": {
 "model": [
 "a window function",
@@ -477,6 +513,25 @@
 "grouping",
 "a subquery",
 "DISTINCT"
+]
+}
+]
+},
+"better-than-the-first-time": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT a.runner_id, a.distance, a.points, b.points\nFROM Runs a\nJOIN Runs b USING (runner_id, distance)\nWHERE NOT EXISTS (SELECT 1 FROM Runs x WHERE x.runner_id = a.runner_id AND x.distance = a.distance AND x.run_on < a.run_on) AND NOT EXISTS (SELECT 1 FROM Runs x WHERE x.runner_id = b.runner_id AND x.distance = b.distance AND x.run_on > b.run_on) AND b.points > a.points\nORDER BY 1, 2\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"a join",
+"a subquery"
 ]
 }
 ]
@@ -606,6 +661,23 @@
 "uses": [
 "a dictionary",
 "two loops inside each other"
+]
+}
+]
+},
+"broken-door-codes": {
+"model": [
+"a CTE",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "SELECT address, COUNT(*)\nFROM Visits\nWHERE LENGTH(address) - LENGTH(REPLACE(address, '.', '')) <> 3 OR '.' || address GLOB '*.0[0-9]*' OR '.' || address || '.' GLOB '*.[3-9][0-9][0-9].*' OR '.' || address || '.' GLOB '*.2[6-9][0-9].*' OR '.' || address || '.' GLOB '*.25[6-9].*'\nGROUP BY address\nORDER BY 2 DESC, 1 DESC\n",
+"slow": false,
+"uses": [
+"grouping"
 ]
 }
 ]
@@ -1004,6 +1076,24 @@
 "code": "def chatting_campers(camp):\n    tents = [(i, j) for i, row in enumerate(camp) for j, t in enumerate(row) if t]\n    return sum(any((a == c) != (b == d) for c, d in tents) for a, b in tents)\n",
 "slow": false,
 "uses": []
+}
+]
+},
+"cheap-things-pile-up": {
+"model": [
+"a window function",
+"a CTE",
+"a join",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT s.stand_id, s.name, s.place, d.thing, c.thing, ROUND(c.pieces * 1.0 / d.pieces, 2) AS q\nFROM Stands s\nJOIN Stock d ON d.stand_id = s.stand_id AND d.price = (SELECT MAX(price) FROM Stock x WHERE x.stand_id = s.stand_id)\nJOIN Stock c ON c.stand_id = s.stand_id AND c.price = (SELECT MIN(price) FROM Stock x WHERE x.stand_id = s.stand_id)\nWHERE (SELECT COUNT(*) FROM Stock x WHERE x.stand_id = s.stand_id) > 2 AND c.pieces > d.pieces\nORDER BY q DESC, s.name\n",
+"slow": false,
+"uses": [
+"a join",
+"a subquery"
+]
 }
 ]
 },
@@ -1706,6 +1796,25 @@
 }
 ]
 },
+"days-until-healthy": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT g.guest_id, g.name, g.age, (STRFTIME('%s', n.tested_on) - STRFTIME('%s', p.tested_on)) / 86400 AS d\nFROM Guests g\nJOIN Tests p ON p.guest_id = g.guest_id AND p.result = 'Positive'\nJOIN Tests n ON n.guest_id = g.guest_id AND n.result = 'Negative' AND n.tested_on > p.tested_on\nWHERE NOT EXISTS (SELECT 1 FROM Tests x WHERE x.guest_id = g.guest_id AND x.result = 'Positive' AND x.tested_on < p.tested_on) AND NOT EXISTS (SELECT 1 FROM Tests x WHERE x.guest_id = g.guest_id AND x.result = 'Negative' AND x.tested_on > p.tested_on AND x.tested_on < n.tested_on)\nORDER BY d, g.name\n",
+"slow": false,
+"uses": [
+"NOT EXISTS",
+"a join",
+"a subquery"
+]
+}
+]
+},
 "dearest-order": {
 "model": [
 "a CTE",
@@ -2096,6 +2205,21 @@
 }
 ]
 },
+"every-copy-is-out": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT book_id, title, author, genre, year, n\nFROM (SELECT b.*, (SELECT COUNT(*) FROM Loans l WHERE l.book_id = b.book_id AND l.back_on IS NULL) AS n FROM Books b)\nWHERE n > 0 AND copies - n = 0\nORDER BY n DESC, title\n",
+"slow": false,
+"uses": [
+"a subquery"
+]
+}
+]
+},
 "exact-coins-left": {
 "model": [
 "two loops inside each other"
@@ -2284,6 +2408,26 @@
 "uses": [
 "a window function",
 "DISTINCT"
+]
+}
+]
+},
+"farther-on-one-litre": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT r.rider_id, r.name, ROUND(a.v, 2), ROUND(b.v, 2), ROUND(b.v - a.v, 2) AS d\nFROM Riders r\nJOIN (SELECT rider_id, AVG(km * 1.0 / litres) AS v FROM Rides WHERE CAST(STRFTIME('%m', ridden_on) AS INTEGER) < 7 GROUP BY rider_id) a ON a.rider_id = r.rider_id\nJOIN (SELECT rider_id, AVG(km * 1.0 / litres) AS v FROM Rides WHERE CAST(STRFTIME('%m', ridden_on) AS INTEGER) > 6 GROUP BY rider_id) b ON b.rider_id = r.rider_id\nWHERE b.v > a.v\nORDER BY d DESC, r.name\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery"
 ]
 }
 ]
@@ -2830,6 +2974,23 @@
 "uses": [
 "a set",
 "two loops inside each other"
+]
+}
+]
+},
+"from-trial-to-member": {
+"model": [
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "SELECT t.guest_id, ROUND(t.a, 2), ROUND(m.a, 2)\nFROM (SELECT guest_id, AVG(minutes) AS a FROM GymDays WHERE kind = 'trial' GROUP BY guest_id) t\nJOIN (SELECT guest_id, AVG(minutes) AS a FROM GymDays WHERE kind = 'member' GROUP BY guest_id) m ON m.guest_id = t.guest_id\nORDER BY t.guest_id\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"a subquery"
 ]
 }
 ]
@@ -5226,6 +5387,19 @@
 }
 ]
 },
+"newsletter-good-mails": {
+"model": [
+"a CTE",
+"a subquery"
+],
+"ways": [
+{
+"code": "SELECT reader_id, email\nFROM Readers\nWHERE LENGTH(email) - LENGTH(REPLACE(email, '@', '')) = 1 AND SUBSTR(email, -4) = '.com' AND INSTR(email, '@') > 1 AND SUBSTR(email, 1, INSTR(email, '@') - 1) NOT GLOB '*[^A-Za-z0-9_]*' AND LENGTH(email) - INSTR(email, '@') > 4 AND SUBSTR(email, INSTR(email, '@') + 1, LENGTH(email) - INSTR(email, '@') - 4) NOT GLOB '*[^A-Za-z]*'\nORDER BY reader_id\n",
+"slow": false,
+"uses": []
+}
+]
+},
 "next-bus-letter": {
 "model": [],
 "ways": [
@@ -5409,6 +5583,23 @@
 }
 ]
 },
+"odd-even-till": {
+"model": [
+"grouping",
+"CASE"
+],
+"ways": [
+{
+"code": "WITH d AS (SELECT DISTINCT paid_on FROM Payments)\nSELECT d.paid_on, COALESCE((SELECT SUM(amount) FROM Payments p WHERE p.paid_on = d.paid_on AND amount % 2 = 1), 0), COALESCE((SELECT SUM(amount) FROM Payments p WHERE p.paid_on = d.paid_on AND amount % 2 = 0), 0)\nFROM d\nORDER BY 1\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
 "odd-house-parades": {
 "model": [
 "two loops inside each other"
@@ -5419,6 +5610,23 @@
 "slow": false,
 "uses": [
 "a dictionary"
+]
+}
+]
+},
+"often-in-one-basket": {
+"model": [
+"a join",
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT *\nFROM (SELECT x.item_id AS i, y.item_id AS j, x.shelf, y.shelf, (SELECT COUNT(*) FROM Baskets a WHERE a.item_id = x.item_id AND EXISTS (SELECT 1 FROM Baskets b WHERE b.customer_id = a.customer_id AND b.item_id = y.item_id)) AS n FROM Goods x JOIN Goods y ON x.item_id < y.item_id)\nWHERE n >= 3\nORDER BY n DESC, i, j\n",
+"slow": false,
+"uses": [
+"EXISTS",
+"a join",
+"a subquery"
 ]
 }
 ]
@@ -7896,6 +8104,26 @@
 }
 ]
 },
+"shelves-that-go-together": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"DISTINCT"
+],
+"ways": [
+{
+"code": "SELECT x.shelf, y.shelf, COUNT(DISTINCT a.customer_id) AS n\nFROM Baskets a\nJOIN Goods x ON x.item_id = a.item_id\nJOIN Baskets b ON b.customer_id = a.customer_id\nJOIN Goods y ON y.item_id = b.item_id\nWHERE x.shelf < y.shelf\nGROUP BY x.shelf, y.shelf\nHAVING n >= 3\nORDER BY n DESC, 1, 2\n",
+"slow": false,
+"uses": [
+"a join",
+"grouping",
+"DISTINCT"
+]
+}
+]
+},
 "ships-on-the-grid": {
 "model": [
 "two loops inside each other"
@@ -8847,6 +9075,22 @@
 }
 ]
 },
+"third-dance-together": {
+"model": [
+"grouping"
+],
+"ways": [
+{
+"code": "SELECT DISTINCT leader_id, partner_id\nFROM (SELECT leader_id, partner_id, ROW_NUMBER() OVER (PARTITION BY leader_id, partner_id ORDER BY minute) AS n FROM Dances)\nWHERE n = 3\n",
+"slow": false,
+"uses": [
+"a window function",
+"a subquery",
+"DISTINCT"
+]
+}
+]
+},
 "third-supply-slip": {
 "model": [
 "a window function",
@@ -9223,6 +9467,26 @@
 "slow": false,
 "uses": [
 "two loops inside each other"
+]
+}
+]
+},
+"too-many-lessons": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery"
+],
+"ways": [
+{
+"code": "WITH d AS (SELECT teacher_id, CAST((JULIANDAY(given_on) - JULIANDAY('2020-01-06')) / 7 AS INTEGER) AS w, hours FROM Lessons), s AS (SELECT DISTINCT teacher_id, w, SUM(hours) OVER (PARTITION BY teacher_id, w) AS h FROM d)\nSELECT teacher_id, name, subject, n\nFROM (SELECT t.*, (SELECT COUNT(*) FROM s WHERE s.teacher_id = t.teacher_id AND h > 20) AS n FROM Teachers t)\nWHERE n > 1\nORDER BY n DESC, name\n",
+"slow": false,
+"uses": [
+"a window function",
+"a CTE",
+"a subquery",
+"DISTINCT"
 ]
 }
 ]
@@ -10095,6 +10359,27 @@
 "grouping",
 "a subquery",
 "DISTINCT"
+]
+}
+]
+},
+"who-leads-the-orchestra": {
+"model": [
+"a CTE",
+"a join",
+"grouping",
+"a subquery",
+"UNION"
+],
+"ways": [
+{
+"code": "WITH RECURSIVE T(id, path, level) AS (SELECT player_id, '/' || player_id || '/', 1 FROM Players WHERE leader_id IS NULL UNION ALL SELECT p.player_id, T.path || p.player_id || '/', level + 1 FROM T JOIN Players p ON p.leader_id = T.id)\nSELECT p.player_id, p.name, t.level, (SELECT COUNT(*) - 1 FROM T x WHERE x.path LIKE t.path || '%'), (SELECT SUM(q.pay) FROM T x JOIN Players q ON q.player_id = x.id WHERE x.path LIKE t.path || '%') AS budget\nFROM Players p\nJOIN T t ON t.id = p.player_id\nORDER BY 3, 5 DESC, 2\n",
+"slow": false,
+"uses": [
+"a CTE",
+"a join",
+"a subquery",
+"UNION"
 ]
 }
 ]

@@ -494,7 +494,7 @@ def f(pattern):
         if piece in seen:
             repeated.add(piece)
         seen.add(piece)
-    return list(repeated)''', '''
+    return sorted(repeated)''', '''
 def f(pattern):
     count = Counter(pattern[i:i + 10] for i in range(len(pattern) - 9))
     return [piece for piece in count if count[piece] > 1]''',

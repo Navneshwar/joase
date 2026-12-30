@@ -27,7 +27,10 @@ def test_papers_hold_every_question(client):  # noqa: F811
     c = client.app.state.catalog
     for track, sql in (("python", False), ("sql", True)):
         every = [p for p in c.problems.values() if p.get("asked") and bool(p.get("tables")) == sql]
-        papers = interview.papers(every)
+        kept = client.app.state.catalog.papers.get(track, [])
+        papers = interview.papers(every, kept)
+        # A test keeps its number for ever. tools/release.py writes new ones into content/papers.json.
+        assert papers[:len(kept)] == kept
         assert {i for paper in papers for i in paper} == {p["id"] for p in every}
         assert all([c.problems[i]["difficulty"] for i in paper] == ["easy", "medium", "hard"] for paper in papers)
         assert len({tuple(p) for p in papers}) == len(papers) == client.get(f"/api/tests?track={track}").json()["total"]
@@ -46,7 +49,7 @@ def test_a_test_paper_from_start_to_score(client):  # noqa: F811
 
 
 def test_no_help_and_no_old_code_in_an_interview(client):  # noqa: F811
-    paper = next(n for n, p in enumerate(interview.papers([p for p in client.app.state.catalog.problems.values() if p.get("asked") and not p.get("tables")]), 1) if PID in p)
+    paper = next(n for n, p in enumerate(interview.papers([p for p in client.app.state.catalog.problems.values() if p.get("asked") and not p.get("tables")], client.app.state.catalog.papers.get("python", [])), 1) if PID in p)
     run(client, solution(client, PID))
     client.put(f"/api/problems/{PID}/draft", json=dict(code="old answer"))
     client.put(f"/api/problems/{PID}/remark", json=dict(text="use a dict"))

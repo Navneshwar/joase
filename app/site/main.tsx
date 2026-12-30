@@ -38,7 +38,7 @@ function Downloads({ release }: { release: Release | null }) {
 }
 
 const INSIDE = [
-  ['1,016 interview questions', '885 in Python and 131 in SQL. Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50 are complete.'],
+  ['1,033 interview questions', '885 in Python and 148 in SQL. Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50 are complete.'],
   ['81 method pages', 'Each one shows its method step by step in moving pictures, from two pointers to window functions. There is also a quiz where you read a question and pick the method that fits.'],
   ['Practice tests', 'One easy, one medium and one hard question against the clock. Hints are off.'],
   ['136 theory questions', 'Databases, operating systems, networks, OOP and more, to read or as flashcards.'],

@@ -1,0 +1,37 @@
+{
+ "id": "newsletter-good-mails",
+ "title": "Good Addresses for the Newsletter",
+ "topic": "sql-dates-text",
+ "method": "text-work",
+ "order": 103,
+ "difficulty": "easy",
+ "statement": "Return `reader_id` and `email` of all readers with a valid address. Valid means: exactly one `@`. Before it stands at least one character, and only letters, digits and `_`. After it stands a name of at least one letter, with nothing but letters, and then `.com` at the end. Sort by `reader_id`. In SQLite, `GLOB '*[^a-z]*'` finds a text with any character that is not a small letter.",
+ "examples": [
+  {"input": [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], "output": [[3, "asha_7@garden.com"]], "why": "Reader 1 has no .com, reader 2 a dot before the @, and reader 4 a digit in the name of the place."}
+ ],
+ "constraints": [],
+ "function": "query",
+ "compare": "rows_in_order",
+ "tests": [
+  {"args": [{"Readers": []}], "expected": [], "visible": false},
+  {"args": [{"Readers": [[0, "ny@shopXcom"], [1, "o_o@b.com"], [2, "ed@shop.org"]]}], "expected": [[1, "o_o@b.com"]], "visible": false},
+  {"args": [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], "expected": [[3, "asha_7@garden.com"]], "visible": true},
+  {"args": [{"Readers": [[0, "o_o@b.com"], [1, "kim@shop.comx"], [2, "@shop.com"], [3, "mo@a.com"], [4, "l!@shop.com"], [5, "ed@shop.org"]]}], "expected": [[0, "o_o@b.com"], [3, "mo@a.com"]], "visible": false},
+  {"args": [{"Readers": [[0, "ed@shop.org"], [1, "@shop.com"], [2, "hal@shop.com.com"], [3, "cy@@shop.com"], [4, "o_o@b.com"], [5, "cy@@shop.com"], [6, "ed@shop.org"], [7, "l!@shop.com"], [8, "Gus9@Mail.com"], [9, "hal@shop.com.com"], [10, "l!@shop.com"], [11, "bo.b@shop.com"]]}], "expected": [[4, "o_o@b.com"], [8, "Gus9@Mail.com"]], "visible": false},
+  {"args": [{"Readers": [[0, "ann_1@shop.com"], [1, "bo.b@shop.com"], [2, "cy@@shop.com"], [3, "di@shop2.com"], [4, "ed@shop.org"], [5, "@shop.com"], [6, "fay@.com"], [7, "Gus9@Mail.com"], [8, "hal@shop.com.com"], [9, "ida shop.com"], [10, "joe@sh-op.com"], [11, "kim@shop.comx"], [12, "l!@shop.com"], [13, "mo@a.com"], [14, "ny@shopXcom"], [15, "o_o@b.com"]]}], "expected": [[0, "ann_1@shop.com"], [7, "Gus9@Mail.com"], [13, "mo@a.com"], [15, "o_o@b.com"]], "visible": false},
+  {"args": [{"Readers": [[0, "di@shop2.com"], [1, "bo.b@shop.com"], [2, "kim@shop.comx"], [3, "cy@@shop.com"], [4, "ny@shopXcom"], [5, "ny@shopXcom"], [6, "Gus9@Mail.com"], [7, "fay@.com"], [8, "kim@shop.comx"], [9, "ny@shopXcom"], [10, "@shop.com"], [11, "kim@shop.comx"], [12, "ny@shopXcom"], [13, "kim@shop.comx"], [14, "mo@a.com"], [15, "@shop.com"], [16, "kim@shop.comx"], [17, "l!@shop.com"], [18, "fay@.com"], [19, "ida shop.com"], [20, "Gus9@Mail.com"], [21, "l!@shop.com"], [22, "@shop.com"], [23, "bo.b@shop.com"], [24, "@shop.com"], [25, "o_o@b.com"], [26, "@shop.com"], [27, "ida shop.com"], [28, "ed@shop.org"], [29, "Gus9@Mail.com"]]}], "expected": [[6, "Gus9@Mail.com"], [14, "mo@a.com"], [20, "Gus9@Mail.com"], [25, "o_o@b.com"], [29, "Gus9@Mail.com"]], "visible": false}
+ ],
+ "time": null,
+ "space": null,
+ "mistakes": ["misread"],
+ "hints": [
+  "Which parts does an address have, and which rule belongs to which part?",
+  "Cut the text at the @ with INSTR and SUBSTR. Then test both parts on their own.",
+  "The part before the @ must have no character outside of letters, digits and _. The part after it must end in .com, and what stands before the .com must be only letters. A second @ would then be a forbidden character."
+ ],
+ "wrong": {"wrong_1.sql": "misread", "wrong_2.sql": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-valid-emails/"},
+ "tables": [{"name": "Readers", "columns": [["reader_id", "INT"], ["email", "TEXT"]], "note": "`reader_id` is unique."}],
+ "columns": ["reader_id", "email"],
+ "signs": {"wrong_1.sql": {"run": [0, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [[2, "chi.tra@garden.com"], [3, "asha_7@garden.com"], [4, "dev@gar2den.com"]], "d56b3f668c89ba0b"], "submit": [2, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [[2, "chi.tra@garden.com"], [3, "asha_7@garden.com"], [4, "dev@gar2den.com"]], "9021e67890bce808"]}, "wrong_2.sql": {"run": [0, "wrong_answer", [{"Readers": [[3, "asha_7@garden.com"], [1, "ben@post.org"], [2, "chi.tra@garden.com"], [4, "dev@gar2den.com"]]}], [], "e44db17941061375"], "submit": [1, "wrong_answer", [{"Readers": [[0, "ny@shopXcom"], [1, "o_o@b.com"], [2, "ed@shop.org"]]}], [], "96968c30a59c3b43"]}}
+}

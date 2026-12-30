@@ -8,6 +8,7 @@ const kept = (page: Page) => page.evaluate(() => caches.keys())
 const ready = (page: Page) => expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible({ timeout: 60_000 })
 
 test('a new version waits until the button in Settings is pressed', async ({ page }) => {
+  test.setTimeout(240_000)
   test.skip(!web, 'only the browser version updates this way')
   const old = readFileSync(file, 'utf8')
   try {
@@ -24,7 +25,9 @@ test('a new version waits until the button in Settings is pressed', async ({ pag
     expect(await page.evaluate(() => caches.has('newer')), 'nothing happens by itself').toBe(false)
 
     await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Settings' }).click()
-    await Promise.all([page.waitForEvent('load', { timeout: 90_000 }), page.getByRole('button', { name: 'Update JOASE' }).click()])
+    // The worst moment: the browser itself has just begun to look.
+    await page.evaluate(() => { void navigator.serviceWorker.getRegistration().then(r => r!.update()).catch(() => {}) })
+    await Promise.all([page.waitForEvent('load', { timeout: 100_000 }), page.getByRole('button', { name: 'Update JOASE' }).click()])
     await ready(page)
     await expect.poll(() => kept(page).then(names => names.sort())).toEqual(['newer', 'update-only-by-button'])
 

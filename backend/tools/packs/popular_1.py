@@ -526,7 +526,7 @@ def f(begin, end, words):
     level = {begin}
     while level and end not in level:
         new = set()
-        for old in level:
+        for old in sorted(level):
             for i in range(len(old)):
                 for letter in "abcdefghijklmnopqrstuvwxyz":
                     other = old[:i] + letter + old[i + 1:]
