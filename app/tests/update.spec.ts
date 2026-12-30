@@ -4,7 +4,6 @@ import { resolve } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
 const web = process.env.JOASE_WEB, file = resolve(web ?? '', 'app/sw.js')
-const kept = (page: Page) => page.evaluate(() => caches.keys())
 const ready = (page: Page) => expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible({ timeout: 60_000 })
 
 test('a new version waits until the button in Settings is pressed', async ({ page }) => {
@@ -27,9 +26,11 @@ test('a new version waits until the button in Settings is pressed', async ({ pag
     await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Settings' }).click()
     // The worst moment: the browser itself has just begun to look.
     await page.evaluate(() => { void navigator.serviceWorker.getRegistration().then(r => r!.update()).catch(() => {}) })
-    await Promise.all([page.waitForEvent('load', { timeout: 100_000 }), page.getByRole('button', { name: 'Update JOASE' }).click()])
+    await page.getByRole('button', { name: 'Update JOASE' }).click()
+    // The page opens again by itself. If it does not, the message shows what it says instead.
+    const now = () => page.evaluate(async () => `${(await caches.keys()).sort()} | ${document.querySelector('fieldset [role=status]')?.textContent ?? 'opened again'}`).catch(() => 'opening')
+    await expect.poll(now, { timeout: 150_000 }).toBe('newer,update-only-by-button | opened again')
     await ready(page)
-    await expect.poll(() => kept(page).then(names => names.sort())).toEqual(['newer', 'update-only-by-button'])
 
     await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Settings' }).click()
     await page.getByRole('button', { name: 'Update JOASE' }).click()

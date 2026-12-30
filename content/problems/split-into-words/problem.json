@@ -20,7 +20,9 @@
   {"args": ["seasons", ["sea", "son"]], "expected": false, "visible": true},
   {"args": ["abcabcab", ["abc", "ab"]], "expected": true, "visible": false},
   {"args": ["aaaaaaa", ["aaa", "aaaa"]], "expected": true, "visible": false},
+  {"args": ["icetea", ["ice", "ea", "et"]], "expected": false, "visible": false},
   {"args": ["seasunset", ["sea", "sun", "set", "seas"]], "expected": true, "visible": true},
+  {"args": ["rainbowls", ["rain", "rainb", "bow", "owl", "ls"]], "expected": true, "visible": false},
   {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", ["a", "aa", "aaa", "aaaa"]], "expected": false, "visible": false},
   {"args": ["abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab", ["ab", "ba", "aba"]], "expected": true, "visible": false}
  ],
@@ -32,7 +34,7 @@
  ],
  "wrong": {"wrong_1.py": "misread"},
  "link": {"title": "Similar on LeetCode: 139. Word Break", "url": "https://leetcode.com/problems/word-break/"},
- "signs": {"wrong_1.py": {"run": null, "submit": null}},
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["icetea", ["ice", "ea", "et"]], true, "3b69172e12888774"]}},
  "method": "linear-dp",
  "time": "O(n · longest word)",
  "space": "O(n)"
