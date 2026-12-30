@@ -1,0 +1,47 @@
+{
+ "id": "cut-and-swap-tape",
+ "title": "Cut and Swap the Tape",
+ "topic": "dynamic-programming",
+ "method": "interval-dp",
+ "order": 141,
+ "difficulty": "hard",
+ "statement": "Take a tape with the text `a`. Cut it into two parts that are not empty and swap them, or leave them in place. Then do the same with each part on its own, again and again, until every part is a single letter. Return True if the tape can show the text `b` at the end. Both texts have the same length.",
+ "examples": [
+  {"input": ["stone", "nesto"], "output": true, "why": "Cut it into sto and ne, and swap them."},
+  {"input": ["abcd", "bdac"], "output": false, "why": "No first cut gives two parts that fit."}
+ ],
+ "constraints": ["1 <= len(a) == len(b) <= 30"],
+ "function": "cut_and_swap_tape",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", "a"], "expected": true, "visible": false},
+  {"args": ["a", "b"], "expected": false, "visible": false},
+  {"args": ["ab", "ba"], "expected": true, "visible": false},
+  {"args": ["abc", "bca"], "expected": true, "visible": false},
+  {"args": ["abcd", "bdac"], "expected": false, "visible": true},
+  {"args": ["aabb", "abab"], "expected": true, "visible": false},
+  {"args": ["stone", "nesto"], "expected": true, "visible": true},
+  {"args": ["abcde", "caebd"], "expected": false, "visible": false},
+  {"args": ["abbac", "baabc"], "expected": true, "visible": false},
+  {"args": ["deheef", "eeedhf"], "expected": true, "visible": false},
+  {"args": ["eecdab", "ebdeac"], "expected": false, "visible": false},
+  {"args": ["eecdab", "ebdeac"], "expected": false, "visible": false},
+  {"args": ["cccccbba", "ccccabcb"], "expected": true, "visible": false},
+  {"args": ["edhfdafb", "fhbafded"], "expected": true, "visible": false},
+  {"args": ["hgdeeeedcc", "eedcecgdhe"], "expected": true, "visible": false},
+  {"args": ["ccaccabacaab", "bacccacabcaa"], "expected": true, "visible": false},
+  {"args": ["abcaaaacbabaabbbbacc", "ccabbacbaabbbacaaaab"], "expected": true, "visible": false},
+  {"args": ["acbcbbaaacacabbacabcabacabbbca", "caacbbbabacbcacaabbacaabacbacb"], "expected": true, "visible": false}
+ ],
+ "time": "O(n to the power of 4)",
+ "space": "O(n to the power of 3)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Look at the first cut. Which two cases are there?",
+  "Either the parts stay in place or they are swapped.",
+  "Try every place for the first cut. Without a swap, the start of a must become the start of b. With a swap, it must become the end of b. Ask the same question for both parts and remember the answers."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/scramble-string/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["stone", "nesto"], false, "680a8168a4d5faaf"], "submit": [6, "wrong_answer", ["ab", "ba"], false, "4190eb5f30ab9485"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["abcd", "bdac"], true, "73ac9bc040000cf2"], "submit": [14, "wrong_answer", ["abcd", "bdac"], true, "be4f23c671819a52"]}}
+}

@@ -1,0 +1,42 @@
+{
+ "id": "zero-one-family-line",
+ "title": "The Family of Zeros and Ones",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 129,
+ "difficulty": "medium",
+ "statement": "Row 1 is just `0`. To get the next row, replace each 0 by `0 1` and each 1 by `1 0`. Return the `k`-th sign of row `n`. Both count from 1.",
+ "examples": [
+  {"input": [4, 6], "output": 0, "why": "Row 4 is 0 1 1 0 1 0 0 1."},
+  {"input": [3, 2], "output": 1, "why": "Row 3 is 0 1 1 0."}
+ ],
+ "constraints": ["1 <= n <= 30", "1 <= k <= 2 to the power of (n - 1)"],
+ "function": "zero_one_family_line",
+ "compare": "return",
+ "tests": [
+  {"args": [4, 6], "expected": 0, "visible": true},
+  {"args": [3, 2], "expected": 1, "visible": true},
+  {"args": [1, 1], "expected": 0, "visible": false},
+  {"args": [2, 1], "expected": 0, "visible": false},
+  {"args": [2, 2], "expected": 1, "visible": false},
+  {"args": [3, 1], "expected": 0, "visible": false},
+  {"args": [3, 3], "expected": 1, "visible": false},
+  {"args": [4, 8], "expected": 1, "visible": false},
+  {"args": [5, 11], "expected": 0, "visible": false},
+  {"args": [30, 1], "expected": 0, "visible": false},
+  {"args": [20, 332187], "expected": 0, "visible": false},
+  {"args": [30, 536870912], "expected": 1, "visible": false},
+  {"args": [30, 485011337], "expected": 1, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Row 30 has more than 500 million signs. From which sign of the row above does the k-th one come?",
+  "From number (k + 1) // 2.",
+  "Ask for the parent in the row above. If k is odd, the sign is the same as the parent, otherwise the opposite. Row 1 ends the questions."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/k-th-symbol-in-grammar/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4, 6], 1, "b49b8574f3ed26bd"], "submit": [5, "wrong_answer", [4, 6], 1, "9c04a81faf416681"]}, "wrong_2.py": {"run": [1, "wrong_answer", [4, 6], 1, "b49b8574f3ed26bd"], "submit": [10, "wrong_answer", [4, 6], 1, "124bf441080b2a96"]}}
+}

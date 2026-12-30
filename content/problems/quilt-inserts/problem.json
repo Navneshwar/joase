@@ -1,0 +1,43 @@
+{
+ "id": "quilt-inserts",
+ "title": "Quilt Inserts",
+ "topic": "dynamic-programming",
+ "method": "interval-dp",
+ "order": 106,
+ "difficulty": "hard",
+ "statement": "Each letter of `strip` marks a fabric color. Sew in one square of any lowercase color at any position per step, including either end. Keep all existing squares in their original order. Return the fewest steps needed to make the colors read identically from both directions. A symmetric strip needs zero steps.",
+ "examples": [
+  {"input": ["tart"], "output": 1, "why": "Insert an a after the r to make tarat."},
+  {"input": ["linen"], "output": 2, "why": "The two n's can surround the e. The l and i each need a mate."}
+ ],
+ "constraints": ["1 <= len(strip) <= 500", "Only lowercase English letters"],
+ "function": "quilt_inserts",
+ "compare": "return",
+ "tests": [
+  {"args": ["m"], "expected": 0, "visible": false},
+  {"args": ["pp"], "expected": 0, "visible": false},
+  {"args": ["jk"], "expected": 1, "visible": false},
+  {"args": ["tart"], "expected": 1, "visible": true},
+  {"args": ["xyyx"], "expected": 0, "visible": false},
+  {"args": ["linen"], "expected": 2, "visible": true},
+  {"args": ["abcde"], "expected": 4, "visible": false},
+  {"args": ["zqqqq"], "expected": 1, "visible": false},
+  {"args": ["ababab"], "expected": 1, "visible": false},
+  {"args": ["dcaccebb"], "expected": 5, "visible": false},
+  {"args": ["abbabbadacbceaa"], "expected": 6, "visible": false},
+  {"args": ["eedaccbcbaecdcedecadbaebbda"], "expected": 12, "visible": false},
+  {"args": ["bcacdaccecaceeeedaeedbecdaabdecbdcbddcbbbeedbeadbdadebddaadbbccbb"], "expected": 27, "visible": false},
+  {"args": ["bcdebbbcededbccddcbdcbcccbceeaacbedbcbaecebddabaeedddededbbdceaedeeeebeebdbcabcbdbbddeceeaedeaaeaaeaaddacbadacdbdacbcbcbccbecaadcacdeecccbecbaeadaddebceaccbcaccbbecaaabaaecaccebddeacccccecdceeeceabcddbeeddeddbddbbbdcaeceecbdcaeebccbbacbbcaeceddaecadeadccaccbbcbddcaaeebdedcbbcceebdbbadadbaababcececdbcacdaabacbaccbabdbbdeecccdbacecbbbeabccdeeacdedbacacecddabadabdaedcdeacedcccecdddbcbebccaddeededadbebbeceabeecbcdcdabeeeceeeebabcedaacacbacacdcadcaaedbbddcdecdaadbccdccbdbddbaebcedbecadceddecceabaccba"], "expected": 203, "visible": false}
+ ],
+ "time": "O(n²)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which end squares can share a pair without extra fabric?",
+  "Compute the insertion cost for intervals, shortest first or one left endpoint at a time.",
+  "Matching ends leave just the inside to fix. Otherwise try matching each end with an inserted copy and keep the smaller cost."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["linen"], 4, "77df6df5ef4af096"], "submit": [7, "wrong_answer", ["linen"], 4, "a1d9a6c27d23b4ca"]}}
+}

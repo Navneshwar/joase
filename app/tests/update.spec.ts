@@ -1,0 +1,35 @@
+/// <reference lib="dom" />
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { expect, test, type Page } from '@playwright/test'
+
+const web = process.env.JOASE_WEB, file = resolve(web ?? '', 'app/sw.js')
+const kept = (page: Page) => page.evaluate(() => caches.keys())
+const ready = (page: Page) => expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible({ timeout: 60_000 })
+
+test('a new version waits until the button in Settings is pressed', async ({ page }) => {
+  test.skip(!web, 'only the browser version updates this way')
+  const old = readFileSync(file, 'utf8')
+  try {
+    await page.goto('./')
+    await ready(page)
+    writeFileSync(file, old.replace(/VERSION = '[^']+'/, "VERSION = 'newer'"))
+    await page.reload()
+    await ready(page)
+    // Time enough for the browser to find the new file by itself.
+    await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())!.update().catch(() => {}) })
+    await page.waitForTimeout(3000)
+    await page.reload()
+    await ready(page)
+    expect(await page.evaluate(() => caches.has('newer')), 'nothing happens by itself').toBe(false)
+
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Settings' }).click()
+    await Promise.all([page.waitForEvent('load', { timeout: 90_000 }), page.getByRole('button', { name: 'Update JOASE' }).click()])
+    await ready(page)
+    await expect.poll(() => kept(page).then(names => names.sort())).toEqual(['newer', 'update-only-by-button'])
+
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Settings' }).click()
+    await page.getByRole('button', { name: 'Update JOASE' }).click()
+    await expect(page.getByText('You have the newest version')).toBeVisible()
+  } finally { writeFileSync(file, old) }
+})

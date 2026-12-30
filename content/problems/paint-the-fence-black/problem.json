@@ -1,0 +1,42 @@
+{
+ "id": "paint-the-fence-black",
+ "title": "Paint the Fence",
+ "topic": "sliding-window",
+ "method": "fixed-window",
+ "order": 114,
+ "difficulty": "easy",
+ "statement": "A fence is a text of `W` for white and `B` for black boards. You may paint white boards black. Return the smallest number of boards you must paint so that at least `k` black boards stand side by side.",
+ "examples": [
+  {"input": ["WBBWWBWB", 4], "output": 2, "why": "W B B W needs 2, and no other place needs fewer."},
+  {"input": ["BB", 1], "output": 0, "why": "There is one already."}
+ ],
+ "constraints": ["1 <= k <= len(fence) <= 100"],
+ "function": "paint_the_fence_black",
+ "compare": "return",
+ "tests": [
+  {"args": ["W", 1], "expected": 1, "visible": false},
+  {"args": ["B", 1], "expected": 0, "visible": false},
+  {"args": ["BB", 1], "expected": 0, "visible": true},
+  {"args": ["WW", 2], "expected": 2, "visible": false},
+  {"args": ["WBW", 1], "expected": 0, "visible": false},
+  {"args": ["WWB", 1], "expected": 0, "visible": false},
+  {"args": ["BBBWBB", 3], "expected": 0, "visible": false},
+  {"args": ["WBWBBBW", 2], "expected": 0, "visible": false},
+  {"args": ["WBBWWBWB", 4], "expected": 2, "visible": true},
+  {"args": ["WBWWBWWBBW", 5], "expected": 2, "visible": false},
+  {"args": ["WWBBBBBBWWBWWBWWBWBW", 7], "expected": 1, "visible": false},
+  {"args": ["BBWBBWBWWWBWWBWBBWBBWBWBWWWBBBWBWBWWWBWBWWBBWWBWWBWWBBWBWBWB", 20], "expected": 9, "visible": false},
+  {"args": ["WWBBWWBWWBWBWWBWBBWWWBWBBWWWWBBWBBBBWBWWWBBBWWBBBBBBBBWBWWWWBWBBBBBWBBWWWBWBWBWBBWBWWBBBBBBWWWWBBBWB", 50], "expected": 18, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "For one group of k boards, how many must you paint?",
+  "As many as are white in it.",
+  "Slide a window of k boards along the fence and keep the number of white ones. The smallest number is the answer."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["WWB", 1], 1, "c6fbbacd848c3681"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["WBBWWBWB", 4], 0, "d501047485906ffa"], "submit": [8, "wrong_answer", ["WBBWWBWB", 4], 0, "24a74bcf1fc8ab78"]}}
+}

@@ -1,0 +1,44 @@
+{
+ "id": "rain-tanks-drain",
+ "title": "Rain Tanks",
+ "topic": "others",
+ "method": "simulation",
+ "order": 115,
+ "difficulty": "easy",
+ "statement": "Water tanks stand in a row, and `water[i]` is the number of litres in tank i. Each tank holds at most `m` litres. It rains for `t` hours, and every hour each tank gets 1 litre. As soon as a tank holds `m` litres, `k` litres are drained from it at once. Return the litres in each tank after the rain.",
+ "examples": [
+  {"input": [[4, 9, 0], 10, 3, 5], "output": [9, 8, 5], "why": "The second tank is full after 1 hour and again after 4 hours."},
+  {"input": [[1], 2, 2, 3], "output": [0], "why": "The tank is drained after hour 1 and after hour 3."}
+ ],
+ "constraints": ["1 <= len(water) <= 100", "1 <= k <= m <= 100", "0 <= water[i] < m", "1 <= t <= 1000"],
+ "function": "rain_tanks_drain",
+ "compare": "return",
+ "tests": [
+  {"args": [[1], 2, 2, 3], "expected": [0], "visible": true},
+  {"args": [[0], 1, 1, 1], "expected": [0], "visible": false},
+  {"args": [[0], 5, 5, 4], "expected": [4], "visible": false},
+  {"args": [[0], 5, 5, 5], "expected": [0], "visible": false},
+  {"args": [[20], 27, 8, 60], "expected": [24], "visible": false},
+  {"args": [[0, 1, 2], 3, 1, 9], "expected": [2, 2, 2], "visible": false},
+  {"args": [[4, 9, 0], 10, 3, 5], "expected": [9, 8, 5], "visible": true},
+  {"args": [[18, 20, 3], 28, 2, 58], "expected": [26, 26, 27], "visible": false},
+  {"args": [[16, 0, 4, 1, 15], 18, 14, 41], "expected": [15, 13, 17, 14, 14], "visible": false},
+  {"args": [[4, 5, 6, 6, 6, 0, 2, 0, 0], 8, 5, 9], "expected": [3, 4, 5, 5, 5, 4, 6, 4, 4], "visible": false},
+  {"args": [[3, 2, 6, 2, 5, 4, 1, 0, 3, 4, 5, 1, 6, 2, 1, 0, 5, 1, 5, 4], 7, 3, 36], "expected": [6, 5, 6, 5, 5, 4, 4, 6, 6, 4, 5, 4, 6, 5, 4, 6, 5, 4, 5, 4], "visible": false},
+  {"args": [[0, 3, 13, 6, 0, 13, 0, 3, 7, 8, 5, 1, 1, 10, 10, 2, 5, 11, 11, 13, 11, 11, 9, 12, 0, 10, 10, 13, 7, 13, 6, 3, 1, 1, 7, 9, 11, 4, 12, 1, 8, 6, 13, 9, 12, 4, 8, 9, 6, 6], 15, 6, 22], "expected": [10, 13, 11, 10, 10, 11, 10, 13, 11, 12, 9, 11, 11, 14, 14, 12, 9, 9, 9, 11, 9, 9, 13, 10, 10, 14, 14, 11, 11, 11, 10, 13, 11, 11, 11, 13, 9, 14, 10, 11, 12, 10, 11, 13, 10, 14, 12, 13, 10, 10], "visible": false},
+  {"args": [[5, 0, 11, 11, 10, 9, 4, 4, 6, 10, 3, 1, 2, 7, 3, 12, 12, 8, 12, 13, 0, 10, 12, 11, 6, 9, 11, 2, 4, 13, 2, 13, 14, 12, 0, 9, 11, 1, 11, 11, 8, 1, 14, 10, 12, 13, 14, 9, 11, 2, 1, 4, 13, 10, 11, 8, 11, 10, 7, 7, 7, 9, 6, 12, 14, 5, 9, 12, 4, 8, 1, 12, 5, 9, 9, 14, 0, 4, 3, 5, 7, 7, 7, 4, 2, 4, 13, 2, 11, 0, 15, 15, 10, 9, 11, 2, 0, 13, 0, 14], 16, 5, 19], "expected": [14, 14, 15, 15, 14, 13, 13, 13, 15, 14, 12, 15, 11, 11, 12, 11, 11, 12, 11, 12, 14, 14, 11, 15, 15, 13, 15, 11, 13, 12, 11, 12, 13, 11, 14, 13, 15, 15, 15, 15, 12, 15, 13, 14, 11, 12, 13, 13, 15, 11, 15, 13, 12, 14, 15, 12, 15, 14, 11, 11, 11, 13, 15, 11, 13, 14, 13, 11, 13, 12, 15, 11, 14, 13, 13, 13, 14, 13, 12, 14, 11, 11, 11, 13, 11, 13, 12, 11, 15, 14, 14, 14, 14, 13, 15, 11, 14, 12, 14, 13], "visible": false},
+  {"args": [[17, 5, 71, 86, 17, 78, 91, 52, 42, 35, 99, 89, 79, 51, 73, 67, 34, 3, 62, 50, 32, 68, 20, 11, 15, 3, 17, 99, 22, 11, 11, 58, 76, 57, 84, 4, 49, 35, 24, 81, 60, 6, 67, 63, 65, 71, 35, 67, 65, 68, 83, 28, 76, 40, 39, 34, 59, 35, 19, 14, 53, 24, 63, 29, 8, 10, 92, 40, 15, 38, 12, 28, 22, 13, 91, 62, 86, 39, 98, 22, 93, 95, 8, 70, 10, 11, 81, 91, 95, 23, 57, 72, 3, 68, 71, 12, 56, 68, 58, 74], 100, 37, 1000], "expected": [92, 80, 72, 87, 92, 79, 92, 90, 80, 73, 63, 90, 80, 89, 74, 68, 72, 78, 63, 88, 70, 69, 95, 86, 90, 78, 92, 63, 97, 86, 86, 96, 77, 95, 85, 79, 87, 73, 99, 82, 98, 81, 68, 64, 66, 72, 73, 68, 66, 69, 84, 66, 77, 78, 77, 72, 97, 73, 94, 89, 91, 99, 64, 67, 83, 85, 93, 78, 90, 76, 87, 66, 97, 88, 92, 63, 87, 77, 99, 97, 94, 96, 83, 71, 85, 86, 82, 92, 96, 98, 95, 73, 78, 69, 72, 87, 94, 69, 96, 75], "visible": false}
+ ],
+ "time": "O(n * t)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "What happens to one tank in one hour?",
+  "The tanks do not touch each other, so handle them one by one.",
+  "For each tank repeat t times: add 1 litre, and if the tank is full, take k litres out. To save time, notice that after the first drain the level repeats every k hours."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one", "wrong_3.py": "off_by_one"},
+ "link": null,
+ "also": "rain-tanks-drain",
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 9, 0], 10, 3, 5], [9, 4, 5], "8dee69cdf27155d7"], "submit": [4, "wrong_answer", [[20], 27, 8, 60], [26], "149b79ffd8349ee3"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1], 2, 2, 3], [2], "4a9156390391eaa6"], "submit": [4, "wrong_answer", [[1], 2, 2, 3], [2], "f28cb5e22aa39f49"]}, "wrong_3.py": {"run": [0, "wrong_answer", [[1], 2, 2, 3], [1], "abe045e82c96da4a"], "submit": [2, "wrong_answer", [[1], 2, 2, 3], [1], "566804bd481f7402"]}}
+}

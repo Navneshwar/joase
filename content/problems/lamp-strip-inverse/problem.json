@@ -1,0 +1,43 @@
+{
+ "id": "lamp-strip-inverse",
+ "title": "Lamp Strip Inverse",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 113,
+ "difficulty": "easy",
+ "statement": "A lamp strip displays `number` in binary, using exactly the digits needed, with a single dark lamp for zero. Flip every displayed lamp once. Interpret the resulting bits as an unsigned integer and return its decimal value. Only the displayed positions flip.",
+ "examples": [
+  {"input": [18], "output": 13, "why": "10010 flips to 01101, worth 13."},
+  {"input": [13], "output": 2, "why": "1101 flips to 0010, worth 2."}
+ ],
+ "constraints": ["0 <= number < 1000000000"],
+ "function": "lamp_strip_inverse",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": 1, "visible": false},
+  {"args": [1], "expected": 0, "visible": false},
+  {"args": [2], "expected": 1, "visible": false},
+  {"args": [3], "expected": 0, "visible": false},
+  {"args": [7], "expected": 0, "visible": false},
+  {"args": [8], "expected": 7, "visible": false},
+  {"args": [18], "expected": 13, "visible": true},
+  {"args": [13], "expected": 2, "visible": true},
+  {"args": [10], "expected": 5, "visible": false},
+  {"args": [31], "expected": 0, "visible": false},
+  {"args": [64], "expected": 63, "visible": false},
+  {"args": [85], "expected": 42, "visible": false},
+  {"args": [1025], "expected": 1022, "visible": false},
+  {"args": [999999999], "expected": 73741824, "visible": false}
+ ],
+ "time": "O(1) for the bounded integer width",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "How many lamps does a power of two use?",
+  "Build a mask of ones as wide as the display.",
+  "Shift a one just beyond the display and subtract one. XOR with that mask to toggle every displayed position."
+ ],
+ "wrong": {"wrong_1.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/complement-of-base-10-integer/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [13, "wrong_answer", [0], 0, "32fdbaeb1dd712a6"]}}
+}

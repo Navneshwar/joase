@@ -1,0 +1,42 @@
+{
+ "id": "awning-lettering",
+ "title": "Awning Lettering",
+ "topic": "two-pointers",
+ "method": "same-direction",
+ "order": 105,
+ "difficulty": "medium",
+ "statement": "An awning displays `text`. Pick one name from `names` that you can leave on display by erasing any letters from the awning without rearranging the rest. Return the longest eligible name. Among equal lengths choose the alphabetically earliest name. Return the empty string if no name fits.",
+ "examples": [
+  {"input": ["marigold", ["gold", "grid", "mild", "maid"]], "output": "gold", "why": "Gold, mild and maid all fit. Gold comes first alphabetically."},
+  {"input": ["woven", ["vow", "eve"]], "output": "", "why": "Vow needs a w after the v, and eve needs a second e."}
+ ],
+ "constraints": ["1 <= len(text), len(names) <= 1000", "0 <= length of each name <= 1000", "Only lowercase English letters"],
+ "function": "awning_lettering",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", [""]], "expected": "", "visible": false},
+  {"args": ["x", ["x"]], "expected": "x", "visible": false},
+  {"args": ["aa", ["aaa", "a"]], "expected": "a", "visible": false},
+  {"args": ["woven", ["vow", "eve"]], "expected": "", "visible": true},
+  {"args": ["pearl", ["ear", "pea"]], "expected": "ear", "visible": false},
+  {"args": ["bba", ["ab", "ba", "bb"]], "expected": "ba", "visible": false},
+  {"args": ["stone", ["tone", "stone"]], "expected": "stone", "visible": false},
+  {"args": ["aaabbb", ["a", "bb", "cad"]], "expected": "bb", "visible": false},
+  {"args": ["marigold", ["gold", "grid", "mild", "maid"]], "expected": "gold", "visible": true},
+  {"args": ["cacabbaacba", ["b", "bc", "dad", "bcbb", "bccbc"]], "expected": "bc", "visible": false},
+  {"args": ["bbcacbaaaabaacba", ["d", "ba", "bdc", "adbc", "bdbdd", "dadbcc", "ddbadad", "bacbabac"]], "expected": "bacbabac", "visible": false},
+  {"args": ["abcaacaacbabcbacacbcaaabacbbc", ["a", "ca", "bbb", "caab", "cbcdc", "babddb", "adcdacd", "acbabbac", "bacabcaaa", "bacccdcbda", "cdabbaccdcd", "bbdcaadcaddc", "adbddbbbbacdc", "bbdcbdbadccadd"]], "expected": "bacabcaaa", "visible": false},
+  {"args": ["abacbaababcacaacacbaacaccbcacaaaccbccbababbbccbc", ["b", "ca", "adc", "bcda", "ddcac", "abdabd", "ccaccdb", "bccdbabb", "cdbcacdab", "ccbbcbcccb", "cbccdcbbaab", "cbcadddbdbbd", "bdbacacdabacd", "baddcbcccbbcca", "ccacacdadddccaa", "bcdbdccccadbabca", "aaaaddddbaadcacac", "bbaadcccaaadddbdaa", "adddbaadcbacdbddccc", "ccdaaaaddcadacabbdca", "addadddcbbaccbcbdbcdb", "ccaaaaabbbcbbbbabbacca", "caccccdaadbcdcbcbdabcdb", "ccaabaadadbaaababdcacccb"]], "expected": "ccbbcbcccb", "visible": false}
+ ],
+ "time": "O(number of names × (length of text + maximum name length))",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "Where should you match the first letter to leave the most room?",
+  "Use a forward pointer in each candidate name.",
+  "Take the earliest available match for each letter. Compare every completed name with the current winner by length and then alphabetically."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["marigold", ["gold", "grid", "mild", "maid"]], "mild", "39625620c676b85d"], "submit": [10, "wrong_answer", ["pearl", ["ear", "pea"]], "pea", "abba4cfa46d684d3"]}}
+}

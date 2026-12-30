@@ -1,0 +1,42 @@
+{
+ "id": "clear-winner-votes",
+ "title": "The Clear Winner",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 106,
+ "difficulty": "easy",
+ "statement": "`votes[i]` is the number of votes for player i, and there is only one largest number. This player is a clear winner if their number is at least twice as large as every other number. Return the index of the clear winner, or -1 if there is none.",
+ "examples": [
+  {"input": [[3, 8, 1, 4]], "output": 1, "why": "8 is exactly twice 4."},
+  {"input": [[5, 9]], "output": -1, "why": "9 is less than 10."}
+ ],
+ "constraints": ["2 <= len(votes) <= 50", "0 <= votes[i] <= 100"],
+ "function": "clear_winner_votes",
+ "compare": "return",
+ "tests": [
+  {"args": [[5, 9]], "expected": -1, "visible": true},
+  {"args": [[0, 1]], "expected": 1, "visible": false},
+  {"args": [[1, 0]], "expected": 0, "visible": false},
+  {"args": [[1, 2, 3]], "expected": -1, "visible": false},
+  {"args": [[3, 8, 1]], "expected": 1, "visible": false},
+  {"args": [[3, 8, 1, 4]], "expected": 1, "visible": true},
+  {"args": [[0, 0, 0, 1]], "expected": 3, "visible": false},
+  {"args": [[6, 3, 1, 0]], "expected": 0, "visible": false},
+  {"args": [[3, 6, 10, 19]], "expected": -1, "visible": false},
+  {"args": [[87, 84, 92, 29, 74]], "expected": -1, "visible": false},
+  {"args": [[13, 11, 6, 37, 40, 53, 83, 70, 22]], "expected": -1, "visible": false},
+  {"args": [[29, 44, 20, 17, 10, 25, 30, 14, 9, 31, 18, 3, 43, 2, 41, 1, 32, 5, 37, 33, 95]], "expected": 20, "visible": false},
+  {"args": [[93, 77, 38, 73, 80, 95, 82, 30, 42, 9, 8, 98, 86, 76, 56, 90, 64, 55, 28, 87, 88, 10, 14, 36, 78, 65, 70, 0, 60, 69, 5, 57, 47, 53, 40, 46, 26, 25, 18, 4, 62, 44, 49, 89, 72, 39, 17, 68, 48, 29]], "expected": -1, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "wrong_return"],
+ "hints": [
+  "With which other number must you compare the largest one?",
+  "The second largest is enough.",
+  "Find the largest number and its index. Check that it is at least twice the second largest. Return the index, not the number."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one", "wrong_3.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/largest-number-at-least-twice-of-others/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], -1, "48a167ed1a06b808"], "submit": [6, "wrong_answer", [[0, 1]], -1, "878b8f7df9e3d2bb"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], -1, "48a167ed1a06b808"], "submit": [11, "wrong_answer", [[3, 8, 1, 4]], -1, "ac3b6500e49b986b"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[3, 8, 1, 4]], 8, "ee1d6c63d33a7fee"], "submit": [7, "wrong_answer", [[1, 0]], 1, "22f9c0bd9e32ad8a"]}}
+}

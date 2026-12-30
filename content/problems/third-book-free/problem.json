@@ -1,0 +1,41 @@
+{
+ "id": "third-book-free",
+ "title": "Every Third Book Is Free",
+ "topic": "greedy",
+ "method": "sort-then-pick",
+ "order": 133,
+ "difficulty": "easy",
+ "statement": "In a book shop, for every two books you pay you may take a third one for free, if it costs at most as much as the cheaper of the two. You want all books with the prices in `prices`. Return the smallest amount that you must pay.",
+ "examples": [
+  {"input": [[12, 5, 9, 7, 3]], "output": 29, "why": "Pay 12 and 9, take 7. Pay 5 and 3."},
+  {"input": [[8, 8]], "output": 16, "why": "Two books, nothing is free."}
+ ],
+ "constraints": ["1 <= len(prices) <= 100", "1 <= prices[i] <= 100"],
+ "function": "third_book_free",
+ "compare": "return",
+ "tests": [
+  {"args": [[4]], "expected": 4, "visible": false},
+  {"args": [[8, 8]], "expected": 16, "visible": true},
+  {"args": [[1, 2, 3]], "expected": 5, "visible": false},
+  {"args": [[5, 5, 5]], "expected": 10, "visible": false},
+  {"args": [[1, 1, 1, 9]], "expected": 11, "visible": false},
+  {"args": [[42, 7, 10, 41]], "expected": 90, "visible": false},
+  {"args": [[12, 5, 9, 7, 3]], "expected": 29, "visible": true},
+  {"args": [[6, 5, 7, 9, 2, 2]], "expected": 23, "visible": false},
+  {"args": [[14, 5, 34, 39, 3, 17, 39]], "expected": 112, "visible": false},
+  {"args": [[2, 3, 8, 46, 38, 47, 42, 32, 32, 35, 51, 5]], "expected": 250, "visible": false},
+  {"args": [[9, 32, 41, 27, 34, 13, 37, 24, 40, 60, 44, 20, 31, 47, 7, 35, 38, 32, 19, 47, 31, 36, 42, 4, 28, 47, 2, 55, 33, 7, 52, 9, 6, 54, 31, 25, 25, 34, 35, 49]], "expected": 849, "visible": false},
+  {"args": [[54, 49, 52, 53, 10, 55, 32, 33, 29, 42, 10, 3, 17, 56, 50, 26, 59, 14, 27, 15, 1, 37, 26, 15, 22, 6, 3, 31, 31, 33, 16, 17, 25, 19, 41, 60, 58, 21, 54, 38, 41, 30, 33, 55, 44, 51, 3, 58, 5, 54, 50, 22, 59, 31, 41, 58, 14, 53, 41, 43, 50, 31, 46, 35, 45, 15, 7, 5, 2, 7, 52, 49, 17, 34, 9, 42, 42, 16, 47, 54, 30, 37, 21, 54, 18, 26, 41, 40, 4, 8, 12, 32, 5, 38, 16, 60, 52, 39, 41, 29]], "expected": 2176, "visible": false}
+ ],
+ "time": "O(n log n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one", "wrong_order"],
+ "hints": [
+  "Which books would you like to get for free?",
+  "The most expensive ones that the rule allows.",
+  "Sort from expensive to cheap. Pay two, take the third for free, pay the next two, and so on."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[1, 2, 3]], 3, "9b28de88514b399a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[8, 8]], 8, "761dfc373d2e1563"], "submit": [1, "wrong_answer", [[4]], 0, "dbfa128f97effae8"]}}
+}

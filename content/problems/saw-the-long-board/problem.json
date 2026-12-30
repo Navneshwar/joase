@@ -1,0 +1,41 @@
+{
+ "id": "saw-the-long-board",
+ "title": "Sawing the Board",
+ "topic": "dynamic-programming",
+ "method": "interval-dp",
+ "order": 130,
+ "difficulty": "hard",
+ "statement": "A board is `n` metres long, and it must be sawn at all places in `marks`, given in metres from the left end. A cut costs as much as the length of the piece that you are sawing. You may choose the order. Return the smallest total cost.",
+ "examples": [
+  {"input": [10, [3, 5, 8]], "output": 20, "why": "Saw at 5 for 10, then both halves for 5 each."},
+  {"input": [6, [2]], "output": 6, "why": "One cut through the whole board."}
+ ],
+ "constraints": ["2 <= n <= 1000000", "1 <= len(marks) <= 100, all different"],
+ "function": "saw_the_long_board",
+ "compare": "return",
+ "tests": [
+  {"args": [6, [2]], "expected": 6, "visible": true},
+  {"args": [2, [1]], "expected": 2, "visible": false},
+  {"args": [10, [3, 5, 8]], "expected": 20, "visible": true},
+  {"args": [10, [9, 8, 7]], "expected": 15, "visible": false},
+  {"args": [7, [1, 3, 4, 5]], "expected": 16, "visible": false},
+  {"args": [12, [8, 4, 9, 11]], "expected": 27, "visible": false},
+  {"args": [9, [5, 6, 1, 4, 2]], "expected": 22, "visible": false},
+  {"args": [20, [3, 11, 2, 13, 14, 15]], "expected": 49, "visible": false},
+  {"args": [50, [41, 35, 14, 21, 25, 37, 38, 15, 7]], "expected": 156, "visible": false},
+  {"args": [200, [7, 19, 24, 90, 164, 124, 87, 60, 66, 106, 25, 143, 15, 71, 182]], "expected": 749, "visible": false},
+  {"args": [9000, [8248, 4844, 8816, 8794, 4294, 2099, 3251, 4379, 6181, 4146, 164, 7224, 3364, 4933, 8055, 4602, 8183, 7419, 2854, 3802, 3497, 7782, 6397, 4060, 4551, 5693, 434, 5731, 1192, 4698, 5657, 305, 580, 4520, 8019, 3672, 2462, 465, 6540, 5905]], "expected": 44319, "visible": false},
+  {"args": [1000000, [282038, 42304, 766467, 110013, 225220, 411432, 569119, 897841, 914384, 60772, 763332, 41207, 254402, 189113, 429561, 544326, 751211, 174815, 407634, 167277, 419995, 831094, 272116, 480805, 838139, 510475, 462650, 390761, 161334, 607986, 974818, 603247, 661698, 936529, 922469, 980987, 541431, 423840, 419446, 180513, 251826, 411319, 74405, 508037, 936935, 154118, 84717, 932139, 479139, 132504, 448009, 687034, 468765, 898518, 389677, 179643, 808393, 162867, 105632, 963834, 637263, 710588, 819597, 105475, 833525, 361847, 244113, 816416, 913995, 502622]], "expected": 5653913, "visible": false}
+ ],
+ "time": "O(m * m * m)",
+ "space": "O(m * m)",
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "After the first cut there are two pieces. How do they depend on each other?",
+  "Not at all. So the same question comes up for each piece.",
+  "Sort the marks and add both ends. For a piece between two places, try every mark in it as the first cut: the length plus the best cost of both parts. Remember the results."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [4, "wrong_answer", [10, [9, 8, 7]], 9, "4b98cb9bf1261f34"]}, "wrong_2.py": {"run": [1, "wrong_answer", [10, [3, 5, 8]], 22, "e8f36f40a03aeb5a"], "submit": [3, "wrong_answer", [10, [3, 5, 8]], 22, "cd92b02389452249"]}}
+}

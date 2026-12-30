@@ -1,0 +1,41 @@
+{
+ "id": "parade-banner-chant",
+ "title": "Parade Banner Chant",
+ "topic": "others",
+ "method": "simulation",
+ "order": 113,
+ "difficulty": "easy",
+ "statement": "Turn a banner's `sentence` into a chant. For each word starting with a vowel (a, e, i, o, u in either case), leave its letters in place. For every other word move its first letter to the end. Then append lowercase ma and one lowercase a for each position up to and including that word's position, counting from 1. Preserve original letter case and join the words with single spaces.",
+ "examples": [
+  {"input": ["Oak Drum"], "output": "Oakmaa rumDmaaa", "why": "Oak keeps its O. Drum becomes rumD before its suffix is added."},
+  {"input": ["yak"], "output": "akymaa", "why": "Moving y to the end gives aky before the suffix."}
+ ],
+ "constraints": ["1 to 150 characters. Words consist of English letters with exactly one space between words and no surrounding spaces."],
+ "function": "parade_banner_chant",
+ "compare": "return",
+ "tests": [
+  {"args": ["A"], "expected": "Amaa", "visible": false},
+  {"args": ["y"], "expected": "ymaa", "visible": false},
+  {"args": ["yak"], "expected": "akymaa", "visible": true},
+  {"args": ["Ink"], "expected": "Inkmaa", "visible": false},
+  {"args": ["a b c"], "expected": "amaa bmaaa cmaaaa", "visible": false},
+  {"args": ["dry SKY"], "expected": "rydmaa KYSmaaa", "visible": false},
+  {"args": ["one Eel"], "expected": "onemaa Eelmaaa", "visible": false},
+  {"args": ["Oak Drum"], "expected": "Oakmaa rumDmaaa", "visible": true},
+  {"args": ["U O I E A"], "expected": "Umaa Omaaa Imaaaa Emaaaaa Amaaaaaa", "visible": false},
+  {"args": ["Glow at Noon"], "expected": "lowGmaa atmaaa oonNmaaaa", "visible": false},
+  {"args": ["Tea leaf bell"], "expected": "eaTmaa eaflmaaa ellbmaaaa", "visible": false},
+  {"args": ["a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a Z"], "expected": "amaa amaaa amaaaa amaaaaa amaaaaaa amaaaaaaa amaaaaaaaa amaaaaaaaaa amaaaaaaaaaa amaaaaaaaaaaa amaaaaaaaaaaaa amaaaaaaaaaaaaa amaaaaaaaaaaaaaa amaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa amaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa Zmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "visible": false}
+ ],
+ "time": "O(output length)",
+ "space": "O(output length)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which part of a word depends on its position?",
+  "Separate the initial-letter rule from the growing suffix.",
+  "Rotate the first letter only for a consonant. Append ma, then as many extra a letters as the one-based position."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/goat-latin/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["Oak Drum"], "akOmaa rumDmaaa", "3ae2287fbf34df2f"], "submit": [9, "wrong_answer", ["Ink"], "nkImaa", "1db54346d1524c20"]}}
+}

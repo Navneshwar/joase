@@ -4,9 +4,19 @@
 "site": "LeetCode 542",
 "level": "medium"
 },
+"1-bit-and-2-bit-characters": {
+"name": "1-bit and 2-bit Characters",
+"site": "LeetCode 717",
+"level": "easy"
+},
 "132-pattern": {
 "name": "132 Pattern",
 "site": "LeetCode 456",
+"level": "medium"
+},
+"2-keys-keyboard": {
+"name": "2 Keys Keyboard",
+"site": "LeetCode 650",
 "level": "medium"
 },
 "3sum": {
@@ -44,15 +54,50 @@
 "site": "LeetCode 67",
 "level": "medium"
 },
+"add-digits": {
+"name": "Add Digits",
+"site": "LeetCode 258",
+"level": "easy"
+},
+"add-one-row-to-tree": {
+"name": "Add One Row to Tree",
+"site": "LeetCode 623",
+"level": "medium"
+},
+"add-strings": {
+"name": "Add Strings",
+"site": "LeetCode 415",
+"level": "easy"
+},
+"add-to-array-form-of-integer": {
+"name": "Add to Array-Form of Integer",
+"site": "LeetCode 989",
+"level": "easy"
+},
 "add-two-numbers": {
 "name": "Add Two Numbers",
 "site": "LeetCode 2",
+"level": "medium"
+},
+"add-two-numbers-ii": {
+"name": "Add Two Numbers II",
+"site": "LeetCode 445",
+"level": "medium"
+},
+"adding-spaces-to-a-string": {
+"name": "Adding Spaces to a String",
+"site": "LeetCode 2109",
 "level": "medium"
 },
 "alien-dictionary": {
 "name": "Alien Dictionary",
 "site": "LeetCode 269",
 "level": "hard"
+},
+"all-elements-in-two-binary-search-trees": {
+"name": "All Elements in Two Binary Search Trees",
+"site": "LeetCode 1305",
+"level": "medium"
 },
 "all-nodes-distance-k-in-binary-tree": {
 "name": "All Nodes Distance K in Binary Tree",
@@ -68,6 +113,46 @@
 "name": "All People Report to the Given Manager",
 "site": "LeetCode 1270",
 "level": "medium"
+},
+"amount-of-time-for-binary-tree-to-be-infected": {
+"name": "Amount of Time for Binary Tree to Be Infected",
+"site": "LeetCode 2385",
+"level": "medium"
+},
+"angle-between-hands-of-a-clock": {
+"name": "Angle Between Hands of a Clock",
+"site": "LeetCode 1344",
+"level": "medium"
+},
+"append-characters-to-string-to-make-subsequence": {
+"name": "Append Characters to String to Make Subsequence",
+"site": "LeetCode 2486",
+"level": "medium"
+},
+"apple-tree-visits": {
+"name": "Targets in a Row of Houses",
+"site": "Placement test",
+"level": "easy"
+},
+"apply-operations-to-an-array": {
+"name": "Apply Operations to an Array",
+"site": "LeetCode 2460",
+"level": "easy"
+},
+"arithmetic-slices": {
+"name": "Arithmetic Slices",
+"site": "LeetCode 413",
+"level": "medium"
+},
+"arranging-coins": {
+"name": "Arranging Coins",
+"site": "LeetCode 441",
+"level": "easy"
+},
+"array-partition": {
+"name": "Array Partition",
+"site": "LeetCode 561",
+"level": "easy"
 },
 "article-views-i": {
 "name": "Article Views I",
@@ -94,6 +179,11 @@
 "site": "LeetCode 615",
 "level": "hard"
 },
+"average-salary-excluding-the-minimum-and-maximum-salary": {
+"name": "Average Salary Excluding the Minimum and Maximum Salary",
+"site": "LeetCode 1491",
+"level": "easy"
+},
 "average-selling-price": {
 "name": "Average Selling Price",
 "site": "LeetCode 1251",
@@ -103,6 +193,11 @@
 "name": "Average Time of Process per Machine",
 "site": "LeetCode 1661",
 "level": "easy"
+},
+"average-waiting-time": {
+"name": "Average Waiting Time",
+"site": "LeetCode 1701",
+"level": "medium"
 },
 "backspace-string-compare": {
 "name": "Backspace String Compare",
@@ -124,6 +219,16 @@
 "site": "LeetCode 1587",
 "level": "easy"
 },
+"base-7": {
+"name": "Base 7",
+"site": "LeetCode 504",
+"level": "easy"
+},
+"baseball-game": {
+"name": "Baseball Game",
+"site": "LeetCode 682",
+"level": "easy"
+},
 "basic-calculator": {
 "name": "Basic Calculator",
 "site": "LeetCode 224",
@@ -134,9 +239,29 @@
 "site": "LeetCode 227",
 "level": "medium"
 },
+"battleships-in-a-board": {
+"name": "Battleships in a Board",
+"site": "LeetCode 419",
+"level": "medium"
+},
+"bead-necklaces": {
+"name": "Count of Strings with at Least R, B and G Characters",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
 "beautiful-arrangement": {
 "name": "Beautiful Arrangement",
 "site": "LeetCode 526",
+"level": "medium"
+},
+"best-magnet-pair": {
+"name": "Pair with Maximum Product",
+"site": "GeeksforGeeks",
+"level": "easy"
+},
+"best-sightseeing-pair": {
+"name": "Best Sightseeing Pair",
+"site": "LeetCode 1014",
 "level": "medium"
 },
 "best-time-to-buy-and-sell-stock": {
@@ -179,9 +304,24 @@
 "site": "LeetCode 619",
 "level": "easy"
 },
+"bike-lock-wheels": {
+"name": "Odometer Combinations",
+"site": "Placement test",
+"level": "easy"
+},
+"bikers-crossing": {
+"name": "Count Crossing Bikers (Passing Cars)",
+"site": "Placement test",
+"level": "easy"
+},
 "bikes-last-time-used": {
 "name": "Bikes Last Time Used",
 "site": "LeetCode 2687",
+"level": "easy"
+},
+"binary-gap": {
+"name": "Binary Gap",
+"site": "LeetCode 868",
 "level": "easy"
 },
 "binary-search": {
@@ -194,14 +334,34 @@
 "site": "LeetCode 173",
 "level": "medium"
 },
+"binary-search-tree-to-greater-sum-tree": {
+"name": "Binary Search Tree to Greater Sum Tree",
+"site": "LeetCode 1038",
+"level": "medium"
+},
+"binary-subarrays-with-sum": {
+"name": "Binary Subarrays With Sum",
+"site": "LeetCode 930",
+"level": "medium"
+},
 "binary-tree-cameras": {
 "name": "Binary Tree Cameras",
 "site": "LeetCode 968",
 "level": "hard"
 },
+"binary-tree-inorder-traversal": {
+"name": "Binary Tree Inorder Traversal",
+"site": "LeetCode 94",
+"level": "easy"
+},
 "binary-tree-level-order-traversal": {
 "name": "Binary Tree Level Order Traversal",
 "site": "LeetCode 102",
+"level": "medium"
+},
+"binary-tree-level-order-traversal-ii": {
+"name": "Binary Tree Level Order Traversal II",
+"site": "LeetCode 107",
 "level": "medium"
 },
 "binary-tree-maximum-path-sum": {
@@ -213,6 +373,21 @@
 "name": "Binary Tree Paths",
 "site": "LeetCode 257",
 "level": "easy"
+},
+"binary-tree-postorder-traversal": {
+"name": "Binary Tree Postorder Traversal",
+"site": "LeetCode 145",
+"level": "easy"
+},
+"binary-tree-preorder-traversal": {
+"name": "Binary Tree Preorder Traversal",
+"site": "LeetCode 144",
+"level": "easy"
+},
+"binary-tree-pruning": {
+"name": "Binary Tree Pruning",
+"site": "LeetCode 814",
+"level": "medium"
 },
 "binary-tree-right-side-view": {
 "name": "Binary Tree Right Side View",
@@ -239,6 +414,16 @@
 "site": "LeetCode 554",
 "level": "medium"
 },
+"buddy-strings": {
+"name": "Buddy Strings",
+"site": "LeetCode 859",
+"level": "easy"
+},
+"bulb-switcher": {
+"name": "Bulb Switcher",
+"site": "LeetCode 319",
+"level": "medium"
+},
 "bulls-and-cows": {
 "name": "Bulls and Cows",
 "site": "LeetCode 299",
@@ -254,9 +439,24 @@
 "site": "LeetCode 815",
 "level": "hard"
 },
+"buy-two-chocolates": {
+"name": "Buy Two Chocolates",
+"site": "LeetCode 2706",
+"level": "easy"
+},
 "calculate-special-bonus": {
 "name": "Calculate Special Bonus",
 "site": "LeetCode 1873",
+"level": "easy"
+},
+"calm-post": {
+"name": "Element with Left Side Smaller and Right Side Greater",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"can-make-arithmetic-progression-from-sequence": {
+"name": "Can Make Arithmetic Progression From Sequence",
+"site": "LeetCode 1502",
 "level": "easy"
 },
 "can-place-flowers": {
@@ -293,14 +493,69 @@
 "name": "Card Launch Success",
 "site": "DataLemur, asked at JPMorgan"
 },
+"champagne-tower": {
+"name": "Champagne Tower",
+"site": "LeetCode 799",
+"level": "medium"
+},
 "cheapest-flights-within-k-stops": {
 "name": "Cheapest Flights Within K Stops",
 "site": "LeetCode 787",
 "level": "medium"
 },
+"cheapest-tile-out": {
+"name": "Remove Minimum from Rows and Columns",
+"site": "Placement test",
+"level": "easy"
+},
+"check-completeness-of-a-binary-tree": {
+"name": "Check Completeness of a Binary Tree",
+"site": "LeetCode 958",
+"level": "medium"
+},
+"check-if-a-string-contains-all-binary-codes-of-size-k": {
+"name": "Check If a String Contains All Binary Codes of Size K",
+"site": "LeetCode 1461",
+"level": "medium"
+},
+"check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence": {
+"name": "Check If a Word Occurs As a Prefix of Any Word in a Sentence",
+"site": "LeetCode 1455",
+"level": "easy"
+},
+"check-if-all-as-appears-before-all-bs": {
+"name": "Check if All A's Appears Before All B's",
+"site": "LeetCode 2124",
+"level": "easy"
+},
+"check-if-array-is-sorted-and-rotated": {
+"name": "Check if Array Is Sorted and Rotated",
+"site": "LeetCode 1752",
+"level": "easy"
+},
+"check-if-one-string-swap-can-make-strings-equal": {
+"name": "Check if One String Swap Can Make Strings Equal",
+"site": "LeetCode 1790",
+"level": "easy"
+},
+"check-if-the-sentence-is-pangram": {
+"name": "Check if the Sentence Is Pangram",
+"site": "LeetCode 1832",
+"level": "easy"
+},
+"cherry-pickup-ii": {
+"name": "Cherry Pickup II",
+"site": "LeetCode 1463",
+"level": "hard"
+},
 "classes-more-than-5-students": {
 "name": "Classes With at Least 5 Students",
 "site": "LeetCode 596",
+"level": "easy"
+},
+"clear-digits": {
+"name": "Clear Digits",
+"site": "LeetCode 3174",
 "level": "easy"
 },
 "climbing-stairs": {
@@ -358,6 +613,16 @@
 "site": "LeetCode 165",
 "level": "medium"
 },
+"complement-of-base-10-integer": {
+"name": "Complement of Base 10 Integer",
+"site": "LeetCode 1009",
+"level": "easy"
+},
+"concatenated-words": {
+"name": "Concatenated Words",
+"site": "LeetCode 472",
+"level": "hard"
+},
 "confirmation-rate": {
 "name": "Confirmation Rate",
 "site": "LeetCode 1934",
@@ -371,6 +636,11 @@
 "consecutive-numbers": {
 "name": "Consecutive Numbers",
 "site": "LeetCode 180",
+"level": "medium"
+},
+"construct-binary-search-tree-from-preorder-traversal": {
+"name": "Construct Binary Search Tree from Preorder Traversal",
+"site": "LeetCode 1008",
 "level": "medium"
 },
 "construct-binary-tree-from-inorder-and-postorder-traversal": {
@@ -388,6 +658,11 @@
 "site": "LeetCode 427",
 "level": "medium"
 },
+"construct-string-from-binary-tree": {
+"name": "Construct String from Binary Tree",
+"site": "LeetCode 606",
+"level": "medium"
+},
 "container-with-most-water": {
 "name": "Container With Most Water",
 "site": "LeetCode 11",
@@ -403,6 +678,11 @@
 "site": "LeetCode 219",
 "level": "easy"
 },
+"contains-duplicate-iii": {
+"name": "Contains Duplicate III",
+"site": "LeetCode 220",
+"level": "hard"
+},
 "contiguous-array": {
 "name": "Contiguous Array",
 "site": "LeetCode 525",
@@ -412,6 +692,16 @@
 "name": "Continuous Subarray Sum",
 "site": "LeetCode 523",
 "level": "medium"
+},
+"convert-1d-array-into-2d-array": {
+"name": "Convert 1D Array Into 2D Array",
+"site": "LeetCode 2022",
+"level": "easy"
+},
+"convert-a-number-to-hexadecimal": {
+"name": "Convert a Number to Hexadecimal",
+"site": "LeetCode 405",
+"level": "easy"
 },
 "convert-binary-number-in-a-linked-list-to-integer": {
 "name": "Convert Binary Number in a Linked List to Integer",
@@ -443,20 +733,85 @@
 "site": "LeetCode 38",
 "level": "medium"
 },
+"count-binary-substrings": {
+"name": "Count Binary Substrings",
+"site": "LeetCode 696",
+"level": "easy"
+},
 "count-complete-tree-nodes": {
 "name": "Count Complete Tree Nodes",
 "site": "LeetCode 222",
 "level": "medium"
+},
+"count-elements-with-maximum-frequency": {
+"name": "Count Elements With Maximum Frequency",
+"site": "LeetCode 3005",
+"level": "easy"
+},
+"count-equal-and-divisible-pairs-in-an-array": {
+"name": "Count Equal and Divisible Pairs in an Array",
+"site": "LeetCode 2176",
+"level": "easy"
 },
 "count-good-nodes-in-binary-tree": {
 "name": "Count Good Nodes in Binary Tree",
 "site": "LeetCode 1448",
 "level": "medium"
 },
+"count-good-numbers": {
+"name": "Count Good Numbers",
+"site": "LeetCode 1922",
+"level": "medium"
+},
+"count-good-triplets": {
+"name": "Count Good Triplets",
+"site": "LeetCode 1534",
+"level": "easy"
+},
+"count-negative-numbers-in-a-sorted-matrix": {
+"name": "Count Negative Numbers in a Sorted Matrix",
+"site": "LeetCode 1351",
+"level": "easy"
+},
+"count-nodes-equal-to-average-of-subtree": {
+"name": "Count Nodes Equal to Average of Subtree",
+"site": "LeetCode 2265",
+"level": "medium"
+},
+"count-number-of-maximum-bitwise-or-subsets": {
+"name": "Count Number of Maximum Bitwise-OR Subsets",
+"site": "LeetCode 2044",
+"level": "medium"
+},
 "count-number-of-nice-subarrays": {
 "name": "Count Number of Nice Subarrays",
 "site": "LeetCode 1248",
 "level": "medium"
+},
+"count-number-of-pairs-with-absolute-difference-k": {
+"name": "Count Number of Pairs With Absolute Difference K",
+"site": "LeetCode 2006",
+"level": "easy"
+},
+"count-number-of-teams": {
+"name": "Count Number of Teams",
+"site": "LeetCode 1395",
+"level": "medium"
+},
+"count-odd-numbers-in-an-interval-range": {
+"name": "Count Odd Numbers in an Interval Range",
+"site": "LeetCode 1523",
+"level": "easy"
+},
+"count-of-smaller-numbers-after-self": {
+"name": "Count of Smaller Numbers After Self",
+"site": "LeetCode 315",
+"level": "hard"
+},
+"count-pairs-whose-sum-is-less-than-target": {
+"name": "Count Pairs Whose Sum is Less than Target",
+"site": "LeetCode 2824",
+"level": "easy"
 },
 "count-primes": {
 "name": "Count Primes",
@@ -468,14 +823,49 @@
 "site": "LeetCode 1907",
 "level": "medium"
 },
+"count-servers-that-communicate": {
+"name": "Count Servers that Communicate",
+"site": "LeetCode 1267",
+"level": "medium"
+},
+"count-square-submatrices-with-all-ones": {
+"name": "Count Square Submatrices with All Ones",
+"site": "LeetCode 1277",
+"level": "medium"
+},
 "count-student-number-in-departments": {
 "name": "Count Student Number in Departments",
 "site": "LeetCode 580",
 "level": "medium"
 },
+"count-sub-islands": {
+"name": "Count Sub Islands",
+"site": "LeetCode 1905",
+"level": "medium"
+},
+"count-subarrays-where-max-element-appears-at-least-k-times": {
+"name": "Count Subarrays Where Max Element Appears at Least K Times",
+"site": "LeetCode 2962",
+"level": "medium"
+},
+"count-subarrays-with-fixed-bounds": {
+"name": "Count Subarrays With Fixed Bounds",
+"site": "LeetCode 2444",
+"level": "hard"
+},
+"count-the-number-of-fair-pairs": {
+"name": "Count the Number of Fair Pairs",
+"site": "LeetCode 2563",
+"level": "medium"
+},
 "counting-bits": {
 "name": "Counting Bits",
 "site": "LeetCode 338",
+"level": "easy"
+},
+"counting-words-with-a-given-prefix": {
+"name": "Counting Words With a Given Prefix",
+"site": "LeetCode 2185",
 "level": "easy"
 },
 "course-schedule": {
@@ -488,10 +878,20 @@
 "site": "LeetCode 210",
 "level": "medium"
 },
+"cousins-in-binary-tree": {
+"name": "Cousins in Binary Tree",
+"site": "LeetCode 993",
+"level": "easy"
+},
 "critical-connections-in-a-network": {
 "name": "Critical Connections in a Network",
 "site": "LeetCode 1192",
 "level": "hard"
+},
+"custom-sort-string": {
+"name": "Custom Sort String",
+"site": "LeetCode 791",
+"level": "medium"
 },
 "customer-placing-the-largest-number-of-orders": {
 "name": "Customer Placing the Largest Number of Orders",
@@ -543,19 +943,49 @@
 "site": "LeetCode 91",
 "level": "medium"
 },
+"deepest-leaves-sum": {
+"name": "Deepest Leaves Sum",
+"site": "LeetCode 1302",
+"level": "medium"
+},
+"degree-of-an-array": {
+"name": "Degree of an Array",
+"site": "LeetCode 697",
+"level": "easy"
+},
 "delete-and-earn": {
 "name": "Delete and Earn",
 "site": "LeetCode 740",
 "level": "medium"
+},
+"delete-columns-to-make-sorted": {
+"name": "Delete Columns to Make Sorted",
+"site": "LeetCode 944",
+"level": "easy"
 },
 "delete-duplicate-emails": {
 "name": "Delete Duplicate Emails",
 "site": "LeetCode 196",
 "level": "easy"
 },
+"delete-leaves-with-a-given-value": {
+"name": "Delete Leaves With a Given Value",
+"site": "LeetCode 1325",
+"level": "medium"
+},
 "delete-node-in-a-bst": {
 "name": "Delete Node in a BST",
 "site": "LeetCode 450",
+"level": "medium"
+},
+"delete-nodes-from-linked-list-present-in-array": {
+"name": "Delete Nodes From Linked List Present in Array",
+"site": "LeetCode 3217",
+"level": "medium"
+},
+"delete-operation-for-two-strings": {
+"name": "Delete Operation for Two Strings",
+"site": "LeetCode 583",
 "level": "medium"
 },
 "delete-the-middle-node-of-a-linked-list": {
@@ -583,10 +1013,25 @@
 "site": "LeetCode 355",
 "level": "medium"
 },
+"destination-city": {
+"name": "Destination City",
+"site": "LeetCode 1436",
+"level": "easy"
+},
+"detect-capital": {
+"name": "Detect Capital",
+"site": "LeetCode 520",
+"level": "easy"
+},
 "detect-squares": {
 "name": "Detect Squares",
 "site": "LeetCode 2013",
 "level": "medium"
+},
+"determine-if-string-halves-are-alike": {
+"name": "Determine if String Halves Are Alike",
+"site": "LeetCode 1704",
+"level": "easy"
 },
 "determine-if-two-strings-are-close": {
 "name": "Determine if Two Strings Are Close",
@@ -608,14 +1053,39 @@
 "site": "LeetCode 543",
 "level": "easy"
 },
+"different-ways-to-add-parentheses": {
+"name": "Different Ways to Add Parentheses",
+"site": "LeetCode 241",
+"level": "medium"
+},
 "distinct-subsequences": {
 "name": "Distinct Subsequences",
 "site": "LeetCode 115",
 "level": "hard"
 },
+"distribute-candies": {
+"name": "Distribute Candies",
+"site": "LeetCode 575",
+"level": "easy"
+},
 "distribute-coins-in-binary-tree": {
 "name": "Distribute Coins in Binary Tree",
 "site": "LeetCode 979",
+"level": "medium"
+},
+"divide-array-into-arrays-with-max-difference": {
+"name": "Divide Array Into Arrays With Max Difference",
+"site": "LeetCode 2966",
+"level": "medium"
+},
+"divide-array-into-equal-pairs": {
+"name": "Divide Array Into Equal Pairs",
+"site": "LeetCode 2206",
+"level": "easy"
+},
+"divide-two-integers": {
+"name": "Divide Two Integers",
+"site": "LeetCode 29",
 "level": "medium"
 },
 "domino-and-tromino-tiling": {
@@ -643,10 +1113,25 @@
 "site": "LeetCode 182",
 "level": "easy"
 },
+"duplicate-zeros": {
+"name": "Duplicate Zeros",
+"site": "LeetCode 1089",
+"level": "easy"
+},
 "edit-distance": {
 "name": "Edit Distance",
 "site": "LeetCode 72",
 "level": "medium"
+},
+"eight-lines-of-sight": {
+"name": "Last Integer in Eight Directions",
+"site": "Placement test",
+"level": "medium"
+},
+"element-appearing-more-than-25-in-sorted-array": {
+"name": "Element Appearing More Than 25% In Sorted Array",
+"site": "LeetCode 1287",
+"level": "easy"
 },
 "employee-bonus": {
 "name": "Employee Bonus",
@@ -678,6 +1163,11 @@
 "site": "LeetCode 2352",
 "level": "medium"
 },
+"evaluate-boolean-binary-tree": {
+"name": "Evaluate Boolean Binary Tree",
+"site": "LeetCode 2331",
+"level": "easy"
+},
 "evaluate-boolean-expression": {
 "name": "Evaluate Boolean Expression",
 "site": "LeetCode 1440",
@@ -691,6 +1181,21 @@
 "evaluate-reverse-polish-notation": {
 "name": "Evaluate Reverse Polish Notation",
 "site": "LeetCode 150",
+"level": "medium"
+},
+"even-lights-first": {
+"name": "Sort Integers by Parity of Their Bits",
+"site": "Placement test",
+"level": "easy"
+},
+"even-odd-seats": {
+"name": "Sort Even-Placed in Increasing and Odd-Placed in Decreasing Order",
+"site": "GeeksforGeeks",
+"level": "easy"
+},
+"exact-coins-left": {
+"name": "Subset Sum Problem",
+"site": "GeeksforGeeks",
 "level": "medium"
 },
 "excel-sheet-column-number": {
@@ -708,29 +1213,84 @@
 "site": "LeetCode 626",
 "level": "medium"
 },
+"exclusive-time-of-functions": {
+"name": "Exclusive Time of Functions",
+"site": "LeetCode 636",
+"level": "medium"
+},
 "expression-add-operators": {
 "name": "Expression Add Operators",
 "site": "LeetCode 282",
 "level": "hard"
+},
+"extra-ticket": {
+"name": "Index of an Extra Element",
+"site": "GeeksforGeeks",
+"level": "easy"
 },
 "factorial-trailing-zeroes": {
 "name": "Factorial Trailing Zeroes",
 "site": "LeetCode 172",
 "level": "medium"
 },
+"fair-cut": {
+"name": "Equal Point in a String of Brackets",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"few-vowels-in-a-row": {
+"name": "K Vowel Words",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"fibonacci-number": {
+"name": "Fibonacci Number",
+"site": "LeetCode 509",
+"level": "easy"
+},
 "final-prices-with-a-special-discount-in-a-shop": {
 "name": "Final Prices With a Special Discount in a Shop",
 "site": "LeetCode 1475",
 "level": "easy"
+},
+"find-a-peak-element-ii": {
+"name": "Find a Peak Element II",
+"site": "LeetCode 1901",
+"level": "medium"
 },
 "find-all-anagrams-in-a-string": {
 "name": "Find All Anagrams in a String",
 "site": "LeetCode 438",
 "level": "medium"
 },
+"find-all-duplicates-in-an-array": {
+"name": "Find All Duplicates in an Array",
+"site": "LeetCode 442",
+"level": "medium"
+},
 "find-all-numbers-disappeared-in-an-array": {
 "name": "Find All Numbers Disappeared in an Array",
 "site": "LeetCode 448",
+"level": "easy"
+},
+"find-all-possible-recipes-from-given-supplies": {
+"name": "Find All Possible Recipes from Given Supplies",
+"site": "LeetCode 2115",
+"level": "medium"
+},
+"find-bottom-left-tree-value": {
+"name": "Find Bottom Left Tree Value",
+"site": "LeetCode 513",
+"level": "medium"
+},
+"find-center-of-star-graph": {
+"name": "Find Center of Star Graph",
+"site": "LeetCode 1791",
+"level": "easy"
+},
+"find-common-characters": {
+"name": "Find Common Characters",
+"site": "LeetCode 1002",
 "level": "easy"
 },
 "find-cumulative-salary-of-an-employee": {
@@ -753,9 +1313,24 @@
 "site": "LeetCode 34",
 "level": "medium"
 },
+"find-first-palindromic-string-in-the-array": {
+"name": "Find First Palindromic String in the Array",
+"site": "LeetCode 2108",
+"level": "easy"
+},
 "find-followers-count": {
 "name": "Find Followers Count",
 "site": "LeetCode 1729",
+"level": "easy"
+},
+"find-greatest-common-divisor-of-array": {
+"name": "Find Greatest Common Divisor of Array",
+"site": "LeetCode 1979",
+"level": "easy"
+},
+"find-if-path-exists-in-graph": {
+"name": "Find if Path Exists in Graph",
+"site": "LeetCode 1971",
 "level": "easy"
 },
 "find-k-closest-elements": {
@@ -766,6 +1341,11 @@
 "find-k-pairs-with-smallest-sums": {
 "name": "Find K Pairs with Smallest Sums",
 "site": "LeetCode 373",
+"level": "medium"
+},
+"find-kth-bit-in-nth-binary-string": {
+"name": "Find Kth Bit in Nth Binary String",
+"site": "LeetCode 1545",
 "level": "medium"
 },
 "find-median-from-data-stream": {
@@ -783,6 +1363,21 @@
 "site": "LeetCode 153",
 "level": "medium"
 },
+"find-minimum-in-rotated-sorted-array-ii": {
+"name": "Find Minimum in Rotated Sorted Array II",
+"site": "LeetCode 154",
+"level": "hard"
+},
+"find-mode-in-binary-search-tree": {
+"name": "Find Mode in Binary Search Tree",
+"site": "LeetCode 501",
+"level": "easy"
+},
+"find-numbers-with-even-number-of-digits": {
+"name": "Find Numbers with Even Number of Digits",
+"site": "LeetCode 1295",
+"level": "easy"
+},
 "find-peak-element": {
 "name": "Find Peak Element",
 "site": "LeetCode 162",
@@ -793,19 +1388,39 @@
 "site": "LeetCode 724",
 "level": "easy"
 },
+"find-players-with-zero-or-one-losses": {
+"name": "Find Players With Zero or One Losses",
+"site": "LeetCode 2225",
+"level": "medium"
+},
 "find-smallest-letter-greater-than-target": {
 "name": "Find Smallest Letter Greater Than Target",
 "site": "LeetCode 744",
 "level": "easy"
+},
+"find-the-celebrity": {
+"name": "Find the Celebrity",
+"site": "LeetCode 277",
+"level": "medium"
 },
 "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance": {
 "name": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
 "site": "LeetCode 1334",
 "level": "medium"
 },
+"find-the-difference": {
+"name": "Find the Difference",
+"site": "LeetCode 389",
+"level": "easy"
+},
 "find-the-difference-of-two-arrays": {
 "name": "Find the Difference of Two Arrays",
 "site": "LeetCode 2215",
+"level": "easy"
+},
+"find-the-distance-value-between-two-arrays": {
+"name": "Find the Distance Value Between Two Arrays",
+"site": "LeetCode 1385",
 "level": "easy"
 },
 "find-the-duplicate-number": {
@@ -823,9 +1438,24 @@
 "site": "LeetCode 28",
 "level": "easy"
 },
+"find-the-minimum-and-maximum-number-of-nodes-between-critical-points": {
+"name": "Find the Minimum and Maximum Number of Nodes Between Critical Points",
+"site": "LeetCode 2058",
+"level": "medium"
+},
 "find-the-missing-ids": {
 "name": "Find the Missing IDs",
 "site": "LeetCode 1613",
+"level": "medium"
+},
+"find-the-pivot-integer": {
+"name": "Find the Pivot Integer",
+"site": "LeetCode 2485",
+"level": "easy"
+},
+"find-the-prefix-common-array-of-two-arrays": {
+"name": "Find the Prefix Common Array of Two Arrays",
+"site": "LeetCode 2657",
 "level": "medium"
 },
 "find-the-quiet-students-in-all-exams": {
@@ -848,6 +1478,11 @@
 "site": "LeetCode 997",
 "level": "easy"
 },
+"find-the-winner-of-the-circular-game": {
+"name": "Find the Winner of the Circular Game",
+"site": "LeetCode 1823",
+"level": "medium"
+},
 "find-total-time-spent-by-each-employee": {
 "name": "Find Total Time Spent by Each Employee",
 "site": "LeetCode 1741",
@@ -858,6 +1493,11 @@
 "site": "LeetCode 1517",
 "level": "easy"
 },
+"find-words-that-can-be-formed-by-characters": {
+"name": "Find Words That Can Be Formed by Characters",
+"site": "LeetCode 1160",
+"level": "easy"
+},
 "first-and-last-call-on-the-same-day": {
 "name": "First and Last Call On the Same Day",
 "site": "LeetCode 1972",
@@ -866,6 +1506,16 @@
 "first-bad-version": {
 "name": "First Bad Version",
 "site": "LeetCode 278",
+"level": "easy"
+},
+"first-even-winners": {
+"name": "First K Positive Even Integers",
+"site": "Placement test",
+"level": "easy"
+},
+"first-letter-to-appear-twice": {
+"name": "First Letter to Appear Twice",
+"site": "LeetCode 2351",
 "level": "easy"
 },
 "first-missing-positive": {
@@ -893,10 +1543,30 @@
 "site": "LeetCode 114",
 "level": "medium"
 },
+"flip-equivalent-binary-trees": {
+"name": "Flip Equivalent Binary Trees",
+"site": "LeetCode 951",
+"level": "medium"
+},
+"flipping-an-image": {
+"name": "Flipping an Image",
+"site": "LeetCode 832",
+"level": "easy"
+},
 "flood-fill": {
 "name": "Flood Fill",
 "site": "LeetCode 733",
 "level": "easy"
+},
+"forbidden-letters": {
+"name": "Remove Characters of B from A",
+"site": "Placement test",
+"level": "easy"
+},
+"fraction-to-recurring-decimal": {
+"name": "Fraction to Recurring Decimal",
+"site": "LeetCode 166",
+"level": "medium"
 },
 "frequency-of-the-most-frequent-element": {
 "name": "Frequency of the Most Frequent Element",
@@ -907,6 +1577,11 @@
 "name": "Friend Requests II: Who Has the Most Friends",
 "site": "LeetCode 602",
 "level": "medium"
+},
+"frog-jump": {
+"name": "Frog Jump",
+"site": "LeetCode 403",
+"level": "hard"
 },
 "fruit-into-baskets": {
 "name": "Fruit Into Baskets",
@@ -943,6 +1618,11 @@
 "site": "LeetCode 1097",
 "level": "hard"
 },
+"garden-block-sums": {
+"name": "Sum of Non-Overlapping Submatrices",
+"site": "Placement test",
+"level": "medium"
+},
 "gas-station": {
 "name": "Gas Station",
 "site": "LeetCode 134",
@@ -963,6 +1643,11 @@
 "site": "LeetCode 1369",
 "level": "hard"
 },
+"goat-latin": {
+"name": "Goat Latin",
+"site": "LeetCode 824",
+"level": "easy"
+},
 "graph-valid-tree": {
 "name": "Graph Valid Tree",
 "site": "LeetCode 261",
@@ -977,6 +1662,11 @@
 "name": "Greatest Common Divisor of Strings",
 "site": "LeetCode 1071",
 "level": "easy"
+},
+"green-light-game": {
+"name": "Checkers: Cells the Second Player Captures",
+"site": "Placement test",
+"level": "medium"
 },
 "group-anagrams": {
 "name": "Group Anagrams",
@@ -1003,9 +1693,19 @@
 "site": "LeetCode 374",
 "level": "easy"
 },
+"guest-book-once": {
+"name": "Remove Duplicates from an Unsorted Array",
+"site": "GeeksforGeeks",
+"level": "easy"
+},
 "h-index": {
 "name": "H-Index",
 "site": "LeetCode 274",
+"level": "medium"
+},
+"h-index-ii": {
+"name": "H-Index II",
+"site": "LeetCode 275",
 "level": "medium"
 },
 "hamming-distance": {
@@ -1021,6 +1721,11 @@
 "happy-number": {
 "name": "Happy Number",
 "site": "LeetCode 202",
+"level": "easy"
+},
+"height-checker": {
+"name": "Height Checker",
+"site": "LeetCode 1051",
 "level": "easy"
 },
 "hopper-company-queries-i": {
@@ -1053,6 +1758,11 @@
 "site": "LeetCode 601",
 "level": "hard"
 },
+"hungry-monkeys": {
+"name": "Monkeys on the Tree",
+"site": "Placement test",
+"level": "easy"
+},
 "immediate-food-delivery-ii": {
 "name": "Immediate Food Delivery II",
 "site": "LeetCode 1174",
@@ -1068,6 +1778,11 @@
 "site": "LeetCode 208",
 "level": "medium"
 },
+"increasing-order-search-tree": {
+"name": "Increasing Order Search Tree",
+"site": "LeetCode 897",
+"level": "easy"
+},
 "increasing-triplet-subsequence": {
 "name": "Increasing Triplet Subsequence",
 "site": "LeetCode 334",
@@ -1078,6 +1793,11 @@
 "site": "LeetCode 380",
 "level": "medium"
 },
+"insert-greatest-common-divisors-in-linked-list": {
+"name": "Insert Greatest Common Divisors in Linked List",
+"site": "LeetCode 2807",
+"level": "medium"
+},
 "insert-interval": {
 "name": "Insert Interval",
 "site": "LeetCode 57",
@@ -1086,6 +1806,16 @@
 "insert-into-a-binary-search-tree": {
 "name": "Insert into a Binary Search Tree",
 "site": "LeetCode 701",
+"level": "medium"
+},
+"insertion-sort-list": {
+"name": "Insertion Sort List",
+"site": "LeetCode 147",
+"level": "medium"
+},
+"integer-break": {
+"name": "Integer Break",
+"site": "LeetCode 343",
 "level": "medium"
 },
 "integer-to-english-words": {
@@ -1158,6 +1888,16 @@
 "site": "LeetCode 205",
 "level": "easy"
 },
+"jewels-and-stones": {
+"name": "Jewels and Stones",
+"site": "LeetCode 771",
+"level": "easy"
+},
+"joint-ranking": {
+"name": "K-th Element of Two Sorted Arrays",
+"site": "GeeksforGeeks",
+"level": "hard"
+},
 "jump-game": {
 "name": "Jump Game",
 "site": "LeetCode 55",
@@ -1168,10 +1908,40 @@
 "site": "LeetCode 45",
 "level": "medium"
 },
+"jump-game-iii": {
+"name": "Jump Game III",
+"site": "LeetCode 1306",
+"level": "medium"
+},
+"jump-game-iv": {
+"name": "Jump Game IV",
+"site": "LeetCode 1345",
+"level": "hard"
+},
 "k-closest-points-to-origin": {
 "name": "K Closest Points to Origin",
 "site": "LeetCode 973",
 "level": "medium"
+},
+"k-diff-pairs-in-an-array": {
+"name": "K-diff Pairs in an Array",
+"site": "LeetCode 532",
+"level": "medium"
+},
+"k-th-symbol-in-grammar": {
+"name": "K-th Symbol in Grammar",
+"site": "LeetCode 779",
+"level": "medium"
+},
+"keep-multiplying-found-values-by-two": {
+"name": "Keep Multiplying Found Values by Two",
+"site": "LeetCode 2154",
+"level": "easy"
+},
+"keyboard-row": {
+"name": "Keyboard Row",
+"site": "LeetCode 500",
+"level": "easy"
 },
 "keys-and-rooms": {
 "name": "Keys and Rooms",
@@ -1187,6 +1957,16 @@
 "name": "Koko Eating Bananas",
 "site": "LeetCode 875",
 "level": "medium"
+},
+"kth-cheapest": {
+"name": "Kth Smallest Element",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"kth-distinct-string-in-an-array": {
+"name": "Kth Distinct String in an Array",
+"site": "LeetCode 2053",
+"level": "easy"
 },
 "kth-largest-element-in-a-stream": {
 "name": "Kth Largest Element in a Stream",
@@ -1213,10 +1993,30 @@
 "site": "LeetCode 378",
 "level": "medium"
 },
+"largest-3-same-digit-number-in-string": {
+"name": "Largest 3-Same-Digit Number in String",
+"site": "LeetCode 2264",
+"level": "easy"
+},
 "largest-number": {
 "name": "Largest Number",
 "site": "LeetCode 179",
 "level": "medium"
+},
+"largest-number-at-least-twice-of-others": {
+"name": "Largest Number At Least Twice of Others",
+"site": "LeetCode 747",
+"level": "easy"
+},
+"largest-perimeter-triangle": {
+"name": "Largest Perimeter Triangle",
+"site": "LeetCode 976",
+"level": "easy"
+},
+"largest-positive-integer-that-exists-with-its-negative": {
+"name": "Largest Positive Integer That Exists With Its Negative",
+"site": "LeetCode 2441",
+"level": "easy"
 },
 "largest-rectangle-in-histogram": {
 "name": "Largest Rectangle in Histogram",
@@ -1243,10 +2043,20 @@
 "site": "LeetCode 872",
 "level": "easy"
 },
+"least-number-of-unique-integers-after-k-removals": {
+"name": "Least Number of Unique Integers after K Removals",
+"site": "LeetCode 1481",
+"level": "medium"
+},
 "leetcodify-friends-recommendations": {
 "name": "Leetcodify Friends Recommendations",
 "site": "LeetCode 1917",
 "level": "hard"
+},
+"left-and-right-sum-differences": {
+"name": "Left and Right Sum Differences",
+"site": "LeetCode 2574",
+"level": "easy"
 },
 "lemonade-change": {
 "name": "Lemonade Change",
@@ -1258,6 +2068,11 @@
 "site": "LeetCode 58",
 "level": "easy"
 },
+"length-of-longest-subarray-with-at-most-k-frequency": {
+"name": "Length of Longest Subarray With at Most K Frequency",
+"site": "LeetCode 2958",
+"level": "medium"
+},
 "letter-case-permutation": {
 "name": "Letter Case Permutation",
 "site": "LeetCode 784",
@@ -1268,6 +2083,21 @@
 "site": "LeetCode 17",
 "level": "medium"
 },
+"letter-tile-possibilities": {
+"name": "Letter Tile Possibilities",
+"site": "LeetCode 1079",
+"level": "medium"
+},
+"lexicographical-numbers": {
+"name": "Lexicographical Numbers",
+"site": "LeetCode 386",
+"level": "medium"
+},
+"license-key-formatting": {
+"name": "License Key Formatting",
+"site": "LeetCode 482",
+"level": "easy"
+},
 "linked-list-cycle": {
 "name": "Linked List Cycle",
 "site": "LeetCode 141",
@@ -1276,6 +2106,16 @@
 "list-the-products-ordered-in-a-period": {
 "name": "List the Products Ordered in a Period",
 "site": "LeetCode 1327",
+"level": "easy"
+},
+"locker-tally": {
+"name": "Frequencies in a Limited Array",
+"site": "GeeksforGeeks",
+"level": "easy"
+},
+"lonely-balloon": {
+"name": "Odd Number of Balloons",
+"site": "Placement test",
 "level": "easy"
 },
 "long-pressed-name": {
@@ -1303,6 +2143,11 @@
 "site": "LeetCode 128",
 "level": "medium"
 },
+"longest-continuous-increasing-subsequence": {
+"name": "Longest Continuous Increasing Subsequence",
+"site": "LeetCode 674",
+"level": "easy"
+},
 "longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit": {
 "name": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
 "site": "LeetCode 1438",
@@ -1312,6 +2157,11 @@
 "name": "Longest Happy Prefix",
 "site": "LeetCode 1392",
 "level": "hard"
+},
+"longest-harmonious-subsequence": {
+"name": "Longest Harmonious Subsequence",
+"site": "LeetCode 594",
+"level": "easy"
 },
 "longest-increasing-path-in-a-matrix": {
 "name": "Longest Increasing Path in a Matrix",
@@ -1333,6 +2183,11 @@
 "site": "LeetCode 409",
 "level": "easy"
 },
+"longest-palindrome-by-concatenating-two-letter-words": {
+"name": "Longest Palindrome by Concatenating Two Letter Words",
+"site": "LeetCode 2131",
+"level": "medium"
+},
 "longest-palindromic-subsequence": {
 "name": "Longest Palindromic Subsequence",
 "site": "LeetCode 516",
@@ -1348,6 +2203,11 @@
 "site": "LeetCode 424",
 "level": "medium"
 },
+"longest-strictly-increasing-or-strictly-decreasing-subarray": {
+"name": "Longest Strictly Increasing or Strictly Decreasing Subarray",
+"site": "LeetCode 3105",
+"level": "easy"
+},
 "longest-string-chain": {
 "name": "Longest String Chain",
 "site": "LeetCode 1048",
@@ -1358,9 +2218,24 @@
 "site": "LeetCode 1493",
 "level": "medium"
 },
+"longest-subarray-with-maximum-bitwise-and": {
+"name": "Longest Subarray With Maximum Bitwise AND",
+"site": "LeetCode 2419",
+"level": "medium"
+},
+"longest-substring-with-at-least-k-repeating-characters": {
+"name": "Longest Substring with At Least K Repeating Characters",
+"site": "LeetCode 395",
+"level": "medium"
+},
 "longest-substring-without-repeating-characters": {
 "name": "Longest Substring Without Repeating Characters",
 "site": "LeetCode 3",
+"level": "medium"
+},
+"longest-univalue-path": {
+"name": "Longest Univalue Path",
+"site": "LeetCode 687",
 "level": "medium"
 },
 "longest-valid-parentheses": {
@@ -1376,6 +2251,11 @@
 "longest-word-in-dictionary": {
 "name": "Longest Word in Dictionary",
 "site": "LeetCode 720",
+"level": "medium"
+},
+"longest-word-in-dictionary-through-deleting": {
+"name": "Longest Word in Dictionary through Deleting",
+"site": "LeetCode 524",
 "level": "medium"
 },
 "longest-zigzag-path-in-a-binary-tree": {
@@ -1403,6 +2283,16 @@
 "site": "LeetCode 146",
 "level": "medium"
 },
+"magic-receipt": {
+"name": "Product with First Digit or Last Digit",
+"site": "Placement test",
+"level": "easy"
+},
+"magic-squares-in-grid": {
+"name": "Magic Squares In Grid",
+"site": "LeetCode 840",
+"level": "medium"
+},
 "magnetic-force-between-two-balls": {
 "name": "Magnetic Force Between Two Balls",
 "site": "LeetCode 1552",
@@ -1412,6 +2302,31 @@
 "name": "Majority Element",
 "site": "LeetCode 169",
 "level": "easy"
+},
+"majority-element-ii": {
+"name": "Majority Element II",
+"site": "LeetCode 229",
+"level": "medium"
+},
+"make-sum-divisible-by-p": {
+"name": "Make Sum Divisible by P",
+"site": "LeetCode 1590",
+"level": "medium"
+},
+"make-the-string-great": {
+"name": "Make The String Great",
+"site": "LeetCode 1544",
+"level": "easy"
+},
+"make-two-arrays-equal-by-reversing-subarrays": {
+"name": "Make Two Arrays Equal by Reversing Subarrays",
+"site": "LeetCode 1460",
+"level": "easy"
+},
+"making-a-large-island": {
+"name": "Making A Large Island",
+"site": "LeetCode 827",
+"level": "hard"
 },
 "managers-with-at-least-5-direct-reports": {
 "name": "Managers with at Least 5 Direct Reports",
@@ -1433,9 +2348,19 @@
 "site": "LeetCode 473",
 "level": "medium"
 },
+"matrix-diagonal-sum": {
+"name": "Matrix Diagonal Sum",
+"site": "LeetCode 1572",
+"level": "easy"
+},
 "max-area-of-island": {
 "name": "Max Area of Island",
 "site": "LeetCode 695",
+"level": "medium"
+},
+"max-chunks-to-make-sorted": {
+"name": "Max Chunks To Make Sorted",
+"site": "LeetCode 769",
 "level": "medium"
 },
 "max-consecutive-ones": {
@@ -1458,6 +2383,11 @@
 "site": "LeetCode 149",
 "level": "hard"
 },
+"max-sum-of-a-pair-with-equal-sum-of-digits": {
+"name": "Max Sum of a Pair With Equal Sum of Digits",
+"site": "LeetCode 2342",
+"level": "medium"
+},
 "maximal-rectangle": {
 "name": "Maximal Rectangle",
 "site": "LeetCode 85",
@@ -1468,9 +2398,44 @@
 "site": "LeetCode 221",
 "level": "medium"
 },
+"maximize-distance-to-closest-person": {
+"name": "Maximize Distance to Closest Person",
+"site": "LeetCode 849",
+"level": "medium"
+},
+"maximize-happiness-of-selected-children": {
+"name": "Maximize Happiness of Selected Children",
+"site": "LeetCode 3075",
+"level": "medium"
+},
+"maximize-sum-of-array-after-k-negations": {
+"name": "Maximize Sum Of Array After K Negations",
+"site": "LeetCode 1005",
+"level": "easy"
+},
+"maximum-69-number": {
+"name": "Maximum 69 Number",
+"site": "LeetCode 1323",
+"level": "easy"
+},
+"maximum-ascending-subarray-sum": {
+"name": "Maximum Ascending Subarray Sum",
+"site": "LeetCode 1800",
+"level": "easy"
+},
 "maximum-average-subarray-i": {
 "name": "Maximum Average Subarray I",
 "site": "LeetCode 643",
+"level": "easy"
+},
+"maximum-binary-tree": {
+"name": "Maximum Binary Tree",
+"site": "LeetCode 654",
+"level": "medium"
+},
+"maximum-count-of-positive-integer-and-negative-integer": {
+"name": "Maximum Count of Positive Integer and Negative Integer",
+"site": "LeetCode 2529",
 "level": "easy"
 },
 "maximum-depth-of-binary-tree": {
@@ -1478,9 +2443,34 @@
 "site": "LeetCode 104",
 "level": "easy"
 },
+"maximum-difference-between-increasing-elements": {
+"name": "Maximum Difference Between Increasing Elements",
+"site": "LeetCode 2016",
+"level": "easy"
+},
 "maximum-difference-between-node-and-ancestor": {
 "name": "Maximum Difference Between Node and Ancestor",
 "site": "LeetCode 1026",
+"level": "medium"
+},
+"maximum-element-after-decreasing-and-rearranging": {
+"name": "Maximum Element After Decreasing and Rearranging",
+"site": "LeetCode 1846",
+"level": "medium"
+},
+"maximum-erasure-value": {
+"name": "Maximum Erasure Value",
+"site": "LeetCode 1695",
+"level": "medium"
+},
+"maximum-gap": {
+"name": "Maximum Gap",
+"site": "LeetCode 164",
+"level": "medium"
+},
+"maximum-length-of-a-concatenated-string-with-unique-characters": {
+"name": "Maximum Length of a Concatenated String with Unique Characters",
+"site": "LeetCode 1239",
 "level": "medium"
 },
 "maximum-length-of-pair-chain": {
@@ -1498,15 +2488,50 @@
 "site": "LeetCode 1161",
 "level": "medium"
 },
+"maximum-matrix-sum": {
+"name": "Maximum Matrix Sum",
+"site": "LeetCode 1975",
+"level": "medium"
+},
 "maximum-nesting-depth-of-the-parentheses": {
 "name": "Maximum Nesting Depth of the Parentheses",
 "site": "LeetCode 1614",
 "level": "easy"
 },
+"maximum-number-of-balloons": {
+"name": "Maximum Number of Balloons",
+"site": "LeetCode 1189",
+"level": "easy"
+},
+"maximum-number-of-consecutive-values-you-can-make": {
+"name": "Maximum Number of Consecutive Values You Can Make",
+"site": "LeetCode 1798",
+"level": "medium"
+},
+"maximum-number-of-events-that-can-be-attended": {
+"name": "Maximum Number of Events That Can Be Attended",
+"site": "LeetCode 1353",
+"level": "medium"
+},
 "maximum-number-of-vowels-in-a-substring-of-given-length": {
 "name": "Maximum Number of Vowels in a Substring of Given Length",
 "site": "LeetCode 1456",
 "level": "medium"
+},
+"maximum-number-of-words-found-in-sentences": {
+"name": "Maximum Number of Words Found in Sentences",
+"site": "LeetCode 2114",
+"level": "easy"
+},
+"maximum-number-of-words-you-can-type": {
+"name": "Maximum Number of Words You Can Type",
+"site": "LeetCode 1935",
+"level": "easy"
+},
+"maximum-odd-binary-number": {
+"name": "Maximum Odd Binary Number",
+"site": "LeetCode 2864",
+"level": "easy"
 },
 "maximum-performance-of-a-team": {
 "name": "Maximum Performance of a Team",
@@ -1518,6 +2543,31 @@
 "site": "LeetCode 1423",
 "level": "medium"
 },
+"maximum-product-difference-between-two-pairs": {
+"name": "Maximum Product Difference Between Two Pairs",
+"site": "LeetCode 1913",
+"level": "easy"
+},
+"maximum-product-of-splitted-binary-tree": {
+"name": "Maximum Product of Splitted Binary Tree",
+"site": "LeetCode 1339",
+"level": "medium"
+},
+"maximum-product-of-three-numbers": {
+"name": "Maximum Product of Three Numbers",
+"site": "LeetCode 628",
+"level": "easy"
+},
+"maximum-product-of-two-elements-in-an-array": {
+"name": "Maximum Product of Two Elements in an Array",
+"site": "LeetCode 1464",
+"level": "easy"
+},
+"maximum-product-of-word-lengths": {
+"name": "Maximum Product of Word Lengths",
+"site": "LeetCode 318",
+"level": "medium"
+},
 "maximum-product-subarray": {
 "name": "Maximum Product Subarray",
 "site": "LeetCode 152",
@@ -1527,6 +2577,16 @@
 "name": "Maximum Profit in Job Scheduling",
 "site": "LeetCode 1235",
 "level": "hard"
+},
+"maximum-score-after-splitting-a-string": {
+"name": "Maximum Score After Splitting a String",
+"site": "LeetCode 1422",
+"level": "easy"
+},
+"maximum-score-from-removing-substrings": {
+"name": "Maximum Score From Removing Substrings",
+"site": "LeetCode 1717",
+"level": "medium"
 },
 "maximum-subarray": {
 "name": "Maximum Subarray",
@@ -1541,6 +2601,16 @@
 "maximum-sum-circular-subarray": {
 "name": "Maximum Sum Circular Subarray",
 "site": "LeetCode 918",
+"level": "medium"
+},
+"maximum-sum-of-distinct-subarrays-with-length-k": {
+"name": "Maximum Sum of Distinct Subarrays With Length K",
+"site": "LeetCode 2461",
+"level": "medium"
+},
+"maximum-swap": {
+"name": "Maximum Swap",
+"site": "LeetCode 670",
 "level": "medium"
 },
 "maximum-twin-sum-of-a-linked-list": {
@@ -1583,6 +2653,16 @@
 "site": "LeetCode 253",
 "level": "medium"
 },
+"meeting-rooms-iii": {
+"name": "Meeting Rooms III",
+"site": "LeetCode 2402",
+"level": "hard"
+},
+"merge-in-between-linked-lists": {
+"name": "Merge In Between Linked Lists",
+"site": "LeetCode 1669",
+"level": "medium"
+},
 "merge-intervals": {
 "name": "Merge Intervals",
 "site": "LeetCode 56",
@@ -1592,6 +2672,11 @@
 "name": "Merge k Sorted Lists",
 "site": "LeetCode 23",
 "level": "hard"
+},
+"merge-nodes-in-between-zeros": {
+"name": "Merge Nodes in Between Zeros",
+"site": "LeetCode 2181",
+"level": "medium"
 },
 "merge-sorted-array": {
 "name": "Merge Sorted Array",
@@ -1638,10 +2723,20 @@
 "site": "LeetCode 155",
 "level": "medium"
 },
+"minimize-maximum-pair-sum-in-array": {
+"name": "Minimize Maximum Pair Sum in Array",
+"site": "LeetCode 1877",
+"level": "medium"
+},
 "minimized-maximum-of-products-distributed-to-any-store": {
 "name": "Minimized Maximum of Products Distributed to Any Store",
 "site": "LeetCode 2064",
 "level": "medium"
+},
+"minimum-absolute-difference": {
+"name": "Minimum Absolute Difference",
+"site": "LeetCode 1200",
+"level": "easy"
 },
 "minimum-absolute-difference-in-bst": {
 "name": "Minimum Absolute Difference in BST",
@@ -1653,25 +2748,70 @@
 "site": "LeetCode 921",
 "level": "medium"
 },
+"minimum-ascii-delete-sum-for-two-strings": {
+"name": "Minimum ASCII Delete Sum for Two Strings",
+"site": "LeetCode 712",
+"level": "medium"
+},
+"minimum-changes-to-make-alternating-binary-string": {
+"name": "Minimum Changes To Make Alternating Binary String",
+"site": "LeetCode 1758",
+"level": "easy"
+},
 "minimum-cost-for-tickets": {
 "name": "Minimum Cost For Tickets",
 "site": "LeetCode 983",
 "level": "medium"
+},
+"minimum-cost-of-buying-candies-with-discount": {
+"name": "Minimum Cost of Buying Candies With Discount",
+"site": "LeetCode 2144",
+"level": "easy"
 },
 "minimum-cost-to-connect-sticks": {
 "name": "Minimum Cost to Connect Sticks",
 "site": "LeetCode 1167",
 "level": "medium"
 },
+"minimum-cost-to-cut-a-stick": {
+"name": "Minimum Cost to Cut a Stick",
+"site": "LeetCode 1547",
+"level": "hard"
+},
 "minimum-deletions-to-make-character-frequencies-unique": {
 "name": "Minimum Deletions to Make Character Frequencies Unique",
 "site": "LeetCode 1647",
+"level": "medium"
+},
+"minimum-deletions-to-make-string-balanced": {
+"name": "Minimum Deletions to Make String Balanced",
+"site": "LeetCode 1653",
 "level": "medium"
 },
 "minimum-depth-of-binary-tree": {
 "name": "Minimum Depth of Binary Tree",
 "site": "LeetCode 111",
 "level": "easy"
+},
+"minimum-difference-between-largest-and-smallest-value-in-three-moves": {
+"name": "Minimum Difference Between Largest and Smallest Value in Three Moves",
+"site": "LeetCode 1509",
+"level": "medium"
+},
+"minimum-difficulty-of-a-job-schedule": {
+"name": "Minimum Difficulty of a Job Schedule",
+"site": "LeetCode 1335",
+"level": "hard"
+},
+"minimum-distance-between-bst-nodes": {
+"name": "Minimum Distance Between BST Nodes",
+"site": "LeetCode 783",
+"level": "easy"
+},
+"minimum-domino-rotations-for-equal-row": {
+"name": "Minimum Domino Rotations For Equal Row",
+"site": "LeetCode 1007",
+"level": "medium"
 },
 "minimum-falling-path-sum": {
 "name": "Minimum Falling Path Sum",
@@ -1693,10 +2833,30 @@
 "site": "LeetCode 310",
 "level": "medium"
 },
+"minimum-increment-to-make-array-unique": {
+"name": "Minimum Increment to Make Array Unique",
+"site": "LeetCode 945",
+"level": "medium"
+},
+"minimum-index-sum-of-two-lists": {
+"name": "Minimum Index Sum of Two Lists",
+"site": "LeetCode 599",
+"level": "easy"
+},
+"minimum-insertion-steps-to-make-a-string-palindrome": {
+"name": "Minimum Insertion Steps to Make a String Palindrome",
+"site": "LeetCode 1312",
+"level": "hard"
+},
 "minimum-interval-to-include-each-query": {
 "name": "Minimum Interval to Include Each Query",
 "site": "LeetCode 1851",
 "level": "hard"
+},
+"minimum-moves-to-equal-array-elements": {
+"name": "Minimum Moves to Equal Array Elements",
+"site": "LeetCode 453",
+"level": "medium"
 },
 "minimum-moves-to-equal-array-elements-ii": {
 "name": "Minimum Moves to Equal Array Elements II",
@@ -1713,30 +2873,100 @@
 "site": "LeetCode 1482",
 "level": "medium"
 },
+"minimum-number-of-moves-to-seat-everyone": {
+"name": "Minimum Number of Moves to Seat Everyone",
+"site": "LeetCode 2037",
+"level": "easy"
+},
+"minimum-number-of-operations-to-move-all-balls-to-each-box": {
+"name": "Minimum Number of Operations to Move All Balls to Each Box",
+"site": "LeetCode 1769",
+"level": "medium"
+},
+"minimum-number-of-pushes-to-type-word-ii": {
+"name": "Minimum Number of Pushes to Type Word II",
+"site": "LeetCode 3016",
+"level": "medium"
+},
 "minimum-number-of-refueling-stops": {
 "name": "Minimum Number of Refueling Stops",
 "site": "LeetCode 871",
 "level": "hard"
+},
+"minimum-number-of-swaps-to-make-the-string-balanced": {
+"name": "Minimum Number of Swaps to Make the String Balanced",
+"site": "LeetCode 1963",
+"level": "medium"
+},
+"minimum-number-of-vertices-to-reach-all-nodes": {
+"name": "Minimum Number of Vertices to Reach All Nodes",
+"site": "LeetCode 1557",
+"level": "medium"
+},
+"minimum-operations-to-make-a-uni-value-grid": {
+"name": "Minimum Operations to Make a Uni-Value Grid",
+"site": "LeetCode 2033",
+"level": "medium"
+},
+"minimum-operations-to-reduce-x-to-zero": {
+"name": "Minimum Operations to Reduce X to Zero",
+"site": "LeetCode 1658",
+"level": "medium"
+},
+"minimum-pair-removal-to-sort-array-i": {
+"name": "Minimum Pair Removal to Sort Array I",
+"site": "LeetCode 3507",
+"level": "easy"
 },
 "minimum-path-sum": {
 "name": "Minimum Path Sum",
 "site": "LeetCode 64",
 "level": "medium"
 },
+"minimum-penalty-for-a-shop": {
+"name": "Minimum Penalty for a Shop",
+"site": "LeetCode 2483",
+"level": "medium"
+},
+"minimum-recolors-to-get-k-consecutive-black-blocks": {
+"name": "Minimum Recolors to Get K Consecutive Black Blocks",
+"site": "LeetCode 2379",
+"level": "easy"
+},
 "minimum-size-subarray-sum": {
 "name": "Minimum Size Subarray Sum",
 "site": "LeetCode 209",
 "level": "medium"
+},
+"minimum-string-length-after-removing-substrings": {
+"name": "Minimum String Length After Removing Substrings",
+"site": "LeetCode 2696",
+"level": "easy"
 },
 "minimum-swaps-to-group-all-1s-together-ii": {
 "name": "Minimum Swaps to Group All 1's Together II",
 "site": "LeetCode 2134",
 "level": "medium"
 },
+"minimum-time-difference": {
+"name": "Minimum Time Difference",
+"site": "LeetCode 539",
+"level": "medium"
+},
 "minimum-time-to-complete-trips": {
 "name": "Minimum Time to Complete Trips",
 "site": "LeetCode 2187",
 "level": "medium"
+},
+"minimum-time-to-make-rope-colorful": {
+"name": "Minimum Time to Make Rope Colorful",
+"site": "LeetCode 1578",
+"level": "medium"
+},
+"minimum-value-to-get-positive-step-by-step-sum": {
+"name": "Minimum Value to Get Positive Step by Step Sum",
+"site": "LeetCode 1413",
+"level": "easy"
 },
 "minimum-window-substring": {
 "name": "Minimum Window Substring",
@@ -1748,9 +2978,34 @@
 "site": "LeetCode 268",
 "level": "easy"
 },
+"monotonic-array": {
+"name": "Monotonic Array",
+"site": "LeetCode 896",
+"level": "easy"
+},
 "monthly-transactions-i": {
 "name": "Monthly Transactions I",
 "site": "LeetCode 1193",
+"level": "medium"
+},
+"most-common-word": {
+"name": "Most Common Word",
+"site": "LeetCode 819",
+"level": "easy"
+},
+"most-profit-assigning-work": {
+"name": "Most Profit Assigning Work",
+"site": "LeetCode 826",
+"level": "medium"
+},
+"most-stones-removed-with-same-row-or-column": {
+"name": "Most Stones Removed with Same Row or Column",
+"site": "LeetCode 947",
+"level": "medium"
+},
+"move-to-the-front": {
+"name": "Transform One String to Another by Moving Characters to the Front",
+"site": "GeeksforGeeks",
 "level": "medium"
 },
 "move-zeroes": {
@@ -1768,6 +3023,11 @@
 "site": "LeetCode 43",
 "level": "medium"
 },
+"museum-years": {
+"name": "Count BST Nodes That Lie in a Given Range",
+"site": "GeeksforGeeks",
+"level": "easy"
+},
 "n-queens": {
 "name": "N-Queens",
 "site": "LeetCode 51",
@@ -1777,6 +3037,11 @@
 "name": "N-Queens II",
 "site": "LeetCode 52",
 "level": "hard"
+},
+"n-repeated-element-in-size-2n-array": {
+"name": "N-Repeated Element in Size 2N Array",
+"site": "LeetCode 961",
+"level": "easy"
 },
 "n-th-tribonacci-number": {
 "name": "N-th Tribonacci Number",
@@ -1788,10 +3053,20 @@
 "site": "LeetCode 1926",
 "level": "medium"
 },
+"nearest-in-age": {
+"name": "Sum of Minimum Absolute Differences",
+"site": "GeeksforGeeks",
+"level": "easy"
+},
 "network-delay-time": {
 "name": "Network Delay Time",
 "site": "LeetCode 743",
 "level": "medium"
+},
+"next-bus-size": {
+"name": "Next Greater Element in a Sorted Array",
+"site": "Placement test",
+"level": "easy"
 },
 "next-greater-element-i": {
 "name": "Next Greater Element I",
@@ -1803,9 +3078,24 @@
 "site": "LeetCode 503",
 "level": "medium"
 },
+"next-greater-node-in-linked-list": {
+"name": "Next Greater Node In Linked List",
+"site": "LeetCode 1019",
+"level": "medium"
+},
 "next-permutation": {
 "name": "Next Permutation",
 "site": "LeetCode 31",
+"level": "medium"
+},
+"nim-game": {
+"name": "Nim Game",
+"site": "LeetCode 292",
+"level": "easy"
+},
+"non-decreasing-array": {
+"name": "Non-decreasing Array",
+"site": "LeetCode 665",
 "level": "medium"
 },
 "non-overlapping-intervals": {
@@ -1828,6 +3118,11 @@
 "site": "LeetCode 177",
 "level": "medium"
 },
+"number-complement": {
+"name": "Number Complement",
+"site": "LeetCode 476",
+"level": "easy"
+},
 "number-of-1-bits": {
 "name": "Number of 1 Bits",
 "site": "LeetCode 191",
@@ -1838,14 +3133,49 @@
 "site": "LeetCode 1699",
 "level": "medium"
 },
+"number-of-closed-islands": {
+"name": "Number of Closed Islands",
+"site": "LeetCode 1254",
+"level": "medium"
+},
 "number-of-connected-components-in-an-undirected-graph": {
 "name": "Number of Connected Components in an Undirected Graph",
 "site": "LeetCode 323",
 "level": "medium"
 },
+"number-of-dice-rolls-with-target-sum": {
+"name": "Number of Dice Rolls With Target Sum",
+"site": "LeetCode 1155",
+"level": "medium"
+},
+"number-of-enclaves": {
+"name": "Number of Enclaves",
+"site": "LeetCode 1020",
+"level": "medium"
+},
+"number-of-good-pairs": {
+"name": "Number of Good Pairs",
+"site": "LeetCode 1512",
+"level": "easy"
+},
 "number-of-islands": {
 "name": "Number of Islands",
 "site": "LeetCode 200",
+"level": "medium"
+},
+"number-of-laser-beams-in-a-bank": {
+"name": "Number of Laser Beams in a Bank",
+"site": "LeetCode 2125",
+"level": "medium"
+},
+"number-of-longest-increasing-subsequence": {
+"name": "Number of Longest Increasing Subsequence",
+"site": "LeetCode 673",
+"level": "medium"
+},
+"number-of-matching-subsequences": {
+"name": "Number of Matching Subsequences",
+"site": "LeetCode 792",
 "level": "medium"
 },
 "number-of-operations-to-make-network-connected": {
@@ -1863,6 +3193,41 @@
 "site": "LeetCode 933",
 "level": "easy"
 },
+"number-of-segments-in-a-string": {
+"name": "Number of Segments in a String",
+"site": "LeetCode 434",
+"level": "easy"
+},
+"number-of-steps-to-reduce-a-number-in-binary-representation-to-one": {
+"name": "Number of Steps to Reduce a Number in Binary Representation to One",
+"site": "LeetCode 1404",
+"level": "medium"
+},
+"number-of-steps-to-reduce-a-number-to-zero": {
+"name": "Number of Steps to Reduce a Number to Zero",
+"site": "LeetCode 1342",
+"level": "easy"
+},
+"number-of-strings-that-appear-as-substrings-in-word": {
+"name": "Number of Strings That Appear as Substrings in Word",
+"site": "LeetCode 1967",
+"level": "easy"
+},
+"number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold": {
+"name": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+"site": "LeetCode 1343",
+"level": "medium"
+},
+"number-of-subsequences-that-satisfy-the-given-sum-condition": {
+"name": "Number of Subsequences That Satisfy the Given Sum Condition",
+"site": "LeetCode 1498",
+"level": "medium"
+},
+"number-of-substrings-containing-all-three-characters": {
+"name": "Number of Substrings Containing All Three Characters",
+"site": "LeetCode 1358",
+"level": "medium"
+},
 "number-of-transactions-per-visit": {
 "name": "Number of Transactions per Visit",
 "site": "LeetCode 1336",
@@ -1873,6 +3238,21 @@
 "site": "LeetCode 2356",
 "level": "easy"
 },
+"number-of-ways-to-arrive-at-destination": {
+"name": "Number of Ways to Arrive at Destination",
+"site": "LeetCode 1976",
+"level": "medium"
+},
+"number-of-ways-to-split-array": {
+"name": "Number of Ways to Split Array",
+"site": "LeetCode 2270",
+"level": "medium"
+},
+"number-of-zero-filled-subarrays": {
+"name": "Number of Zero-Filled Subarrays",
+"site": "LeetCode 2348",
+"level": "medium"
+},
 "odd-even-linked-list": {
 "name": "Odd Even Linked List",
 "site": "LeetCode 328",
@@ -1881,6 +3261,16 @@
 "odd-even-measurements": {
 "name": "Odd and Even Measurements",
 "site": "DataLemur, asked at Google"
+},
+"odd-neighbour-gaps": {
+"name": "Adjacent Integers by Difference",
+"site": "Placement test",
+"level": "easy"
+},
+"odd-points-race": {
+"name": "Higher Running Sum of Odd Elements",
+"site": "Placement test",
+"level": "easy"
 },
 "ones-and-zeroes": {
 "name": "Ones and Zeroes",
@@ -1907,6 +3297,11 @@
 "site": "LeetCode 1867",
 "level": "medium"
 },
+"out-of-boundary-paths": {
+"name": "Out of Boundary Paths",
+"site": "LeetCode 576",
+"level": "medium"
+},
 "pacific-atlantic-water-flow": {
 "name": "Pacific Atlantic Water Flow",
 "site": "LeetCode 417",
@@ -1917,6 +3312,11 @@
 "site": "LeetCode 1892",
 "level": "hard"
 },
+"pairs-of-songs-with-total-durations-divisible-by-60": {
+"name": "Pairs of Songs With Total Durations Divisible by 60",
+"site": "LeetCode 1010",
+"level": "medium"
+},
 "palindrome-linked-list": {
 "name": "Palindrome Linked List",
 "site": "LeetCode 234",
@@ -1926,6 +3326,11 @@
 "name": "Palindrome Number",
 "site": "LeetCode 9",
 "level": "easy"
+},
+"palindrome-pairs": {
+"name": "Palindrome Pairs",
+"site": "LeetCode 336",
+"level": "hard"
 },
 "palindrome-partitioning": {
 "name": "Palindrome Partitioning",
@@ -1947,6 +3352,16 @@
 "site": "LeetCode 2050",
 "level": "hard"
 },
+"partition-array-according-to-given-pivot": {
+"name": "Partition Array According to Given Pivot",
+"site": "LeetCode 2161",
+"level": "medium"
+},
+"partition-array-for-maximum-sum": {
+"name": "Partition Array for Maximum Sum",
+"site": "LeetCode 1043",
+"level": "medium"
+},
 "partition-equal-subset-sum": {
 "name": "Partition Equal Subset Sum",
 "site": "LeetCode 416",
@@ -1962,9 +3377,24 @@
 "site": "LeetCode 86",
 "level": "medium"
 },
+"partition-to-k-equal-sum-subsets": {
+"name": "Partition to K Equal Sum Subsets",
+"site": "LeetCode 698",
+"level": "medium"
+},
+"partitioning-into-minimum-number-of-deci-binary-numbers": {
+"name": "Partitioning Into Minimum Number Of Deci-Binary Numbers",
+"site": "LeetCode 1689",
+"level": "medium"
+},
 "pascals-triangle": {
 "name": "Pascal's Triangle",
 "site": "LeetCode 118",
+"level": "easy"
+},
+"pascals-triangle-ii": {
+"name": "Pascal's Triangle II",
+"site": "LeetCode 119",
 "level": "easy"
 },
 "path-sum": {
@@ -2012,6 +3442,11 @@
 "site": "LeetCode 1633",
 "level": "easy"
 },
+"perfect-number": {
+"name": "Perfect Number",
+"site": "LeetCode 507",
+"level": "easy"
+},
 "perfect-squares": {
 "name": "Perfect Squares",
 "site": "LeetCode 279",
@@ -2021,6 +3456,11 @@
 "name": "Permutation in String",
 "site": "LeetCode 567",
 "level": "medium"
+},
+"permutation-sequence": {
+"name": "Permutation Sequence",
+"site": "LeetCode 60",
+"level": "hard"
 },
 "permutations": {
 "name": "Permutations",
@@ -2047,6 +3487,21 @@
 "site": "LeetCode 117",
 "level": "medium"
 },
+"possible-bipartition": {
+"name": "Possible Bipartition",
+"site": "LeetCode 886",
+"level": "medium"
+},
+"power-of-four": {
+"name": "Power of Four",
+"site": "LeetCode 342",
+"level": "easy"
+},
+"power-of-three": {
+"name": "Power of Three",
+"site": "LeetCode 326",
+"level": "easy"
+},
 "power-of-two": {
 "name": "Power of Two",
 "site": "LeetCode 231",
@@ -2066,6 +3521,11 @@
 "name": "Primary Department for Each Employee",
 "site": "LeetCode 1789",
 "level": "easy"
+},
+"prime-slices": {
+"name": "Prime Numbers from the Substrings of N",
+"site": "Placement test",
+"level": "medium"
 },
 "product-of-array-except-self": {
 "name": "Product of Array Except Self",
@@ -2097,6 +3557,16 @@
 "site": "LeetCode 1076",
 "level": "easy"
 },
+"pseudo-palindromic-paths-in-a-binary-tree": {
+"name": "Pseudo-Palindromic Paths in a Binary Tree",
+"site": "LeetCode 1457",
+"level": "medium"
+},
+"push-dominoes": {
+"name": "Push Dominoes",
+"site": "LeetCode 838",
+"level": "medium"
+},
 "queries-quality-and-percentage": {
 "name": "Queries Quality and Percentage",
 "site": "LeetCode 1211",
@@ -2106,6 +3576,16 @@
 "name": "Queue Reconstruction by Height",
 "site": "LeetCode 406",
 "level": "medium"
+},
+"radio-top-songs": {
+"name": "Top K Numbers in a Stream",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"rain-tanks-drain": {
+"name": "Water in the Tanks After T Hours of Rain",
+"site": "Placement test",
+"level": "easy"
 },
 "range-sum-of-bst": {
 "name": "Range Sum of BST",
@@ -2127,6 +3607,11 @@
 "site": "LeetCode 178",
 "level": "medium"
 },
+"rank-transform-of-an-array": {
+"name": "Rank Transform of an Array",
+"site": "LeetCode 1331",
+"level": "easy"
+},
 "ransom-note": {
 "name": "Ransom Note",
 "site": "LeetCode 383",
@@ -2142,10 +3627,30 @@
 "site": "LeetCode 332",
 "level": "hard"
 },
+"recover-binary-search-tree": {
+"name": "Recover Binary Search Tree",
+"site": "LeetCode 99",
+"level": "medium"
+},
+"rectangle-area": {
+"name": "Rectangle Area",
+"site": "LeetCode 223",
+"level": "medium"
+},
+"rectangle-overlap": {
+"name": "Rectangle Overlap",
+"site": "LeetCode 836",
+"level": "easy"
+},
 "recyclable-and-low-fat-products": {
 "name": "Recyclable and Low Fat Products",
 "site": "LeetCode 1757",
 "level": "easy"
+},
+"reduce-array-size-to-the-half": {
+"name": "Reduce Array Size to The Half",
+"site": "LeetCode 1338",
+"level": "medium"
 },
 "redundant-connection": {
 "name": "Redundant Connection",
@@ -2162,6 +3667,16 @@
 "site": "LeetCode 10",
 "level": "hard"
 },
+"relative-ranks": {
+"name": "Relative Ranks",
+"site": "LeetCode 506",
+"level": "easy"
+},
+"relative-sort-array": {
+"name": "Relative Sort Array",
+"site": "LeetCode 1122",
+"level": "easy"
+},
 "remove-all-adjacent-duplicates-in-string": {
 "name": "Remove All Adjacent Duplicates In String",
 "site": "LeetCode 1047",
@@ -2170,6 +3685,16 @@
 "remove-all-adjacent-duplicates-in-string-ii": {
 "name": "Remove All Adjacent Duplicates in String II",
 "site": "LeetCode 1209",
+"level": "medium"
+},
+"remove-all-occurrences-of-a-substring": {
+"name": "Remove All Occurrences of a Substring",
+"site": "LeetCode 1910",
+"level": "medium"
+},
+"remove-covered-intervals": {
+"name": "Remove Covered Intervals",
+"site": "LeetCode 1288",
 "level": "medium"
 },
 "remove-duplicate-letters": {
@@ -2202,6 +3727,11 @@
 "site": "LeetCode 27",
 "level": "easy"
 },
+"remove-invalid-parentheses": {
+"name": "Remove Invalid Parentheses",
+"site": "LeetCode 301",
+"level": "hard"
+},
 "remove-k-digits": {
 "name": "Remove K Digits",
 "site": "LeetCode 402",
@@ -2227,6 +3757,11 @@
 "site": "LeetCode 1021",
 "level": "easy"
 },
+"remove-sub-folders-from-the-filesystem": {
+"name": "Remove Sub-Folders from the Filesystem",
+"site": "LeetCode 1233",
+"level": "medium"
+},
 "remove-zero-sum-consecutive-nodes-from-linked-list": {
 "name": "Remove Zero Sum Consecutive Nodes from Linked List",
 "site": "LeetCode 1171",
@@ -2235,6 +3770,11 @@
 "removing-stars-from-a-string": {
 "name": "Removing Stars From a String",
 "site": "LeetCode 2390",
+"level": "medium"
+},
+"reorder-data-in-log-files": {
+"name": "Reorder Data in Log Files",
+"site": "LeetCode 937",
 "level": "medium"
 },
 "reorder-list": {
@@ -2247,9 +3787,29 @@
 "site": "LeetCode 1466",
 "level": "medium"
 },
+"reordered-power-of-2": {
+"name": "Reordered Power of 2",
+"site": "LeetCode 869",
+"level": "medium"
+},
+"repeated-dna-sequences": {
+"name": "Repeated DNA Sequences",
+"site": "LeetCode 187",
+"level": "medium"
+},
+"repeated-string-match": {
+"name": "Repeated String Match",
+"site": "LeetCode 686",
+"level": "medium"
+},
 "repeated-substring-pattern": {
 "name": "Repeated Substring Pattern",
 "site": "LeetCode 459",
+"level": "easy"
+},
+"replace-elements-with-greatest-element-on-right-side": {
+"name": "Replace Elements with Greatest Element on Right Side",
+"site": "LeetCode 1299",
 "level": "easy"
 },
 "replace-employee-id-with-the-unique-identifier": {
@@ -2267,6 +3827,11 @@
 "site": "LeetCode 1225",
 "level": "hard"
 },
+"reshape-the-matrix": {
+"name": "Reshape the Matrix",
+"site": "LeetCode 566",
+"level": "easy"
+},
 "restaurant-growth": {
 "name": "Restaurant Growth",
 "site": "LeetCode 1321",
@@ -2275,6 +3840,11 @@
 "restore-ip-addresses": {
 "name": "Restore IP Addresses",
 "site": "LeetCode 93",
+"level": "medium"
+},
+"reveal-cards-in-increasing-order": {
+"name": "Reveal Cards In Increasing Order",
+"site": "LeetCode 950",
 "level": "medium"
 },
 "reverse-bits": {
@@ -2302,10 +3872,35 @@
 "site": "LeetCode 25",
 "level": "hard"
 },
+"reverse-only-letters": {
+"name": "Reverse Only Letters",
+"site": "LeetCode 917",
+"level": "easy"
+},
+"reverse-pairs": {
+"name": "Reverse Pairs",
+"site": "LeetCode 493",
+"level": "hard"
+},
+"reverse-prefix-of-word": {
+"name": "Reverse Prefix of Word",
+"site": "LeetCode 2000",
+"level": "easy"
+},
 "reverse-string": {
 "name": "Reverse String",
 "site": "LeetCode 344",
 "level": "easy"
+},
+"reverse-string-ii": {
+"name": "Reverse String II",
+"site": "LeetCode 541",
+"level": "easy"
+},
+"reverse-substrings-between-each-pair-of-parentheses": {
+"name": "Reverse Substrings Between Each Pair of Parentheses",
+"site": "LeetCode 1190",
+"level": "medium"
 },
 "reverse-vowels-of-a-string": {
 "name": "Reverse Vowels of a String",
@@ -2317,15 +3912,45 @@
 "site": "LeetCode 151",
 "level": "medium"
 },
+"reverse-words-in-a-string-iii": {
+"name": "Reverse Words in a String III",
+"site": "LeetCode 557",
+"level": "easy"
+},
+"ribbon-cutting-sale": {
+"name": "Rod Cutting",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"richest-customer-wealth": {
+"name": "Richest Customer Wealth",
+"site": "LeetCode 1672",
+"level": "easy"
+},
+"ring-bus-fare": {
+"name": "City Bus Fare on a Ring Route",
+"site": "Placement test",
+"level": "easy"
+},
 "rising-temperature": {
 "name": "Rising Temperature",
 "site": "LeetCode 197",
 "level": "easy"
 },
+"river-stones-hops": {
+"name": "Minimum Jumps to Reach the End",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
 "robot-bounded-in-circle": {
 "name": "Robot Bounded In Circle",
 "site": "LeetCode 1041",
 "level": "medium"
+},
+"robot-return-to-origin": {
+"name": "Robot Return to Origin",
+"site": "LeetCode 657",
+"level": "easy"
 },
 "rolling-average-tweets": {
 "name": "Tweets' Rolling Averages",
@@ -2351,9 +3976,19 @@
 "site": "LeetCode 61",
 "level": "medium"
 },
+"rotating-the-box": {
+"name": "Rotating the Box",
+"site": "LeetCode 1861",
+"level": "medium"
+},
 "rotting-oranges": {
 "name": "Rotting Oranges",
 "site": "LeetCode 994",
+"level": "medium"
+},
+"round-hedge-garden": {
+"name": "Trees in a Circle",
+"site": "Placement test",
 "level": "medium"
 },
 "running-sum-of-1d-array": {
@@ -2386,15 +4021,30 @@
 "site": "LeetCode 607",
 "level": "easy"
 },
+"same-melody-part": {
+"name": "Longest Common Substring",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
 "same-tree": {
 "name": "Same Tree",
 "site": "LeetCode 100",
+"level": "easy"
+},
+"saving-for-a-kite": {
+"name": "Piggy Bank and Toy",
+"site": "Placement test",
 "level": "easy"
 },
 "score-of-parentheses": {
 "name": "Score of Parentheses",
 "site": "LeetCode 856",
 "level": "medium"
+},
+"scramble-string": {
+"name": "Scramble String",
+"site": "LeetCode 87",
+"level": "hard"
 },
 "search-a-2d-matrix": {
 "name": "Search a 2D Matrix",
@@ -2431,9 +4081,29 @@
 "site": "LeetCode 1268",
 "level": "medium"
 },
+"second-best-lanes": {
+"name": "Large Small Sum",
+"site": "Placement test",
+"level": "easy"
+},
 "second-highest-salary": {
 "name": "Second Highest Salary",
 "site": "LeetCode 176",
+"level": "medium"
+},
+"second-minimum-node-in-a-binary-tree": {
+"name": "Second Minimum Node In a Binary Tree",
+"site": "LeetCode 671",
+"level": "easy"
+},
+"self-dividing-numbers": {
+"name": "Self Dividing Numbers",
+"site": "LeetCode 728",
+"level": "easy"
+},
+"sequential-digits": {
+"name": "Sequential Digits",
+"site": "LeetCode 1291",
 "level": "medium"
 },
 "serialize-and-deserialize-binary-tree": {
@@ -2446,20 +4116,70 @@
 "site": "LeetCode 73",
 "level": "medium"
 },
+"set-mismatch": {
+"name": "Set Mismatch",
+"site": "LeetCode 645",
+"level": "easy"
+},
+"shared-light-code": {
+"name": "Consecutive 1s Between 0s",
+"site": "Placement test",
+"level": "hard"
+},
+"shift-2d-grid": {
+"name": "Shift 2D Grid",
+"site": "LeetCode 1260",
+"level": "easy"
+},
 "shortest-bridge": {
 "name": "Shortest Bridge",
 "site": "LeetCode 934",
 "level": "medium"
+},
+"shortest-common-supersequence": {
+"name": "Shortest Common Supersequence ",
+"site": "LeetCode 1092",
+"level": "hard"
+},
+"shortest-distance-to-a-character": {
+"name": "Shortest Distance to a Character",
+"site": "LeetCode 821",
+"level": "easy"
+},
+"shortest-palindrome": {
+"name": "Shortest Palindrome",
+"site": "LeetCode 214",
+"level": "hard"
+},
+"shortest-path-in-a-grid-with-obstacles-elimination": {
+"name": "Shortest Path in a Grid with Obstacles Elimination",
+"site": "LeetCode 1293",
+"level": "hard"
 },
 "shortest-path-in-binary-matrix": {
 "name": "Shortest Path in Binary Matrix",
 "site": "LeetCode 1091",
 "level": "medium"
 },
+"shortest-rainy-stretch": {
+"name": "Smallest Subarray with Sum Greater Than X",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"shortest-subarray-with-sum-at-least-k": {
+"name": "Shortest Subarray with Sum at Least K",
+"site": "LeetCode 862",
+"level": "hard"
+},
 "shortest-unsorted-continuous-subarray": {
 "name": "Shortest Unsorted Continuous Subarray",
 "site": "LeetCode 581",
 "level": "medium"
+},
+"shuffle-the-array": {
+"name": "Shuffle the Array",
+"site": "LeetCode 1470",
+"level": "easy"
 },
 "signup-confirmation-rate": {
 "name": "Signup Activation Rate",
@@ -2495,6 +4215,11 @@
 "site": "LeetCode 1834",
 "level": "medium"
 },
+"skilled-dance-pairs": {
+"name": "Permutations in Array (Permuting Two Arrays)",
+"site": "GeeksforGeeks",
+"level": "easy"
+},
 "sliding-window-maximum": {
 "name": "Sliding Window Maximum",
 "site": "LeetCode 239",
@@ -2515,9 +4240,39 @@
 "site": "LeetCode 632",
 "level": "hard"
 },
+"smallest-string-starting-from-leaf": {
+"name": "Smallest String Starting From Leaf",
+"site": "LeetCode 988",
+"level": "medium"
+},
+"smallest-subtree-with-all-the-deepest-nodes": {
+"name": "Smallest Subtree with all the Deepest Nodes",
+"site": "LeetCode 865",
+"level": "medium"
+},
 "snakes-and-ladders": {
 "name": "Snakes and Ladders",
 "site": "LeetCode 909",
+"level": "medium"
+},
+"solving-questions-with-brainpower": {
+"name": "Solving Questions With Brainpower",
+"site": "LeetCode 2140",
+"level": "medium"
+},
+"sort-an-array": {
+"name": "Sort an Array",
+"site": "LeetCode 912",
+"level": "medium"
+},
+"sort-array-by-increasing-frequency": {
+"name": "Sort Array by Increasing Frequency",
+"site": "LeetCode 1636",
+"level": "easy"
+},
+"sort-characters-by-frequency": {
+"name": "Sort Characters By Frequency",
+"site": "LeetCode 451",
 "level": "medium"
 },
 "sort-colors": {
@@ -2525,10 +4280,40 @@
 "site": "LeetCode 75",
 "level": "medium"
 },
+"sort-integers-by-the-number-of-1-bits": {
+"name": "Sort Integers by The Number of 1 Bits",
+"site": "LeetCode 1356",
+"level": "easy"
+},
 "sort-list": {
 "name": "Sort List",
 "site": "LeetCode 148",
 "level": "medium"
+},
+"sort-the-people": {
+"name": "Sort the People",
+"site": "LeetCode 2418",
+"level": "easy"
+},
+"sort-vowels-in-a-string": {
+"name": "Sort Vowels in a String",
+"site": "LeetCode 2785",
+"level": "medium"
+},
+"sorting-the-sentence": {
+"name": "Sorting the Sentence",
+"site": "LeetCode 1859",
+"level": "easy"
+},
+"special-array-with-x-elements-greater-than-or-equal-x": {
+"name": "Special Array With X Elements Greater Than or Equal X",
+"site": "LeetCode 1608",
+"level": "easy"
+},
+"special-positions-in-a-binary-matrix": {
+"name": "Special Positions in a Binary Matrix",
+"site": "LeetCode 1582",
+"level": "easy"
 },
 "spiral-matrix": {
 "name": "Spiral Matrix",
@@ -2539,6 +4324,11 @@
 "name": "Spiral Matrix II",
 "site": "LeetCode 59",
 "level": "medium"
+},
+"split-a-string-in-balanced-strings": {
+"name": "Split a String in Balanced Strings",
+"site": "LeetCode 1221",
+"level": "easy"
 },
 "split-array-largest-sum": {
 "name": "Split Array Largest Sum",
@@ -2563,15 +4353,45 @@
 "site": "LeetCode 977",
 "level": "easy"
 },
+"stars-and-hashes": {
+"name": "Balance the Stars and Hashes",
+"site": "Placement test",
+"level": "easy"
+},
+"step-by-step-directions-from-a-binary-tree-node-to-another": {
+"name": "Step-By-Step Directions From a Binary Tree Node to Another",
+"site": "LeetCode 2096",
+"level": "medium"
+},
+"still-to-buy": {
+"name": "Find Missing in Second Array",
+"site": "GeeksforGeeks",
+"level": "easy"
+},
+"stone-game-ii": {
+"name": "Stone Game II",
+"site": "LeetCode 1140",
+"level": "medium"
+},
 "string-compression": {
 "name": "String Compression",
 "site": "LeetCode 443",
 "level": "medium"
 },
+"string-matching-in-an-array": {
+"name": "String Matching in an Array",
+"site": "LeetCode 1408",
+"level": "easy"
+},
 "string-to-integer-atoi": {
 "name": "String to Integer (atoi)",
 "site": "LeetCode 8",
 "level": "medium"
+},
+"student-attendance-record-i": {
+"name": "Student Attendance Record I",
+"site": "LeetCode 551",
+"level": "easy"
 },
 "students-and-examinations": {
 "name": "Students and Examinations",
@@ -2603,6 +4423,11 @@
 "site": "LeetCode 992",
 "level": "hard"
 },
+"subdomain-visit-count": {
+"name": "Subdomain Visit Count",
+"site": "LeetCode 811",
+"level": "medium"
+},
 "subsets": {
 "name": "Subsets",
 "site": "LeetCode 78",
@@ -2617,6 +4442,16 @@
 "name": "Substring with Concatenation of All Words",
 "site": "LeetCode 30",
 "level": "hard"
+},
+"substrings-of-size-three-with-distinct-characters": {
+"name": "Substrings of Size Three with Distinct Characters",
+"site": "LeetCode 1876",
+"level": "easy"
+},
+"subtract-the-product-and-sum-of-digits-of-an-integer": {
+"name": "Subtract the Product and Sum of Digits of an Integer",
+"site": "LeetCode 1281",
+"level": "easy"
 },
 "subtree-of-another-tree": {
 "name": "Subtree of Another Tree",
@@ -2633,6 +4468,26 @@
 "site": "LeetCode 37",
 "level": "hard"
 },
+"sum-of-all-odd-length-subarrays": {
+"name": "Sum of All Odd Length Subarrays",
+"site": "LeetCode 1588",
+"level": "easy"
+},
+"sum-of-all-subset-xor-totals": {
+"name": "Sum of All Subset XOR Totals",
+"site": "LeetCode 1863",
+"level": "easy"
+},
+"sum-of-beauty-of-all-substrings": {
+"name": "Sum of Beauty of All Substrings",
+"site": "LeetCode 1781",
+"level": "medium"
+},
+"sum-of-digits-of-string-after-convert": {
+"name": "Sum of Digits of String After Convert",
+"site": "LeetCode 1945",
+"level": "easy"
+},
 "sum-of-distances-in-tree": {
 "name": "Sum of Distances in Tree",
 "site": "LeetCode 834",
@@ -2643,15 +4498,35 @@
 "site": "LeetCode 404",
 "level": "easy"
 },
+"sum-of-root-to-leaf-binary-numbers": {
+"name": "Sum of Root To Leaf Binary Numbers",
+"site": "LeetCode 1022",
+"level": "easy"
+},
+"sum-of-square-numbers": {
+"name": "Sum of Square Numbers",
+"site": "LeetCode 633",
+"level": "medium"
+},
 "sum-of-subarray-minimums": {
 "name": "Sum of Subarray Minimums",
 "site": "LeetCode 907",
+"level": "medium"
+},
+"sum-of-subarray-ranges": {
+"name": "Sum of Subarray Ranges",
+"site": "LeetCode 2104",
 "level": "medium"
 },
 "sum-of-two-integers": {
 "name": "Sum of Two Integers",
 "site": "LeetCode 371",
 "level": "medium"
+},
+"sum-of-unique-elements": {
+"name": "Sum of Unique Elements",
+"site": "LeetCode 1748",
+"level": "easy"
 },
 "sum-root-to-leaf-numbers": {
 "name": "Sum Root to Leaf Numbers",
@@ -2661,6 +4536,11 @@
 "summary-ranges": {
 "name": "Summary Ranges",
 "site": "LeetCode 228",
+"level": "easy"
+},
+"sunset-view-count": {
+"name": "Count Elements Greater Than All Prior Elements",
+"site": "Placement test",
 "level": "easy"
 },
 "supercloud-customer": {
@@ -2697,6 +4577,11 @@
 "site": "LeetCode 101",
 "level": "easy"
 },
+"tall-short-line": {
+"name": "Rearrange Array Alternately",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
 "target-sum": {
 "name": "Target Sum",
 "site": "LeetCode 494",
@@ -2707,10 +4592,35 @@
 "site": "LeetCode 621",
 "level": "medium"
 },
+"teemo-attacking": {
+"name": "Teemo Attacking",
+"site": "LeetCode 495",
+"level": "easy"
+},
+"tens-digit-climb": {
+"name": "Tens Digit Greater Than the Previous One",
+"site": "Placement test",
+"level": "easy"
+},
 "text-justification": {
 "name": "Text Justification",
 "site": "LeetCode 68",
 "level": "hard"
+},
+"the-k-th-lexicographical-string-of-all-happy-strings-of-length-n": {
+"name": "The k-th Lexicographical String of All Happy Strings of Length n",
+"site": "LeetCode 1415",
+"level": "medium"
+},
+"the-k-weakest-rows-in-a-matrix": {
+"name": "The K Weakest Rows in a Matrix",
+"site": "LeetCode 1337",
+"level": "easy"
+},
+"the-kth-factor-of-n": {
+"name": "The kth Factor of n",
+"site": "LeetCode 1492",
+"level": "medium"
 },
 "the-latest-login-in-2020": {
 "name": "The Latest Login in 2020",
@@ -2732,10 +4642,55 @@
 "site": "LeetCode 2004",
 "level": "hard"
 },
+"the-skyline-problem": {
+"name": "The Skyline Problem",
+"site": "LeetCode 218",
+"level": "hard"
+},
+"third-maximum-number": {
+"name": "Third Maximum Number",
+"site": "LeetCode 414",
+"level": "easy"
+},
+"three-friends-prices": {
+"name": "Smallest Difference Triplet from Three Arrays",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"three-gift-cards": {
+"name": "Triplet Sum in Array",
+"site": "GeeksforGeeks",
+"level": "medium"
+},
+"tidy-formula": {
+"name": "Remove Redundant Parentheses",
+"site": "GeeksforGeeks",
+"level": "hard"
+},
+"tiles-by-diagonal": {
+"name": "Print Matrix Diagonals from the Bottom Left",
+"site": "Placement test",
+"level": "easy"
+},
 "time-based-key-value-store": {
 "name": "Time Based Key-Value Store",
 "site": "LeetCode 981",
 "level": "medium"
+},
+"time-needed-to-buy-tickets": {
+"name": "Time Needed to Buy Tickets",
+"site": "LeetCode 2073",
+"level": "easy"
+},
+"time-needed-to-inform-all-employees": {
+"name": "Time Needed to Inform All Employees",
+"site": "LeetCode 1376",
+"level": "medium"
+},
+"toeplitz-matrix": {
+"name": "Toeplitz Matrix",
+"site": "LeetCode 766",
+"level": "easy"
 },
 "top-fans-rank": {
 "name": "Top 5 Artists",
@@ -2771,9 +4726,19 @@
 "site": "LeetCode 1194",
 "level": "hard"
 },
+"transpose-matrix": {
+"name": "Transpose Matrix",
+"site": "LeetCode 867",
+"level": "easy"
+},
 "trapping-rain-water": {
 "name": "Trapping Rain Water",
 "site": "LeetCode 42",
+"level": "hard"
+},
+"trapping-rain-water-ii": {
+"name": "Trapping Rain Water II",
+"site": "LeetCode 407",
 "level": "hard"
 },
 "tree-diameter": {
@@ -2806,10 +4771,35 @@
 "site": "LeetCode 262",
 "level": "hard"
 },
+"turning-snail-shell": {
+"name": "Spiral Matrix with Alternate Directions",
+"site": "Placement test",
+"level": "medium"
+},
 "two-city-scheduling": {
 "name": "Two City Scheduling",
 "site": "LeetCode 1029",
 "level": "medium"
+},
+"two-diaries-rising": {
+"name": "Longest Common Increasing Subsequence",
+"site": "GeeksforGeeks",
+"level": "hard"
+},
+"two-furthest-houses-with-different-colors": {
+"name": "Two Furthest Houses With Different Colors",
+"site": "LeetCode 2078",
+"level": "easy"
+},
+"two-kinds-of-bread": {
+"name": "Cow and Goat Fodder",
+"site": "Placement test",
+"level": "medium"
+},
+"two-shelves-second": {
+"name": "Sum of Second Largest in Even and Odd Sub-Matrices",
+"site": "Placement test",
+"level": "easy"
 },
 "two-sum": {
 "name": "Two Sum",
@@ -2821,14 +4811,44 @@
 "site": "LeetCode 167",
 "level": "medium"
 },
+"two-sum-iv-input-is-a-bst": {
+"name": "Two Sum IV - Input is a BST",
+"site": "LeetCode 653",
+"level": "easy"
+},
+"two-train-cars": {
+"name": "Merge Two Sorted Arrays Without Extra Space",
+"site": "GeeksforGeeks",
+"level": "hard"
+},
 "ugly-number": {
 "name": "Ugly Number",
 "site": "LeetCode 263",
 "level": "easy"
 },
+"ugly-number-ii": {
+"name": "Ugly Number II",
+"site": "LeetCode 264",
+"level": "medium"
+},
+"uncommon-words-from-two-sentences": {
+"name": "Uncommon Words from Two Sentences",
+"site": "LeetCode 884",
+"level": "easy"
+},
 "unique-binary-search-trees": {
 "name": "Unique Binary Search Trees",
 "site": "LeetCode 96",
+"level": "medium"
+},
+"unique-email-addresses": {
+"name": "Unique Email Addresses",
+"site": "LeetCode 929",
+"level": "easy"
+},
+"unique-length-3-palindromic-subsequences": {
+"name": "Unique Length-3 Palindromic Subsequences",
+"site": "LeetCode 1930",
 "level": "medium"
 },
 "unique-number-of-occurrences": {
@@ -2851,6 +4871,21 @@
 "site": "LeetCode 63",
 "level": "medium"
 },
+"unique-paths-iii": {
+"name": "Unique Paths III",
+"site": "LeetCode 980",
+"level": "hard"
+},
+"univalued-binary-tree": {
+"name": "Univalued Binary Tree",
+"site": "LeetCode 965",
+"level": "easy"
+},
+"upside-down-digits": {
+"name": "Rotate Digits by 180 Degrees",
+"site": "Placement test",
+"level": "easy"
+},
 "user-activity-for-the-past-30-days-i": {
 "name": "User Activity for the Past 30 Days I",
 "site": "LeetCode 1141",
@@ -2871,6 +4906,16 @@
 "site": "LeetCode 242",
 "level": "easy"
 },
+"valid-mountain-array": {
+"name": "Valid Mountain Array",
+"site": "LeetCode 941",
+"level": "easy"
+},
+"valid-number": {
+"name": "Valid Number",
+"site": "LeetCode 65",
+"level": "hard"
+},
 "valid-palindrome": {
 "name": "Valid Palindrome",
 "site": "LeetCode 125",
@@ -2880,6 +4925,11 @@
 "name": "Valid Palindrome II",
 "site": "LeetCode 680",
 "level": "easy"
+},
+"valid-palindrome-iii": {
+"name": "Valid Palindrome III",
+"site": "LeetCode 1216",
+"level": "hard"
 },
 "valid-parentheses": {
 "name": "Valid Parentheses",
@@ -2916,10 +4966,20 @@
 "site": "LeetCode 946",
 "level": "medium"
 },
+"verifying-an-alien-dictionary": {
+"name": "Verifying an Alien Dictionary",
+"site": "LeetCode 953",
+"level": "easy"
+},
 "vertical-order-traversal-of-a-binary-tree": {
 "name": "Vertical Order Traversal of a Binary Tree",
 "site": "LeetCode 987",
 "level": "hard"
+},
+"walking-robot-simulation": {
+"name": "Walking Robot Simulation",
+"site": "LeetCode 874",
+"level": "medium"
 },
 "walls-and-gates": {
 "name": "Walls and Gates",
@@ -2929,6 +4989,16 @@
 "warehouse-manager": {
 "name": "Warehouse Manager",
 "site": "LeetCode 1571",
+"level": "easy"
+},
+"warm-enough-days": {
+"name": "Find Count of Close Elements",
+"site": "Placement test",
+"level": "easy"
+},
+"wavy-hedge": {
+"name": "Wave Array",
+"site": "GeeksforGeeks",
 "level": "easy"
 },
 "weather-type-in-each-country": {
@@ -2951,9 +5021,19 @@
 "site": "LeetCode 139",
 "level": "medium"
 },
+"word-break-ii": {
+"name": "Word Break II",
+"site": "LeetCode 140",
+"level": "hard"
+},
 "word-ladder": {
 "name": "Word Ladder",
 "site": "LeetCode 127",
+"level": "hard"
+},
+"word-ladder-ii": {
+"name": "Word Ladder II",
+"site": "LeetCode 126",
 "level": "hard"
 },
 "word-pattern": {
@@ -2970,6 +5050,16 @@
 "name": "Word Search II",
 "site": "LeetCode 212",
 "level": "hard"
+},
+"word-subsets": {
+"name": "Word Subsets",
+"site": "LeetCode 916",
+"level": "medium"
+},
+"xor-queries-of-a-subarray": {
+"name": "XOR Queries of a Subarray",
+"site": "LeetCode 1310",
+"level": "medium"
 },
 "yoy-growth-rate": {
 "name": "Y-on-Y Growth Rate",

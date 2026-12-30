@@ -1,0 +1,45 @@
+{
+ "id": "upside-down-digits",
+ "title": "Upside-Down Digits",
+ "topic": "others",
+ "method": "simulation",
+ "order": 129,
+ "difficulty": "easy",
+ "statement": "A display hangs upside down. Each digit is turned at its own place: 2 becomes 5 and 5 becomes 2, 6 becomes 9 and 9 becomes 6. All other digits look the same. The order of the digits does not change. Return the sum of `n` and the number that the display shows.",
+ "examples": [
+  {"input": [2690], "output": 8650, "why": "The display shows 5960, and 2690 + 5960 = 8650."},
+  {"input": [431], "output": 862, "why": "No digit changes."}
+ ],
+ "constraints": ["1 <= n <= 100000000"],
+ "function": "upside_down_digits",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": 2, "visible": false},
+  {"args": [2], "expected": 7, "visible": false},
+  {"args": [5], "expected": 7, "visible": false},
+  {"args": [6], "expected": 15, "visible": false},
+  {"args": [9], "expected": 15, "visible": false},
+  {"args": [25], "expected": 77, "visible": false},
+  {"args": [52], "expected": 77, "visible": false},
+  {"args": [10], "expected": 20, "visible": false},
+  {"args": [431], "expected": 862, "visible": true},
+  {"args": [2690], "expected": 8650, "visible": true},
+  {"args": [8277], "expected": 16854, "visible": false},
+  {"args": [99999999], "expected": 166666665, "visible": false},
+  {"args": [20506090], "expected": 70715150, "visible": false},
+  {"args": [36585478], "expected": 75867956, "visible": false},
+  {"args": [100000000], "expected": 200000000, "visible": false}
+ ],
+ "time": "O(number of digits)",
+ "space": "O(number of digits)",
+ "mistakes": ["changed_while_looping", "misread"],
+ "hints": [
+  "What happens if you first replace every 2 by 5 and then every 5 by 2?",
+  "Look up each digit on its own, in a table.",
+  "Write the four changes into a dictionary. Go through the digits of n once, take the new digit from the table or keep the old one, and join them. Turn the text into a number and add n."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "changed_while_looping"},
+ "link": null,
+ "also": "upside-down-digits",
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [431], 565, "fa6aaec2481ab63e"], "submit": [6, "wrong_answer", [25], 50, "6828c28fee3b2249"]}, "wrong_2.py": {"run": [1, "wrong_answer", [2690], 5350, "a885fa42721f6792"], "submit": [7, "wrong_answer", [2], 4, "32d4d9308bc75dd8"]}}
+}

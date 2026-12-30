@@ -1,0 +1,43 @@
+{
+ "id": "canopy-inspection-sheets",
+ "title": "Canopy Inspection Sheets",
+ "topic": "trees",
+ "method": "tree-level-order",
+ "order": 101,
+ "difficulty": "medium",
+ "statement": "A gardener records the number on each fork of a binary tree `root`. Make one list per depth. Return the deepest list first and the root's list last. Within each depth read from left to right, keeping duplicates and skipping missing forks. An empty tree gives an empty list.",
+ "examples": [
+  {"input": [[5, 7, 3, null, 2, 8]], "output": [[2, 8], [7, 3], [5]], "why": "The deepest sheet reads 2, 8. The next reads 7, 3."},
+  {"input": [[-8]], "output": [[-8]], "why": "The root fills the only sheet."}
+ ],
+ "constraints": ["0 to 2000 nodes, each numbered from -1000 to 1000."],
+ "function": "canopy_inspection_sheets",
+ "compare": "return",
+ "tests": [
+  {"args": [[]], "expected": [], "visible": false},
+  {"args": [[0]], "expected": [[0]], "visible": false},
+  {"args": [[-8]], "expected": [[-8]], "visible": true},
+  {"args": [[8, 8]], "expected": [[8], [8]], "visible": false},
+  {"args": [[7, 5, 9]], "expected": [[5, 9], [7]], "visible": false},
+  {"args": [[-1, -2, -3]], "expected": [[-2, -3], [-1]], "visible": false},
+  {"args": [[1, null, -2]], "expected": [[-2], [1]], "visible": false},
+  {"args": [[2, 1, null, 0]], "expected": [[0], [1], [2]], "visible": false},
+  {"args": [[6, null, 2, 4]], "expected": [[4], [2], [6]], "visible": false},
+  {"args": [[5, 7, 3, null, 2, 8]], "expected": [[2, 8], [7, 3], [5]], "visible": true},
+  {"args": [[4, 5, 6, null, 7, 8]], "expected": [[7, 8], [5, 6], [4]], "visible": false},
+  {"args": [[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]], "expected": [[3, 3, 3, 3, 3, 3, 3, 3], [3, 3, 3, 3], [3, 3], [3]], "visible": false},
+  {"args": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]], "expected": [[15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], [7, 8, 9, 10, 11, 12, 13, 14], [3, 4, 5, 6], [1, 2], [0]], "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "Which forks belong on the same sheet?",
+  "Visit the tree one level at a time.",
+  "Collect children in left-to-right order for the next sheet. Reverse the stack of completed sheets."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 7, 3, null, 2, 8]], [[5], [7, 3], [2, 8]], "57bc01f1f56ef260"], "submit": [4, "wrong_answer", [[7, 5, 9]], [[7], [5, 9]], "5b8e0ea6a1d64e8d"]}}
+}

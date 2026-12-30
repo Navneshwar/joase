@@ -1,0 +1,43 @@
+{
+ "id": "next-seed-weight",
+ "title": "Next Seed Weight",
+ "topic": "trees",
+ "method": "tree-depth-first",
+ "order": 113,
+ "difficulty": "easy",
+ "statement": "In a nonempty tree of seed trays `root`, each tray has zero or two children. Each label is a positive weight. An internal tray carries the smaller of its children's weights. Return the second smallest distinct weight anywhere in the tree, or -1 if there is only one distinct weight.",
+ "examples": [
+  {"input": [[3, 3, 11, 9, 3]], "output": 9, "why": "The distinct weights are 3, 9 and 11."},
+  {"input": [[12, 12, 12]], "output": -1, "why": "All trays carry 12."}
+ ],
+ "constraints": ["1 to 25 nodes", "1 <= weight <= 2147483647"],
+ "function": "next_seed_weight",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": -1, "visible": false},
+  {"args": [[1, 1, 2]], "expected": 2, "visible": false},
+  {"args": [[5, 6, 5]], "expected": 6, "visible": false},
+  {"args": [[12, 12, 12]], "expected": -1, "visible": true},
+  {"args": [[2147483647]], "expected": -1, "visible": false},
+  {"args": [[3, 3, 11, 9, 3]], "expected": 9, "visible": true},
+  {"args": [[1, 2147483647, 1]], "expected": 2147483647, "visible": false},
+  {"args": [[2, 2, 2, 3, 2, 4, 2]], "expected": 3, "visible": false},
+  {"args": [[7, 7, 7, 7, 7, 7, 7]], "expected": -1, "visible": false},
+  {"args": [[4, 4, 8, 5, 4, 8, 13]], "expected": 5, "visible": false},
+  {"args": [[10, 10, 14, 11, 10, 14, 19]], "expected": 11, "visible": false},
+  {"args": [[22, 22, 26, 23, 22, 26, 31]], "expected": 23, "visible": false},
+  {"args": [[99, 99, 103, 100, 99, 103, 108]], "expected": 100, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(h)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Where does the lightest weight appear?",
+  "Search the branches that still carry the minimum.",
+  "When a label exceeds the root, keep it as a candidate. The labels below it can only match or exceed it."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/second-minimum-node-in-a-binary-tree/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 11, 9, 3]], 11, "ef7259edf3aed12c"], "submit": [7, "wrong_answer", [[3, 3, 11, 9, 3]], 11, "0ef7ea1ecac9fb71"]}}
+}

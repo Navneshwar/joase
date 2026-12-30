@@ -1,0 +1,42 @@
+{
+ "id": "toggle-card-totals",
+ "title": "Toggle Cards",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 106,
+ "difficulty": "easy",
+ "statement": "Each card in `cards` has an integer printed on it. Choose any subset of card positions and combine its numbers with bitwise XOR. The empty choice gives zero. Return the sum of these results over all choices. Cards with the same number still occupy different positions.",
+ "examples": [
+  {"input": [[6, 6]], "output": 12, "why": "Only the two single-card choices contribute, giving 12."},
+  {"input": [[2, 4, 8]], "output": 56, "why": "Each of the three bits appears in four subset results, giving 56."}
+ ],
+ "constraints": ["1 <= len(cards) <= 12", "1 <= card <= 20"],
+ "function": "toggle_card_totals",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": 1, "visible": false},
+  {"args": [[20]], "expected": 20, "visible": false},
+  {"args": [[6, 6]], "expected": 12, "visible": true},
+  {"args": [[16, 8]], "expected": 48, "visible": false},
+  {"args": [[2, 4, 8]], "expected": 56, "visible": true},
+  {"args": [[5, 5, 5]], "expected": 20, "visible": false},
+  {"args": [[1, 2, 3]], "expected": 12, "visible": false},
+  {"args": [[5, 20, 19, 20]], "expected": 184, "visible": false},
+  {"args": [[10, 6, 10, 7, 10]], "expected": 240, "visible": false},
+  {"args": [[4, 4, 8, 4, 1, 16]], "expected": 928, "visible": false},
+  {"args": [[7, 7, 10, 10, 10, 1, 12]], "expected": 960, "visible": false},
+  {"args": [[10, 2, 3, 19, 7, 13, 16, 20, 4]], "expected": 7936, "visible": false},
+  {"args": [[8, 14, 8, 8, 9, 3, 5, 12, 14, 6, 8, 14]], "expected": 30720, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How often does a particular bit survive the XOR?",
+  "Pair subsets that differ by one chosen card carrying that bit.",
+  "Each pair contributes the bit exactly once. Every bit present on any card therefore contributes to half of all subsets."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-all-subset-xor-totals/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 6]], 0, "32fdbaeb1dd712a6"], "submit": [6, "wrong_answer", [[6, 6]], 0, "0e833e494663a874"]}}
+}

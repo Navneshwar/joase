@@ -1,0 +1,42 @@
+{
+ "id": "dice-sum-ways",
+ "title": "How Many Ways to Roll It?",
+ "topic": "dynamic-programming",
+ "method": "knapsack",
+ "order": 142,
+ "difficulty": "medium",
+ "statement": "You roll `n` dice, one after the other. Every die has the numbers 1 to `k`. Return the number of ways to roll exactly the sum `target`, modulo 1000000007. The order of the dice counts.",
+ "examples": [
+  {"input": [2, 6, 9], "output": 4, "why": "3 + 6, 4 + 5, 5 + 4 and 6 + 3."},
+  {"input": [1, 4, 5], "output": 0, "why": "One die reaches at most 4."}
+ ],
+ "constraints": ["1 <= n, k <= 30", "1 <= target <= 1000"],
+ "function": "dice_sum_ways",
+ "compare": "return",
+ "tests": [
+  {"args": [2, 6, 9], "expected": 4, "visible": true},
+  {"args": [1, 4, 5], "expected": 0, "visible": true},
+  {"args": [1, 6, 3], "expected": 1, "visible": false},
+  {"args": [2, 6, 7], "expected": 6, "visible": false},
+  {"args": [3, 2, 2], "expected": 0, "visible": false},
+  {"args": [3, 4, 7], "expected": 12, "visible": false},
+  {"args": [5, 3, 9], "expected": 45, "visible": false},
+  {"args": [2, 5, 10], "expected": 1, "visible": false},
+  {"args": [4, 6, 24], "expected": 1, "visible": false},
+  {"args": [10, 6, 35], "expected": 4395456, "visible": false},
+  {"args": [15, 9, 80], "expected": 54844272, "visible": false},
+  {"args": [30, 30, 500], "expected": 222616187, "visible": false},
+  {"args": [30, 30, 1000], "expected": 0, "visible": false}
+ ],
+ "time": "O(n * k * target)",
+ "space": "O(target)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "If the last die shows 4, what must the others show?",
+  "target - 4. So add up the ways over all faces.",
+  "Start with no dice: one way for the sum 0. For each die, the new number of ways for a sum is the sum of the old values for sum - 1 to sum - k. Take everything modulo."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, 6, 9], 2, "fbb7966e34a14d7e"], "submit": [3, "wrong_answer", [2, 6, 9], 2, "4c31e0389f4296c2"]}, "wrong_2.py": {"run": null, "submit": [7, "wrong_answer", [3, 2, 2], 6, "d07f35cef910bb10"]}}
+}

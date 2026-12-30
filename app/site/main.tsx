@@ -7,6 +7,7 @@ import replay from '../../docs/pictures/replay.webp'
 import licences from '../licenses.txt?url'
 import logo from '../public/favicon.svg'
 import './site.css'
+import versions from './versions.json'
 
 const REPO = 'https://github.com/Navneshwar/joase'
 interface Release { tag_name: string; assets: { name: string; size: number; browser_download_url: string }[] }
@@ -37,7 +38,7 @@ function Downloads({ release }: { release: Release | null }) {
 }
 
 const INSIDE = [
-  ['598 interview questions', '467 in Python and 131 in SQL. Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50 are complete.'],
+  ['1,016 interview questions', '885 in Python and 131 in SQL. Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50 are complete.'],
   ['81 method pages', 'Each one shows its method step by step in moving pictures, from two pointers to window functions. There is also a quiz where you read a question and pick the method that fits.'],
   ['Practice tests', 'One easy, one medium and one hard question against the clock. Hints are off.'],
   ['136 theory questions', 'Databases, operating systems, networks, OOP and more, to read or as flashcards.'],
@@ -81,6 +82,18 @@ function Site() {
             <h2>Questions, lessons and tests</h2>
             <dl>{INSIDE.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
             <img className="phones" src={phone} width="1620" height="814" loading="lazy" alt="JOASE on a phone: the roadmap, a question, the code editor and a replay" />
+          </div>
+        </section>
+        <section className="news" id="new">
+          <div className="wide">
+            <h2>What is new</h2>
+            {versions.map(({ version, date, changes }, i) => (
+              <details key={version} open={i === 0}>
+                <summary><h3>JOASE {version}</h3><span>{date}</span></summary>
+                <ul>{changes.map(text => <li key={text}>{text}</li>)}</ul>
+              </details>
+            ))}
+            <p>To get the newest version, press “Update JOASE” in Settings. If you have 0.6.2 or older, install it once from below.</p>
           </div>
         </section>
         <section className="green" id="download">

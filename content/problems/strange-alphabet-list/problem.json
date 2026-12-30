@@ -1,0 +1,43 @@
+{
+ "id": "strange-alphabet-list",
+ "title": "Sorted in a Strange Alphabet",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 119,
+ "difficulty": "easy",
+ "statement": "A people uses the small letters a to z, but in the order given by `alphabet`. Return True if `words` is sorted by this alphabet. As in every dictionary, a word comes before a longer word that starts with it. Equal words may follow each other.",
+ "examples": [
+  {"input": [["bob", "ab", "abc"], "bacdefghijklmnopqrstuvwxyz"], "output": true, "why": "b comes before a here."},
+  {"input": [["art", "ar"], "abcdefghijklmnopqrstuvwxyz"], "output": false, "why": "ar must stand before art."}
+ ],
+ "constraints": ["1 <= len(words) <= 100", "1 <= len(words[i]) <= 20"],
+ "function": "strange_alphabet_list",
+ "compare": "return",
+ "tests": [
+  {"args": [["a"], "zyxwvutsrqponmlkjihgfedcba"], "expected": true, "visible": false},
+  {"args": [["b", "a"], "zyxwvutsrqponmlkjihgfedcba"], "expected": true, "visible": false},
+  {"args": [["a", "b"], "zyxwvutsrqponmlkjihgfedcba"], "expected": false, "visible": false},
+  {"args": [["ab", "ab"], "abcdefghijklmnopqrstuvwxyz"], "expected": true, "visible": false},
+  {"args": [["ab", "aa"], "abcdefghijklmnopqrstuvwxyz"], "expected": false, "visible": false},
+  {"args": [["art", "ar"], "abcdefghijklmnopqrstuvwxyz"], "expected": false, "visible": true},
+  {"args": [["bob", "ab", "abc"], "bacdefghijklmnopqrstuvwxyz"], "expected": true, "visible": true},
+  {"args": [["c", "dba", "dbca"], "shgvafpxkeiutjwzlmqocynbdr"], "expected": true, "visible": false},
+  {"args": [["abac", "add", "cc"], "zxfsvjmudrqhbogatwkielynpc"], "expected": false, "visible": false},
+  {"args": [["ba", "ad", "aad", "c", "cc"], "obnwskfuzdxeamgthriyvcplqj"], "expected": true, "visible": false},
+  {"args": [["b", "ba", "bdc", "bdda", "d", "d", "dc", "dcdd"], "przhcvgeqofbmkystjauwxnldi"], "expected": true, "visible": false},
+  {"args": [["bccb", "a", "ba", "aa", "dca", "aab", "bd", "a"], "qnojatzywuivbcgmpfklxhdesr"], "expected": false, "visible": false},
+  {"args": [["c", "c", "c", "cc", "ccdb", "cd", "cb", "ca", "ca", "ca", "d", "d", "d", "dc", "dd", "dddc", "dda", "da", "b", "bb", "bbdc", "bbac", "a", "a", "a", "ac", "ac", "acaa", "adb", "aa"], "osjryvtczxhkdmbeglwfipaqun"], "expected": true, "visible": false},
+  {"args": [["c", "c", "c", "c", "c", "c", "ccc", "ccb", "ccd", "cb", "cbcb", "cbcd", "cba", "cbda", "ca", "caa", "cadd", "cadd", "cdca", "cdb", "cdad", "cdd", "b", "b", "b", "b", "b", "bc", "bc", "bcc", "bccd", "bca", "bcd", "bcd", "bb", "bbc", "bbca", "bbba", "bbbd", "bbd", "ba", "ba", "bac", "baa", "bad", "badd", "bd", "bd", "bda", "bda", "bdd", "bdd", "bdd", "a", "a", "a", "a", "a", "a", "a", "a", "a", "acab", "acd", "ab", "ab", "ab", "ab", "ab", "ab", "aac", "aaca", "aaa", "aadb", "ad", "ad", "adc", "adbc", "d", "d", "d", "d", "dcc", "dcb", "dcbc", "db", "dbc", "dba", "dbd", "dbdb", "dbda", "dac", "dab", "dab", "dab", "dabb", "ddcc", "ddb", "ddd", "ddd"], "vpyjcbathgmniuoslredfkqwxz"], "expected": true, "visible": false}
+ ],
+ "time": "O(total length)",
+ "space": "O(total length)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which letter decides about two words?",
+  "The first place where they differ.",
+  "Store the place of every letter in the alphabet. Turn each word into a list of places. Then compare neighbours: Python compares lists exactly like a dictionary does."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/verifying-an-alien-dictionary/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["bob", "ab", "abc"], "bacdefghijklmnopqrstuvwxyz"], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [["b", "a"], "zyxwvutsrqponmlkjihgfedcba"], false, "d836838b6d59b118"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["art", "ar"], "abcdefghijklmnopqrstuvwxyz"], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [["ab", "aa"], "abcdefghijklmnopqrstuvwxyz"], true, "f59e200734db0d2b"]}}
+}

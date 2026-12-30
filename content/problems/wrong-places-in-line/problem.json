@@ -1,0 +1,40 @@
+{
+ "id": "wrong-places-in-line",
+ "title": "Who Stands in the Wrong Place?",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 102,
+ "difficulty": "easy",
+ "statement": "Children should stand in a line from small to tall. `heights` shows how they stand now. Return the number of places where the height differs from the height that belongs there.",
+ "examples": [
+  {"input": [[3, 1, 4, 2, 2]], "output": 5, "why": "Sorted: 1 2 2 3 4. All five places differ."},
+  {"input": [[5, 6]], "output": 0, "why": "Everybody stands right."}
+ ],
+ "constraints": ["1 <= len(heights) <= 100", "1 <= heights[i] <= 100"],
+ "function": "wrong_places_in_line",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": 0, "visible": false},
+  {"args": [[5, 6]], "expected": 0, "visible": true},
+  {"args": [[2, 1]], "expected": 2, "visible": false},
+  {"args": [[1, 1, 1]], "expected": 0, "visible": false},
+  {"args": [[3, 5, 2, 2]], "expected": 4, "visible": false},
+  {"args": [[3, 1, 4, 2, 2]], "expected": 5, "visible": true},
+  {"args": [[1, 2, 3, 5, 4]], "expected": 2, "visible": false},
+  {"args": [[4, 2, 3, 1, 4, 4, 2]], "expected": 4, "visible": false},
+  {"args": [[3, 6, 6, 9, 3, 7, 4, 4, 4, 6, 9, 9]], "expected": 9, "visible": false},
+  {"args": [[14, 6, 1, 12, 5, 15, 3, 11, 16, 19, 10, 5, 14, 6, 9, 5, 7, 17, 20, 3, 13, 7, 11, 18, 10, 7, 6, 15, 6, 17, 3, 2, 16, 6, 20, 2, 14, 7, 18, 4]], "expected": 36, "visible": false},
+  {"args": [[65, 20, 88, 18, 12, 63, 68, 78, 92, 95, 86, 7, 33, 34, 61, 68, 17, 91, 85, 12, 6, 87, 18, 53, 68, 42, 95, 40, 46, 7, 26, 60, 57, 49, 12, 69, 83, 47, 12, 45, 63, 27, 5, 26, 49, 84, 3, 54, 8, 81, 10, 84, 71, 77, 9, 26, 2, 29, 15, 97, 2, 55, 92, 11, 77, 93, 58, 11, 36, 29, 32, 92, 94, 1, 49, 33, 88, 57, 87, 92, 23, 95, 15, 40, 49, 52, 77, 81, 20, 28, 19, 45, 72, 11, 64, 16, 53, 45, 21, 33]], "expected": 98, "visible": false}
+ ],
+ "time": "O(n log n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How do you find out what belongs at each place?",
+  "Sort a copy of the list.",
+  "Compare the list with its sorted copy, place by place, and count the differences."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/height-checker/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 4, 2, 2]], 2, "4668d0b70e7b0bf4"], "submit": [3, "wrong_answer", [[2, 1]], 1, "cc83aa609fb041e0"]}}
+}

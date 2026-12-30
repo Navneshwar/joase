@@ -17,11 +17,11 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 
 ![Roadmap, question, code and replay on a phone](docs/pictures/phone.webp)
 
-- **Questions**: 598 known interview questions (467 Python, 131 SQL) with their real names, plus 45 classics from CSES. These lists are complete: Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50.
+- **Questions**: 1,016 known interview questions (885 Python, 131 SQL) with their real names, plus 45 classics from CSES. These lists are complete: Blind 75, NeetCode 150, Grind 75, LeetCode 75, Top Interview 150 and Top SQL 50.
 - **Learn**: 81 method pages with moving pictures, and a quiz: which method fits?
 - **Replay**: watch your own code or query work, step by step.
 - **Today**: a short plan for the day from your interview date, your study list, the reviews and flashcards.
-- **After solving**: another way to solve it (355 questions), similar questions, and a race against the model solution.
+- **After solving**: another way to solve it (657 questions), similar questions, and a race against the model solution.
 - **Scratchpad**: run any Python or SQL from class, watch it step by step, and let the AI explain it.
 - **Tests**: papers of one easy, one medium and one hard question, with a clock and no hints. Together they hold every interview question. A free interview is there too.
 - **Core subjects**: 136 theory questions about data structures, databases, OOP, operating systems, networks and more, to read or as flashcards.
@@ -31,7 +31,8 @@ JOASE is an individual project by [Navneshwar](https://github.com/Navneshwar).
 - **My report**: your level, what the next one needs, and what to improve first.
 - **Hang out**: talk with the knight for fun, with a roast meter made of your real numbers.
 - **My problems**: paste a question (functions, whole classes such as LRU Cache, or SQL), or type quick notes in class and let the AI write the question.
-- **Help**: 58 pages, and a question box answered by the AI on your device.
+- **Updates**: a button in Settings gets the newest version. JOASE never looks for one by itself. [What is new](https://navneshwar.github.io/joase/#new)
+- **Help**: 59 pages, and a question box answered by the AI on your device.
 
 ## Install it on a phone
 Download `JOASE-0.6.2.apk` from the [releases](../../releases) on the phone, tap it, and allow the installation when Android asks. It needs Android 10 or newer on a 64-bit ARM phone. The app brings Python and all lessons. At the first start it offers to download the AI (1.1 GB, Qwen2.5-Coder 1.5B), and works without it too.
@@ -39,7 +40,7 @@ Download `JOASE-0.6.2.apk` from the [releases](../../releases) on the phone, tap
 ## Install it on a PC
 Run `JOASE_0.6.2_x64-setup.exe` from the [releases](../../releases). It needs no administrator rights and no internet, and brings its own Python and all lessons. The installer is not signed, so Windows may warn you: choose “More info”, then “Run anyway”. A PC without WebView2 (Windows 11 has it) fetches that once.
 
-Your progress is kept apart in `%APPDATA%\app.joase.desktop`, so installing a newer version keeps it.
+Your progress is kept apart in `%APPDATA%\app.joase.desktop`, so a newer version keeps it. From 0.7.0 on, the button under Settings installs it for you.
 
 The AI is optional: Ollama with `qwen2.5-coder:3b` and `embeddinggemma`, and `qwen3:4b` for Hang out. JOASE finds it beside the folder in the `OLLAMA_MODELS` setting, starts it, and stops it again.
 
@@ -56,6 +57,13 @@ How it works: `backend/joase_api/phone.py` runs the same backend on Python in We
 backend\.venv\Scripts\python tools\bundle.py --installer
 ```
 The result is in `app/src-tauri/target/release/bundle/nsis`. If Tauri's own download of NSIS times out, download its two files by hand and point `TAURI_BUNDLER_TOOLS_GITHUB_MIRROR_TEMPLATE` at a local copy. Tauri still checks their fingerprints.
+
+## Publish a version
+1. Raise the version in `app/src-tauri/tauri.conf.json` and `Cargo.toml`, and write what is new at the top of `app/site/versions.json`. The website shows this list.
+2. Build the phone app and the installer, then run `python tools/release.py`. It writes `app/site/public/latest.json`, the file the update button asks.
+3. Create the GitHub release `v<version>` with both files, then push. In this order, the button never finds a version whose files are missing.
+
+Updates for Windows are signed with `app/src-tauri/joase-update.key`. Keep a copy of it and its password file: without them no installed JOASE accepts an update.
 
 ## Develop
 ```powershell
@@ -77,6 +85,7 @@ cd backend
 ## Safety
 - Code you run on a PC has a time and memory limit, but it is not a sandbox: it can reach the same files you can. On a phone and in a browser it has no files, no storage and no internet.
 - The AI only ever returns text. The one piece of its code that runs unread, the quick solution for notes, may only compute (`backend/joase_api/guard.py`).
+- JOASE goes online for an update only while you press the button. Windows updates must carry our signature, and Android checks the signature of the app itself.
 - The phone's page can load nothing from the internet. The model file is checked against a fixed fingerprint, and the model answers only with a key that is new at every start.
 
 ## Licence

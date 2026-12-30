@@ -1,5 +1,6 @@
 {
   "bundle": {
+    "createUpdaterArtifacts": true,
     "resources": { "bundle/python/": "python/", "bundle/backend/": "backend/", "bundle/content/": "content/" },
     "windows": { "webviewInstallMode": { "type": "embedBootstrapper" }, "nsis": { "installMode": "currentUser" } }
   }

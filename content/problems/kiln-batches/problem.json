@@ -1,0 +1,42 @@
+{
+ "id": "kiln-batches",
+ "title": "Kiln Batches",
+ "topic": "others",
+ "method": "simulation",
+ "order": 102,
+ "difficulty": "easy",
+ "statement": "A potter records signed heat adjustments in `batches`. Stop as soon as the entries are nondecreasing (equal neighbors are fine). Until then, find the adjacent pair with the smallest sum, choosing the leftmost pair on a tie. Replace those two entries by their sum in the same spot. Return the number of replacements, or zero if the list is already in order.",
+ "examples": [
+  {"input": [[3, -2, 3]], "output": 1, "why": "Both sums are 1. Merging the left pair leaves [1, 3], already in order."},
+  {"input": [[4, 4, 8]], "output": 0, "why": "Equal neighbors are allowed."}
+ ],
+ "constraints": ["1 <= len(batches) <= 50", "-1000 <= adjustment <= 1000"],
+ "function": "kiln_batches",
+ "compare": "return",
+ "tests": [
+  {"args": [[0]], "expected": 0, "visible": false},
+  {"args": [[8, -1]], "expected": 1, "visible": false},
+  {"args": [[4, 4, 8]], "expected": 0, "visible": true},
+  {"args": [[3, -2, 3]], "expected": 1, "visible": true},
+  {"args": [[0, 0, -1]], "expected": 2, "visible": false},
+  {"args": [[-2, -3, -4]], "expected": 2, "visible": false},
+  {"args": [[5, 1, 4, 2]], "expected": 2, "visible": false},
+  {"args": [[-1000, 1000]], "expected": 0, "visible": false},
+  {"args": [[2, -6, -5, 0, -5, -1, -2]], "expected": 6, "visible": false},
+  {"args": [[-4, 2, 2, -7, -9, 3, -4, 5, 1, -5, 2, -5]], "expected": 10, "visible": false},
+  {"args": [[-9, 7, -7, -3, -5, -7, 8, 2, 1, -2, -9, -3, -2, 5, -2, 3, 0, 9]], "expected": 15, "visible": false},
+  {"args": [[-4, 7, -2, -5, -2, 0, -3, -8, -9, -1, -5, -4, -8, -7, 5, 1, 9, 3, 1, 4, -8, 5, 9, -8, 1, 8]], "expected": 22, "visible": false},
+  {"args": [[3, 5, -7, -7, 2, -6, -7, -1, 5, -7, -1, -5, 4, -7, -3, 5, -4, 4, -2, 6, 1, -5, -3, -9, -1, -7, 7, -8, 3, -2, -1, 9, -3, -6, 5, 0, 0, -6, 7, 9, -9, 8, 7, 9, 9, 7, 2, 4, 3, -9]], "expected": 49, "visible": false}
+ ],
+ "time": "O(n²)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "When can you stop before making any replacement?",
+  "Simulate the rule on the current list.",
+  "Track the best pair while scanning from the left. Change your choice only for a strictly smaller sum."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-pair-removal-to-sort-array-i/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[4, 4, 8]], 1, "76b2260002081fae"], "submit": [1, "wrong_answer", [[8, -1]], 0, "15282cfe576bd9d5"]}}
+}

@@ -5,6 +5,7 @@ import { download } from '../download'
 import { PHONE } from '../phone/host'
 import { Model } from '../phone/Model'
 import { putBack, typed } from '../private'
+import { Update } from '../Update'
 import { forgetTalk } from './Hang'
 
 const KNIGHTS: [Settings['knight'], string, string][] = [['milanese', 'Milanese', 'Smooth steel, red cape'], ['gothic', 'Gothic', 'Fluted and elegant'], ['traveller', 'Travelling', 'Worn by the road'], ['toy', 'Toy', 'Gold and green']]
@@ -71,6 +72,7 @@ export function SettingsPage({ state, say, change, refresh }: { state: State; sa
         {copy && <div role="alert" className="row"><p>Load {copy.name}? It replaces everything you have now. {PHONE ? "Save a copy of the present state first, if you still need it." : "JOASE keeps a safety copy of the present state in its data folder."}</p><button className="danger" onClick={restore}>Yes, replace it</button><button onClick={() => setCopy(null)}>Cancel</button></div>}
         <p className="soft">The notebook holds every question you solved, with your code and your notes. A copy holds everything and can be loaded again, also on another device: the phone app and the PC app read the same copy.</p>
       </fieldset>
+      <Update />
       <fieldset><legend>Licences</legend>
         <p>JOASE is free and open source, under the MIT licence. The 68 questions adapted from the CSES Problem Set by Antti Laaksonen and others are under CC BY-NC-SA 4.0, so they may not be sold.</p>
         {licences

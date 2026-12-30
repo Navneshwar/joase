@@ -1,0 +1,43 @@
+{
+ "id": "parcel-pairings",
+ "title": "Parcel Pairings",
+ "topic": "two-pointers",
+ "method": "opposite-ends",
+ "order": 110,
+ "difficulty": "easy",
+ "statement": "A depot logs signed weight adjustments in `changes`. Return the number of pairs of distinct entries whose sum is strictly below `ceiling`. Count each pair of positions once, even if their values match. Return 0 when none qualify.",
+ "examples": [
+  {"input": [[4, -6, 2, 4], 0], "output": 3, "why": "Each of the other three entries pairs with -6."},
+  {"input": [[3, 3, 3], 6], "output": 0, "why": "Every sum equals the ceiling."}
+ ],
+ "constraints": ["1 <= len(changes) <= 50", "-50 <= changes[i], ceiling <= 50"],
+ "function": "parcel_pairings",
+ "compare": "return",
+ "tests": [
+  {"args": [[0], 0], "expected": 0, "visible": false},
+  {"args": [[8, 8], 16], "expected": 0, "visible": false},
+  {"args": [[3, 3, 3], 6], "expected": 0, "visible": true},
+  {"args": [[-3, -3], -5], "expected": 1, "visible": false},
+  {"args": [[-50, 50], 1], "expected": 1, "visible": false},
+  {"args": [[2, 2, 2, 2], 5], "expected": 6, "visible": false},
+  {"args": [[4, -6, 2, 4], 0], "expected": 3, "visible": true},
+  {"args": [[38, -19, 22], -4], "expected": 0, "visible": false},
+  {"args": [[37, -2, -2, 36, -15, -4], 39], "expected": 14, "visible": false},
+  {"args": [[30, -20, -48, -20, 6, 9, -14, 12, 24, 13], -46], "expected": 3, "visible": false},
+  {"args": [[-1, 32, -13, -24, 41, -8, 2, 2, -37, -44, -26, -6, -48, -5, -22, -34], 46], "expected": 119, "visible": false},
+  {"args": [[-45, 24, 42, -50, -5, 40, 43, -36, 50, 31, 8, -20, -20, 1, -13, -3, -47, -8, -16, -24, 43, -13, -12, -49, 9], 5], "expected": 181, "visible": false},
+  {"args": [[3, 37, 28, 41, -21, 8, -5, 17, 50, -49, -45, 41, 39, -45, 47, 18, 2, -6, -16, -27, 7, -32, 38, 34, 23, -46, 6, 41, -32, 47, 36, -50, -35, 23, -18, -18, -24, -33, 1, 39], 42], "expected": 591, "visible": false},
+  {"args": [[28, -37, -32, 8, 32, 8, 24, 35, 17, -17, 41, 29, 21, 11, -48, 13, -21, 47, -50, 0, -39, -6, -37, -38, 14, -5, 31, 34, 24, 47, 17, 7, 11, 13, 5, -40, -7, -38, 14, 12, -3, -17, 31, -21, 46, -38, -28, 42, -42, 40], -27], "expected": 253, "visible": false}
+ ],
+ "time": "O(n log n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "What happens to a sum as its larger partner gets smaller?",
+  "Sort the adjustments and start at opposite ends.",
+  "If the endpoints fit, pair the left endpoint with every entry up to the right one. Otherwise discard the right endpoint."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 3, 3], 6], 3, "17986914b3b458f6"], "submit": [9, "wrong_answer", [[8, 8], 16], 1, "764577a298b7163f"]}}
+}

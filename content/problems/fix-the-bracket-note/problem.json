@@ -1,0 +1,44 @@
+{
+ "id": "fix-the-bracket-note",
+ "title": "Fix the Brackets, All Ways",
+ "topic": "backtracking",
+ "method": "constraint-search",
+ "order": 102,
+ "difficulty": "hard",
+ "statement": "`text` holds small letters and the brackets `(` and `)`. Remove as few brackets as possible so that the brackets are correct: each one that opens is closed later, and none closes too early. Return all different texts you can get this way, in any order.",
+ "examples": [
+  {"input": ["(a))b)"], "output": ["(ab)", "(a)b"], "why": "Two of the three closing brackets have to go."},
+  {"input": ["((x"], "output": ["x"], "why": "Without brackets, only x is left."}
+ ],
+ "constraints": ["0 <= len(text) <= 20", "At most 12 brackets"],
+ "function": "fix_the_bracket_note",
+ "compare": "return_unordered",
+ "tests": [
+  {"args": [""], "expected": [""], "visible": false},
+  {"args": ["a"], "expected": ["a"], "visible": false},
+  {"args": [")("], "expected": [""], "visible": false},
+  {"args": ["()"], "expected": ["()"], "visible": false},
+  {"args": ["((x"], "expected": ["x"], "visible": true},
+  {"args": [")a("], "expected": ["a"], "visible": false},
+  {"args": ["(()("], "expected": ["()"], "visible": false},
+  {"args": ["())()"], "expected": ["()()"], "visible": false},
+  {"args": ["(a))b)"], "expected": ["(ab)", "(a)b"], "visible": true},
+  {"args": [")a)(a("], "expected": ["aa"], "visible": false},
+  {"args": ["((a)b))"], "expected": ["((a)b)", "((ab))"], "visible": false},
+  {"args": ["aa)())(a"], "expected": ["aa()a"], "visible": false},
+  {"args": ["()((a(a)("], "expected": ["()(aa)", "()a(a)"], "visible": false},
+  {"args": ["a)())(a)(a"], "expected": ["a()(a)a"], "visible": false},
+  {"args": ["))a))a())a("], "expected": ["aa()a"], "visible": false}
+ ],
+ "time": "O(2 to the power of n * n)",
+ "space": "O(2 to the power of n)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "How do you make sure that you remove as few brackets as possible?",
+  "Try all texts with one removal, then all with two, and so on.",
+  "Keep a set of texts, so that no text appears twice. If some of them are correct, these are the answer. Otherwise remove one bracket from each text in every possible way and look again."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/remove-invalid-parentheses/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", [")("], [")("], "be2a7e89cc7a2818"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["(a))b)"], ["(ab)"], "1317933e25407b4b"], "submit": [12, "wrong_answer", ["(a))b)"], ["(ab)"], "d5f08b198663cdfd"]}}
+}

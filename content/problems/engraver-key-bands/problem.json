@@ -1,0 +1,41 @@
+{
+ "id": "engraver-key-bands",
+ "title": "Engraver Key Bands",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 107,
+ "difficulty": "easy",
+ "statement": "An engraver keeps letter keys in three bands labeled qwertyuiop, asdfghjkl, and zxcvbnm. From `names`, return the entries that use just one band each. Ignore case when checking keys. Keep the original spelling, order, and duplicates. Return an empty list if none qualify.",
+ "examples": [
+  {"input": [["Pepper", "Sash", "Mint"]], "output": ["Pepper", "Sash"], "why": "Pepper stays on the first band and Sash stays on the second."},
+  {"input": [["Box", "Moss"]], "output": [], "why": "Both names cross bands."}
+ ],
+ "constraints": ["1 <= len(names) <= 20", "Each name contains 1 to 100 English letters."],
+ "function": "engraver_key_bands",
+ "compare": "return",
+ "tests": [
+  {"args": [["Z"]], "expected": ["Z"], "visible": false},
+  {"args": [["abc"]], "expected": [], "visible": false},
+  {"args": [["Mm", "mM"]], "expected": ["Mm", "mM"], "visible": false},
+  {"args": [["pQ", "qP"]], "expected": ["pQ", "qP"], "visible": false},
+  {"args": [["ZIP", "zip"]], "expected": [], "visible": false},
+  {"args": [["zzz", "zzz"]], "expected": ["zzz", "zzz"], "visible": false},
+  {"args": [["Box", "Moss"]], "expected": [], "visible": true},
+  {"args": [["y", "H", "b"]], "expected": ["y", "H", "b"], "visible": false},
+  {"args": [["up", "ox", "ax"]], "expected": ["up"], "visible": false},
+  {"args": [["FALL", "FALL", "oak"]], "expected": ["FALL", "FALL"], "visible": false},
+  {"args": [["Pepper", "Sash", "Mint"]], "expected": ["Pepper", "Sash"], "visible": true},
+  {"args": [["VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"]], "expected": ["VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"], "visible": false}
+ ],
+ "time": "O(total letters)",
+ "space": "O(1) excluding output",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "Which band must contain the whole name?",
+  "Map each lowercase key to its band.",
+  "Look up the band for the first letter. Keep the name when every letter uses that band."
+ ],
+ "wrong": {"wrong_1.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/keyboard-row/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["Pepper", "Sash", "Mint"]], ["pepper", "sash"], "6585c6200b9fe38d"], "submit": [5, "wrong_answer", [["Z"]], ["z"], "f4c134b95f26e698"]}}
+}

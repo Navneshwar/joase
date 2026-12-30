@@ -1,0 +1,42 @@
+{
+ "id": "layered-receipt-stamps",
+ "title": "Layered Receipt Stamps",
+ "topic": "greedy",
+ "method": "sort-then-pick",
+ "order": 106,
+ "difficulty": "medium",
+ "statement": "A receipt total `total` is a positive decimal string without leading zeros. Each stamp adds a positive base-ten number whose digits are all 0 or 1. Stamp values may repeat and may have different lengths. Return the fewest stamps whose ordinary sum equals the total.",
+ "examples": [
+  {"input": ["407"], "output": 7, "why": "The ones column needs seven layers, and four of those can also supply hundreds."},
+  {"input": ["11010"], "output": 1, "why": "The entire value fits on one stamp."}
+ ],
+ "constraints": ["1 <= len(total) <= 100000", "Digits 0 through 9 only, first digit nonzero."],
+ "function": "layered_receipt_stamps",
+ "compare": "return",
+ "tests": [
+  {"args": ["1"], "expected": 1, "visible": false},
+  {"args": ["9"], "expected": 9, "visible": false},
+  {"args": ["20"], "expected": 2, "visible": false},
+  {"args": ["407"], "expected": 7, "visible": true},
+  {"args": ["999"], "expected": 9, "visible": false},
+  {"args": ["11010"], "expected": 1, "visible": true},
+  {"args": ["90909"], "expected": 9, "visible": false},
+  {"args": ["54321"], "expected": 5, "visible": false},
+  {"args": ["100000"], "expected": 1, "visible": false},
+  {"args": ["222222"], "expected": 2, "visible": false},
+  {"args": ["105030"], "expected": 5, "visible": false},
+  {"args": ["44440044"], "expected": 4, "visible": false},
+  {"args": ["81234567890"], "expected": 9, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How much can one stamp contribute to a digit column?",
+  "Look for the column that needs the most layers.",
+  "Use one layer across every column still needing a unit. The largest digit gives both a lower bound and enough layers."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/partitioning-into-minimum-number-of-deci-binary-numbers/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["407"], 1, "c477d4ea80bcc79a"], "submit": [1, "wrong_answer", ["9"], 1, "48f2d2028bd67e78"]}}
+}

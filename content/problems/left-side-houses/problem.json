@@ -1,0 +1,42 @@
+{
+ "id": "left-side-houses",
+ "title": "Houses on the Odd Side",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 119,
+ "difficulty": "easy",
+ "statement": "On one side of a street, all house numbers are odd. Return how many odd numbers there are from `low` to `high`, both included.",
+ "examples": [
+  {"input": [4, 11], "output": 4, "why": "5, 7, 9 and 11."},
+  {"input": [6, 6], "output": 0, "why": "6 is even."}
+ ],
+ "constraints": ["0 <= low <= high <= 1000000000"],
+ "function": "left_side_houses",
+ "compare": "return",
+ "tests": [
+  {"args": [6, 6], "expected": 0, "visible": true},
+  {"args": [0, 0], "expected": 0, "visible": false},
+  {"args": [1, 1], "expected": 1, "visible": false},
+  {"args": [0, 1], "expected": 1, "visible": false},
+  {"args": [1, 2], "expected": 1, "visible": false},
+  {"args": [2, 3], "expected": 1, "visible": false},
+  {"args": [3, 7], "expected": 3, "visible": false},
+  {"args": [2, 8], "expected": 3, "visible": false},
+  {"args": [4, 11], "expected": 4, "visible": true},
+  {"args": [10, 99], "expected": 45, "visible": false},
+  {"args": [0, 20000], "expected": 10000, "visible": false},
+  {"args": [777, 7777], "expected": 3501, "visible": false},
+  {"args": [153, 3378], "expected": 1613, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "How many odd numbers are there from 1 to x?",
+  "(x + 1) // 2. Now use the difference of two such counts.",
+  "Count the odd numbers up to high, and take away those below low. Below low there are low // 2 odd numbers."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-odd-numbers-in-an-interval-range/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4, 11], 3, "468e3586580d700f"], "submit": [4, "wrong_answer", [1, 1], 0, "a6063f20589d5e59"]}, "wrong_2.py": {"run": [1, "wrong_answer", [4, 11], 3, "468e3586580d700f"], "submit": [6, "wrong_answer", [1, 1], 0, "b5087c2801154a7f"]}}
+}

@@ -1,0 +1,44 @@
+{
+ "id": "two-mixed-up-labels",
+ "title": "Two Labels Got Mixed Up",
+ "topic": "trees",
+ "method": "search-tree-order",
+ "order": 101,
+ "difficulty": "medium",
+ "statement": "In a binary search tree with different numbers, exactly two nodes had their numbers swapped by mistake. Repair the tree: swap these two numbers back, without changing the shape. Return the root.",
+ "examples": [
+  {"input": [[5, 8, 3, 1, 4]], "output": [5, 3, 8, 1, 4], "why": "In order it reads 1, 8, 4, 5, 3. 8 and 3 stand in the wrong places."},
+  {"input": [[2, 3, 1]], "output": [2, 1, 3], "why": "In order it reads 3, 2, 1. 3 and 1 change places."}
+ ],
+ "constraints": ["2 <= number of nodes <= 1000"],
+ "function": "two_mixed_up_labels",
+ "compare": "return",
+ "tests": [
+  {"args": [[1, 2]], "expected": [2, 1], "visible": false},
+  {"args": [[2, 3, 1]], "expected": [2, 1, 3], "visible": true},
+  {"args": [[13, 18, 4]], "expected": [13, 4, 18], "visible": false},
+  {"args": [[2, null, 1]], "expected": [1, null, 2], "visible": false},
+  {"args": [[5, 8, 3, 1, 4]], "expected": [5, 3, 8, 1, 4], "visible": true},
+  {"args": [[1, 3, null, null, 2]], "expected": [3, 1, null, null, 2], "visible": false},
+  {"args": [[1, null, 22, 26, 18]], "expected": [1, null, 22, 18, 26], "visible": false},
+  {"args": [[6, 11, 24, 2, null, 15]], "expected": [11, 6, 24, 2, null, 15], "visible": false},
+  {"args": [[53, 44, 27, 55, null, null, 62, null, 30, 61]], "expected": [53, 44, 55, 27, null, null, 62, null, 30, 61], "visible": false},
+  {"args": [[15, 66, 13, null, null, 20, 76, null, 51, null, 78, null, 62, null, null, 52]], "expected": [15, 13, 66, null, null, 20, 76, null, 51, null, 78, null, 62, null, null, 52], "visible": false},
+  {"args": [[75, 51, 107, 5, 14, 104, 110, null, 67, 57, 68, 87, null, null, 120, null, null, null, 66, null, null, null, null, 115]], "expected": [75, 51, 107, 5, 67, 104, 110, null, 14, 57, 68, 87, null, null, 120, null, null, null, 66, null, null, null, null, 115], "visible": false},
+  {"args": [[27, 204, 200, 11, 26, 60, 225, 5, null, null, null, null, 130, 12, 242, 2, null, 124, 158, 201, 205, null, 263, null, null, 62, null, 147, 170, null, 202, null, null, null, null, null, 84, 138, null, 159, 193, null, null, null, 117, null, 140, null, null, 174, null, 113, null, null, null, null, 183]], "expected": [27, 12, 200, 11, 26, 60, 225, 5, null, null, null, null, 130, 204, 242, 2, null, 124, 158, 201, 205, null, 263, null, null, 62, null, 147, 170, null, 202, null, null, null, null, null, 84, 138, null, 159, 193, null, null, null, 117, null, 140, null, null, 174, null, 113, null, null, null, null, 183], "visible": false},
+  {"args": [[672, 16, 740, 13, 421, 714, 747, null, null, 111, 630, 687, 738, 742, 763, 100, 113, 229, 642, 673, 700, 717, null, null, null, 761, 781, 76, null, null, null, 218, 447, 635, 662, null, null, null, null, null, null, 758, null, 778, 802, 52, 91, 172, 226, 444, 596, null, null, null, null, null, null, null, null, null, null, 50, null, null, null, 148, 208, null, null, 265, null, 509, null, null, null, 119, 154, 192, 211, 263, 266, 467, 536, null, null, null, null, 186, 206, null, null, 249, null, null, 275, 454, 498, 510, 588, null, null, null, null, 232, 260, null, 358, null, null, 475, null, null, 513, 543, 592, 231, null, null, null, 305, 373, null, null, null, 532, null, 547, null, null, null, null, 293, 346, 367, 117, null, null, null, 560, 289, null, 345, 347, null, null, 376, 432, 559, 563, 277, null, null, null, null, null, null, 397, null, 436, null, null, null, 571, null, null, 389, 418, null, null, null, 574, null, null, 402, 420]], "expected": [672, 16, 740, 13, 117, 714, 747, null, null, 111, 630, 687, 738, 742, 763, 100, 113, 229, 642, 673, 700, 717, null, null, null, 761, 781, 76, null, null, null, 218, 447, 635, 662, null, null, null, null, null, null, 758, null, 778, 802, 52, 91, 172, 226, 444, 596, null, null, null, null, null, null, null, null, null, null, 50, null, null, null, 148, 208, null, null, 265, null, 509, null, null, null, 119, 154, 192, 211, 263, 266, 467, 536, null, null, null, null, 186, 206, null, null, 249, null, null, 275, 454, 498, 510, 588, null, null, null, null, 232, 260, null, 358, null, null, 475, null, null, 513, 543, 592, 231, null, null, null, 305, 373, null, null, null, 532, null, 547, null, null, null, null, 293, 346, 367, 421, null, null, null, 560, 289, null, 345, 347, null, null, 376, 432, 559, 563, 277, null, null, null, null, null, null, 397, null, 436, null, null, null, 571, null, null, 389, 418, null, null, null, 574, null, null, 402, 420], "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(height)",
+ "mistakes": ["misread", "pointer_not_moved"],
+ "hints": [
+  "If you read the tree in sorted order, what looks wrong?",
+  "At one or two places the numbers fall instead of rise.",
+  "Walk left side, node, right side, and remember the node before. At the first fall, the node before is wrong. At the last fall, the current node is wrong. Swap their numbers."
+ ],
+ "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/recover-binary-search-tree/"},
+ "kinds": ["tree"],
+ "nodes_out": true,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 3, 1]], [1, 3, 2], "1a280ec5c9a80940"], "submit": [3, "wrong_answer", [[2, 3, 1]], [1, 3, 2], "91c9ae1a9f7c02e6"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2, 3, 1]], [3, 2, 1], "56ddfa76952a0197"], "submit": [3, "wrong_answer", [[2, 3, 1]], [3, 2, 1], "d2eb904f30123550"]}}
+}

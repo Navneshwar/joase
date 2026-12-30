@@ -1,0 +1,43 @@
+{
+ "id": "kiln-day-peaks",
+ "title": "Daily Kiln Settings",
+ "topic": "dynamic-programming",
+ "method": "interval-dp",
+ "order": 115,
+ "difficulty": "hard",
+ "statement": "A potter fires batches in the order given by `heat`. Each batch belongs to exactly one of `days` consecutive working days. Each day must take at least one batch, and its cost is the highest heat setting among that day's batches. Return the smallest possible sum of daily costs. Return -1 if there are too few batches to fill all days.",
+ "examples": [
+  {"input": [[3, 8, 2, 9, 4], 2], "output": 12, "why": "Use the first batch alone and fire the rest together. This costs 3 + 9 = 12."},
+  {"input": [[4, 0], 3], "output": -1, "why": "Two batches cannot fill three days."}
+ ],
+ "constraints": ["1 <= len(heat) <= 300", "0 <= setting <= 1000", "1 <= days <= 10"],
+ "function": "kiln_day_peaks",
+ "compare": "return",
+ "tests": [
+  {"args": [[0], 1], "expected": 0, "visible": false},
+  {"args": [[4, 0], 3], "expected": -1, "visible": true},
+  {"args": [[1000], 1], "expected": 1000, "visible": false},
+  {"args": [[8, 3, 5], 3], "expected": 16, "visible": false},
+  {"args": [[0, 0, 0], 2], "expected": 0, "visible": false},
+  {"args": [[9, 9, 9, 9], 3], "expected": 27, "visible": false},
+  {"args": [[3, 8, 2, 9, 4], 2], "expected": 12, "visible": true},
+  {"args": [[3, 8, 2, 9, 4], 1], "expected": 9, "visible": false},
+  {"args": [[36, 13, 32, 45, 23, 22], 3], "expected": 90, "visible": false},
+  {"args": [[23, 3, 5, 8, 4, 11, 7, 15], 3], "expected": 41, "visible": false},
+  {"args": [[36, 50, 2, 6, 29, 41, 24, 24, 12, 17], 3], "expected": 79, "visible": false},
+  {"args": [[15, 30, 26, 47, 10, 35, 29, 0, 4, 42, 27, 48, 14], 3], "expected": 77, "visible": false},
+  {"args": [[20, 22, 39, 45, 14, 31, 4, 6, 35, 2, 18, 14, 48, 32, 25, 3], 3], "expected": 71, "visible": false},
+  {"args": [[967, 964, 976, 991, 959, 907, 939, 955, 958, 924, 932, 974, 958, 941, 912, 994, 901, 970, 994, 912, 913, 971, 923, 925, 906, 977, 958, 989, 986, 996, 929, 920, 956, 916, 920, 907, 940, 971, 954, 982, 937, 955, 941, 951, 961, 969, 955, 991, 910, 940, 920, 900, 939, 926, 920, 919, 947, 973, 949, 939, 949, 995, 960, 966, 915, 953, 923, 960, 997, 916, 912, 966, 924, 924, 964, 980, 992, 980, 965, 999, 934, 941, 941, 921, 936, 930, 972, 1000, 917, 947, 932, 935, 977, 979, 959, 907, 971, 950, 980, 983, 946, 958, 954, 981, 929, 959, 995, 957, 975, 988, 996, 930, 930, 983, 984, 920, 954, 934, 941, 922, 953, 981, 900, 938, 925, 951, 975, 1000, 916, 970, 968, 962, 945, 993, 974, 905, 940, 907, 924, 902, 957, 972, 1000, 984, 988, 935, 918, 934, 901, 985, 955, 913, 921, 921, 966, 973, 920, 915, 939, 907, 940, 911, 995, 952, 997, 935, 941, 939, 910, 988, 902, 985, 990, 995, 991, 935, 924, 938, 935, 948, 908, 922, 978, 944, 923, 984, 904, 902, 944, 955, 905, 903, 959, 930, 901, 913, 940, 975, 939, 977, 977, 952, 961, 974, 937, 909, 960, 969, 993, 962, 959, 968, 960, 965, 998, 951, 901, 901, 981, 908, 954, 982, 930, 962, 977, 985, 973, 905, 916, 964, 919, 984, 901, 942, 950, 968, 913, 903, 973, 961, 979, 989, 900, 969, 984, 944, 977, 919, 941, 919, 961, 995, 958, 985, 986, 954, 935, 956, 917, 980, 908, 970, 936, 965, 951, 915, 936, 920, 1000, 957, 933, 926, 999, 975, 908, 937, 971, 909, 960, 925, 998, 984, 966, 912, 963, 959, 977, 977, 996, 968, 988, 902, 909, 994, 989, 986, 924, 904, 982, 914], 10], "expected": 9342, "visible": false}
+ ],
+ "time": "O(days * n^2)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "If the final day's first batch were known, what would remain?",
+  "Track the least cost for each prefix and day count.",
+  "Scan possible final-day starts backward, updating the peak as the day grows. Add each peak to the best cost for the earlier days and keep the minimum."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-difficulty-of-a-job-schedule/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 8, 2, 9, 4], 2], 5, "b640b2a698579644"], "submit": [6, "wrong_answer", [[3, 8, 2, 9, 4], 2], 5, "c8bb0c585eae977c"]}}
+}

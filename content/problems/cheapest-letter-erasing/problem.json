@@ -1,0 +1,42 @@
+{
+ "id": "cheapest-letter-erasing",
+ "title": "The Cheapest Way to Match",
+ "topic": "dynamic-programming",
+ "method": "two-text-dp",
+ "order": 151,
+ "difficulty": "medium",
+ "statement": "Two words shall become equal. You may only erase letters, and erasing a letter costs its ASCII code, for example 97 for a and 98 for b. Return the smallest total cost.",
+ "examples": [
+  {"input": ["cab", "bac"], "output": 390, "why": "Keep one common letter, c, the most expensive one, and erase the other four."},
+  {"input": ["a", "b"], "output": 195, "why": "97 + 98."}
+ ],
+ "constraints": ["1 <= len(a), len(b) <= 1000"],
+ "function": "cheapest_letter_erasing",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", "b"], "expected": 195, "visible": true},
+  {"args": ["a", "a"], "expected": 0, "visible": false},
+  {"args": ["ab", "a"], "expected": 98, "visible": false},
+  {"args": ["zz", "a"], "expected": 341, "visible": false},
+  {"args": ["cab", "bac"], "expected": 390, "visible": true},
+  {"args": ["abc", "acb"], "expected": 196, "visible": false},
+  {"args": ["zzab", "zzbaz"], "expected": 316, "visible": false},
+  {"args": ["delete", "leet"], "expected": 403, "visible": false},
+  {"args": ["aaaabzba", "zzzbzzz"], "expected": 1193, "visible": false},
+  {"args": ["abzazzaazbzzazz", "zbzbaazbzaaa"], "expected": 1170, "visible": false},
+  {"args": ["zbzbbazzzbaazazzzbbababbbazbzazzzazzabaz", "bazbbzabzbzazaaabbbaazaabazazzbbzab"], "expected": 2606, "visible": false},
+  {"args": ["abzazaabaabzzzzzabaazazbaabbzabbzazbbzzbbbzbzzzbzzaazbabzazzabbzazzbzaaaabzbabaaazaabbzaaz", "zbzzbabbzabbbbbzbaababbbbaazabzaaaazbbzbabzbbabazbzbaaabababbzzbaabzbabazbazbbzb"], "expected": 6089, "visible": false},
+  {"args": ["azabzbbaazaazaazazbazbbzbbaazazzzbazbzaababzbbabazzbaababazzzzaaabbbzabzbzzazbazazabzzazbabbbabzzbzaazzazazzbbbbzaababbazbzbbaaazbbazabzazabzaaazzzbabzzabzazzzzzabbazzbbaazazbbaazzbbzbzbaabbaabazaaaazzzazbzbzbbabzzzzzbbbbazbzzabzzaazzaabbbzabbbbabaaaazzabazbabaazazzbbabzabzazbabzazzzbbabbazzbazazbzzbzaaaazzazabzbzzaazabbzbzababzzaazaabzzzabzzzabbzaaazbbzaazbbazbabzzaabaaabaazbzbaaaabbzzzbzaazbaabaaazbabaaaaaazabbazbzzabzzabbzaaaaaabbzzzzababbzbbb", "bbzbzaaazbbbazbbbzzbbabzaazabzbzbabzzzabzzbzaaazzbzbzabzbbabzbzzzbzazabzbzzaaaaaaabzbzabaabbbzbbzbbbbzzabbazzbzabbzbzzbzbababaabzazzbabbbabbaazzzzazaaabzaabababzaazbzzabzbzazbababbbazzabbbazazzzzzbaaabbazzazzbaabzzazbzzbaaaaazbbbazabbzzaaazbzzbzbzzzzzbabazbaaazbbbaababzzzazzaaabazbbbzabzazzzazabbzbbzbbzzaazbbzzzzaazbzbabaababbazbzabzaazbbzbbzzzbzbbazzazaaazzzzzbaaazzzabbabbbazbzazazzazaazbaabbabbz"], "expected": 26246, "visible": false}
+ ],
+ "time": "O(n * m)",
+ "space": "O(m)",
+ "mistakes": ["misread", "wrong_start"],
+ "hints": [
+  "The same table as for the edit distance helps. What is different?",
+  "Only erasing is allowed, and each letter has its own price.",
+  "Work out the cheapest cost for every pair of beginnings. Equal letters cost nothing. Otherwise erase one of the two and add its code. The first row and column are the cost of erasing everything."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_start"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["a", "b"], 194, "2528c8c1dcdde2c9"], "submit": [1, "wrong_answer", ["a", "b"], 194, "fa1ca5547b68aed4"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["a", "b"], 98, "690ca0ed117c5fb6"], "submit": [2, "wrong_answer", ["a", "b"], 98, "75ba870cf94df71f"]}}
+}

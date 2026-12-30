@@ -1,0 +1,42 @@
+{
+ "id": "woven-label-swap",
+ "title": "Woven Label Swap",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 109,
+ "difficulty": "easy",
+ "statement": "Two woven labels `first` and `second` have equal length. You may swap the letters at two positions of one label at most once. Return True if the labels can then match exactly. Labels that already match need no swap.",
+ "examples": [
+  {"input": ["spool", "sloop"], "output": true, "why": "Exchange p and l in the first label."},
+  {"input": ["loom", "loam"], "output": false, "why": "One mismatched letter cannot be repaired by swapping."}
+ ],
+ "constraints": ["1 to 100 lowercase English letters per label."],
+ "function": "woven_label_swap",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", "a"], "expected": true, "visible": false},
+  {"args": ["a", "b"], "expected": false, "visible": false},
+  {"args": ["ab", "ba"], "expected": true, "visible": false},
+  {"args": ["ab", "cd"], "expected": false, "visible": false},
+  {"args": ["aa", "aa"], "expected": true, "visible": false},
+  {"args": ["abc", "cab"], "expected": false, "visible": false},
+  {"args": ["loom", "loam"], "expected": false, "visible": true},
+  {"args": ["abcd", "badc"], "expected": false, "visible": false},
+  {"args": ["aabb", "abab"], "expected": true, "visible": false},
+  {"args": ["abcd", "abdc"], "expected": true, "visible": false},
+  {"args": ["spool", "sloop"], "expected": true, "visible": true},
+  {"args": ["weave", "weave"], "expected": true, "visible": false},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": true, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How many positions can one swap repair?",
+  "Track the positions where the labels disagree.",
+  "Accept a perfect match immediately. Otherwise there must be two mismatches, with their letters in opposite orders."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", ["ab", "cd"], true, "0d72d0695e8a02b9"]}}
+}

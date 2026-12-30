@@ -1,0 +1,42 @@
+{
+ "id": "print-shop-jobs",
+ "title": "Print Shop Jobs",
+ "topic": "graphs",
+ "method": "topological-sort",
+ "order": 114,
+ "difficulty": "medium",
+ "statement": "A print shop lists its `jobs`. To finish job i it needs every item in `needs[i]`. The `stock` list names items already available in unlimited amounts. Finishing a job makes its name available as an unlimited item for other jobs. Dependencies can form cycles and some items may be unavailable. Return the names of all jobs you can finish in any order, or an empty list if none can be finished.",
+ "examples": [
+  {"input": [["poster", "proof", "card"], [["proof", "ink"], ["scan"], ["foil"]], ["scan", "ink"]], "output": ["proof", "poster"], "why": "The scan allows a proof, which combines with ink for a poster. The foil is missing."},
+  {"input": [["cover", "panel"], [["panel"], ["cover"]], ["ink"]], "output": [], "why": "Each job needs the other to finish first."}
+ ],
+ "constraints": ["1 <= len(jobs) == len(needs) <= 100", "1 <= len(stock), len(needs[i]) <= 100", "Names contain 1 to 10 lowercase English letters. Job and stock names are all distinct. Each job's requirements are distinct."],
+ "function": "print_shop_jobs",
+ "compare": "return_unordered",
+ "tests": [
+  {"args": [["mat"], [["mat"]], ["pin"]], "expected": [], "visible": false},
+  {"args": [["jobaa"], [["pin"]], ["pin"]], "expected": ["jobaa"], "visible": false},
+  {"args": [["tag"], [["pin", "clip"]], ["pin"]], "expected": [], "visible": false},
+  {"args": [["lid"], [["pin", "mat"]], ["pin", "mat"]], "expected": ["lid"], "visible": false},
+  {"args": [["tag", "pad"], [["pin"], ["pin"]], ["pin"]], "expected": ["tag", "pad"], "visible": false},
+  {"args": [["jobab", "jobaa"], [["jobaa"], ["pin"]], ["pin"]], "expected": ["jobaa", "jobab"], "visible": false},
+  {"args": [["cover", "panel"], [["panel"], ["cover"]], ["ink"]], "expected": [], "visible": true},
+  {"args": [["mat", "tag", "box"], [["tag"], ["mat"], ["pin"]], ["pin"]], "expected": ["box"], "visible": false},
+  {"args": [["poster", "proof", "card"], [["proof", "ink"], ["scan"], ["foil"]], ["scan", "ink"]], "expected": ["proof", "poster"], "visible": true},
+  {"args": [["jobad", "jobac", "jobab", "jobaa"], [["jobac"], ["jobab"], ["jobaa"], ["pin"]], ["pin"]], "expected": ["jobaa", "jobab", "jobac", "jobad"], "visible": false},
+  {"args": [["jobah", "jobag", "jobaf", "jobae", "jobad", "jobac", "jobab", "jobaa"], [["jobag"], ["jobaf"], ["jobae"], ["jobad"], ["jobac"], ["jobab"], ["jobaa"], ["pin"]], ["pin"]], "expected": ["jobaa", "jobab", "jobac", "jobad", "jobae", "jobaf", "jobag", "jobah"], "visible": false},
+  {"args": [["jobap", "jobao", "joban", "jobam", "jobal", "jobak", "jobaj", "jobai", "jobah", "jobag", "jobaf", "jobae", "jobad", "jobac", "jobab", "jobaa"], [["jobao"], ["joban"], ["jobam"], ["jobal"], ["jobak"], ["jobaj"], ["jobai"], ["jobah"], ["jobag"], ["jobaf"], ["jobae"], ["jobad"], ["jobac"], ["jobab"], ["jobaa"], ["pin"]], ["pin"]], "expected": ["jobaa", "jobab", "jobac", "jobad", "jobae", "jobaf", "jobag", "jobah", "jobai", "jobaj", "jobak", "jobal", "jobam", "joban", "jobao", "jobap"], "visible": false},
+  {"args": [["jobdv", "jobdu", "jobdt", "jobds", "jobdr", "jobdq", "jobdp", "jobdo", "jobdn", "jobdm", "jobdl", "jobdk", "jobdj", "jobdi", "jobdh", "jobdg", "jobdf", "jobde", "jobdd", "jobdc", "jobdb", "jobda", "jobcz", "jobcy", "jobcx", "jobcw", "jobcv", "jobcu", "jobct", "jobcs", "jobcr", "jobcq", "jobcp", "jobco", "jobcn", "jobcm", "jobcl", "jobck", "jobcj", "jobci", "jobch", "jobcg", "jobcf", "jobce", "jobcd", "jobcc", "jobcb", "jobca", "jobbz", "jobby", "jobbx", "jobbw", "jobbv", "jobbu", "jobbt", "jobbs", "jobbr", "jobbq", "jobbp", "jobbo", "jobbn", "jobbm", "jobbl", "jobbk", "jobbj", "jobbi", "jobbh", "jobbg", "jobbf", "jobbe", "jobbd", "jobbc", "jobbb", "jobba", "jobaz", "jobay", "jobax", "jobaw", "jobav", "jobau", "jobat", "jobas", "jobar", "jobaq", "jobap", "jobao", "joban", "jobam", "jobal", "jobak", "jobaj", "jobai", "jobah", "jobag", "jobaf", "jobae", "jobad", "jobac", "jobab", "jobaa"], [["jobdu"], ["jobdt"], ["jobds"], ["jobdr"], ["jobdq"], ["jobdp"], ["jobdo"], ["jobdn"], ["jobdm"], ["jobdl"], ["jobdk"], ["jobdj"], ["jobdi"], ["jobdh"], ["jobdg"], ["jobdf"], ["jobde"], ["jobdd"], ["jobdc"], ["jobdb"], ["jobda"], ["jobcz"], ["jobcy"], ["jobcx"], ["jobcw"], ["jobcv"], ["jobcu"], ["jobct"], ["jobcs"], ["jobcr"], ["jobcq"], ["jobcp"], ["jobco"], ["jobcn"], ["jobcm"], ["jobcl"], ["jobck"], ["jobcj"], ["jobci"], ["jobch"], ["jobcg"], ["jobcf"], ["jobce"], ["jobcd"], ["jobcc"], ["jobcb"], ["jobca"], ["jobbz"], ["jobby"], ["jobbx"], ["jobbw"], ["jobbv"], ["jobbu"], ["jobbt"], ["jobbs"], ["jobbr"], ["jobbq"], ["jobbp"], ["jobbo"], ["jobbn"], ["jobbm"], ["jobbl"], ["jobbk"], ["jobbj"], ["jobbi"], ["jobbh"], ["jobbg"], ["jobbf"], ["jobbe"], ["jobbd"], ["jobbc"], ["jobbb"], ["jobba"], ["jobaz"], ["jobay"], ["jobax"], ["jobaw"], ["jobav"], ["jobau"], ["jobat"], ["jobas"], ["jobar"], ["jobaq"], ["jobap"], ["jobao"], ["joban"], ["jobam"], ["jobal"], ["jobak"], ["jobaj"], ["jobai"], ["jobah"], ["jobag"], ["jobaf"], ["jobae"], ["jobad"], ["jobac"], ["jobab"], ["jobaa"], ["pin"]], ["pin"]], "expected": ["jobaa", "jobab", "jobac", "jobad", "jobae", "jobaf", "jobag", "jobah", "jobai", "jobaj", "jobak", "jobal", "jobam", "joban", "jobao", "jobap", "jobaq", "jobar", "jobas", "jobat", "jobau", "jobav", "jobaw", "jobax", "jobay", "jobaz", "jobba", "jobbb", "jobbc", "jobbd", "jobbe", "jobbf", "jobbg", "jobbh", "jobbi", "jobbj", "jobbk", "jobbl", "jobbm", "jobbn", "jobbo", "jobbp", "jobbq", "jobbr", "jobbs", "jobbt", "jobbu", "jobbv", "jobbw", "jobbx", "jobby", "jobbz", "jobca", "jobcb", "jobcc", "jobcd", "jobce", "jobcf", "jobcg", "jobch", "jobci", "jobcj", "jobck", "jobcl", "jobcm", "jobcn", "jobco", "jobcp", "jobcq", "jobcr", "jobcs", "jobct", "jobcu", "jobcv", "jobcw", "jobcx", "jobcy", "jobcz", "jobda", "jobdb", "jobdc", "jobdd", "jobde", "jobdf", "jobdg", "jobdh", "jobdi", "jobdj", "jobdk", "jobdl", "jobdm", "jobdn", "jobdo", "jobdp", "jobdq", "jobdr", "jobds", "jobdt", "jobdu", "jobdv"], "visible": false}
+ ],
+ "time": "O(jobs + requirements + stock)",
+ "space": "O(jobs + requirements + stock)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which jobs become closer to completion when a new item appears?",
+  "Index jobs by the items they need.",
+  "Process available items in a queue. Decrease the missing count for each waiting job and queue its name when the count reaches zero."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["poster", "proof", "card"], [["proof", "ink"], ["scan"], ["foil"]], ["scan", "ink"]], ["proof", "poster", "poster"], "69d25d4aa5e91fca"], "submit": [10, "wrong_answer", [["tag"], [["pin", "clip"]], ["pin"]], ["tag"], "fa5cd4373caf4387"]}}
+}

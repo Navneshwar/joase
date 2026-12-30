@@ -1,0 +1,43 @@
+{
+ "id": "folded-paper-creases",
+ "title": "Fold the Paper Strip",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 138,
+ "difficulty": "medium",
+ "statement": "Row 1 is the text `0`. Every next row is the row before, then a `1`, then the row before with all signs turned round (0 becomes 1) and written backwards. So row 2 is `011`. Return the `k`-th sign of row `n` as a text, counted from 1.",
+ "examples": [
+  {"input": [3, 5], "output": "0", "why": "Row 3 is 0111001."},
+  {"input": [2, 1], "output": "0", "why": "Row 2 is 011."}
+ ],
+ "constraints": ["1 <= n <= 20", "1 <= k <= 2 to the power of n, minus 1"],
+ "function": "folded_paper_creases",
+ "compare": "return",
+ "tests": [
+  {"args": [3, 5], "expected": "0", "visible": true},
+  {"args": [2, 1], "expected": "0", "visible": true},
+  {"args": [1, 1], "expected": "0", "visible": false},
+  {"args": [2, 2], "expected": "1", "visible": false},
+  {"args": [2, 3], "expected": "1", "visible": false},
+  {"args": [3, 1], "expected": "0", "visible": false},
+  {"args": [3, 4], "expected": "1", "visible": false},
+  {"args": [3, 6], "expected": "0", "visible": false},
+  {"args": [3, 7], "expected": "1", "visible": false},
+  {"args": [4, 11], "expected": "1", "visible": false},
+  {"args": [10, 700], "expected": "0", "visible": false},
+  {"args": [16, 40000], "expected": "1", "visible": false},
+  {"args": [18, 202463], "expected": "1", "visible": false},
+  {"args": [20, 1048575], "expected": "1", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "In which of three parts is place k?",
+  "Left half, middle or right half.",
+  "The middle of row n is place 2 to the power of n - 1, and it is always 1 except in row 1. For a place on the right, look at the mirrored place on the left and turn the answer round. Every step makes the row shorter."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-kth-bit-in-nth-binary-string/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [2, 3], "0", "de377951bad22cbd"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 5], "1", "a67c45e8eb9b488e"], "submit": [5, "wrong_answer", [3, 5], "1", "deed125f6f7f4b8a"]}}
+}

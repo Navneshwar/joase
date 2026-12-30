@@ -1,0 +1,36 @@
+[
+  {
+    "version": "0.7.0",
+    "date": "30 December 2026",
+    "changes": [
+      "1,016 interview questions instead of 598. New are 357 more from LeetCode, with their real names, numbers and levels, and 61 from college placement tests. They are in the topics you already know.",
+      "An update button in Settings, on Windows, on Android and in the browser. JOASE looks for a new version only when you press it. One press downloads and installs everything, and your progress stays.",
+      "“Another way to solve it” now shows a second idea for 657 questions instead of 355.",
+      "The browser version no longer changes by itself. It waits for the same button.",
+      "JOASE runs in the browser, with nothing to install.",
+      "If JOASE cannot name your mistake, it asks you what went wrong and remembers your answer.",
+      "This list: every new version now says here what has changed."
+    ]
+  },
+  {
+    "version": "0.6.2",
+    "date": "28 December 2026",
+    "changes": [
+      "208 questions have new examples of our own.",
+      "44 question texts and limits are corrected or clearer.",
+      "The race against the model solution also works for questions with a single number.",
+      "Second solutions that are too slow for big inputs now say so.",
+      "The licences of all software in JOASE are in Settings."
+    ]
+  },
+  {
+    "version": "0.6.1",
+    "date": "26 December 2026",
+    "changes": [
+      "The first version for Android, with the same questions, tests, games and lessons as on the PC.",
+      "An optional AI that runs on the phone itself.",
+      "Code from the AI may only compute. It can no longer reach your files.",
+      "Wrong SQL no longer empties the Scratchpad."
+    ]
+  }
+]

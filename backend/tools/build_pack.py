@@ -106,7 +106,7 @@ def build(raw, place):
     out = dict(id=p["id"], title=p["title"], topic=p["topic"], method=p["method"], order=p.get("order", place), difficulty=p["level"], statement=p["statement"], examples=examples,
                constraints=p.get("limits", []), function=p["function"], compare=p["compare"], tests=tests, time=p.get("time"), space=p.get("space"),
                mistakes=sorted({label for label, _ in wrong.values()} | {"misread"} | set(p.get("mistakes", []))), hints=p["hints"], wrong={n: label for n, (label, _) in wrong.items()}, link=link)
-    for key in ("kinds", "nodes_out", "tables", "after", "columns"):
+    for key in ("kinds", "nodes_out", "tables", "after", "columns", "also"):
         if p.get(key):
             out[key] = p[key]
     folder = ROOT / "problems" / p["id"]

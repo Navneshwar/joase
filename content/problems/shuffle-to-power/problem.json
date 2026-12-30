@@ -1,0 +1,47 @@
+{
+ "id": "shuffle-to-power",
+ "title": "Shuffle to a Power of Two",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 116,
+ "difficulty": "medium",
+ "statement": "You may put the digits of `n` into any order, but the new number must not start with 0. Return True if you can get a power of two that way, such as 1, 2, 4, 8 or 16. Keeping the old order is allowed too.",
+ "examples": [
+  {"input": [2150], "output": false, "why": "2150 can become 0512, but that starts with 0. No power has these digits."},
+  {"input": [35], "output": false, "why": "53 is no power of two either."}
+ ],
+ "constraints": ["1 <= n <= 1000000000"],
+ "function": "shuffle_to_power",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": true, "visible": false},
+  {"args": [35], "expected": false, "visible": true},
+  {"args": [10], "expected": false, "visible": false},
+  {"args": [16], "expected": true, "visible": false},
+  {"args": [61], "expected": true, "visible": false},
+  {"args": [46], "expected": true, "visible": false},
+  {"args": [24], "expected": false, "visible": false},
+  {"args": [125], "expected": true, "visible": false},
+  {"args": [821], "expected": true, "visible": false},
+  {"args": [218], "expected": true, "visible": false},
+  {"args": [2150], "expected": false, "visible": true},
+  {"args": [4201], "expected": true, "visible": false},
+  {"args": [679213], "expected": false, "visible": false},
+  {"args": [635356], "expected": false, "visible": false},
+  {"args": [394541], "expected": false, "visible": false},
+  {"args": [965387021], "expected": true, "visible": false},
+  {"args": [845723801], "expected": false, "visible": false},
+  {"args": [1000000000], "expected": false, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Do you have to try all orders of the digits?",
+  "No. There are only about 30 powers of two in the range.",
+  "Sort the digits of n. Sort the digits of every power of two up to a billion and compare. Zeros in front solve themselves, because the powers have none."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reordered-power-of-2/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [61], false, "da06f447faa6ad97"]}, "wrong_2.py": {"run": null, "submit": [17, "wrong_answer", [965387021], false, "f1358a720c8819ba"]}, "wrong_3.py": {"run": null, "submit": [17, "wrong_answer", [635356], true, "7db7f853947333d8"]}}
+}

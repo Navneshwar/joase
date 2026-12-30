@@ -1,0 +1,47 @@
+{
+ "id": "posters-touching-check",
+ "title": "Do the Posters Overlap?",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 126,
+ "difficulty": "easy",
+ "statement": "Each poster is a list `[x1, y1, x2, y2]` with its lower left and its upper right corner. Two posters overlap if their common area is larger than 0. Touching only at an edge or corner is no overlap. Return True if the two posters overlap.",
+ "examples": [
+  {"input": [[0, 0, 4, 4], [2, 1, 6, 3]], "output": true, "why": "They share 2 by 2."},
+  {"input": [[0, 0, 2, 2], [2, 0, 5, 2]], "output": false, "why": "They only touch at x = 2."}
+ ],
+ "constraints": ["x1 < x2 and y1 < y2 for both"],
+ "function": "posters_touching_check",
+ "compare": "return",
+ "tests": [
+  {"args": [[0, 0, 4, 4], [2, 1, 6, 3]], "expected": true, "visible": true},
+  {"args": [[0, 0, 2, 2], [2, 0, 5, 2]], "expected": false, "visible": true},
+  {"args": [[0, 0, 1, 1], [1, 1, 2, 2]], "expected": false, "visible": false},
+  {"args": [[0, 0, 9, 9], [3, 3, 4, 4]], "expected": true, "visible": false},
+  {"args": [[0, 0, 1, 1], [5, 5, 6, 6]], "expected": false, "visible": false},
+  {"args": [[5, 1, 8, 7], [5, -6, 8, 1]], "expected": false, "visible": false},
+  {"args": [[1, 7, 7, 16], [4, 3, 5, 4]], "expected": false, "visible": false},
+  {"args": [[-1, 1, 4, 5], [3, 6, 4, 8]], "expected": false, "visible": false},
+  {"args": [[7, 5, 16, 9], [3, 6, 8, 13]], "expected": true, "visible": false},
+  {"args": [[9, -1, 16, 0], [0, -7, 8, 2]], "expected": false, "visible": false},
+  {"args": [[-3, -3, 0, 0], [-1, -1, 2, 2]], "expected": true, "visible": false},
+  {"args": [[7, 1, 13, 4], [4, -8, 13, -5]], "expected": false, "visible": false},
+  {"args": [[8, -3, 10, 2], [-3, 5, -2, 8]], "expected": false, "visible": false},
+  {"args": [[-3, 5, -2, 8], [2, -8, 7, -5]], "expected": false, "visible": false},
+  {"args": [[-8, -1, -1, 7], [5, 1, 14, 8]], "expected": false, "visible": false},
+  {"args": [[-3, 6, 5, 11], [-9, 7, -3, 8]], "expected": false, "visible": false},
+  {"args": [[-9, -1, -8, 4], [5, -6, 12, -4]], "expected": false, "visible": false},
+  {"args": [[-5, -3, -4, 4], [7, -2, 11, -1]], "expected": false, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "When do two posters certainly not overlap?",
+  "If one is completely to the left of, right of, above or below the other.",
+  "The common part goes from the larger left side to the smaller right side. Do the same for the height. Both must be larger than 0."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/rectangle-overlap/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 0, 2, 2], [2, 0, 5, 2]], true, "f1483dae6407968a"], "submit": [14, "wrong_answer", [[0, 0, 2, 2], [2, 0, 5, 2]], true, "38ae1ff16496b4ec"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [[0, 0, 1, 1], [5, 5, 6, 6]], true, "6cf3cdcd46867c6f"]}}
+}

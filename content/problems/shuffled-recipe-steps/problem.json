@@ -1,0 +1,43 @@
+{
+ "id": "shuffled-recipe-steps",
+ "title": "The Shuffled Sentence",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 131,
+ "difficulty": "easy",
+ "statement": "A sentence of at most 9 words got mixed up. Before that, somebody wrote the place of each word at its end, as one digit from 1 on. So `soup3 hot2 The1` was `The hot soup`. Return the sentence in the right order and without the digits.",
+ "examples": [
+  {"input": ["cup2 a4 One1 is3"], "output": "One cup is a", "why": "The digits give the order One, cup, is, a."},
+  {"input": ["go1"], "output": "go", "why": "Only one word."}
+ ],
+ "constraints": ["1 to 9 words", "Only letters, one digit at the end of each word"],
+ "function": "shuffled_recipe_steps",
+ "compare": "return",
+ "tests": [
+  {"args": ["x1"], "expected": "x", "visible": false},
+  {"args": ["go1"], "expected": "go", "visible": true},
+  {"args": ["b2 a1"], "expected": "a b", "visible": false},
+  {"args": ["a1 b2"], "expected": "a b", "visible": false},
+  {"args": ["a1 ee2"], "expected": "a ee", "visible": false},
+  {"args": ["cup2 a4 One1 is3"], "expected": "One cup is a", "visible": true},
+  {"args": ["cXeYY2 YbXY1 aX3"], "expected": "YbXY cXeYY aX", "visible": false},
+  {"args": ["a5 X4 dbed2 aabXX3 XeYX1"], "expected": "XeYX dbed aabXX X a", "visible": false},
+  {"args": ["YXbY2 cbead1 eadbd3 aYXd4"], "expected": "cbead YXbY eadbd aYXd", "visible": false},
+  {"args": ["Ye1 cYY3 aebab6 bae5 Xd4 aab2"], "expected": "Ye aab cYY Xd bae aebab", "visible": false},
+  {"args": ["XYYcXe3 X6 b2 X5 XXb1 acYX7 be4"], "expected": "XXb b XYYcXe be X X acYX", "visible": false},
+  {"args": ["ddda6 d2 XdcXc5 dXaX1 Xbb3 da7 cbeba8 baY4"], "expected": "dXaX d Xbb baY XdcXc ddda da cbeba", "visible": false},
+  {"args": ["cbXccc8 eddY1 dY2 YXYc7 aeY4 YX6 ec5 XY3 Y9"], "expected": "eddY dY XY aeY ec YX YXYc cbXccc Y", "visible": false},
+  {"args": ["bac1 ebX3 Yc2 Xce6 eadcab5 acadX7 XXXYeb4 Xd8 aYaY9"], "expected": "bac Yc ebX XXXYeb eadcab Xce acadX Xd aYaY", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "Where does each word tell you its place?",
+  "In its last character.",
+  "Split the text at the spaces. Take the last character of each part as the place and put the rest of the word there. Join the words with spaces."
+ ],
+ "wrong": {"wrong_1.py": "wrong_return", "wrong_2.py": "misread", "wrong_3.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sorting-the-sentence/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cup2 a4 One1 is3"], "Onecupisa", "78694ba16a9372bc"], "submit": [2, "wrong_answer", ["b2 a1"], "ab", "4eec46f819d4fc38"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["go1"], "go1", "644cb7836330831c"], "submit": [0, "wrong_answer", ["x1"], "x1", "06961958c7fd7d32"]}, "wrong_3.py": {"run": [1, "wrong_answer", ["cup2 a4 One1 is3"], "One a cup is", "2f73339142739c23"], "submit": [5, "wrong_answer", ["cup2 a4 One1 is3"], "One a cup is", "36d969af26de7ed7"]}}
+}

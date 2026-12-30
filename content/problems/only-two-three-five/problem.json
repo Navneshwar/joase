@@ -1,0 +1,42 @@
+{
+ "id": "only-two-three-five",
+ "title": "Built from 2, 3 and 5",
+ "topic": "heap",
+ "method": "k-way-merge",
+ "order": 133,
+ "difficulty": "medium",
+ "statement": "Look at the positive numbers that you can build by multiplying only 2, 3 and 5, as often as you like: 1, 2, 3, 4, 5, 6, 8, 9, 10, 12 and so on. 1 is the first one. Return the `n`-th of these numbers.",
+ "examples": [
+  {"input": [13], "output": 18, "why": "After 12 come 15, 16 and 18."},
+  {"input": [4], "output": 4, "why": "1, 2, 3, 4."}
+ ],
+ "constraints": ["1 <= n <= 1690"],
+ "function": "only_two_three_five",
+ "compare": "return",
+ "tests": [
+  {"args": [4], "expected": 4, "visible": true},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 2, "visible": false},
+  {"args": [5], "expected": 5, "visible": false},
+  {"args": [6], "expected": 6, "visible": false},
+  {"args": [7], "expected": 8, "visible": false},
+  {"args": [8], "expected": 9, "visible": false},
+  {"args": [13], "expected": 18, "visible": true},
+  {"args": [10], "expected": 12, "visible": false},
+  {"args": [11], "expected": 15, "visible": false},
+  {"args": [25], "expected": 54, "visible": false},
+  {"args": [100], "expected": 1536, "visible": false},
+  {"args": [1690], "expected": 2123366400, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one", "wrong_duplicates"],
+ "hints": [
+  "Where does every such number come from?",
+  "It is a smaller one of them times 2, 3 or 5.",
+  "Keep the list so far and one pointer for each of 2, 3 and 5. The next number is the smallest of the three products. Move all pointers that give this product, so nothing appears twice. A heap with a set works too."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/ugly-number-ii/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [4], 5, "d8ade80f12433377"], "submit": [0, "wrong_answer", [4], 5, "2754e963cf9ee8a5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [13], 12, "f96922d6966bc2c3"], "submit": [5, "wrong_answer", [7], 6, "d5853050a8fabf5c"]}}
+}

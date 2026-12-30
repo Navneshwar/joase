@@ -1,0 +1,42 @@
+{
+ "id": "portion-slip",
+ "title": "Portion Slip",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 106,
+ "difficulty": "medium",
+ "statement": "A scale divides the signed integer reading `amount` by the nonzero signed integer `shares`. Print the exact quotient as a string. Use a minus sign only for a negative result. Omit the decimal point for whole numbers and stop as soon as a decimal terminates. Otherwise put the shortest repeating block in parentheses starting at the first repeating position. Keep any needed zeros.",
+ "examples": [
+  {"input": [-17, 12], "output": "-1.41(6)", "why": "The quotient starts with -1.41 and then repeats 6 forever."},
+  {"input": [13, 8], "output": "1.625", "why": "Thirteen eighths is exactly 1.625."}
+ ],
+ "constraints": ["-2^31 <= amount, shares <= 2^31 - 1", "shares != 0", "The answer has fewer than 10000 characters."],
+ "function": "portion_slip",
+ "compare": "return",
+ "tests": [
+  {"args": [13, 8], "expected": "1.625", "visible": true},
+  {"args": [8, -4], "expected": "-2", "visible": false},
+  {"args": [2, 27], "expected": "0.(074)", "visible": false},
+  {"args": [7, 22], "expected": "0.3(18)", "visible": false},
+  {"args": [1, 81], "expected": "0.(012345679)", "visible": false},
+  {"args": [0, -31], "expected": "0", "visible": false},
+  {"args": [19, 15], "expected": "1.2(6)", "visible": false},
+  {"args": [-17, 12], "expected": "-1.41(6)", "visible": true},
+  {"args": [-28, -4], "expected": "7", "visible": false},
+  {"args": [31, 125], "expected": "0.248", "visible": false},
+  {"args": [7, 9973], "expected": "0.(00070189511681540158427754938333500451218289381329589892710317858217186403288879975935024566329088539055449714228416725157926401283465356462448611250376015241151107991577258598215180988669407399979945853805274240449212874761857013937631605334402887797052040509375313346034292589992981048831845984157224506166649954878171061867041010728968214178281359671112002406497543367091146094455028577158327484207359871653464353755138874962398475884889200842274140178481901133059260002005414619472575955078712523814298606236839466559711220294795949062468665396570741)", "visible": false},
+  {"args": [1, -2000], "expected": "-0.0005", "visible": false},
+  {"args": [-2147483648, -1], "expected": "2147483648", "visible": false}
+ ],
+ "time": "O(output length)",
+ "space": "O(output length)",
+ "mistakes": ["misread", "wrong_start"],
+ "hints": [
+  "What information determines the next digit?",
+  "Save each remainder's position during long division.",
+  "Stop at zero for a terminating decimal. If a remainder returns, enclose the digits from its first position onward."
+ ],
+ "wrong": {"wrong_1.py": "wrong_start"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/fraction-to-recurring-decimal/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [-17, 12], "-1.(416)", "af6a19f95a691900"], "submit": [10, "wrong_answer", [7, 22], "0.(318)", "67bb18227f87dfa5"]}}
+}

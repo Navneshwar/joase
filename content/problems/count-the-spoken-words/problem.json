@@ -1,0 +1,42 @@
+{
+ "id": "count-the-spoken-words",
+ "title": "Count the Words",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 110,
+ "difficulty": "easy",
+ "statement": "Return the number of words in `text`. A word is a row of characters without a space. There can be several spaces in a row, and spaces at the start or the end.",
+ "examples": [
+  {"input": ["the  red kite, up!"], "output": 4, "why": "the, red, kite, and up!"},
+  {"input": ["   "], "output": 0, "why": "Only spaces."}
+ ],
+ "constraints": ["0 <= len(text) <= 300"],
+ "function": "count_the_spoken_words",
+ "compare": "return",
+ "tests": [
+  {"args": [""], "expected": 0, "visible": false},
+  {"args": ["a"], "expected": 1, "visible": false},
+  {"args": [" a"], "expected": 1, "visible": false},
+  {"args": ["a "], "expected": 1, "visible": false},
+  {"args": ["   "], "expected": 0, "visible": true},
+  {"args": ["a b"], "expected": 2, "visible": false},
+  {"args": [",b    "], "expected": 1, "visible": false},
+  {"args": ["a   b  c "], "expected": 3, "visible": false},
+  {"args": ["    a aaa,"], "expected": 2, "visible": false},
+  {"args": ["the  red kite, up!"], "expected": 4, "visible": true},
+  {"args": ["b,,   ab    , b b , "], "expected": 6, "visible": false},
+  {"args": ["ba aaabb a  ,baa b     b ba ,,  b a   b, b bb ,,  a    a ab "], "expected": 17, "visible": false},
+  {"args": ["    a      b   ,  ,       a baaa ,  a , ab bab a   bb b ,a  ,  a a, a  ab, b ,,     ,,bb  ,,a bbb,  , , a  b       ,   b   a ,b ,a  b   bb ,   b    a   a , ,abbb , ,b  a,a    ba,      ,,  ,a b baaaba b, , ,  b  b ,  b,  b ab  ba bb  aa,b a,b       ,a a a    , ab  ,aaa, b      b b ab   a,,, ,   baa  "], "expected": 76, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "How do you recognise the start of a word?",
+  "A character that is no space, right after a space or at the very start.",
+  "Walk through the text and remember the character before. Start with a space, so that the first word counts too. Count every start of a word."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-segments-in-a-string/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["   "], 4, "0dd843c2d6ef1578"], "submit": [2, "wrong_answer", [""], 1, "d45ca5fd8ff26265"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["the  red kite, up!"], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", ["a"], 0, "25e02209fe1a9937"]}}
+}

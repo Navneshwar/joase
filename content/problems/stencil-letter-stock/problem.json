@@ -1,0 +1,41 @@
+{
+ "id": "stencil-letter-stock",
+ "title": "Stencil Letter Stock",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 115,
+ "difficulty": "easy",
+ "statement": "A sign maker has a reusable stencil for every lowercase English letter except those listed in `missing`. Given a line of words `text` followed by the string `missing`, return how many word occurrences can be painted in full. Spaces are always available. Count repeated words separately. If no letters are missing, count every word.",
+ "examples": [
+  {"input": ["reed reed clay", "y"], "output": 2, "why": "Both occurrences of reed can be painted, but clay needs y."},
+  {"input": ["tin cup", "tu"], "output": 0, "why": "Tin needs t and cup needs u."}
+ ],
+ "constraints": ["1 to 10000 characters in text. Nonempty lowercase English words are separated by single spaces with no surrounding spaces.", "0 to 26 distinct lowercase English letters in missing."],
+ "function": "stencil_letter_stock",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", ""], "expected": 1, "visible": false},
+  {"args": ["b", "b"], "expected": 0, "visible": false},
+  {"args": ["ink", "q"], "expected": 1, "visible": false},
+  {"args": ["a a a", ""], "expected": 3, "visible": false},
+  {"args": ["a a a", "a"], "expected": 0, "visible": false},
+  {"args": ["tin cup", "tu"], "expected": 0, "visible": true},
+  {"args": ["a ab abc", "c"], "expected": 2, "visible": false},
+  {"args": ["ax by cz", "xyz"], "expected": 0, "visible": false},
+  {"args": ["reed reed clay", "y"], "expected": 2, "visible": true},
+  {"args": ["wool silk wool", "s"], "expected": 2, "visible": false},
+  {"args": ["oak ash", "abcdefghijklmnopqrstuvwxyz"], "expected": 0, "visible": false},
+  {"args": ["m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m m", "n"], "expected": 500, "visible": false}
+ ],
+ "time": "O(len(text) + len(missing))",
+ "space": "O(len(text) + len(missing))",
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "When does a single letter rule out a whole word?",
+  "Store the missing letters in a set.",
+  "Count a word only when its letters and the missing set have no overlap. Visit each occurrence even if it repeats."
+ ],
+ "wrong": {"wrong_1.py": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-number-of-words-you-can-type/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["reed reed clay", "y"], 1, "1dc9faa8827ee02c"], "submit": [8, "wrong_answer", ["a a a", ""], 1, "0262826b84c0b8cb"]}}
+}

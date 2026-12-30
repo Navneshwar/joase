@@ -1,0 +1,42 @@
+{
+ "id": "proofreader-cancel-marks",
+ "title": "Proofreader Cancel Marks",
+ "topic": "stack",
+ "method": "matching-stack",
+ "order": 110,
+ "difficulty": "easy",
+ "statement": "In a proofreader's strip `text`, process the leftmost remaining digit first. Remove that digit and the nearest remaining letter to its left. Every digit is guaranteed to have such a letter when its turn comes. Return the surviving letters in order, or the empty string if all disappear. A digit's value does not affect the deletion.",
+ "examples": [
+  {"input": ["ink7pad0"], "output": "inpa", "why": "7 cancels k and 0 cancels d, leaving inpa."},
+  {"input": ["xy58"], "output": "", "why": "5 cancels y, then 8 cancels x."}
+ ],
+ "constraints": ["1 to 100 characters, each a lowercase English letter or a decimal digit."],
+ "function": "proofreader_cancel_marks",
+ "compare": "return",
+ "tests": [
+  {"args": ["a"], "expected": "a", "visible": false},
+  {"args": ["t0"], "expected": "", "visible": false},
+  {"args": ["mat"], "expected": "mat", "visible": false},
+  {"args": ["ab1"], "expected": "a", "visible": false},
+  {"args": ["m2n"], "expected": "n", "visible": false},
+  {"args": ["xy58"], "expected": "", "visible": true},
+  {"args": ["a1b2"], "expected": "", "visible": false},
+  {"args": ["desk34"], "expected": "de", "visible": false},
+  {"args": ["ink7pad0"], "expected": "inpa", "visible": true},
+  {"args": ["zero0ink"], "expected": "zerink", "visible": false},
+  {"args": ["good0day7"], "expected": "gooda", "visible": false},
+  {"args": ["quill12345"], "expected": "", "visible": false},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa99999999999999999999999999999999999999999999999999"], "expected": "", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "Which saved letter is closest to the current digit?",
+  "Keep surviving letters on a stack.",
+  "Push each new letter. On a digit, discard the top letter and leave the digit out of the result."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/clear-digits/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ink7pad0"], "kpad", "4f1c361a1b3d5b0e"], "submit": [8, "wrong_answer", ["ab1"], "b", "8d7770de28a3d1cb"]}}
+}

@@ -1,0 +1,42 @@
+{
+ "id": "full-letter-box",
+ "title": "The Full Letter Box",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 102,
+ "difficulty": "easy",
+ "statement": "A printer has a box for each lower-case letter from a to z. `text` holds the letters that came in today, only lower-case letters. Return True if every one of the 26 letters came in at least once.",
+ "examples": [
+  {"input": ["jackdawslovemybigsphinxofquartz"], "output": true, "why": "All 26 letters are there."},
+  {"input": ["abcxyz"], "output": false, "why": "Most letters are missing."}
+ ],
+ "constraints": ["1 <= len(text) <= 1000"],
+ "function": "full_letter_box",
+ "compare": "return",
+ "tests": [
+  {"args": ["a"], "expected": false, "visible": false},
+  {"args": ["abcxyz"], "expected": false, "visible": true},
+  {"args": ["abcdefghijklmnopqrstuvwxy"], "expected": false, "visible": false},
+  {"args": ["abcdefghijklmnopqrstuvwxyz"], "expected": true, "visible": false},
+  {"args": ["zyxwvutsrqponmlkjihgfedcba"], "expected": true, "visible": false},
+  {"args": ["kxcecomkipurcmnjhhlmovwfiw"], "expected": false, "visible": false},
+  {"args": ["jackdawslovemybigsphinxofquartz"], "expected": true, "visible": true},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": false, "visible": false},
+  {"args": ["ahylsdlqulcajjxttvbiahuqvcktakjycktsvozblvcillwcezhjblguhhie"], "expected": false, "visible": false},
+  {"args": ["oirqfzstlmmyxgqclulskohyhytmuymmxpavmxxvaqqwhmctberuozmzxdvzyxkvrgxalabnlnbmlmwbjfjcqnqrse"], "expected": true, "visible": false},
+  {"args": ["mtptlhxsylinurgntstzlkckxrjihjliksuzvqdbbbxlbqytpfqhdryofcqrqtessomuvsbfjaymbtktmlhrpcurjaqgfjehmslzuokeugqwpldidwaojgud"], "expected": true, "visible": false},
+  {"args": ["fgtmdgfuausgyghsqgndsqhhrazxtywbvpkxjhbtbfhbpsdnvcxhyuttlvgggwccnzabgsfrhhdpiuxnxczkgtitpgaqjfupmdwzhyquuujkavkuahlvcpdusjerpvfqnjepujeyirqlhroecxcegggpmjywlykkvtwtwfjrsaokxfzzharsqkwhuqbyeezghvlwpgeuxkxqagnztuqcarahbyxdaoichmxgdutztkqdnbtwzjlrprngembifdbxdfcmpazseyqqmoupckvnybpzzvayewzevuxhpopmygiiadqjmimazuwydvorhfwlzaodhriiffqxbymmgqfjuuxenibcbziiuuecpzytpuhujmtwvixywxitjvlkgmfpmuempcsxlsitgfes"], "expected": true, "visible": false},
+  {"args": ["qohegujlbwdwdbsqumcfakflbwijbcslmpucmxjapfdwilgikrhkjrycbpldlamsuuklrrikxmcjvujwrtqxywcfemjbolueuibssoyshdrlrogojeaoptbtrpnvdjgxxpaegrrkfvekuvbuquvjuvapqigdhxnpmhcglfloceldfnooyvqqshwhtvywiteswvodftpnxjsnvhbjaghqkaxrkudmuiytfwgyemvtrkkfjvjoxfmifsoxjxudbahfrlxgxdfsetbioodswcyubbdpygkyqkcehnuyyjswgwjjntjdgjubdmkusptarqrkqtqqjxoqftavpeiqvvyhisxpaywcstrmthqqbgdypwfmibwmrbohioyfppwclkmvvvjgymdynqvqdmvclnboatcnlfuyjpfxvxykmshvvlckqisyqinusbojbalccbxcmoigaehkkkapexniufjcxeyeiutwrsqimnyegynpalfsdcwnredjfybsshksrfxfudjjyxkmdesfphffuicublnpeeivrptbdvstkafscspwyhyglapprieeunlcluoxrpwhlxfoqvaohfrswjmytoqfsdvhvnnxdwgonobejojodfjtuihjwileynviogxiddvggenyrupeohafdsyhykqndtdpdhluikhdjvkpbasreeaqqruxwjaqraygdgkprwyvwyrfliedjbfscmfsitlypjmmcfwwesxsbeechbiggufnuhofvhjlojobsvgtckwomslgevhrdmlqfsxibvnkcefemctoleftwkxcoxrjiykaeoqlsgdwkduxakakkyiclakpeswyovgywqvxleqixardyjavihgloxgbnedjxdcntjghlryexddfrlutebyp"], "expected": false, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Does it matter how often a letter came in?",
+  "A set keeps each letter once.",
+  "Put the letters into a set and count them. With only lower-case letters possible, 26 different ones mean that all are there."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/check-if-the-sentence-is-pangram/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["kxcecomkipurcmnjhhlmovwfiw"], true, "4b0a26fd1ce0ab0c"]}}
+}

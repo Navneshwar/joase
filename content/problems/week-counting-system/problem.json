@@ -1,0 +1,43 @@
+{
+ "id": "week-counting-system",
+ "title": "Counting in Weeks",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 116,
+ "difficulty": "easy",
+ "statement": "A people counts only with the digits 0 to 6, so their numbers have base 7. Write `number` in base 7 and return it as a text. Negative numbers get a minus sign in front.",
+ "examples": [
+  {"input": [60], "output": "114", "why": "1 * 49 + 1 * 7 + 4."},
+  {"input": [-8], "output": "-11", "why": "8 is one 7 and 1."}
+ ],
+ "constraints": ["-10000000 <= number <= 10000000"],
+ "function": "week_counting_system",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": "0", "visible": false},
+  {"args": [1], "expected": "1", "visible": false},
+  {"args": [6], "expected": "6", "visible": false},
+  {"args": [7], "expected": "10", "visible": false},
+  {"args": [60], "expected": "114", "visible": true},
+  {"args": [-8], "expected": "-11", "visible": true},
+  {"args": [-7], "expected": "-10", "visible": false},
+  {"args": [48], "expected": "66", "visible": false},
+  {"args": [49], "expected": "100", "visible": false},
+  {"args": [100], "expected": "202", "visible": false},
+  {"args": [1855], "expected": "5260", "visible": false},
+  {"args": [-2442], "expected": "-10056", "visible": false},
+  {"args": [10000000], "expected": "150666343", "visible": false},
+  {"args": [-10000000], "expected": "-150666343", "visible": false}
+ ],
+ "time": "O(log n)",
+ "space": "O(log n)",
+ "mistakes": ["misread", "missed_empty", "wrong_order"],
+ "hints": [
+  "What is the last digit in base 7?",
+  "The rest after dividing by 7.",
+  "Divide by 7 again and again. Each rest is the next digit, from right to left. Take care of 0 and of the minus sign."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/base-7/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [60], "411", "d0cd751f1aad4b9d"], "submit": [6, "wrong_answer", [7], "01", "e91be746c0bd2ac5"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [0], "", "17e319ee0715128f"]}}
+}

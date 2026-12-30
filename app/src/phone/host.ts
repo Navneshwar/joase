@@ -1,4 +1,5 @@
 /** Runs JOASE without a server: starts the Python worker, passes requests to it, and watches over learner code. */
+import { BUTTON } from '../newer'
 import { answer } from './shell'
 
 export const PHONE = import.meta.env.MODE === 'phone'
@@ -46,6 +47,7 @@ async function begin() {
   if (!('serviceWorker' in navigator)) throw new Error('This browser is too old for JOASE. Update it, or use Chrome.')
   await navigator.serviceWorker.register(`${BASE}sw.js`)
   if (!navigator.serviceWorker.controller) await new Promise<void>((done, fail) => { navigator.serviceWorker.addEventListener('controllerchange', () => done(), { once: true }); setTimeout(() => navigator.serviceWorker.controller ? done() : fail(new Error('JOASE could not start its helper. Close the app and open it again.')), 15_000) })
+  await caches.open(BUTTON)
   // Two open pages would overwrite each other's progress.
   await new Promise<void>((done, fail) => { navigator.locks.request('joase', { ifAvailable: true }, lock => { if (!lock) { fail(new Error('JOASE is already open in another tab. Use that one.')); return } done(); return new Promise(() => {}) }) })
   navigator.storage?.persist?.().catch(() => {})

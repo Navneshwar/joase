@@ -1,0 +1,45 @@
+{
+ "id": "two-kinds-of-bread",
+ "title": "Two Kinds of Bread",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 130,
+ "difficulty": "medium",
+ "statement": "A baker has `x` bags of wheat and `y` bags of rye. A light bread needs 2 bags of wheat and 1 bag of rye. A dark bread needs 1 bag of wheat and 2 bags of rye. Each bread brings 1 rupee of profit. Return the largest profit the baker can make.",
+ "examples": [
+  {"input": [7, 5], "output": 4, "why": "For example 3 light breads and 1 dark one."},
+  {"input": [10, 2], "output": 2, "why": "Two light breads use up all the rye."}
+ ],
+ "constraints": ["0 <= x, y <= 100000000"],
+ "function": "two_kinds_of_bread",
+ "compare": "return",
+ "tests": [
+  {"args": [7, 5], "expected": 4, "visible": true},
+  {"args": [0, 0], "expected": 0, "visible": false},
+  {"args": [0, 9], "expected": 0, "visible": false},
+  {"args": [1, 1], "expected": 0, "visible": false},
+  {"args": [2, 1], "expected": 1, "visible": false},
+  {"args": [1, 2], "expected": 1, "visible": false},
+  {"args": [2, 2], "expected": 1, "visible": false},
+  {"args": [3, 3], "expected": 2, "visible": false},
+  {"args": [5, 5], "expected": 3, "visible": false},
+  {"args": [10, 2], "expected": 2, "visible": true},
+  {"args": [68, 71], "expected": 46, "visible": false},
+  {"args": [39, 18], "expected": 18, "visible": false},
+  {"args": [100000000, 1], "expected": 1, "visible": false},
+  {"args": [49999999, 100000000], "expected": 49999999, "visible": false},
+  {"args": [100000000, 100000000], "expected": 66666666, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How many bags does every bread need in total?",
+  "Three limits count: all bags together, the wheat and the rye.",
+  "Every bread uses 3 bags, so (x + y) // 3 is a limit. Every bread also uses at least one bag of each kind, so x and y are limits too. The smallest of the three can always be reached."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": null,
+ "also": "two-kinds-of-bread",
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [10, 2], 4, "77df6df5ef4af096"], "submit": [11, "wrong_answer", [0, 9], 3, "2eaa110c6856ccb0"]}, "wrong_2.py": {"run": [0, "wrong_answer", [7, 5], 2, "802a2a17120dc36d"], "submit": [4, "wrong_answer", [7, 5], 2, "7068c4e470704d46"]}}
+}

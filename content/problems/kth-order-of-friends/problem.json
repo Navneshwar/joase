@@ -1,0 +1,42 @@
+{
+ "id": "kth-order-of-friends",
+ "title": "The k-th Order",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 144,
+ "difficulty": "hard",
+ "statement": "Write the digits 1 to `n` in every possible order, and sort these numbers from small to large. Return the `k`-th one as a text, counted from 1.",
+ "examples": [
+  {"input": [4, 15], "output": "3214", "why": "Six orders start with 1 and six with 2. The third one with 3 is 3214."},
+  {"input": [3, 1], "output": "123", "why": "123 is the smallest."}
+ ],
+ "constraints": ["1 <= n <= 9", "1 <= k <= n!"],
+ "function": "kth_order_of_friends",
+ "compare": "return",
+ "tests": [
+  {"args": [3, 1], "expected": "123", "visible": true},
+  {"args": [1, 1], "expected": "1", "visible": false},
+  {"args": [2, 1], "expected": "12", "visible": false},
+  {"args": [2, 2], "expected": "21", "visible": false},
+  {"args": [3, 3], "expected": "213", "visible": false},
+  {"args": [3, 6], "expected": "321", "visible": false},
+  {"args": [4, 9], "expected": "2314", "visible": false},
+  {"args": [4, 15], "expected": "3214", "visible": true},
+  {"args": [5, 120], "expected": "54321", "visible": false},
+  {"args": [6, 333], "expected": "356214", "visible": false},
+  {"args": [8, 40000], "expected": "87425361", "visible": false},
+  {"args": [9, 362880], "expected": "987654321", "visible": false},
+  {"args": [9, 212606], "expected": "632487195", "visible": false}
+ ],
+ "time": "O(n * n)",
+ "space": "O(n)",
+ "mistakes": ["changed_while_looping", "misread"],
+ "hints": [
+  "How many orders start with the digit 1?",
+  "(n - 1)!, and equally many with every other digit.",
+  "Count from 0. Divide k by (n - 1)!: the result tells you which digit is first, and the rest goes on with the digits that are left. Remove each digit after you used it."
+ ],
+ "wrong": {"wrong_1.py": "changed_while_looping", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/permutation-sequence/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [3, 1], "111", "f81d907707a919d6"], "submit": [5, "wrong_answer", [3, 1], "111", "b9c64521b1b6d487"]}, "wrong_2.py": {"run": [1, "wrong_answer", [4, 15], "1234", "0a1c7af374205f06"], "submit": [3, "wrong_answer", [2, 2], "12", "9ac1b89310c7b342"]}}
+}

@@ -1,0 +1,41 @@
+{
+ "id": "pyramid-of-cups-row",
+ "title": "One Row of the Number Pyramid",
+ "topic": "dynamic-programming",
+ "method": "linear-dp",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "In a number pyramid, row 0 is `[1]`. Every row is one longer than the row above. It starts and ends with 1, and every number in between is the sum of the two numbers above it. Return row `n`.",
+ "examples": [
+  {"input": [5], "output": [1, 5, 10, 10, 5, 1], "why": "Row 4 is 1 4 6 4 1, and its pairs give 5 10 10 5."},
+  {"input": [1], "output": [1, 1], "why": "Only the two ends."}
+ ],
+ "constraints": ["0 <= n <= 33"],
+ "function": "pyramid_of_cups_row",
+ "compare": "return",
+ "tests": [
+  {"args": [5], "expected": [1, 5, 10, 10, 5, 1], "visible": true},
+  {"args": [1], "expected": [1, 1], "visible": true},
+  {"args": [0], "expected": [1], "visible": false},
+  {"args": [2], "expected": [1, 2, 1], "visible": false},
+  {"args": [3], "expected": [1, 3, 3, 1], "visible": false},
+  {"args": [4], "expected": [1, 4, 6, 4, 1], "visible": false},
+  {"args": [6], "expected": [1, 6, 15, 20, 15, 6, 1], "visible": false},
+  {"args": [7], "expected": [1, 7, 21, 35, 35, 21, 7, 1], "visible": false},
+  {"args": [10], "expected": [1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1], "visible": false},
+  {"args": [15], "expected": [1, 15, 105, 455, 1365, 3003, 5005, 6435, 6435, 5005, 3003, 1365, 455, 105, 15, 1], "visible": false},
+  {"args": [21], "expected": [1, 21, 210, 1330, 5985, 20349, 54264, 116280, 203490, 293930, 352716, 352716, 293930, 203490, 116280, 54264, 20349, 5985, 1330, 210, 21, 1], "visible": false},
+  {"args": [33], "expected": [1, 33, 528, 5456, 40920, 237336, 1107568, 4272048, 13884156, 38567100, 92561040, 193536720, 354817320, 573166440, 818809200, 1037158320, 1166803110, 1166803110, 1037158320, 818809200, 573166440, 354817320, 193536720, 92561040, 38567100, 13884156, 4272048, 1107568, 237336, 40920, 5456, 528, 33, 1], "visible": false}
+ ],
+ "time": "O(n * n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "What do you need to build a row?",
+  "Only the row above it.",
+  "Start with [1]. For each new row, add up all pairs of neighbours and put a 1 at both ends. After n steps you have row n."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/pascals-triangle-ii/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [5], [1, 4, 6, 4, 1], "f767531f01953524"], "submit": [1, "wrong_answer", [5], [1, 4, 6, 4, 1], "0de0a1e89051c5ac"]}, "wrong_2.py": {"run": [1, "wrong_answer", [5], [1, 1, 1, 1, 1, 1], "0f288dd80f6fbf7f"], "submit": [2, "wrong_answer", [5], [1, 1, 1, 1, 1, 1], "a3fe8fe56fcc55dc"]}}
+}

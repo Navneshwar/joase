@@ -1,0 +1,42 @@
+{
+ "id": "number-loves-divisors",
+ "title": "The Perfect Number",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 137,
+ "difficulty": "easy",
+ "statement": "A number is perfect if it is the sum of all its positive divisors except itself. Return True if `n` is perfect, otherwise False.",
+ "examples": [
+  {"input": [496], "output": true, "why": "1 + 2 + 4 + 8 + 16 + 31 + 62 + 124 + 248 = 496."},
+  {"input": [18], "output": false, "why": "1 + 2 + 3 + 6 + 9 = 21."}
+ ],
+ "constraints": ["1 <= n <= 100000000"],
+ "function": "number_loves_divisors",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": false, "visible": false},
+  {"args": [2], "expected": false, "visible": false},
+  {"args": [6], "expected": true, "visible": false},
+  {"args": [18], "expected": false, "visible": true},
+  {"args": [12], "expected": false, "visible": false},
+  {"args": [27], "expected": false, "visible": false},
+  {"args": [28], "expected": true, "visible": false},
+  {"args": [36], "expected": false, "visible": false},
+  {"args": [496], "expected": true, "visible": true},
+  {"args": [8128], "expected": true, "visible": false},
+  {"args": [33550336], "expected": true, "visible": false},
+  {"args": [99999989], "expected": false, "visible": false},
+  {"args": [100000000], "expected": false, "visible": false}
+ ],
+ "time": "O(square root of n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty", "wrong_start"],
+ "hints": [
+  "Do you have to try every number up to n?",
+  "Divisors come in pairs, d and n // d. One of them is at most the square root.",
+  "Start with the divisor 1. Try d from 2 up to the square root. If it divides n, add d and its partner. Compare the sum with n. The number 1 is a special case."
+ ],
+ "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "wrong_start"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/perfect-number/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [1], true, "73ac9bc040000cf2"]}, "wrong_2.py": {"run": [1, "wrong_answer", [496], false, "680a8168a4d5faaf"], "submit": [8, "wrong_answer", [6], false, "33820e7a9ca27f9a"]}}
+}

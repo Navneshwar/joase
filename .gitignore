@@ -14,3 +14,5 @@ docs/superpowers/
 *.keystore
 *.password
 *.jks
+# The key that signs updates for Windows.
+app/src-tauri/joase-update.key

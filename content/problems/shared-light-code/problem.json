@@ -1,0 +1,48 @@
+{
+ "id": "shared-light-code",
+ "title": "The Shared Light Code",
+ "topic": "others",
+ "method": "text-matching",
+ "order": 124,
+ "difficulty": "hard",
+ "statement": "Write the numbers `x` and `y` in binary, without zeros in front. A code is a 0, then one or more 1s, then a 0, like 010 or 0110. Find the longest code that appears in both binary texts. If there is none, return x + y. Otherwise change both texts: go from left to right, keep every place where the code appears without overlapping an earlier one, and turn all other 1s into 0s. Read both texts as numbers again and return their sum.",
+ "examples": [
+  {"input": [90, 22], "output": 30, "why": "The texts are 1011010 and 10110. Both hold 0110, so 0011000 and 00110 stay: 24 + 6."},
+  {"input": [7, 12], "output": 19, "why": "111 and 1100 share no code."}
+ ],
+ "constraints": ["1 <= x, y < 2147483648"],
+ "function": "shared_light_code",
+ "compare": "return",
+ "tests": [
+  {"args": [1, 1], "expected": 2, "visible": false},
+  {"args": [2, 5], "expected": 7, "visible": false},
+  {"args": [7, 12], "expected": 19, "visible": true},
+  {"args": [90, 22], "expected": 30, "visible": true},
+  {"args": [10, 10], "expected": 4, "visible": false},
+  {"args": [84, 84], "expected": 32, "visible": false},
+  {"args": [126, 97], "expected": 223, "visible": false},
+  {"args": [1370, 85], "expected": 274, "visible": false},
+  {"args": [259, 451], "expected": 710, "visible": false},
+  {"args": [2031, 1192], "expected": 3223, "visible": false},
+  {"args": [6937, 5949], "expected": 12886, "visible": false},
+  {"args": [2925, 1462], "expected": 1170, "visible": false},
+  {"args": [66845, 99200], "expected": 924, "visible": false},
+  {"args": [1509791, 1287776], "expected": 688128, "visible": false},
+  {"args": [64976672, 43262021], "expected": 9445476, "visible": false},
+  {"args": [816898242, 811639995], "expected": 57400, "visible": false},
+  {"args": [543751916, 1035685942], "expected": 3670240, "visible": false},
+  {"args": [2147483647, 2147483647], "expected": 4294967294, "visible": false}
+ ],
+ "time": "O(d * d) for d binary digits",
+ "space": "O(d)",
+ "mistakes": ["misread", "missed_empty", "off_by_one"],
+ "hints": [
+  "What does the longest code look like if you only know how many 1s it has?",
+  "Try every number of 1s and test whether the code is in both texts.",
+  "The code is 0, then n times 1, then 0. Keep the largest n that works for both texts. Then walk through each text: where the code starts, copy it and jump behind it, everywhere else write a 0."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "missed_empty"},
+ "link": null,
+ "also": "shared-light-code",
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [90, 22], 60, "26f76fb5cbaa8894"], "submit": [8, "wrong_answer", [90, 22], 60, "1181e7b5034d1307"]}, "wrong_2.py": {"run": [1, "wrong_answer", [7, 12], 0, "32fdbaeb1dd712a6"], "submit": [10, "wrong_answer", [1, 1], 0, "4a63387b4055b6b4"]}}
+}

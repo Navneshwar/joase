@@ -1,0 +1,44 @@
+{
+ "id": "share-without-dividing",
+ "title": "Sharing without Dividing",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 117,
+ "difficulty": "medium",
+ "statement": "Divide `total` by `parts`, but without the signs `*`, `/` and `%`. Cut off everything after the decimal point, so 7 / -2 gives -3. Results above 2147483647 become 2147483647. `parts` is never 0.",
+ "examples": [
+  {"input": [47, 6], "output": 7, "why": "7 times 6 is 42."},
+  {"input": [-29, 4], "output": -7, "why": "-7.25 becomes -7."}
+ ],
+ "constraints": ["-2147483648 <= total, parts <= 2147483647", "parts is not 0"],
+ "function": "share_without_dividing",
+ "compare": "return",
+ "tests": [
+  {"args": [0, 5], "expected": 0, "visible": false},
+  {"args": [1, 1], "expected": 1, "visible": false},
+  {"args": [5, 9], "expected": 0, "visible": false},
+  {"args": [47, 6], "expected": 7, "visible": true},
+  {"args": [9, -3], "expected": -3, "visible": false},
+  {"args": [8, -3], "expected": -2, "visible": false},
+  {"args": [-29, 4], "expected": -7, "visible": true},
+  {"args": [-7, -7], "expected": 1, "visible": false},
+  {"args": [1826, -41], "expected": -44, "visible": false},
+  {"args": [5040544, 353], "expected": 14279, "visible": false},
+  {"args": [2147483647, 2], "expected": 1073741823, "visible": false},
+  {"args": [-307853469, 7], "expected": -43979067, "visible": false},
+  {"args": [-2147483648, 1], "expected": -2147483648, "visible": false},
+  {"args": [-2147483648, -1], "expected": 2147483647, "visible": false},
+  {"args": [179796533, 75112], "expected": 2393, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Taking parts away one at a time is too slow. How can you take many at once?",
+  "Shift: parts << 3 is 8 times parts.",
+  "Work without signs first. Go from the highest bit to the lowest. If parts << bit still fits, take it away and add 1 << bit to the result. At the end put the sign back and check the limit."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread", "wrong_3.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/divide-two-integers/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", [1, 1], 0, "f03343e43aaa34b6"]}, "wrong_2.py": {"run": null, "submit": [14, "wrong_answer", [-2147483648, -1], 2147483648, "5b3ed405eb40b4e7"]}, "wrong_3.py": {"run": [1, "wrong_answer", [-29, 4], -8, "698cb7139ce1afa8"], "submit": [12, "wrong_answer", [8, -3], -3, "468d816c3977bddf"]}}
+}

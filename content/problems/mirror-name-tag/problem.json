@@ -1,0 +1,42 @@
+{
+ "id": "mirror-name-tag",
+ "title": "The First Mirror Name",
+ "topic": "two-pointers",
+ "method": "opposite-ends",
+ "order": 105,
+ "difficulty": "easy",
+ "statement": "Name tags lie in a row. A name is a mirror name if it reads the same from both sides. Return the first mirror name in `tags`, or an empty text if there is none.",
+ "examples": [
+  {"input": [["tom", "anna", "bob"]], "output": "anna", "why": "anna stands before bob."},
+  {"input": [["kim", "lea"]], "output": "", "why": "No name reads the same from both sides."}
+ ],
+ "constraints": ["1 <= len(tags) <= 100", "1 <= len(tags[i]) <= 100"],
+ "function": "mirror_name_tag",
+ "compare": "return",
+ "tests": [
+  {"args": [["a"]], "expected": "a", "visible": false},
+  {"args": [["ab"]], "expected": "", "visible": false},
+  {"args": [["ab", "aa"]], "expected": "aa", "visible": false},
+  {"args": [["kim", "lea"]], "expected": "", "visible": true},
+  {"args": [["abca", "abcba"]], "expected": "abcba", "visible": false},
+  {"args": [["ab", "ba", "aba"]], "expected": "aba", "visible": false},
+  {"args": [["abbab", "ab", "ba"]], "expected": "", "visible": false},
+  {"args": [["tom", "anna", "bob"]], "expected": "anna", "visible": true},
+  {"args": [["b", "aababb", "baaaaa", "b", "a"]], "expected": "b", "visible": false},
+  {"args": [["abb", "bbbaa", "aba", "aab", "aaaaba", "baabaa", "aaa", "bab"]], "expected": "aba", "visible": false},
+  {"args": [["aa", "aa", "bbaabb", "abc", "bbaa", "cbacac", "cbbc", "aaa", "bba", "cbba", "cbaccb", "cbcbc"]], "expected": "aa", "visible": false},
+  {"args": [["bcccab", "b", "aabbca", "abab", "aabba", "cb", "cac", "c", "cccb", "cabba", "c", "bbabca", "cbbca", "a", "baaaac", "b", "a", "bbb", "abcbb", "ac", "bb", "b", "acbccc", "bba", "cbbbcb", "b", "aacaca", "cccb", "bcc", "cabcb"]], "expected": "b", "visible": false},
+  {"args": [["ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "ab", "abba"]], "expected": "abba", "visible": false}
+ ],
+ "time": "O(total length)",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty", "off_by_one"],
+ "hints": [
+  "How do you check one name?",
+  "Compare it from both ends.",
+  "Go through the tags in order. Move two pointers towards each other while the letters are equal. If they meet, this is the answer."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "missed_empty"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-first-palindromic-string-in-the-array/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [7, "wrong_answer", [["a"]], "", "fe13b745affdea63"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["kim", "lea"]], "kim", "e3249b23d5e8f198"], "submit": [10, "wrong_answer", [["ab"]], "ab", "c1577c2684b89836"]}}
+}

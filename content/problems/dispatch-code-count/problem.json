@@ -1,0 +1,41 @@
+{
+ "id": "dispatch-code-count",
+ "title": "Dispatch Code Count",
+ "topic": "others",
+ "method": "text-matching",
+ "order": 109,
+ "difficulty": "easy",
+ "statement": "A dispatcher files each entry in `codes` that begins with the full text `prefix`. Return the number filed. Count duplicate entries separately. An exact match qualifies and zero is possible.",
+ "examples": [
+  {"input": [["reed", "red", "greed", "reed"], "ree"], "output": 2, "why": "Both copies of reed begin with ree."},
+  {"input": [["nest", "net"], "net"], "output": 1, "why": "Only net begins with the complete prefix."}
+ ],
+ "constraints": ["1 <= len(codes) <= 100", "Each code and prefix contains 1 to 100 lowercase English letters."],
+ "function": "dispatch_code_count",
+ "compare": "return",
+ "tests": [
+  {"args": [["a"], "b"], "expected": 0, "visible": false},
+  {"args": [["a"], "a"], "expected": 1, "visible": false},
+  {"args": [["ab"], "abc"], "expected": 0, "visible": false},
+  {"args": [["abx", "xab"], "ab"], "expected": 1, "visible": false},
+  {"args": [["nest", "net"], "net"], "expected": 1, "visible": true},
+  {"args": [["x", "xx", "xxx"], "x"], "expected": 3, "visible": false},
+  {"args": [["ax", "bx", "cx"], "x"], "expected": 0, "visible": false},
+  {"args": [["b", "ba", "bab"], "ba"], "expected": 2, "visible": false},
+  {"args": [["zz", "z", "zzz"], "zz"], "expected": 2, "visible": false},
+  {"args": [["reed", "red", "greed", "reed"], "ree"], "expected": 2, "visible": true},
+  {"args": [["ebb", "ebb", "ebb", "ebb", "ebb", "ebb", "ebb", "ebb", "ebb", "ebb", "ebb", "ebb"], "e"], "expected": 12, "visible": false},
+  {"args": [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": 1, "visible": false}
+ ],
+ "time": "O(number of codes × prefix length)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Where must the matching letters begin?",
+  "Check the beginning of each code.",
+  "Test one entry at a time against the full prefix. Add one for each match, even when another entry has the same spelling."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/counting-words-with-a-given-prefix/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["reed", "red", "greed", "reed"], "ree"], 3, "468e3586580d700f"], "submit": [9, "wrong_answer", [["abx", "xab"], "ab"], 2, "552124f2477687b7"]}}
+}

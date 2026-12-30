@@ -1,0 +1,43 @@
+{
+ "id": "tarped-floor-route",
+ "title": "Tarped Floor Route",
+ "topic": "graphs",
+ "method": "breadth-first-search",
+ "order": 110,
+ "difficulty": "hard",
+ "statement": "A porter starts at the top left of the rectangular `floor` and needs to reach the bottom right. Both corners are clear. Each move goes one square horizontally or vertically within the floor. Clear squares are 0. A 1 is a covered square that must be uncovered to enter. The porter can uncover at most `allowance` squares. Return the fewest moves, 0 if already there, or -1 if no route fits.",
+ "examples": [
+  {"input": [[[0, 1, 1, 0]], 1], "output": -1, "why": "The only route needs two covers lifted."},
+  {"input": [[[0, 1], [1, 0]], 1], "output": 2, "why": "Either route takes two moves and lifts one cover."}
+ ],
+ "constraints": ["1 <= rows, cols <= 40", "1 <= allowance <= rows × cols", "Every square is 0 or 1."],
+ "function": "tarped_floor_route",
+ "compare": "return",
+ "tests": [
+  {"args": [[[0]], 1], "expected": 0, "visible": false},
+  {"args": [[[0, 0]], 1], "expected": 1, "visible": false},
+  {"args": [[[0, 1, 1, 0]], 1], "expected": -1, "visible": true},
+  {"args": [[[0, 1, 1, 0]], 2], "expected": 3, "visible": false},
+  {"args": [[[0], [1], [0]], 1], "expected": 2, "visible": false},
+  {"args": [[[0, 1], [1, 0]], 1], "expected": 2, "visible": true},
+  {"args": [[[0, 0, 1], [1, 0, 0]], 1], "expected": 3, "visible": false},
+  {"args": [[[0, 0, 0], [1, 1, 0], [0, 1, 0]], 1], "expected": 4, "visible": false},
+  {"args": [[[0, 0, 0], [1, 0, 1], [1, 1, 0]], 1], "expected": 4, "visible": false},
+  {"args": [[[0, 1, 0, 1, 0], [0, 0, 0, 1, 0]], 1], "expected": 5, "visible": false},
+  {"args": [[[0, 0, 0], [1, 0, 1], [1, 1, 1], [1, 1, 0]], 1], "expected": -1, "visible": false},
+  {"args": [[[0, 0, 0, 1, 1], [1, 0, 0, 1, 1], [1, 1, 0, 1, 0]], 1], "expected": 6, "visible": false},
+  {"args": [[[0, 1, 0, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 1, 0], [1, 1, 1, 1, 0], [0, 0, 0, 0, 0], [0, 1, 1, 1, 1], [0, 1, 1, 1, 1], [0, 1, 0, 0, 0]], 1], "expected": 23, "visible": false},
+  {"args": [[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], 100], "expected": 18, "visible": false}
+ ],
+ "time": "O(rows × cols × allowance)",
+ "space": "O(rows × cols × allowance)",
+ "mistakes": ["misread", "wrong_structure"],
+ "hints": [
+  "Can two visits to one square leave different options?",
+  "Search by distance and track the remaining allowance.",
+  "Queue a visit when it improves the best allowance seen at that square. The first destination removed from the queue has minimum distance."
+ ],
+ "wrong": {"wrong_1.py": "wrong_structure"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [[[0, 0, 0, 1, 1], [1, 0, 0, 1, 1], [1, 1, 0, 1, 0]], 1], -1, "95c06b2a0e387035"]}}
+}

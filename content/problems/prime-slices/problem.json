@@ -1,0 +1,47 @@
+{
+ "id": "prime-slices",
+ "title": "Prime Slices",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 120,
+ "difficulty": "medium",
+ "statement": "Write the number `n` on paper and cut out any piece of digits that stand next to each other. Go through all pieces: first those that start at the first digit, from short to long, then those that start at the second digit, and so on. Return all pieces that are prime numbers, in this order. A piece may start with 0, so 03 counts as 3. The same prime appears once for each piece. If there is none, return `[-1]`.",
+ "examples": [
+  {"input": [1379], "output": [13, 137, 3, 37, 379, 7, 79], "why": "13 and 137 start at the first digit. 3, 37 and 379 follow, then 7 and 79."},
+  {"input": [468], "output": [-1], "why": "Every piece is even and larger than 2."}
+ ],
+ "constraints": ["2 <= n <= 100000000"],
+ "function": "prime_slices",
+ "compare": "return",
+ "tests": [
+  {"args": [2], "expected": [2], "visible": false},
+  {"args": [4], "expected": [-1], "visible": false},
+  {"args": [10], "expected": [-1], "visible": false},
+  {"args": [11], "expected": [11], "visible": false},
+  {"args": [22], "expected": [2, 2], "visible": false},
+  {"args": [468], "expected": [-1], "visible": true},
+  {"args": [103], "expected": [103, 3, 3], "visible": false},
+  {"args": [907], "expected": [907, 7, 7], "visible": false},
+  {"args": [243], "expected": [2, 43, 3], "visible": false},
+  {"args": [1379], "expected": [13, 137, 3, 37, 379, 7, 79], "visible": true},
+  {"args": [2003], "expected": [2, 2003, 3, 3, 3], "visible": false},
+  {"args": [4382], "expected": [43, 3, 2], "visible": false},
+  {"args": [81574], "expected": [157, 5, 7], "visible": false},
+  {"args": [649245], "expected": [2, 5], "visible": false},
+  {"args": [99999989], "expected": [99999989, 99989, 89], "visible": false},
+  {"args": [49616715], "expected": [96167, 61, 167, 67, 7, 71, 5], "visible": false},
+  {"args": [100000000], "expected": [-1], "visible": false}
+ ],
+ "time": "O(d * d * sqrt(n)) for d digits",
+ "space": "O(d * d)",
+ "mistakes": ["misread", "off_by_one", "wrong_duplicates"],
+ "hints": [
+  "How many pieces does a number with 9 digits have at most?",
+  "Only 45. So you can test each piece.",
+  "Use one loop for the start and one for the end. Build the value digit by digit with value * 10 + digit. Test for a prime by trying divisors up to the square root. 0 and 1 are not prime."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_duplicates"},
+ "link": null,
+ "also": "prime-slices",
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [1379], [1, 13, 137, 3, 37, 379, 7, 79], "20f818e711851d98"], "submit": [10, "wrong_answer", [10], [1], "0d08a64ca0894f6f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [1379], [3, 7, 13, 37, 79, 137, 379], "f3554d530ca8140b"], "submit": [7, "wrong_answer", [22], [2], "7c2ae1e9527941d1"]}}
+}

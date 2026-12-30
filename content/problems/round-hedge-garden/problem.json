@@ -1,0 +1,43 @@
+{
+ "id": "round-hedge-garden",
+ "title": "The Round Garden",
+ "topic": "others",
+ "method": "simulation",
+ "order": 128,
+ "difficulty": "medium",
+ "statement": "Trees stand in a circle, and `trees[i]` is the height of tree i. Every day the gardener plans to cut the next `x` trees. On day 1 these are the trees 0 to x - 1. Each following day they go on right where they stopped, and after the last tree comes tree 0 again. A tree that is cut gets 1 lower that day. Every tree that is not cut gets 1 higher. A tree of height 1 is never cut, even if it is on the plan, so it grows that day. Return the heights after `t` days.",
+ "examples": [
+  {"input": [[6, 4, 9, 5], 3, 2], "output": [4, 2, 9, 5], "why": "Day 1 cuts trees 0, 1 and 2. Day 2 cuts trees 3, 0 and 1."},
+  {"input": [[1, 3], 1, 1], "output": [2, 4], "why": "Tree 0 has height 1, so it grows instead."}
+ ],
+ "constraints": ["1 <= x <= len(trees) <= 100", "1 <= t <= 100", "1 <= trees[i] <= 1000"],
+ "function": "round_hedge_garden",
+ "compare": "return",
+ "tests": [
+  {"args": [[5], 1, 1], "expected": [4], "visible": false},
+  {"args": [[1], 1, 2], "expected": [1], "visible": false},
+  {"args": [[1, 3], 1, 1], "expected": [2, 4], "visible": true},
+  {"args": [[2, 2], 2, 3], "expected": [1, 1], "visible": false},
+  {"args": [[1, 1, 1], 2, 1], "expected": [2, 2, 2], "visible": false},
+  {"args": [[2, 6, 2], 3, 2], "expected": [2, 4, 2], "visible": false},
+  {"args": [[6, 4, 9, 5], 3, 2], "expected": [4, 2, 9, 5], "visible": true},
+  {"args": [[8, 12, 12, 3], 4, 5], "expected": [3, 7, 7, 2], "visible": false},
+  {"args": [[4, 9, 11, 1, 3], 3, 4], "expected": [2, 7, 11, 3, 3], "visible": false},
+  {"args": [[5, 2, 11, 9, 7, 5, 12], 3, 10], "expected": [5, 2, 13, 11, 9, 7, 14], "visible": false},
+  {"args": [[3, 8, 5, 7, 12, 11, 6, 5, 10, 7, 4, 9], 12, 20], "expected": [1, 2, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1], "visible": false},
+  {"args": [[10, 12, 11, 5, 3, 12, 1, 2, 9, 3, 5, 8, 1, 9, 10, 1, 3, 7, 6, 8, 4, 9, 9, 11, 10, 10, 2, 12, 6, 2, 6, 1, 6, 1, 6, 12, 10, 10, 12, 12], 35, 60], "expected": [2, 2, 1, 1, 1, 2, 1, 2, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 2, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2], "visible": false},
+  {"args": [[2, 3, 11, 5, 7, 4, 11, 2, 5, 5, 1, 3, 7, 12, 12, 4, 7, 6, 10, 4, 12, 3, 3, 10, 11, 8, 11, 8, 11, 7, 4, 2, 9, 7, 7, 11, 10, 1, 8, 11, 5, 6, 12, 1, 10, 5, 3, 8, 7, 2, 3, 10, 7, 3, 9, 12, 8, 7, 6, 3, 2, 5, 9, 11, 3, 10, 11, 1, 5, 7, 12, 11, 7, 4, 9, 7, 3, 10, 3, 4, 6, 10, 12, 11, 10, 12, 7, 3, 7, 6, 12, 9, 7, 7, 3, 2, 1, 7, 10, 4], 11, 100], "expected": [80, 81, 89, 83, 85, 82, 89, 80, 83, 83, 81, 81, 85, 90, 90, 82, 85, 84, 88, 82, 90, 81, 81, 88, 89, 86, 89, 86, 89, 85, 82, 80, 87, 85, 85, 89, 88, 79, 86, 89, 83, 84, 90, 79, 88, 83, 81, 86, 85, 80, 81, 88, 85, 81, 87, 90, 86, 85, 84, 81, 80, 83, 87, 89, 81, 88, 89, 79, 83, 85, 90, 89, 85, 82, 87, 85, 81, 88, 81, 82, 84, 88, 90, 89, 88, 90, 85, 81, 85, 84, 90, 87, 85, 85, 81, 80, 79, 85, 88, 82], "visible": false}
+ ],
+ "time": "O(n * t)",
+ "space": "O(n)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "Which trees are on the plan on day 2?",
+  "Keep the place where the gardener stopped, and use the remainder to walk in a circle.",
+  "For each day collect the x planned trees, counting on from the start with % n. Change every tree once: minus 1 if it is planned and higher than 1, otherwise plus 1. Then move the start by x."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "missed_empty"},
+ "link": null,
+ "also": "round-hedge-garden",
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 4, 9, 5], 3, 2], [4, 2, 7, 7], "fca320c51ae2cb49"], "submit": [8, "wrong_answer", [[6, 4, 9, 5], 3, 2], [4, 2, 7, 7], "e54afd7776e27cd2"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 3], 1, 1], [0, 4], "4758ae241bdb0d4d"], "submit": [3, "wrong_answer", [[1], 1, 2], [-1], "f41ba63d152436bf"]}}
+}

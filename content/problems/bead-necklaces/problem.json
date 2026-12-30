@@ -1,0 +1,44 @@
+{
+ "id": "bead-necklaces",
+ "title": "Strings of Red, Blue and Green Beads",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 122,
+ "difficulty": "medium",
+ "statement": "You thread `n` beads in a row. Each bead is red, blue or green. The row must have at least `red` red beads, at least `blue` blue ones and at least `green` green ones. Return how many different rows are possible.",
+ "examples": [
+  {"input": [3, 1, 1, 0], "output": 12, "why": "One colour each gives 6 rows, two red and one blue 3 more, one red and two blue 3 more."},
+  {"input": [5, 2, 1, 1], "output": 80, "why": "The numbers can be 3-1-1, 2-2-1 or 2-1-2."}
+ ],
+ "constraints": ["1 <= red + blue + green <= n <= 60"],
+ "function": "bead_necklaces",
+ "compare": "return",
+ "tests": [
+  {"args": [3, 1, 1, 0], "expected": 12, "visible": true},
+  {"args": [5, 2, 1, 1], "expected": 80, "visible": true},
+  {"args": [1, 1, 0, 0], "expected": 1, "visible": false},
+  {"args": [1, 0, 0, 1], "expected": 1, "visible": false},
+  {"args": [2, 1, 1, 0], "expected": 2, "visible": false},
+  {"args": [3, 1, 1, 1], "expected": 6, "visible": false},
+  {"args": [4, 0, 3, 1], "expected": 4, "visible": false},
+  {"args": [4, 0, 1, 0], "expected": 65, "visible": false},
+  {"args": [6, 2, 2, 2], "expected": 90, "visible": false},
+  {"args": [7, 0, 0, 2], "expected": 1611, "visible": false},
+  {"args": [9, 3, 1, 2], "expected": 9366, "visible": false},
+  {"args": [12, 2, 4, 1], "expected": 293172, "visible": false},
+  {"args": [15, 1, 1, 1], "expected": 14250606, "visible": false},
+  {"args": [40, 5, 6, 7], "expected": 12022879499876547606, "visible": false}
+ ],
+ "time": "O(n * n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "If you fix how many beads of each colour there are, how many orders are possible?",
+  "Try every fitting pair of numbers for red and blue. The rest is green.",
+  "For r red and b blue beads, choose r of the n places for red and then b of the n - r other places for blue. Multiply both counts, and add this up over all allowed r and b."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": null,
+ "also": "bead-necklaces",
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [3, 1, 1, 0], 6, "465093aa429b18cf"], "submit": [0, "wrong_answer", [3, 1, 1, 0], 6, "fa56d60dcd651c88"]}, "wrong_2.py": {"run": [0, "wrong_answer", [3, 1, 1, 0], 27, "91cc4f0bf4e6ba17"], "submit": [3, "wrong_answer", [3, 1, 1, 0], 27, "fa5937ad0bf31a95"]}}
+}

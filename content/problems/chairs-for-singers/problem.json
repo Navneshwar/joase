@@ -1,0 +1,41 @@
+{
+ "id": "chairs-for-singers",
+ "title": "Chairs for the Singers",
+ "topic": "greedy",
+ "method": "sort-then-pick",
+ "order": 128,
+ "difficulty": "easy",
+ "statement": "Chairs stand along a line at the places `chairs`, and singers stand at the places `singers`. There are as many chairs as singers, and places can repeat. One move takes a singer one place to the left or right. Every singer needs their own chair. Return the smallest total number of moves.",
+ "examples": [
+  {"input": [[9, 2, 5], [4, 4, 8]], "output": 4, "why": "2 with 4, 5 with 4 and 9 with 8."},
+  {"input": [[3], [7]], "output": 4, "why": "One singer walks 4 places."}
+ ],
+ "constraints": ["1 <= len(chairs) == len(singers) <= 100", "1 <= place <= 100"],
+ "function": "chairs_for_singers",
+ "compare": "return",
+ "tests": [
+  {"args": [[3], [7]], "expected": 4, "visible": true},
+  {"args": [[1], [1]], "expected": 0, "visible": false},
+  {"args": [[1, 2], [2, 1]], "expected": 0, "visible": false},
+  {"args": [[5, 5], [1, 9]], "expected": 8, "visible": false},
+  {"args": [[9, 2, 5], [4, 4, 8]], "expected": 4, "visible": true},
+  {"args": [[27, 28, 5], [3, 17, 30]], "expected": 14, "visible": false},
+  {"args": [[2, 2, 6, 6], [1, 3, 2, 6]], "expected": 4, "visible": false},
+  {"args": [[15, 5, 9, 29, 10], [22, 12, 2, 2, 24]], "expected": 24, "visible": false},
+  {"args": [[13, 25, 7, 10, 25, 22, 12, 29], [2, 11, 7, 17, 5, 17, 12, 23]], "expected": 49, "visible": false},
+  {"args": [[2, 25, 13, 22, 16, 8, 25, 17, 15, 17, 21, 9, 1, 16, 8, 30, 17, 8, 1, 14], [8, 6, 27, 5, 8, 7, 1, 2, 19, 18, 16, 8, 6, 14, 29, 16, 10, 24, 6, 4]], "expected": 61, "visible": false},
+  {"args": [[29, 15, 4, 14, 16, 30, 2, 12, 6, 30, 17, 27, 29, 13, 6, 16, 29, 14, 5, 13, 17, 19, 5, 28, 4, 22, 22, 21, 27, 26, 18, 25, 8, 30, 30, 5, 26, 30, 6, 20, 2, 25, 11, 16, 3, 21, 5, 27, 13, 5, 27, 23, 14, 8, 1, 27, 1, 5, 6, 6], [9, 26, 24, 9, 1, 18, 11, 29, 15, 10, 30, 3, 18, 17, 6, 23, 5, 4, 22, 23, 9, 20, 1, 25, 19, 28, 7, 6, 27, 29, 15, 15, 7, 18, 15, 25, 15, 28, 15, 26, 14, 22, 9, 1, 5, 28, 29, 28, 11, 19, 22, 15, 6, 4, 29, 14, 8, 7, 24, 17]], "expected": 65, "visible": false},
+  {"args": [[80, 27, 85, 89, 61, 62, 27, 59, 51, 3, 99, 31, 3, 52, 14, 99, 1, 84, 25, 64, 95, 25, 3, 23, 86, 10, 81, 12, 94, 57, 18, 37, 61, 10, 44, 84, 85, 85, 28, 51, 84, 17, 46, 15, 82, 66, 1, 42, 43, 57, 15, 28, 20, 90, 84, 12, 36, 44, 76, 25, 21, 41, 8, 32, 31, 89, 6, 35, 48, 28, 7, 5, 54, 31, 97, 43, 28, 66, 43, 37, 27, 13, 82, 6, 71, 17, 66, 15, 18, 9, 88, 24, 46, 46, 46, 13, 74, 23, 20, 87], [78, 25, 2, 30, 36, 79, 43, 38, 51, 82, 88, 21, 77, 43, 8, 90, 56, 59, 40, 98, 60, 80, 5, 26, 78, 8, 88, 5, 28, 40, 78, 6, 76, 5, 53, 67, 99, 7, 49, 23, 56, 62, 94, 60, 7, 6, 40, 42, 49, 42, 45, 56, 55, 57, 85, 11, 96, 20, 60, 28, 89, 70, 68, 72, 83, 61, 60, 39, 55, 85, 16, 2, 3, 47, 64, 58, 18, 91, 37, 93, 44, 59, 37, 92, 24, 48, 60, 49, 39, 69, 66, 52, 45, 66, 12, 90, 87, 82, 29, 85]], "expected": 747, "visible": false}
+ ],
+ "time": "O(n log n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "Can it help if two singers cross?",
+  "No. So the order from left to right stays.",
+  "Sort both lists. Pair the first with the first, the second with the second, and so on. Add up the distances."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-number-of-moves-to-seat-everyone/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[1, 2], [2, 1]], 2, "0ca76117381781f6"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3], [7]], -4, "eead3603fa4d9c90"], "submit": [4, "wrong_answer", [[3], [7]], -4, "2719e721b3e004c1"]}}
+}

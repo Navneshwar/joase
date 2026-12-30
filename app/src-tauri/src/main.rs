@@ -4,7 +4,8 @@ use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
-use tauri::{AppHandle, Manager, RunEvent, State};
+use tauri::{ipc::Channel, AppHandle, Manager, RunEvent, State};
+use tauri_plugin_updater::UpdaterExt;
 
 #[derive(Clone, serde::Serialize)]
 struct Address { port: u16, token: String }
@@ -69,22 +70,37 @@ fn open_link(url: String) -> Result<(), String> {
     Command::new("rundll32").args(["url.dll,FileProtocolHandler", &url]).spawn().map(|_| ()).map_err(|e| e.to_string())
 }
 
+/// Runs only when the learner presses the button in Settings. Finds the newest version, downloads it, checks its signature and installs it.
+/// The installer closes JOASE and opens it again, so an answer without an error means that there is nothing newer.
+#[tauri::command]
+async fn update(app: AppHandle, progress: Channel<(u64, Option<u64>)>) -> Result<(), String> {
+    let closing = app.clone();
+    let newer = app.updater_builder().on_before_exit(move || stop(&closing)).build().map_err(|e| e.to_string())?
+        .check().await.map_err(|_| "JOASE could not reach its website. Check your internet and try again.")?;
+    let Some(newer) = newer else { return Ok(()) };
+    let mut done = 0;
+    let file = newer.download(|part, total| { done += part as u64; let _ = progress.send((done, total)); }, || {}).await
+        .map_err(|e| format!("The download did not arrive complete, so nothing was changed. Try again. ({e})"))?;
+    newer.install(file).map_err(|e| format!("The new version could not be installed. ({e})"))
+}
+
+/// The backend exits when its input closes.
+fn stop(app: &AppHandle) {
+    let Some((mut child, _)) = app.state::<Backend>().0.lock().unwrap().take() else { return };
+    drop(child.stdin.take());
+    for _ in 0..20 {
+        if matches!(child.try_wait(), Ok(Some(_))) { return; }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+    let _ = child.kill();
+}
+
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(Backend::default())
-        .invoke_handler(tauri::generate_handler![backend, open_link])
+        .invoke_handler(tauri::generate_handler![backend, open_link, update])
         .build(tauri::generate_context!())
         .expect("JOASE could not open its window")
-        .run(|app, event| {
-            if let RunEvent::Exit = event {
-                if let Some((mut child, _)) = app.state::<Backend>().0.lock().unwrap().take() {
-                    drop(child.stdin.take()); // the backend exits when its input closes
-                    for _ in 0..20 {
-                        if matches!(child.try_wait(), Ok(Some(_))) { return; }
-                        std::thread::sleep(std::time::Duration::from_millis(100));
-                    }
-                    let _ = child.kill();
-                }
-            }
-        });
+        .run(|app, event| if let RunEvent::Exit = event { stop(app) });
 }

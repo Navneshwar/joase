@@ -1,0 +1,44 @@
+{
+ "id": "mobiles-that-turn",
+ "title": "Two Hanging Mobiles",
+ "topic": "trees",
+ "method": "tree-depth-first",
+ "order": 127,
+ "difficulty": "medium",
+ "statement": "At any node of a tree you may swap the left and the right side, with everything on them. You may do this at as many nodes as you like. All numbers inside one tree are different. Return True if the tree `a` can become the tree `b` this way. Both can be empty.",
+ "examples": [
+  {"input": [[6, 3, 8, 1], [6, 8, 3, null, null, null, 1]], "output": true, "why": "Swap at 6 and at 3."},
+  {"input": [[1, 2], [2, 1]], "output": false, "why": "The roots differ."}
+ ],
+ "constraints": ["0 <= number of nodes <= 100"],
+ "function": "mobiles_that_turn",
+ "compare": "return",
+ "tests": [
+  {"args": [[], []], "expected": true, "visible": false},
+  {"args": [[], [1]], "expected": false, "visible": false},
+  {"args": [[1], [1]], "expected": true, "visible": false},
+  {"args": [[1, 2], [2, 1]], "expected": false, "visible": true},
+  {"args": [[1, 2], [1, null, 2]], "expected": true, "visible": false},
+  {"args": [[1, 2, 3], [1, 2, 4]], "expected": false, "visible": false},
+  {"args": [[6, 3, 8, 1], [6, 8, 3, null, null, null, 1]], "expected": true, "visible": true},
+  {"args": [[14, 17, 27, 12], [14, 27, 17, null, null, 12]], "expected": true, "visible": false},
+  {"args": [[15, 29, null, 2, 12, 31], [6, null, 26, 5, null, 42, null, 23]], "expected": false, "visible": false},
+  {"args": [[58, 45, 1, 36, 50, null, 40, 41], [58, 1, 45, 40, null, 36, 50, null, null, 41]], "expected": true, "visible": false},
+  {"args": [[107, 28, 36, 50, 100, 27, 71, 106, null, null, 60, 69, 66, 2], [107, 36, 28, 71, 27, 50, 100, 2, null, 69, 66, 106, null, null, 777]], "expected": false, "visible": false},
+  {"args": [[98, 74, 99, 31, 26, null, 56, 96, 43, null, 48, null, null, 83, 25, 61], [98, 74, 99, 26, 31, 56, null, null, 48, 43, 96, null, null, null, null, null, 61, 25, 83]], "expected": true, "visible": false},
+  {"args": [[159, 180, 106, null, 143, 359, null, null, 130, 297, 336, 103, null, null, 312, 230, 326, null, 5, null, 299, 126, null, 237, 177, 84, 50, 30, null, 350, 239, null, 203, 244, 19, 115, 274, 138, 280, 87, null, 73, null, 93, null, 29, 285, 27, null, 320, 283, null, null, 38, 113, 321], [159, 106, 180, null, 359, null, 143, 297, 336, null, 130, 312, null, 326, 230, null, 103, null, 299, 237, 177, 126, null, null, 5, null, 30, null, 203, 19, 244, 350, 239, 50, 84, 87, null, 29, 285, 283, 320, null, 27, null, 73, null, 93, 138, 280, 115, 274, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 321, null, null, null, null, null, 38, 113]], "expected": true, "visible": false},
+  {"args": [[508, 152, 888, 889, 224, 763, null, 655, null, 639, 494, 187, 540, 625, 481, 840, 127, null, 390, 779, 539, 694, null, 329, null, null, 348, 647, 826, 459, 285, 408, 37, 406, null, 323, null, null, 831, 94, 535, null, 628, 51, null, null, 339, 812, 214, null, 75, 499, null, 151, 359, 703, 512, 750, 235, 711, null, 492, 869, null, null, 527, 738, 233, 791, null, null, 817, 656, 614, 706, 176, 594, 28, 310, 358, 119, 379, 297, 868, 848, 72, 41, 574, null, null, null, 531, 899, null, 837, null, null, 43, null, 66, 22, 611, 108, 644, 282, 211, null, null, null, null, 475, 180, null, 276, null, 894, 394, 332, 189, 787, 335, null, 437, 275, 643, 88, 784, 863, 801, 650, null, 252, null, 149, null, 658], [508, 888, 152, null, 763, 889, 224, 540, 187, null, 655, 494, 639, 694, null, 779, 539, 481, 625, null, 390, 840, 127, 831, null, 406, null, 323, null, 348, null, 329, null, 37, 408, 826, 647, 285, 459, 711, null, 703, 512, 235, 750, null, 628, 94, 535, 151, 359, null, 499, null, 339, 51, null, 75, null, 214, 812, 531, 899, 868, 848, 72, 41, null, null, 574, null, 527, 738, 492, 869, null, null, 358, 119, 297, 379, 28, 310, null, null, 233, 791, 176, 594, 706, 614, 817, 656, null, null, null, null, 650, null, 252, null, 149, null, null, 658, null, null, 43, null, 66, 22, 837, null, null, null, null, 437, 275, 643, 801, 863, 88, 784, 189, 332, 787, 335, 611, 108, 282, 644, null, 276, 394, 894, null, 180, 475, null, null, 211]], "expected": true, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(height)",
+ "mistakes": ["misread"],
+ "hints": [
+  "When are two nodes equal, no matter how often you swap?",
+  "Same number, and their sides match directly or crosswise.",
+  "If one tree is empty, both must be. If the numbers differ, the answer is False. Otherwise compare left with left and right with right, or left with right and right with left."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/flip-equivalent-binary-trees/"},
+ "kinds": ["tree", "tree"],
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[6, 3, 8, 1], [6, 8, 3, null, null, null, 1]], false, "680a8168a4d5faaf"], "submit": [7, "wrong_answer", [[1, 2], [1, null, 2]], false, "8be929a9431d5845"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 2], [2, 1]], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [[1, 2], [2, 1]], true, "45380a08b6a0079d"]}}
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cord-spacer-links",
+ "title": "Cord Spacer Links",
+ "topic": "linked-list",
+ "method": "rewire-links",
+ "order": 109,
+ "difficulty": "medium",
+ "statement": "Each link in a nonempty cord `head` carries a positive integer. Between every two originally consecutive links insert one new link labelled with the largest positive integer that divides both labels evenly. Return the head of the resulting cord. A single link stays as it is.",
+ "examples": [
+  {"input": [[24, 36, 15]], "output": [24, 12, 36, 3, 15], "why": "The new labels are 12 between 24 and 36, and 3 between 36 and 15."},
+  {"input": [[13, 26]], "output": [13, 13, 26], "why": "13 divides both labels, so insert 13."}
+ ],
+ "constraints": ["1 to 5000 original links", "1 <= label <= 1000"],
+ "function": "cord_spacer_links",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": [1], "visible": false},
+  {"args": [[1000]], "expected": [1000], "visible": false},
+  {"args": [[7, 7]], "expected": [7, 7, 7], "visible": false},
+  {"args": [[1, 14]], "expected": [1, 1, 14], "visible": false},
+  {"args": [[9, 10]], "expected": [9, 1, 10], "visible": false},
+  {"args": [[13, 26]], "expected": [13, 13, 26], "visible": true},
+  {"args": [[8, 15, 8]], "expected": [8, 1, 15, 1, 8], "visible": false},
+  {"args": [[81, 27, 9]], "expected": [81, 27, 27, 9, 9], "visible": false},
+  {"args": [[24, 36, 15]], "expected": [24, 12, 36, 3, 15], "visible": true},
+  {"args": [[271, 539, 237, 574, 979]], "expected": [271, 1, 539, 1, 237, 1, 574, 1, 979], "visible": false},
+  {"args": [[139, 11, 321, 73, 14, 54, 648, 468, 385, 802, 754]], "expected": [139, 1, 11, 1, 321, 1, 73, 1, 14, 2, 54, 54, 648, 36, 468, 1, 385, 1, 802, 2, 754], "visible": false},
+  {"args": [[542, 698, 802, 805, 601, 946, 915, 199, 628, 929, 245, 173, 877, 231, 124, 907, 88, 513, 447]], "expected": [542, 2, 698, 2, 802, 1, 805, 1, 601, 1, 946, 1, 915, 1, 199, 1, 628, 1, 929, 1, 245, 1, 173, 1, 877, 1, 231, 1, 124, 1, 907, 1, 88, 1, 513, 3, 447], "visible": false},
+  {"args": [[363, 838, 504, 127, 899, 147, 653, 961, 910, 322, 286, 413, 334, 349, 539, 475, 452, 619, 793, 617, 297, 630, 803, 899, 25, 70, 708, 615, 3, 999, 661, 571, 415, 55, 164, 108, 682, 872, 900, 862]], "expected": [363, 1, 838, 2, 504, 1, 127, 1, 899, 1, 147, 1, 653, 1, 961, 1, 910, 14, 322, 2, 286, 1, 413, 1, 334, 1, 349, 1, 539, 1, 475, 1, 452, 1, 619, 1, 793, 1, 617, 1, 297, 9, 630, 1, 803, 1, 899, 1, 25, 5, 70, 2, 708, 3, 615, 3, 3, 3, 999, 1, 661, 1, 571, 1, 415, 5, 55, 1, 164, 4, 108, 2, 682, 2, 872, 4, 900, 2, 862], "visible": false}
+ ],
+ "time": "O(n log M) for maximum label M",
+ "space": "O(1) besides new links",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which two labels determine each spacer?",
+  "Keep references to both original neighbours.",
+  "Find their greatest common divisor and link it between them. Continue from the original right neighbour."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/"},
+ "kinds": ["list"],
+ "nodes_out": true,
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[24, 36, 15]], [24, 24, 36, 15, 15], "89c39613ac6bcfab"], "submit": [6, "wrong_answer", [[9, 10]], [9, 9, 10], "76dcc8bfade34ce2"]}}
+}

@@ -1,0 +1,43 @@
+{
+ "id": "one-swap-to-match",
+ "title": "Exactly One Swap",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 110,
+ "difficulty": "easy",
+ "statement": "Return True if you can get the text `goal` from `text` by swapping exactly two letters at different places. You must swap once, even if both texts are equal already.",
+ "examples": [
+  {"input": ["plum", "pmul"], "output": true, "why": "Swap l and m."},
+  {"input": ["go", "go"], "output": false, "why": "A swap would give og."}
+ ],
+ "constraints": ["1 <= len(text), len(goal) <= 20000"],
+ "function": "one_swap_to_match",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", "a"], "expected": false, "visible": false},
+  {"args": ["go", "go"], "expected": false, "visible": true},
+  {"args": ["ab", "ba"], "expected": true, "visible": false},
+  {"args": ["ab", "ab"], "expected": false, "visible": false},
+  {"args": ["aa", "aa"], "expected": true, "visible": false},
+  {"args": ["ab", "ca"], "expected": false, "visible": false},
+  {"args": ["ab", "abc"], "expected": false, "visible": false},
+  {"args": ["aab", "aac"], "expected": false, "visible": false},
+  {"args": ["plum", "pmul"], "expected": true, "visible": true},
+  {"args": ["abcd", "badc"], "expected": false, "visible": false},
+  {"args": ["cadca", "acdca"], "expected": true, "visible": false},
+  {"args": ["abaabb", "baaaab"], "expected": false, "visible": false},
+  {"args": ["acdadbaaddda", "addadbaaddca"], "expected": true, "visible": false},
+  {"args": ["daaccacbbbdcdbdbdbbdcbbabbbdbccbbbabadbddbdbdabcaadaddabdcac", "daaccacbbbdcdbdbdbbdcbbabbbdbccbbbabadbddbdbdadcaadadbabdcac"], "expected": true, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "If both texts are equal, when is a swap possible?",
+  "If a letter appears twice: swap the two copies.",
+  "Different lengths never work. For equal texts, look for a repeated letter. Otherwise there must be exactly two places that differ, and their letters must fit crosswise."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/buddy-strings/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["go", "go"], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", ["a", "a"], true, "d2ef92b4674eb03e"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", ["ab", "ca"], true, "e9403f7ceb414d38"]}}
+}

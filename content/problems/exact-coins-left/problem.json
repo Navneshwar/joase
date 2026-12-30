@@ -1,0 +1,45 @@
+{
+ "id": "exact-coins-left",
+ "title": "Exactly the Right Weight",
+ "topic": "dynamic-programming",
+ "method": "knapsack",
+ "order": 112,
+ "difficulty": "medium",
+ "statement": "`weights` holds the weights of some stones. You want to put some of them on a scale so that it shows exactly `target`. Each stone can be used at most once. Return True if that is possible, otherwise False. With no stone at all the scale shows 0.",
+ "examples": [
+  {"input": [[6, 11, 4, 9], 15], "output": true, "why": "6 and 9, or 11 and 4."},
+  {"input": [[5, 8], 10], "output": false, "why": "5 may be used only once."}
+ ],
+ "constraints": ["0 <= len(weights) <= 200", "0 <= weights[i], target <= 10000"],
+ "function": "exact_coins_left",
+ "compare": "return",
+ "tests": [
+  {"args": [[], 0], "expected": true, "visible": false},
+  {"args": [[], 3], "expected": false, "visible": false},
+  {"args": [[3], 3], "expected": true, "visible": false},
+  {"args": [[3], 6], "expected": false, "visible": false},
+  {"args": [[0, 2], 0], "expected": true, "visible": false},
+  {"args": [[5, 8], 10], "expected": false, "visible": true},
+  {"args": [[4, 4, 4], 8], "expected": true, "visible": false},
+  {"args": [[8, 5, 5], 10], "expected": true, "visible": false},
+  {"args": [[6, 2, 34], 35], "expected": false, "visible": false},
+  {"args": [[6, 11, 4, 9], 15], "expected": true, "visible": true},
+  {"args": [[19, 37, 25, 19, 6], 81], "expected": true, "visible": false},
+  {"args": [[28, 34, 27, 27, 28, 20, 5, 36], 22], "expected": false, "visible": false},
+  {"args": [[5, 8, 28, 16, 35, 24, 32, 15, 34, 26, 30, 38, 24, 30], 291], "expected": true, "visible": false},
+  {"args": [[35, 36, 28, 36, 23, 39, 26, 8, 25, 1, 8, 26, 39, 15, 20, 10, 33, 23, 38, 7, 30, 15, 28, 11, 35, 1, 8, 30, 15, 14, 14, 28, 2, 37, 23, 10, 37, 40, 1, 29], 256], "expected": true, "visible": false},
+  {"args": [[120, 88, 86, 50, 54, 10, 86, 118, 100, 92, 18, 68, 2, 100, 50, 8, 62, 4, 116, 6, 48, 28, 50, 18, 86, 26, 114, 88, 114, 32, 82, 70, 108, 26, 112, 84, 60, 34, 2, 74, 42, 100, 116, 100, 14, 12, 60, 6, 120, 34, 88, 6, 72, 18, 28, 6, 82, 40, 48, 28, 42, 90, 104, 64, 58, 20, 94, 4, 34, 4, 62, 10, 86, 42, 40, 36, 56, 74, 6, 104, 72, 106, 120, 24, 64, 114, 16, 42, 72, 40, 44, 38, 54, 108, 68, 42, 74, 62, 100, 62, 58, 88, 30, 30, 80, 60, 44, 20, 112, 74, 28, 110, 106, 78, 98, 24, 38, 74, 22, 6, 22, 36, 86, 60, 70, 6, 78, 108, 16, 10, 112, 94, 38, 62, 116, 26, 10, 46, 118, 6, 52, 10, 28, 32, 86, 104, 22, 106, 120, 116], 4001], "expected": false, "visible": false}
+ ],
+ "time": "O(n * target)",
+ "space": "O(target)",
+ "mistakes": ["misread", "wrong_loop"],
+ "hints": [
+  "Which totals can the scale show after the first stone, and which after the second?",
+  "Keep a list of all totals that are possible so far.",
+  "Start with total 0. For each stone, every possible total also gives total + weight. Go from high totals to low ones, otherwise the same stone could count twice."
+ ],
+ "wrong": {"wrong_1.py": "wrong_loop", "wrong_2.py": "misread"},
+ "link": null,
+ "also": "exact-coins-left",
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 8], 10], true, "73ac9bc040000cf2"], "submit": [13, "wrong_answer", [[3], 6], true, "5ac6c66ec6264c17"]}, "wrong_2.py": {"run": null, "submit": [13, "wrong_answer", [[8, 5, 5], 10], false, "750406137accf376"]}}
+}

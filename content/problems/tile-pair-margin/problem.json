@@ -1,0 +1,41 @@
+{
+ "id": "tile-pair-margin",
+ "title": "Tile Pair Margin",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 109,
+ "difficulty": "easy",
+ "statement": "Four distinct positions in `tiles` supply two pairs of numbered tiles. Multiply the numbers in each pair and subtract the second product from the first. Return the largest difference you can obtain. Equal numbers may be used when they come from different positions.",
+ "examples": [
+  {"input": [[12, 4, 2, 9]], "output": 100, "why": "12 times 9 minus 2 times 4 gives 100."},
+  {"input": [[6, 6, 6, 6, 6]], "output": 0, "why": "Every pair has product 36."}
+ ],
+ "constraints": ["4 <= len(tiles) <= 10000", "1 <= tile <= 10000"],
+ "function": "tile_pair_margin",
+ "compare": "return",
+ "tests": [
+  {"args": [[1, 1, 2, 2]], "expected": 3, "visible": false},
+  {"args": [[9, 8, 7, 6]], "expected": 30, "visible": false},
+  {"args": [[12, 4, 2, 9]], "expected": 100, "visible": true},
+  {"args": [[7, 8, 9, 10]], "expected": 34, "visible": false},
+  {"args": [[6, 6, 6, 6, 6]], "expected": 0, "visible": true},
+  {"args": [[1, 10000, 10000, 3]], "expected": 99999997, "visible": false},
+  {"args": [[7821, 8576, 936, 5533, 5604]], "expected": 61894008, "visible": false},
+  {"args": [[8334, 4910, 1621, 6286, 3196, 984, 1576, 7299]], "expected": 59279082, "visible": false},
+  {"args": [[5357, 1236, 6631, 9272, 6572, 379, 6648, 2927, 3573, 8692, 5115, 8645]], "expected": 80123780, "visible": false},
+  {"args": [[3439, 156, 8235, 3366, 1205, 2742, 3224, 7441, 6961, 3790, 3521, 4523, 5450, 4166, 6641, 301, 6375, 5236, 2845]], "expected": 61229679, "visible": false},
+  {"args": [[805, 3633, 6824, 3246, 4282, 2612, 8786, 268, 2373, 1502, 8457, 7533, 6599, 276, 6758, 4094, 5247, 8865, 3935, 4498, 9670, 7801, 7453, 9180, 755, 268, 2052, 7715, 1785, 3450, 8625, 9928, 8460, 4904, 3287, 9067, 7084]], "expected": 95931936, "visible": false},
+  {"args": [[7634, 9769, 8917, 3338, 6152, 9226, 1833, 3246, 5338, 4154, 2060, 3978, 1482, 6234, 6435, 4510, 8873, 9223, 7377, 3914, 6642, 2656, 1049, 7052, 6959, 6056, 6163, 3249, 4524, 1382, 7122, 8791, 7340, 1736, 4297, 3607, 9699, 5537, 3818, 5551, 9592, 5051, 166, 2758, 8653, 7558, 7246, 229, 7027, 1667, 6571, 2848, 6201, 1206, 3591, 6859, 1126, 9205, 1234, 1929, 9043, 6598, 8565, 1134, 7580, 7042, 4939, 6812, 4431, 4217, 7080, 7312, 661, 7096, 9077, 7088, 2651, 9791, 4396, 4561, 9490, 424, 3434, 2258, 6374, 5754]], "expected": 95610265, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "With positive numbers, which pair gives the least product?",
+  "Track the two largest and two smallest entries.",
+  "Treat equal values at separate positions as separate entries. Subtract the product of the low pair from that of the high pair."
+ ],
+ "wrong": {"wrong_1.py": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-product-difference-between-two-pairs/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[12, 4, 2, 9]], 104, "bf5a908f55d24ab1"], "submit": [3, "wrong_answer", [[9, 8, 7, 6]], 36, "7656d3a86694e913"]}}
+}

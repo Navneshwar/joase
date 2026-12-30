@@ -1,0 +1,42 @@
+{
+ "id": "favourite-word-letter",
+ "title": "The Favourite Word",
+ "topic": "hashing",
+ "method": "counting",
+ "order": 137,
+ "difficulty": "easy",
+ "statement": "Find the word that appears most often in `text` and is not in the list `banned`. Upper and lower case do not matter, and only letters belong to words: every other character separates them. The banned words are in lower case. Return the word in lower case. There is always exactly one answer.",
+ "examples": [
+  {"input": ["Tea, please! The tea is hot, the milk is cold.", ["the", "is"]], "output": "tea", "why": "tea appears twice. the and is are banned."},
+  {"input": ["Go.go", []], "output": "go", "why": "The dot separates two words."}
+ ],
+ "constraints": ["1 <= len(text) <= 1000", "0 <= len(banned) <= 100"],
+ "function": "favourite_word_letter",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", []], "expected": "a", "visible": false},
+  {"args": ["Go.go", []], "expected": "go", "visible": true},
+  {"args": ["a b b", []], "expected": "b", "visible": false},
+  {"args": ["A,a,B", []], "expected": "a", "visible": false},
+  {"args": ["b b a", ["b"]], "expected": "a", "visible": false},
+  {"args": ["x y x!Y y;", []], "expected": "y", "visible": false},
+  {"args": ["one two two three three three", ["three"]], "expected": "two", "visible": false},
+  {"args": ["e! cd cd! e! cd Ab, e e! e;f! e AB;AB, e! Ab;", ["e"]], "expected": "ab", "visible": false},
+  {"args": ["Tea, please! The tea is hot, the milk is cold.", ["the", "is"]], "expected": "tea", "visible": true},
+  {"args": ["e cd, e! Ab! e f cd Ab e, Ab e, cd! cd;e! e, AB;e, AB, ", ["e"]], "expected": "ab", "visible": false},
+  {"args": ["cd;cd;e;f, e e! e e;e, e! AB! cd;AB cd, e, cd, Ab, e, Ab, Ab, cd, Ab! Ab e;", ["e"]], "expected": "ab", "visible": false},
+  {"args": ["e Ab, Ab;cd;cd! e;Ab;Ab! AB! e e;cd, e, Ab e! cd! e e Ab! cd;Ab;cd;AB! cd, e, cd e;e, f! Ab cd Ab! e e! cd! e, ", ["e"]], "expected": "ab", "visible": false},
+  {"args": ["cd, Ab! cd;cd, cd;Ab, cd! cd;cd, e Ab;e cd! Ab! e, Ab;cd! Ab;e! cd;cd, e;cd! Ab;Ab;cd e;Ab;e e, Ab;cd, Ab;e! Ab e Ab! Ab, e, Ab e;e! e;cd;cd;cd cd, cd, e, cd! e! e! Ab;Ab;Ab! e;e;Ab, e! AB, e Ab! Ab e cd;Ab, e! Ab cd! e! e Ab! Ab Ab cd f;e, cd! Ab, Ab, e;e e, cd! cd, cd;cd! e, e! Ab e, cd! e, e e;Ab;e! Ab cd! e! e;Ab, Ab! Ab! Ab! cd;cd, Ab;cd, Ab, Ab;cd e;e! Ab, cd, e cd! e;cd cd! e, e, cd;Ab cd;e, e;Ab, e Ab;cd Ab;cd, Ab, e! cd;Ab;cd e;cd, cd, e, cd! cd, Ab Ab Ab;e! cd;e;e cd;cd, Ab! Ab! e, Ab, e;AB! Ab, cd e! e, e Ab, e, cd, cd, e;e! e! cd, e;e, Ab Ab Ab cd, Ab cd cd cd;cd;Ab;Ab, Ab! cd! e, ", ["e"]], "expected": "ab", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Why is splitting at the spaces not enough?",
+  "Because of commas, dots and words like tea,tea.",
+  "Turn all characters that are no letters into spaces and write everything in lower case. Then split, leave out the banned words and count."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/most-common-word/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [6, "wrong_answer", ["b b a", ["b"]], "b", "385609c7bdd640ad"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["Go.go", []], "go.go", "44695eaa99ea173d"], "submit": [4, "wrong_answer", ["Go.go", []], "go.go", "9797fa21d6b185a6"]}}
+}

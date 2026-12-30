@@ -40,6 +40,7 @@ public class MainActivity extends Activity {
         + "font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'";
     private WebView web;
     private Model model;
+    private Update update;
     private TextToSpeech voice;
     private boolean canSpeak;
     private ValueCallback<Uri[]> chosen;
@@ -47,6 +48,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         model = new Model(getApplicationContext());
+        update = new Update(getApplicationContext());
         ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest r) { return serve(r); }
         });
@@ -133,6 +135,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String model() { return model.state(); }
         @JavascriptInterface public void fetchModel() { model.fetch(); }
         @JavascriptInterface public void dropModel() { model.drop(); }
+        @JavascriptInterface public void update() { update.begin(); }
+        @JavascriptInterface public String updateState() { return update.state(); }
         @JavascriptInterface public void ask(int id, String body) { model.ask(body, (ok, text) -> js("joaseAnswer(" + id + "," + ok + "," + JSONObject.quote(text) + ")")); }
 
         @JavascriptInterface public void save(String name, String type, String text) {

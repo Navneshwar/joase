@@ -1,0 +1,43 @@
+{
+ "id": "print-mobile-pattern",
+ "title": "Print Mobile Pattern",
+ "topic": "trees",
+ "method": "tree-depth-first",
+ "order": 107,
+ "difficulty": "medium",
+ "statement": "Encode a nonempty hanging mobile `root` as one string. Write each joint's integer label in decimal, followed by its left and right branch encodings in that order, each inside parentheses. Omit an absent right branch. For an absent left branch write () only if the right branch exists. Use no spaces.",
+ "examples": [
+  {"input": [[12, null, -5, 8]], "output": "12()(-5(8))", "why": "The missing left branch at 12 gives 12()(-5(8))."},
+  {"input": [[7, 0, -3]], "output": "7(0)(-3)", "why": "Both branches are leaves, giving 7(0)(-3)."}
+ ],
+ "constraints": ["1 to 10000 joints", "-1000 <= label <= 1000"],
+ "function": "print_mobile_pattern",
+ "compare": "return",
+ "tests": [
+  {"args": [[0]], "expected": "0", "visible": false},
+  {"args": [[1000]], "expected": "1000", "visible": false},
+  {"args": [[1, 1]], "expected": "1(1)", "visible": false},
+  {"args": [[-1000]], "expected": "-1000", "visible": false},
+  {"args": [[7, 0, -3]], "expected": "7(0)(-3)", "visible": true},
+  {"args": [[3, null, 3]], "expected": "3()(3)", "visible": false},
+  {"args": [[6, 5, null, 4]], "expected": "6(5(4))", "visible": false},
+  {"args": [[12, null, -5, 8]], "expected": "12()(-5(8))", "visible": true},
+  {"args": [[5, 2, 7, null, 3]], "expected": "5(2()(3))(7)", "visible": false},
+  {"args": [[353, -559, 146, 342, 13, 725]], "expected": "353(-559(342)(13))(146(725))", "visible": false},
+  {"args": [[895, -152, -857, -876, -624, -782, 276, -528, 74, -123, 113, 982, 65]], "expected": "895(-152(-876(-528)(74))(-624(-123)(113)))(-857(-782(982)(65))(276))", "visible": false},
+  {"args": [[-551, 418, 429, 168, 570, -139, 546, -3, -670, -747, 281, -988, 849, -61, -594, -641, -133, 571, -238, 558, -554, 535, -761]], "expected": "-551(418(168(-3(-641)(-133))(-670(571)(-238)))(570(-747(558)(-554))(281(535)(-761))))(429(-139(-988)(849))(546(-61)(-594)))", "visible": false},
+  {"args": [[-202, 815, 576, -375, 397, 211, -806, 387, 381, -518, -684, -380, -907, 968, 481, -519, -625, 937, -71, 402, -371, 531, -214, 67, -526, 711, -320, 919, 474, 478, -710, -63, 670, 391, 163, -928, 746, -139, 238, 815, 129, 716, -237, 634, -781, -342, -139, 822, 603, -992, 635]], "expected": "-202(815(-375(387(-519(-63)(670))(-625(391)(163)))(381(937(-928)(746))(-71(-139)(238))))(397(-518(402(815)(129))(-371(716)(-237)))(-684(531(634)(-781))(-214(-342)(-139)))))(576(211(-380(67(822)(603))(-526(-992)(635)))(-907(711)(-320)))(-806(968(919)(474))(481(478)(-710))))", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How would a reader tell an only-left child from an only-right child?",
+  "Print the parent before either branch.",
+  "Reserve an empty pair for a missing left child when a right child follows. Leaves need just their labels."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/construct-string-from-binary-tree/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[12, null, -5, 8]], "12(-5(8))", "83563e38f15db77b"], "submit": [10, "wrong_answer", [[3, null, 3]], "3(3)", "37fac52ee345661f"]}}
+}

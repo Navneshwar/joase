@@ -1,0 +1,41 @@
+{
+ "id": "parcel-handoff-desk",
+ "title": "Parcel Handoff Desk",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 108,
+ "difficulty": "easy",
+ "statement": "Each pair in `handoffs` gives a sending desk followed by a receiving desk. The pairs describe one directed chain of distinct desks with no cycle, but the pairs can arrive in any order. Return the name of its unique final desk.",
+ "examples": [
+  {"input": [[["Indigo", "Moss"], ["Ash", "Indigo"]]], "output": "Moss", "why": "Ash sends to Indigo, which sends to Moss."},
+  {"input": [[["West Wing", "East Wing"]]], "output": "East Wing", "why": "East Wing receives the only parcel handoff."}
+ ],
+ "constraints": ["1 to 100 pairs. Each desk name has 1 to 10 English letters or spaces. Names are case-sensitive."],
+ "function": "parcel_handoff_desk",
+ "compare": "return",
+ "tests": [
+  {"args": [[["Desk AA", "Desk AB"]]], "expected": "Desk AB", "visible": false},
+  {"args": [[["West Wing", "East Wing"]]], "expected": "East Wing", "visible": true},
+  {"args": [[["Indigo", "Moss"], ["Ash", "Indigo"]]], "expected": "Moss", "visible": true},
+  {"args": [[["Desk AB", "Desk AC"], ["Desk AA", "Desk AB"]]], "expected": "Desk AC", "visible": false},
+  {"args": [[["Desk AC", "Desk AD"], ["Desk AA", "Desk AB"], ["Desk AB", "Desk AC"]]], "expected": "Desk AD", "visible": false},
+  {"args": [[["Desk AB", "Desk AC"], ["Desk AD", "Desk AE"], ["Desk AC", "Desk AD"], ["Desk AA", "Desk AB"]]], "expected": "Desk AE", "visible": false},
+  {"args": [[["Desk AD", "Desk AE"], ["Desk AA", "Desk AB"], ["Desk AB", "Desk AC"], ["Desk AE", "Desk AF"], ["Desk AC", "Desk AD"]]], "expected": "Desk AF", "visible": false},
+  {"args": [[["Desk AA", "Desk AB"], ["Desk AC", "Desk AD"], ["Desk AF", "Desk AG"], ["Desk AB", "Desk AC"], ["Desk AD", "Desk AE"], ["Desk AE", "Desk AF"]]], "expected": "Desk AG", "visible": false},
+  {"args": [[["Desk AH", "Desk AI"], ["Desk AD", "Desk AE"], ["Desk AC", "Desk AD"], ["Desk AG", "Desk AH"], ["Desk AE", "Desk AF"], ["Desk AA", "Desk AB"], ["Desk AF", "Desk AG"], ["Desk AB", "Desk AC"]]], "expected": "Desk AI", "visible": false},
+  {"args": [[["Desk AG", "Desk AH"], ["Desk AI", "Desk AJ"], ["Desk AE", "Desk AF"], ["Desk AJ", "Desk AK"], ["Desk AD", "Desk AE"], ["Desk AC", "Desk AD"], ["Desk AB", "Desk AC"], ["Desk AH", "Desk AI"], ["Desk AA", "Desk AB"], ["Desk AF", "Desk AG"]]], "expected": "Desk AK", "visible": false},
+  {"args": [[["Desk AK", "Desk AL"], ["Desk AH", "Desk AI"], ["Desk AN", "Desk AO"], ["Desk AX", "Desk AY"], ["Desk AB", "Desk AC"], ["Desk AS", "Desk AT"], ["Desk AF", "Desk AG"], ["Desk AI", "Desk AJ"], ["Desk AG", "Desk AH"], ["Desk AC", "Desk AD"], ["Desk AE", "Desk AF"], ["Desk AM", "Desk AN"], ["Desk AQ", "Desk AR"], ["Desk AA", "Desk AB"], ["Desk AL", "Desk AM"], ["Desk AV", "Desk AW"], ["Desk AT", "Desk AU"], ["Desk AR", "Desk AS"], ["Desk AJ", "Desk AK"], ["Desk AD", "Desk AE"], ["Desk AY", "Desk AZ"], ["Desk AO", "Desk AP"], ["Desk AW", "Desk AX"], ["Desk AU", "Desk AV"], ["Desk AP", "Desk AQ"]]], "expected": "Desk AZ", "visible": false},
+  {"args": [[["Desk DE", "Desk DF"], ["Desk CG", "Desk CH"], ["Desk AN", "Desk AO"], ["Desk CM", "Desk CN"], ["Desk AZ", "Desk BA"], ["Desk DN", "Desk DO"], ["Desk DL", "Desk DM"], ["Desk AB", "Desk AC"], ["Desk DH", "Desk DI"], ["Desk BE", "Desk BF"], ["Desk BU", "Desk BV"], ["Desk DJ", "Desk DK"], ["Desk DT", "Desk DU"], ["Desk BF", "Desk BG"], ["Desk BB", "Desk BC"], ["Desk DR", "Desk DS"], ["Desk CK", "Desk CL"], ["Desk AG", "Desk AH"], ["Desk DI", "Desk DJ"], ["Desk DA", "Desk DB"], ["Desk CX", "Desk CY"], ["Desk AP", "Desk AQ"], ["Desk AK", "Desk AL"], ["Desk CA", "Desk CB"], ["Desk BJ", "Desk BK"], ["Desk CZ", "Desk DA"], ["Desk DC", "Desk DD"], ["Desk CW", "Desk CX"], ["Desk CP", "Desk CQ"], ["Desk AH", "Desk AI"], ["Desk AV", "Desk AW"], ["Desk CT", "Desk CU"], ["Desk BG", "Desk BH"], ["Desk DU", "Desk DV"], ["Desk AY", "Desk AZ"], ["Desk BN", "Desk BO"], ["Desk AJ", "Desk AK"], ["Desk CN", "Desk CO"], ["Desk CH", "Desk CI"], ["Desk BW", "Desk BX"], ["Desk BQ", "Desk BR"], ["Desk BM", "Desk BN"], ["Desk AA", "Desk AB"], ["Desk AU", "Desk AV"], ["Desk DQ", "Desk DR"], ["Desk CU", "Desk CV"], ["Desk CQ", "Desk CR"], ["Desk DO", "Desk DP"], ["Desk BZ", "Desk CA"], ["Desk AR", "Desk AS"], ["Desk BT", "Desk BU"], ["Desk AF", "Desk AG"], ["Desk BK", "Desk BL"], ["Desk DK", "Desk DL"], ["Desk BD", "Desk BE"], ["Desk CO", "Desk CP"], ["Desk BP", "Desk BQ"], ["Desk CE", "Desk CF"], ["Desk AC", "Desk AD"], ["Desk DB", "Desk DC"], ["Desk CV", "Desk CW"], ["Desk BV", "Desk BW"], ["Desk BS", "Desk BT"], ["Desk DF", "Desk DG"], ["Desk BR", "Desk BS"], ["Desk AS", "Desk AT"], ["Desk BI", "Desk BJ"], ["Desk CD", "Desk CE"], ["Desk AW", "Desk AX"], ["Desk CJ", "Desk CK"], ["Desk AI", "Desk AJ"], ["Desk BO", "Desk BP"], ["Desk DM", "Desk DN"], ["Desk DS", "Desk DT"], ["Desk AL", "Desk AM"], ["Desk BC", "Desk BD"], ["Desk CC", "Desk CD"], ["Desk AQ", "Desk AR"], ["Desk CY", "Desk CZ"], ["Desk DD", "Desk DE"], ["Desk BY", "Desk BZ"], ["Desk AX", "Desk AY"], ["Desk CF", "Desk CG"], ["Desk BA", "Desk BB"], ["Desk CI", "Desk CJ"], ["Desk AM", "Desk AN"], ["Desk AE", "Desk AF"], ["Desk AD", "Desk AE"], ["Desk CB", "Desk CC"], ["Desk DG", "Desk DH"], ["Desk CR", "Desk CS"], ["Desk BL", "Desk BM"], ["Desk CS", "Desk CT"], ["Desk CL", "Desk CM"], ["Desk DV", "Desk DW"], ["Desk BX", "Desk BY"], ["Desk DP", "Desk DQ"], ["Desk AT", "Desk AU"], ["Desk AO", "Desk AP"], ["Desk BH", "Desk BI"]]], "expected": "Desk DW", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "What role never appears beside the last desk's name?",
+  "Collect the sending desks in a set.",
+  "Check each receiver against the set. Only the final receiver never sends the parcel onward."
+ ],
+ "wrong": {"wrong_1.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/destination-city/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[["West Wing", "East Wing"]]], "West Wing", "0709e88a2b8e9e36"], "submit": [0, "wrong_answer", [[["Desk AA", "Desk AB"]]], "Desk AA", "9fe06f96ea0da6bc"]}}
+}

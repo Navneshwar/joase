@@ -1,0 +1,42 @@
+{
+ "id": "times-minus-plus",
+ "title": "Times Minus Plus",
+ "topic": "others",
+ "method": "simulation",
+ "order": 118,
+ "difficulty": "easy",
+ "statement": "Multiply all digits of the positive number `n`. Also add up all its digits. Return the product minus the sum.",
+ "examples": [
+  {"input": [352], "output": 20, "why": "30 - 10 = 20."},
+  {"input": [70], "output": -7, "why": "0 - 7 = -7."}
+ ],
+ "constraints": ["1 <= n <= 100000"],
+ "function": "times_minus_plus",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": 0, "visible": false},
+  {"args": [9], "expected": 0, "visible": false},
+  {"args": [70], "expected": -7, "visible": true},
+  {"args": [10], "expected": -1, "visible": false},
+  {"args": [11], "expected": -1, "visible": false},
+  {"args": [99], "expected": 63, "visible": false},
+  {"args": [352], "expected": 20, "visible": true},
+  {"args": [123], "expected": 0, "visible": false},
+  {"args": [122], "expected": -1, "visible": false},
+  {"args": [4021], "expected": -7, "visible": false},
+  {"args": [99999], "expected": 59004, "visible": false},
+  {"args": [57037], "expected": -22, "visible": false},
+  {"args": [100000], "expected": -1, "visible": false}
+ ],
+ "time": "O(log n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_start"],
+ "hints": [
+  "With which value must a product start?",
+  "With 1, because 0 would stay 0 for ever.",
+  "Take the digits off with divmod(n, 10). Multiply each one into the product and add it to the sum. Return the difference."
+ ],
+ "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [352], -10, "45538223dcb3049f"], "submit": [5, "wrong_answer", [1], -1, "220460146fc8a7c3"]}, "wrong_2.py": {"run": [0, "wrong_answer", [70], 7, "2095b0511cbc3f98"], "submit": [3, "wrong_answer", [70], 7, "7853613dbfd66dca"]}}
+}

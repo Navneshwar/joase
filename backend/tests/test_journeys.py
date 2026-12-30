@@ -235,7 +235,8 @@ def test_report_grows_with_the_learner(client):  # noqa: F811
     easy = [p for p in client.app.state.catalog.problems.values() if p["difficulty"] == "easy" and not p.get("tables") and p.get("asked")]
     seen = Counter()
     chosen = [p for p in easy if not seen.update([p["topic"]]) and seen[p["topic"]] <= 2]
-    chosen = [p for p in chosen if seen[p["topic"]] >= 2][:12]
+    # Two each from six topics, whatever the order of the questions is.
+    chosen = sorted((p for p in chosen if seen[p["topic"]] >= 2), key=lambda p: p["topic"])[:12]
     now = datetime.now().astimezone().isoformat()
     with client.app.state.store.connect() as db:
         for p in chosen:

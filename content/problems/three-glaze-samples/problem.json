@@ -1,0 +1,42 @@
+{
+ "id": "three-glaze-samples",
+ "title": "Three Glaze Samples",
+ "topic": "others",
+ "method": "simulation",
+ "order": 110,
+ "difficulty": "easy",
+ "statement": "A potter set out glaze samples with integer shades `shades`. Count triples of positions i < j < k for which the absolute shade differences of (i,j), (j,k) and (i,k) are at most `a`, `b` and `c`, respectively. Equal shades at different positions count separately. Return 0 if none qualify.",
+ "examples": [
+  {"input": [[8, 11, 9, 15], 3, 2, 1], "output": 1, "why": "Only 8, 11, 9 meets all three limits."},
+  {"input": [[7, 7, 7, 7], 0, 0, 0], "output": 4, "why": "Every choice of three positions works, giving four triples."}
+ ],
+ "constraints": ["3 <= len(shades) <= 100", "All shades and limits are integers from 0 to 1000."],
+ "function": "three_glaze_samples",
+ "compare": "return",
+ "tests": [
+  {"args": [[0, 0, 0], 0, 0, 0], "expected": 1, "visible": false},
+  {"args": [[1, 2, 3], 1, 1, 1], "expected": 0, "visible": false},
+  {"args": [[5, 3, 1], 2, 2, 4], "expected": 1, "visible": false},
+  {"args": [[7, 7, 7, 7], 0, 0, 0], "expected": 4, "visible": true},
+  {"args": [[8, 11, 9, 15], 3, 2, 1], "expected": 1, "visible": true},
+  {"args": [[0, 13, 14, 13], 4, 2, 4], "expected": 1, "visible": false},
+  {"args": [[7, 11, 2, 0, 9, 16], 6, 3, 6], "expected": 1, "visible": false},
+  {"args": [[1000, 0, 1000], 1000, 1000, 0], "expected": 1, "visible": false},
+  {"args": [[16, 9, 13, 12, 14, 17, 19, 9, 16], 9, 4, 2], "expected": 15, "visible": false},
+  {"args": [[17, 0, 9, 5, 16, 5, 11, 10, 16, 1, 10, 2, 6, 20, 2], 15, 7, 1], "expected": 36, "visible": false},
+  {"args": [[16, 3, 6, 15, 16, 5, 20, 11, 12, 12, 4, 3, 7, 12, 8, 3, 12, 14, 13, 11, 1, 6, 1, 9], 24, 12, 3], "expected": 629, "visible": false},
+  {"args": [[20, 18, 9, 7, 10, 14, 13, 3, 19, 7, 17, 5, 5, 2, 19, 16, 11, 16, 5, 14, 16, 8, 6, 17, 16, 3, 3, 18, 10, 12, 6, 10], 32, 16, 4], "expected": 2093, "visible": false},
+  {"args": [[2, 16, 7, 16, 8, 19, 6, 11, 8, 17, 4, 1, 9, 10, 4, 11, 5, 3, 6, 8, 13, 8, 4, 19, 5, 14, 5, 16, 19, 5, 13, 7, 17, 15, 6, 7, 16, 2, 4, 12, 15, 10, 12, 1, 9, 12, 12], 47, 23, 5], "expected": 8389, "visible": false}
+ ],
+ "time": "O(n³)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Does swapping two samples preserve their roles?",
+  "Choose a middle position, then one position on either side.",
+  "Reject left samples that miss the first limit. For every remaining pair check the two differences involving the right sample."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-good-triplets/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[7, 7, 7, 7], 0, 0, 0], 0, "026f44eb2e9ba3f2"], "submit": [3, "wrong_answer", [[0, 0, 0], 0, 0, 0], 0, "e051b8ad8dfcb2e7"]}}
+}

@@ -1,0 +1,42 @@
+{
+ "id": "secret-letter-number",
+ "title": "The Secret Number of a Word",
+ "topic": "others",
+ "method": "simulation",
+ "order": 150,
+ "difficulty": "easy",
+ "statement": "Replace each letter of `text` by its place in the alphabet: a is 1, b is 2 and z is 26. Write these numbers one after the other as one long number. Then replace the number by the sum of its digits, `k` times in total. Return the result.",
+ "examples": [
+  {"input": ["tea", 1], "output": 8, "why": "20, 5 and 1 give the digits 2 0 5 1."},
+  {"input": ["zoo", 2], "output": 2, "why": "26, 15, 15 give 20 first and then 2."}
+ ],
+ "constraints": ["1 <= len(text) <= 100, only lower-case letters", "1 <= k <= 10"],
+ "function": "secret_letter_number",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", 1], "expected": 1, "visible": false},
+  {"args": ["z", 1], "expected": 8, "visible": false},
+  {"args": ["z", 2], "expected": 8, "visible": false},
+  {"args": ["j", 5], "expected": 1, "visible": false},
+  {"args": ["tea", 1], "expected": 8, "visible": true},
+  {"args": ["zoo", 2], "expected": 2, "visible": true},
+  {"args": ["abc", 1], "expected": 6, "visible": false},
+  {"args": ["zzz", 3], "expected": 6, "visible": false},
+  {"args": ["zna", 4], "expected": 5, "visible": false},
+  {"args": ["mdgsnz", 1], "expected": 38, "visible": false},
+  {"args": ["vozscaluzipz", 4], "expected": 7, "visible": false},
+  {"args": ["zyqjjgndrkmeufqwoutcmwtrhxcdraqrrxwrvcwk", 4], "expected": 1, "visible": false},
+  {"args": ["mmnptveguraatymthtdwduacuwxppdinnxjlpkodozvsbesuxoarftaketycfgyjhrysfzjoedijzwqtepjjkrbtutgyppsxcyke", 3], "expected": 2, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "The letter t is 20. What does it add to the first digit sum?",
+  "2 + 0, because the number is written as digits.",
+  "Turn every letter into its number and join them as text. Then repeat k times: add the digits and turn the sum into text again."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-digits-of-string-after-convert/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["tea", 1], 2051, "16d854e2f59a343b"], "submit": [7, "wrong_answer", ["z", 1], 26, "6eaac213f1e7842b"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["tea", 1], 14, "4a7b527aa20de0e0"], "submit": [0, "wrong_answer", ["a", 1], 0, "2096a1bb8a3b3c85"]}, "wrong_3.py": {"run": [0, "wrong_answer", ["tea", 1], 26, "95c48b94d5ecd1df"], "submit": [9, "wrong_answer", ["z", 1], 26, "5bd01351ebf7d691"]}}
+}

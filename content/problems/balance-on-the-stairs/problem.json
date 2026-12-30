@@ -1,0 +1,42 @@
+{
+ "id": "balance-on-the-stairs",
+ "title": "The Balance Step",
+ "topic": "binary-search",
+ "method": "search-the-answer",
+ "order": 108,
+ "difficulty": "easy",
+ "statement": "A staircase has the steps 1 to `n`. Find the step `x` for which the sum of all steps from 1 to x equals the sum of all steps from x to n. Both sums contain x. Return x, or -1 if there is no such step.",
+ "examples": [
+  {"input": [49], "output": 35, "why": "1 to 35 and 35 to 49 both give 630."},
+  {"input": [5], "output": -1, "why": "The total 15 is no square."}
+ ],
+ "constraints": ["1 <= n <= 1000"],
+ "function": "balance_on_the_stairs",
+ "compare": "return",
+ "tests": [
+  {"args": [5], "expected": -1, "visible": true},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": -1, "visible": false},
+  {"args": [3], "expected": -1, "visible": false},
+  {"args": [4], "expected": -1, "visible": false},
+  {"args": [7], "expected": -1, "visible": false},
+  {"args": [8], "expected": 6, "visible": false},
+  {"args": [9], "expected": -1, "visible": false},
+  {"args": [49], "expected": 35, "visible": true},
+  {"args": [48], "expected": -1, "visible": false},
+  {"args": [50], "expected": -1, "visible": false},
+  {"args": [288], "expected": 204, "visible": false},
+  {"args": [1000], "expected": -1, "visible": false}
+ ],
+ "time": "O(log n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "Write both sums with the formula k * (k + 1) / 2. What is left?",
+  "x * x must be n * (n + 1) / 2.",
+  "Work out the total of 1 to n. Look for a whole number whose square is this total, by trying or with a binary search. If there is none, return -1."
+ ],
+ "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-pivot-integer/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5], 4, "5bd8ecd0c20f4ce2"], "submit": [4, "wrong_answer", [5], 4, "d872e20ff1892420"]}, "wrong_2.py": {"run": [1, "wrong_answer", [49], -1, "48a167ed1a06b808"], "submit": [8, "wrong_answer", [1], -1, "8ea1ae19e871f9c9"]}}
+}

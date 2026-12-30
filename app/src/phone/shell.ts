@@ -10,6 +10,8 @@ interface Shell {
   speak(text: string): void
   hush(): void
   color(back: string, bar: string): void
+  update(): void
+  updateState(): string
 }
 declare global { interface Window { JoaseShell?: Shell; joaseAnswer?: (id: number, ok: boolean, text: string) => void } }
 

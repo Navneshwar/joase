@@ -1,0 +1,42 @@
+{
+ "id": "left-right-dance",
+ "title": "The Left and Right Dance",
+ "topic": "greedy",
+ "method": "sort-then-pick",
+ "order": 105,
+ "difficulty": "easy",
+ "statement": "A dance is a text of `L` and `R` steps, with equally many of both. Cut it into as many parts as possible so that every part has as many `L` as `R`. Return the number of parts.",
+ "examples": [
+  {"input": ["LLRRRL"], "output": 2, "why": "LLRR and RL."},
+  {"input": ["LLLRRR"], "output": 1, "why": "The sum is 0 only at the end."}
+ ],
+ "constraints": ["2 <= len(steps) <= 1000"],
+ "function": "left_right_dance",
+ "compare": "return",
+ "tests": [
+  {"args": ["LR"], "expected": 1, "visible": false},
+  {"args": ["RL"], "expected": 1, "visible": false},
+  {"args": ["LRLR"], "expected": 2, "visible": false},
+  {"args": ["RLLR"], "expected": 2, "visible": false},
+  {"args": ["LLRRRL"], "expected": 2, "visible": true},
+  {"args": ["LLLRRR"], "expected": 1, "visible": true},
+  {"args": ["LLRLRR"], "expected": 1, "visible": false},
+  {"args": ["RLLRRLRL"], "expected": 4, "visible": false},
+  {"args": ["RLLRRLRRLRLL"], "expected": 4, "visible": false},
+  {"args": ["LLLLRRRRLLRLRRRLLR"], "expected": 4, "visible": false},
+  {"args": ["RLRRLLRLRLLRRRRRLRLLRLLRRRLLLL"], "expected": 6, "visible": false},
+  {"args": ["LLRRRRLRRRLLRLRRRRRRRLLLLRRLLRLRLRLLLLLLLLRLLRRLLRLRRRLLRLRLRLLLRRRRRRRRLLLLRLRRRLLLLLLRRR"], "expected": 8, "visible": false},
+  {"args": ["LLLRLLRRRLRRRLRLRRRLLRLRRRLLRLRRLLLLLLLRLLLRRLLRRLRLLRLLLLLLRLRLLLLRRLRRRLRRRLRRLLLRRRRLRRLRRRLLRLLRRLRRRLRLLLRLRLLLLLRLRRRRLLRLRLRLRRRLLLRRLLRLLRLRLLRRRRLLLRRRRLRLLLRRLLRLLLLRLRLLLLLRRRLRLLRLLLRLLLRRLLLRRLLRRLRLRLLLLLLLRLLLLRLRRLRLLRLRRRRLRRRRLLLLLLRRRLRLLRRRRRLRRLLRRRRRLLLRRLLRLRRRLRLLLRLRLLLLRRRLLRRLRRRLLRLRLLRRLLRLLLRLRRRRRLLLRLLRRRLLRRRLRRRRLRLLLLLRLLLLLRRLRLLLRRLRRLRRRRLRLLLRRRRLLRLLRLLRLLRLRRRRLLRLLRLLLLRLLRRLLLLRRRLLRLLRRLRLRLLRRRLLRRLRLRRRLLLRRRLLLRRLLLRRRRLRRRLRLLLLRLRRRRRLLLRRLRRRLRRLRRRLLLLRLRRLLLRLRLRRRLLLRRLRRLRRRLRRLLRRRRLLLRRRRRLLRRRLLLRRRRLRRLLLLLRRLLLRRRRRRLRLRRRLRRRLRRLRRLRRLLLLRRLRRLLRLLLLLRRRRLLRRLLRRLRLLLRLRRLRRLLLLRLRRRRRLLRRRLLRLRLRRLRRRRLRLRRRLLRLRLRLLLLRRRLRRLRLRRRRRLLLLLLRLLRRRLLLRRRLLLLRRRLLRLLRRRLRLRRLRRLRRLLLRRLRRLLLRLRLLLLRRLRLRRLLRRRLLRRLLRRLLLLLRLLLRRLRRRLRLRLRLRRRRRLRLLRRLLRLLRLLLLLRLRLLRRRLLLRLRLLLRRLLRRRLLLLRLLRLRRRRRRRLLLRRRLRLLRRRLRRRLLRLLRRRRLLRLRLRLLLRLRLLRRRRRRRLLLLRRRRRLLLRRLRLLRRRLRLLLLLRRLLLRLRLLRRLRLLLLLLRLLLLRLRRLRRRRRLLLRRLRRRRLLRLRLLLLRRR"], "expected": 42, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "When can you cut?",
+  "Whenever both steps appeared equally often so far.",
+  "Count L as +1 and R as -1. Each time the sum is 0, a part can end. Cutting early never hurts, because the rest is balanced again."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/split-a-string-in-balanced-strings/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", ["LRLR"], 3, "3976a6a8ee0b5552"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["LLRRRL"], 5, "11a2695d8b81283e"], "submit": [1, "wrong_answer", ["LR"], 2, "7da6556512ce84bf"]}}
+}

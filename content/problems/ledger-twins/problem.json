@@ -1,0 +1,42 @@
+{
+ "id": "ledger-twins",
+ "title": "Twins in the Ledger",
+ "topic": "arrays",
+ "method": "rewrite-in-place",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "A clerk makes one pass through the nonnegative entries in `ledger`. Visit adjacent pairs from left to right, including overlapping pairs. If the two current entries match, double the left one and set the right one to zero. After the entire pass, move all zeros to the end, preserving the order of the other entries. Return the resulting list.",
+ "examples": [
+  {"input": [[0, 7, 7, 14]], "output": [14, 14, 0, 0], "why": "The sevens merge. The resulting 14 stays separate from the last 14."},
+  {"input": [[3, 3, 3]], "output": [6, 3, 0], "why": "Only the first two threes merge."}
+ ],
+ "constraints": ["2 <= len(ledger) <= 1000", "0 <= entry <= 1000"],
+ "function": "ledger_twins",
+ "compare": "return",
+ "tests": [
+  {"args": [[0, 0]], "expected": [0, 0], "visible": false},
+  {"args": [[1, 0]], "expected": [1, 0], "visible": false},
+  {"args": [[0, 6]], "expected": [6, 0], "visible": false},
+  {"args": [[3, 3, 3]], "expected": [6, 3, 0], "visible": true},
+  {"args": [[4, 0, 4]], "expected": [4, 4, 0], "visible": false},
+  {"args": [[1000, 1000]], "expected": [2000, 0], "visible": false},
+  {"args": [[8, 8, 8, 8]], "expected": [16, 16, 0, 0], "visible": false},
+  {"args": [[0, 7, 7, 14]], "expected": [14, 14, 0, 0], "visible": true},
+  {"args": [[1, 0, 4, 3, 4, 0]], "expected": [1, 4, 3, 4, 0, 0], "visible": false},
+  {"args": [[1, 1, 4, 0, 4, 4, 1, 2, 2]], "expected": [2, 4, 8, 1, 4, 0, 0, 0, 0], "visible": false},
+  {"args": [[0, 2, 3, 1, 4, 4, 4, 2, 3, 3, 0, 3, 2, 3]], "expected": [2, 3, 1, 8, 4, 2, 6, 3, 2, 3, 0, 0, 0, 0], "visible": false},
+  {"args": [[3, 2, 4, 0, 2, 1, 1, 0, 0, 3, 1, 4, 2, 0, 4, 3, 2, 4, 0, 0, 0]], "expected": [3, 2, 4, 2, 2, 3, 1, 4, 2, 4, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0], "visible": false},
+  {"args": [[3, 4, 3, 4, 0, 3, 2, 2, 0, 2, 4, 3, 2, 2, 1, 0, 1, 2, 1, 3, 3, 4, 4, 0, 2, 1, 2, 1, 2, 3, 2, 3, 3, 2, 2, 0, 3, 4, 4, 1, 0, 0, 4, 0, 2, 3, 2, 2, 2, 1, 4, 2, 1, 1, 3, 0]], "expected": [3, 4, 3, 4, 3, 4, 2, 4, 3, 4, 1, 1, 2, 1, 6, 8, 2, 1, 2, 1, 2, 3, 2, 6, 4, 3, 8, 1, 4, 2, 3, 4, 2, 1, 4, 2, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_loop"],
+ "hints": [
+  "When do the zeros move?",
+  "Handle the pair updates before compacting the list.",
+  "Scan once more to write each nonzero value into the next free slot. Fill the remaining slots with zeros."
+ ],
+ "wrong": {"wrong_1.py": "wrong_loop"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/apply-operations-to-an-array/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[0, 7, 7, 14]], [7, 7, 14, 0], "56527bd9f0a64264"], "submit": [9, "wrong_answer", [[0, 7, 7, 14]], [7, 7, 14, 0], "0c40963c66338017"]}}
+}

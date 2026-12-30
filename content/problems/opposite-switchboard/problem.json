@@ -1,0 +1,42 @@
+{
+ "id": "opposite-switchboard",
+ "title": "The Opposite Switchboard",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 103,
+ "difficulty": "easy",
+ "statement": "Write the positive `number` in binary, without zeros in front. Turn every 0 into 1 and every 1 into 0. Return the result as a normal number.",
+ "examples": [
+  {"input": [10], "output": 5, "why": "1010 becomes 0101."},
+  {"input": [7], "output": 0, "why": "111 becomes 000."}
+ ],
+ "constraints": ["1 <= number < 2147483648"],
+ "function": "opposite_switchboard",
+ "compare": "return",
+ "tests": [
+  {"args": [7], "expected": 0, "visible": true},
+  {"args": [1], "expected": 0, "visible": false},
+  {"args": [2], "expected": 1, "visible": false},
+  {"args": [3], "expected": 0, "visible": false},
+  {"args": [4], "expected": 3, "visible": false},
+  {"args": [5], "expected": 2, "visible": false},
+  {"args": [8], "expected": 7, "visible": false},
+  {"args": [10], "expected": 5, "visible": true},
+  {"args": [100], "expected": 27, "visible": false},
+  {"args": [4961], "expected": 3230, "visible": false},
+  {"args": [159820142], "expected": 108615313, "visible": false},
+  {"args": [2147483647], "expected": 0, "visible": false},
+  {"args": [1073741824], "expected": 1073741823, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "python_slip"],
+ "hints": [
+  "Which operation turns a bit round?",
+  "XOR with 1.",
+  "Build a number that has only 1s and is as long as the given one: (1 << length) - 1. XOR with it turns every bit round. Without the mask, Python would also turn the endless zeros in front."
+ ],
+ "wrong": {"wrong_1.py": "python_slip", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-complement/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [7], -8, "4079d849afb710c1"], "submit": [0, "wrong_answer", [7], -8, "faa4da3df03c7e60"]}, "wrong_2.py": {"run": [0, "wrong_answer", [7], 8, "3808986fa33082e8"], "submit": [0, "wrong_answer", [7], 8, "7dd59c9d957e1371"]}}
+}

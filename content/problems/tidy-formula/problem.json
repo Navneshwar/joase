@@ -1,0 +1,51 @@
+{
+ "id": "tidy-formula",
+ "title": "Tidy the Formula",
+ "topic": "stack",
+ "method": "matching-stack",
+ "order": 123,
+ "difficulty": "hard",
+ "statement": "A formula has capital letters, the signs `+`, `-`, `*`, `/` and brackets. `*` and `/` bind stronger than `+` and `-`, and signs of equal strength are worked out from left to right. Remove every pair of brackets that is not needed. A pair is needed if removing it changes the order of work, except in these two cases, where it can go: after a `+` around a part with only `+` and `-` outside of inner brackets, and after a `*` around a part with only `*` and `/` outside of inner brackets. So `A+(B-C)` becomes `A+B-C`, while `A-(B-C)` stays. Return the short formula.",
+ "examples": [
+  {"input": ["((A+B)*(C))"], "output": "(A+B)*C", "why": "The outer pair and the pair around C can go."},
+  {"input": ["A-(B-(C*D))"], "output": "A-(B-C*D)", "why": "The outer brackets change the result, the inner ones do not."},
+  {"input": ["(A*B)+(C/D)"], "output": "A*B+C/D", "why": "* and / are done first anyway."}
+ ],
+ "constraints": ["1 <= len(text) <= 10000", "The formula is always correct"],
+ "function": "tidy_formula",
+ "compare": "return",
+ "tests": [
+  {"args": ["A"], "expected": "A", "visible": false},
+  {"args": ["E"], "expected": "E", "visible": false},
+  {"args": ["B"], "expected": "B", "visible": false},
+  {"args": ["((A))"], "expected": "A", "visible": false},
+  {"args": ["A+(B+C)"], "expected": "A+B+C", "visible": false},
+  {"args": ["A/(B*C)"], "expected": "A/(B*C)", "visible": false},
+  {"args": ["A*(B/C)"], "expected": "A*B/C", "visible": false},
+  {"args": ["(A-B)-C"], "expected": "A-B-C", "visible": false},
+  {"args": ["A-(B+C)*D"], "expected": "A-(B+C)*D", "visible": false},
+  {"args": ["C+(E-(H))"], "expected": "C+E-H", "visible": false},
+  {"args": ["((A+B)*(C))"], "expected": "(A+B)*C", "visible": true},
+  {"args": ["A-(B-(C*D))"], "expected": "A-(B-C*D)", "visible": true},
+  {"args": ["(A*B)+(C/D)"], "expected": "A*B+C/D", "visible": true},
+  {"args": ["(A+B)/(C-D)"], "expected": "(A+B)/(C-D)", "visible": false},
+  {"args": ["(B/F)*(F-(H))"], "expected": "B/F*(F-H)", "visible": false},
+  {"args": ["((C-(H))/(B-G))"], "expected": "(C-H)/(B-G)", "visible": false},
+  {"args": ["((A-F)*(C+F))+A+G+(C+(B))"], "expected": "(A-F)*(C+F)+A+G+C+B", "visible": false},
+  {"args": ["A/(((C+(C))/F*G)+((G)+(G+H)))-D"], "expected": "A/((C+C)/F*G+G+G+H)-D", "visible": false},
+  {"args": ["(((((G)+E)+F/F)*D/(H/(F)))+((G/E)+(D))+((A)/H/(C/G)))"], "expected": "(G+E+F/F)*D/(H/F)+G/E+D+A/H/(C/G)", "visible": false},
+  {"args": ["((C+((C/(C)/B)*(H-(F/H))))-(H-((C)/G)/(A/(A))*F*((E)*G)/((D)+B+G)))"], "expected": "C+C/C/B*(H-F/H)-(H-C/G/(A/A)*F*E*G/(D+B+G))", "visible": false}
+ ],
+ "time": "O(n) steps on the stacks",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which two signs around a bracket decide if it is needed?",
+  "Compare the weakest sign inside with the signs directly before and after it.",
+  "Work the formula out as usual with a stack of parts and a stack of signs. For each part remember the weakest sign in it. When you join two parts, add brackets only if a part is weaker than the sign, or equally weak on the right side of a - or /."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": null,
+ "also": "tidy-formula",
+ "signs": {"wrong_1.py": {"run": [2, "wrong_answer", ["A-(B-(C*D))"], "A-B-C*D", "d2ee97bdeff40815"], "submit": [16, "wrong_answer", ["A/(B*C)"], "A/B*C", "f4799d31198edd26"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["((A+B)*(C))"], "A+B*C", "5cc6581aa1edeaa5"], "submit": [9, "wrong_answer", ["A/(B*C)"], "A/B*C", "8fa3a5932bb2c42e"]}}
+}

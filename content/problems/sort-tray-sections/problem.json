@@ -1,0 +1,43 @@
+{
+ "id": "sort-tray-sections",
+ "title": "Sort Tray Sections",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 114,
+ "difficulty": "medium",
+ "statement": "A tray holds `tiles`, a permutation of the integers from 0 through len(tiles)-1. Cut the row into nonempty contiguous sections covering every tile. Sort each section in ascending order, then join the sections in their original order. Return the largest number of sections that can produce a fully sorted row.",
+ "examples": [
+  {"input": [[2, 0, 1, 4, 3, 5]], "output": 3, "why": "The sections [2,0,1], [4,3] and [5] can each be sorted independently."},
+  {"input": [[1, 3, 0, 2]], "output": 1, "why": "Every proper prefix contains a tile that belongs farther right."}
+ ],
+ "constraints": ["1 <= len(tiles) <= 10"],
+ "function": "sort_tray_sections",
+ "compare": "return",
+ "tests": [
+  {"args": [[0]], "expected": 1, "visible": false},
+  {"args": [[0, 1]], "expected": 2, "visible": false},
+  {"args": [[1, 0]], "expected": 1, "visible": false},
+  {"args": [[0, 2, 1]], "expected": 2, "visible": false},
+  {"args": [[2, 1, 0]], "expected": 1, "visible": false},
+  {"args": [[1, 3, 0, 2]], "expected": 1, "visible": true},
+  {"args": [[1, 0, 3, 2]], "expected": 2, "visible": false},
+  {"args": [[1, 4, 2, 3, 0]], "expected": 1, "visible": false},
+  {"args": [[2, 0, 1, 4, 3, 5]], "expected": 3, "visible": true},
+  {"args": [[1, 4, 2, 6, 5, 3, 0]], "expected": 1, "visible": false},
+  {"args": [[6, 0, 2, 5, 3, 4, 7, 1]], "expected": 1, "visible": false},
+  {"args": [[3, 1, 2, 6, 7, 0, 8, 4, 5]], "expected": 1, "visible": false},
+  {"args": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]], "expected": 10, "visible": false},
+  {"args": [[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]], "expected": 1, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "When can the first few tiles stay entirely within their prefix?",
+  "Track the largest tile seen.",
+  "A prefix ending at index i holds i+1 different numbers. If its maximum is i, every one belongs there and a cut is safe."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/max-chunks-to-make-sorted/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[1, 3, 0, 2]], 0, "1d7360296916c433"], "submit": [6, "wrong_answer", [[1, 0]], 0, "9bcd0645993a8ef0"]}}
+}

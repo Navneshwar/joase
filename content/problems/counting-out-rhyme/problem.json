@@ -1,0 +1,42 @@
+{
+ "id": "counting-out-rhyme",
+ "title": "The Counting-Out Rhyme",
+ "topic": "others",
+ "method": "simulation",
+ "order": 139,
+ "difficulty": "medium",
+ "statement": "`n` children stand in a circle with the numbers 1 to n. Starting with child 1, they count `k` children, the first one included. The k-th child leaves the circle. Counting goes on with the child after them. This repeats until one child is left. Return the number of this child.",
+ "examples": [
+  {"input": [7, 3], "output": 4, "why": "3, 6, 2, 7, 5 and 1 leave in this order."},
+  {"input": [4, 1], "output": 4, "why": "1, 2 and 3 leave."}
+ ],
+ "constraints": ["1 <= k <= n <= 500"],
+ "function": "counting_out_rhyme",
+ "compare": "return",
+ "tests": [
+  {"args": [7, 3], "expected": 4, "visible": true},
+  {"args": [4, 1], "expected": 4, "visible": true},
+  {"args": [1, 1], "expected": 1, "visible": false},
+  {"args": [2, 1], "expected": 2, "visible": false},
+  {"args": [2, 2], "expected": 1, "visible": false},
+  {"args": [5, 2], "expected": 3, "visible": false},
+  {"args": [6, 5], "expected": 1, "visible": false},
+  {"args": [13, 4], "expected": 5, "visible": false},
+  {"args": [40, 7], "expected": 24, "visible": false},
+  {"args": [10, 10], "expected": 8, "visible": false},
+  {"args": [500, 3], "expected": 436, "visible": false},
+  {"args": [100, 99], "expected": 88, "visible": false},
+  {"args": [500, 500], "expected": 69, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Can you simply play the game with a queue?",
+  "Yes: move k - 1 children to the back, then remove the one in front.",
+  "The queue is easy to write. The short way goes backwards: if you know the place of the winner in a circle of size - 1, then in a circle of size it is k places further, counted round."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-winner-of-the-circular-game/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [7, 3], 3, "717c56f7af7984ea"], "submit": [0, "wrong_answer", [7, 3], 3, "03fc0365f611786a"]}, "wrong_2.py": {"run": [0, "wrong_answer", [7, 3], 1, "c477d4ea80bcc79a"], "submit": [4, "wrong_answer", [7, 3], 1, "a06c1f854fe87d6b"]}}
+}

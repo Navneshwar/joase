@@ -1,0 +1,42 @@
+{
+ "id": "sort-crate-slips",
+ "title": "Sort the Crate Slips",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 105,
+ "difficulty": "medium",
+ "statement": "Each slip in `slips` starts with an identifier and a space. Its remaining words either all contain only lowercase English letters or all contain only decimal digits. Put the letter slips first, ordered lexicographically by their entire text after the identifier, then by identifier on ties. Keep digit slips in their original relative order. Return the full slip strings.",
+ "examples": [
+  {"input": [["k4 81", "m oak", "b oak", "a 20"]], "output": ["b oak", "m oak", "k4 81", "a 20"], "why": "The oak slips sort by identifier. The 81 slip stays ahead of the 20 slip."},
+  {"input": [["x tan dye", "z tan"]], "output": ["z tan", "x tan dye"], "why": "The shorter payload tan comes first."}
+ ],
+ "constraints": ["1 <= len(slips) <= 100", "3 <= slip length <= 100. Words are separated by single spaces with no padding.", "Identifiers contain lowercase letters or digits. Each slip has at least one payload word."],
+ "function": "sort_crate_slips",
+ "compare": "return",
+ "tests": [
+  {"args": [["j 0"]], "expected": ["j 0"], "visible": false},
+  {"args": [["m dry"]], "expected": ["m dry"], "visible": false},
+  {"args": [["z 90", "a 01"]], "expected": ["z 90", "a 01"], "visible": false},
+  {"args": [["x tan dye", "z tan"]], "expected": ["z tan", "x tan dye"], "visible": true},
+  {"args": [["u blue", "t blue", "v blue"]], "expected": ["t blue", "u blue", "v blue"], "visible": false},
+  {"args": [["k4 81", "m oak", "b oak", "a 20"]], "expected": ["b oak", "m oak", "k4 81", "a 20"], "visible": true},
+  {"args": [["c0 7 1", "c1 7 1", "c2 red clay"]], "expected": ["c2 red clay", "c0 7 1", "c1 7 1"], "visible": false},
+  {"args": [["c0 red", "c1 red clay", "c2 reed", "c3 red clay", "c4 7 1"]], "expected": ["c0 red", "c1 red clay", "c3 red clay", "c2 reed", "c4 7 1"], "visible": false},
+  {"args": [["c0 reed", "c1 red clay", "c2 red", "c3 7 1", "c4 7 1", "c5 reed", "c6 reed", "c7 red"]], "expected": ["c2 red", "c7 red", "c1 red clay", "c0 reed", "c5 reed", "c6 reed", "c3 7 1", "c4 7 1"], "visible": false},
+  {"args": [["c0 84", "c1 red clay", "c2 red clay", "c3 red", "c4 red", "c5 reed", "c6 red", "c7 reed", "c8 reed", "c9 red clay", "c10 red", "c11 red"]], "expected": ["c10 red", "c11 red", "c3 red", "c4 red", "c6 red", "c1 red clay", "c2 red clay", "c9 red clay", "c5 reed", "c7 reed", "c8 reed", "c0 84"], "visible": false},
+  {"args": [["c0 reed", "c1 reed", "c2 7 1", "c3 red clay", "c4 red clay", "c5 red clay", "c6 84", "c7 red clay", "c8 red clay", "c9 reed", "c10 84", "c11 red", "c12 reed", "c13 red", "c14 84", "c15 red", "c16 red clay", "c17 84", "c18 reed", "c19 red", "c20 84", "c21 reed", "c22 reed"]], "expected": ["c11 red", "c13 red", "c15 red", "c19 red", "c16 red clay", "c3 red clay", "c4 red clay", "c5 red clay", "c7 red clay", "c8 red clay", "c0 reed", "c1 reed", "c12 reed", "c18 reed", "c21 reed", "c22 reed", "c9 reed", "c2 7 1", "c6 84", "c10 84", "c14 84", "c17 84", "c20 84"], "visible": false},
+  {"args": [["c0 84", "c1 reed", "c2 reed", "c3 red", "c4 red clay", "c5 84", "c6 7 1", "c7 red", "c8 7 1", "c9 84", "c10 84", "c11 red clay", "c12 red", "c13 84", "c14 red", "c15 7 1", "c16 7 1", "c17 7 1", "c18 7 1", "c19 7 1", "c20 84", "c21 7 1", "c22 reed", "c23 red", "c24 7 1", "c25 84", "c26 84", "c27 red", "c28 7 1", "c29 red", "c30 red clay", "c31 reed", "c32 7 1", "c33 7 1", "c34 84", "c35 red", "c36 red clay", "c37 7 1", "c38 red clay", "c39 red clay", "c40 red clay", "c41 7 1", "c42 red clay", "c43 7 1", "c44 red clay", "c45 84", "c46 red clay", "c47 84"]], "expected": ["c12 red", "c14 red", "c23 red", "c27 red", "c29 red", "c3 red", "c35 red", "c7 red", "c11 red clay", "c30 red clay", "c36 red clay", "c38 red clay", "c39 red clay", "c4 red clay", "c40 red clay", "c42 red clay", "c44 red clay", "c46 red clay", "c1 reed", "c2 reed", "c22 reed", "c31 reed", "c0 84", "c5 84", "c6 7 1", "c8 7 1", "c9 84", "c10 84", "c13 84", "c15 7 1", "c16 7 1", "c17 7 1", "c18 7 1", "c19 7 1", "c20 84", "c21 7 1", "c24 7 1", "c25 84", "c26 84", "c28 7 1", "c32 7 1", "c33 7 1", "c34 84", "c37 7 1", "c41 7 1", "c43 7 1", "c45 84", "c47 84"], "visible": false},
+  {"args": [["c0 red", "c1 84", "c2 red clay", "c3 84", "c4 7 1", "c5 84", "c6 red", "c7 84", "c8 red clay", "c9 reed", "c10 reed", "c11 red clay", "c12 red clay", "c13 84", "c14 red clay", "c15 reed", "c16 7 1", "c17 reed", "c18 red", "c19 red", "c20 84", "c21 reed", "c22 7 1", "c23 red clay", "c24 7 1", "c25 red", "c26 reed", "c27 7 1", "c28 reed", "c29 reed", "c30 7 1", "c31 red clay", "c32 red", "c33 84", "c34 7 1", "c35 red", "c36 84", "c37 red", "c38 red clay", "c39 7 1", "c40 red clay", "c41 red", "c42 7 1", "c43 7 1", "c44 7 1", "c45 reed", "c46 7 1", "c47 red", "c48 reed", "c49 reed", "c50 red", "c51 reed", "c52 84", "c53 reed", "c54 red", "c55 84", "c56 reed", "c57 red clay", "c58 7 1", "c59 reed", "c60 reed", "c61 reed", "c62 red", "c63 red clay", "c64 7 1", "c65 red", "c66 7 1", "c67 84", "c68 84", "c69 84", "c70 red clay", "c71 84", "c72 red clay", "c73 red", "c74 84", "c75 7 1", "c76 84", "c77 7 1", "c78 7 1", "c79 reed", "c80 red", "c81 red", "c82 reed", "c83 red", "c84 84", "c85 red", "c86 red", "c87 7 1", "c88 reed", "c89 red clay", "c90 7 1", "c91 reed", "c92 84", "c93 red clay", "c94 red clay", "c95 red", "c96 red clay", "c97 84", "c98 reed", "c99 7 1"]], "expected": ["c0 red", "c18 red", "c19 red", "c25 red", "c32 red", "c35 red", "c37 red", "c41 red", "c47 red", "c50 red", "c54 red", "c6 red", "c62 red", "c65 red", "c73 red", "c80 red", "c81 red", "c83 red", "c85 red", "c86 red", "c95 red", "c11 red clay", "c12 red clay", "c14 red clay", "c2 red clay", "c23 red clay", "c31 red clay", "c38 red clay", "c40 red clay", "c57 red clay", "c63 red clay", "c70 red clay", "c72 red clay", "c8 red clay", "c89 red clay", "c93 red clay", "c94 red clay", "c96 red clay", "c10 reed", "c15 reed", "c17 reed", "c21 reed", "c26 reed", "c28 reed", "c29 reed", "c45 reed", "c48 reed", "c49 reed", "c51 reed", "c53 reed", "c56 reed", "c59 reed", "c60 reed", "c61 reed", "c79 reed", "c82 reed", "c88 reed", "c9 reed", "c91 reed", "c98 reed", "c1 84", "c3 84", "c4 7 1", "c5 84", "c7 84", "c13 84", "c16 7 1", "c20 84", "c22 7 1", "c24 7 1", "c27 7 1", "c30 7 1", "c33 84", "c34 7 1", "c36 84", "c39 7 1", "c42 7 1", "c43 7 1", "c44 7 1", "c46 7 1", "c52 84", "c55 84", "c58 7 1", "c64 7 1", "c66 7 1", "c67 84", "c68 84", "c69 84", "c71 84", "c74 84", "c75 7 1", "c76 84", "c77 7 1", "c78 7 1", "c84 84", "c87 7 1", "c90 7 1", "c92 84", "c97 84", "c99 7 1"], "visible": false}
+ ],
+ "time": "O(n * L * log n)",
+ "space": "O(n * L)",
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "Which comparisons matter for two digit slips?",
+  "Use a stable sort with a compound key.",
+  "Give all digit slips the same key. For letter slips compare the payload first and the identifier second."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reorder-data-in-log-files/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["k4 81", "m oak", "b oak", "a 20"]], ["b oak", "m oak", "a 20", "k4 81"], "6a73264a82667f58"], "submit": [8, "wrong_answer", [["z 90", "a 01"]], ["a 01", "z 90"], "c02b959501ecd003"]}}
+}

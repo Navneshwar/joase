@@ -1,0 +1,42 @@
+{
+ "id": "reversible-price",
+ "title": "Reversible Price",
+ "topic": "greedy",
+ "method": "sort-then-pick",
+ "order": 103,
+ "difficulty": "easy",
+ "statement": "Every digit on a price tag shows either 6 or 9. You may flip at most one digit, changing it to the other digit. Return the largest integer price you can display from `price`.",
+ "examples": [
+  {"input": [669], "output": 969, "why": "Flipping the hundreds digit gives 969."},
+  {"input": [9696], "output": 9996, "why": "The first six is worth hundreds, so the new price is 9996."}
+ ],
+ "constraints": ["1 <= price <= 10000", "All digits are 6 or 9."],
+ "function": "reversible_price",
+ "compare": "return",
+ "tests": [
+  {"args": [6], "expected": 9, "visible": false},
+  {"args": [9], "expected": 9, "visible": false},
+  {"args": [66], "expected": 96, "visible": false},
+  {"args": [69], "expected": 99, "visible": false},
+  {"args": [96], "expected": 99, "visible": false},
+  {"args": [99], "expected": 99, "visible": false},
+  {"args": [669], "expected": 969, "visible": true},
+  {"args": [666], "expected": 966, "visible": false},
+  {"args": [696], "expected": 996, "visible": false},
+  {"args": [996], "expected": 999, "visible": false},
+  {"args": [9696], "expected": 9996, "visible": true},
+  {"args": [6666], "expected": 9666, "visible": false},
+  {"args": [9966], "expected": 9996, "visible": false}
+ ],
+ "time": "O(d) for d digits",
+ "space": "O(d)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which digit affects the price most?",
+  "Start at the highest place value.",
+  "Increasing a six gains three times its place value. Flip the first six you find and stop."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-69-number/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [669], 999, "1719cbc8befe471b"], "submit": [6, "wrong_answer", [66], 99, "817a2e11180e5a60"]}}
+}

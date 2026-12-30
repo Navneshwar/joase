@@ -1,0 +1,42 @@
+{
+ "id": "two-bin-log",
+ "title": "Two Bin Log",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 115,
+ "difficulty": "easy",
+ "statement": "A sorter logs each parcel as a lowercase a or b in `log`. Return whether every a occurs before every b. A log containing only one kind of parcel qualifies.",
+ "examples": [
+  {"input": ["aaabbbbb"], "output": true, "why": "All three a entries precede the b entries."},
+  {"input": ["bbbaab"], "output": false, "why": "An a appears after the opening b entries."}
+ ],
+ "constraints": ["1 <= len(log) <= 100", "Only a and b appear."],
+ "function": "two_bin_log",
+ "compare": "return",
+ "tests": [
+  {"args": ["a"], "expected": true, "visible": false},
+  {"args": ["b"], "expected": true, "visible": false},
+  {"args": ["aa"], "expected": true, "visible": false},
+  {"args": ["ab"], "expected": true, "visible": false},
+  {"args": ["ba"], "expected": false, "visible": false},
+  {"args": ["bb"], "expected": true, "visible": false},
+  {"args": ["baa"], "expected": false, "visible": false},
+  {"args": ["aaba"], "expected": false, "visible": false},
+  {"args": ["babab"], "expected": false, "visible": false},
+  {"args": ["bbbaab"], "expected": false, "visible": true},
+  {"args": ["aaabbbbb"], "expected": true, "visible": true},
+  {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"], "expected": true, "visible": false},
+  {"args": ["bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba"], "expected": false, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "What letter makes a later a invalid?",
+  "Remember whether a b has appeared.",
+  "Scan from the start. Seeing an a after a b proves the order is wrong, and reaching the end proves it is valid."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", ["a"], false, "32b268ee28a072c3"]}}
+}

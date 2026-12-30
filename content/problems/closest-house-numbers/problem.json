@@ -1,0 +1,42 @@
+{
+ "id": "closest-house-numbers",
+ "title": "The Two Closest Values",
+ "topic": "trees",
+ "method": "search-tree-order",
+ "order": 143,
+ "difficulty": "easy",
+ "statement": "A binary search tree holds different numbers. Return the smallest difference between any two of them.",
+ "examples": [
+  {"input": [[50, 20, 80, 10, 48]], "output": 2, "why": "48 and 50 differ by 2, although 20 stands between them."},
+  {"input": [[1, null, 7]], "output": 6, "why": "Only one pair."}
+ ],
+ "constraints": ["2 <= number of nodes <= 100", "0 <= value <= 100000"],
+ "function": "closest_house_numbers",
+ "compare": "return",
+ "tests": [
+  {"args": [[2, 1]], "expected": 1, "visible": false},
+  {"args": [[5, 0, 90]], "expected": 5, "visible": false},
+  {"args": [[1, null, 7]], "expected": 6, "visible": true},
+  {"args": [[0, null, 1]], "expected": 1, "visible": false},
+  {"args": [[50, 20, 80, 10, 48]], "expected": 2, "visible": true},
+  {"args": [[1, 0, 48, null, null, 12, 49]], "expected": 1, "visible": false},
+  {"args": [[90, 69, null, 49, 89, null, 52]], "expected": 1, "visible": false},
+  {"args": [[28, 3, 29, null, null, null, 31]], "expected": 1, "visible": false},
+  {"args": [[5, 2, 45, null, null, 31, 46, 7, 36]], "expected": 1, "visible": false},
+  {"args": [[86, 55, 95, 52, 71, 91, null, 1, null, 70, null, null, null, null, 4, null, null, null, 29, 8, null, null, 9]], "expected": 1, "visible": false},
+  {"args": [[105, 8, 131, 7, 39, 124, 238, null, null, 15, 96, null, null, 190, null, 13, null, 88, 97, 181, 221, 10, null, 49, null, null, null, 135, null, 201, 232, null, null, 45, 82, 134, 169, null, 216, 228, null, null, null, null, null, null, null, 147, 178, 204, null, null, null, null, 161]], "expected": 1, "visible": false},
+  {"args": [[573, 327, 656, 246, 449, 606, 698, 137, 264, 433, 537, 600, 644, 687, 712, 121, 240, null, 296, 418, 436, 454, 555, 591, null, 628, 650, 681, 694, null, null, 115, 131, 239, 242, 277, 325, 374, 420, 435, null, 452, 455, 554, 560, 576, null, 618, 642, null, null, 669, null, null, null, 1, null, null, 132, 233, null, null, null, null, null, 304, null, 356, 375, null, 426, null, null, null, null, null, 478, 551, null, null, 565, null, 587, null, null, null, null, null, null, null, 43, null, null, 169, null, null, 314, 340, null, null, 410, null, null, 468, 509, 539, null, null, null, null, null, 16, 58, 165, 229, null, 318, 329, null, null, null, null, null, 498, 528, null, 547, 12, 21, null, 89, 158, 167, 202, 231, null, null, null, null, null, null, null, null, null, null, 6, 14, null, null, 73, 96, 155, null, null, null, null, 225, null, null, 3, null, null, 15, null, null, 91, 112, 142]], "expected": 1, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(height)",
+ "mistakes": ["misread", "python_slip"],
+ "hints": [
+  "Do the two closest numbers always stand directly above each other in the tree?",
+  "No. But in sorted order they are neighbours.",
+  "Visit left side, node, right side: this gives the values in rising order. Compare each value with the one before and keep the smallest difference."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "python_slip"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-distance-between-bst-nodes/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "979fd4157a7b230b"], "submit": [10, "wrong_answer", [[50, 20, 80, 10, 48]], 10, "25e88bd944f03cb1"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", [[5, 0, 90]], 85, "af725b5d37232e08"]}}
+}

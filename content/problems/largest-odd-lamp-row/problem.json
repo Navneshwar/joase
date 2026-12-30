@@ -1,0 +1,42 @@
+{
+ "id": "largest-odd-lamp-row",
+ "title": "The Largest Odd Number of Lamps",
+ "topic": "greedy",
+ "method": "sort-then-pick",
+ "order": 115,
+ "difficulty": "easy",
+ "statement": "`bits` is a text of 0 and 1 with at least one 1. Put its signs into a new order so that the binary number is odd and as large as possible. Zeros in front are allowed. Return the new text.",
+ "examples": [
+  {"input": ["01101"], "output": "11001", "why": "11001 is the largest odd order."},
+  {"input": ["100"], "output": "001", "why": "The only 1 must go to the end."}
+ ],
+ "constraints": ["1 <= len(bits) <= 100"],
+ "function": "largest_odd_lamp_row",
+ "compare": "return",
+ "tests": [
+  {"args": ["1"], "expected": "1", "visible": false},
+  {"args": ["01"], "expected": "01", "visible": false},
+  {"args": ["10"], "expected": "01", "visible": false},
+  {"args": ["100"], "expected": "001", "visible": true},
+  {"args": ["111"], "expected": "111", "visible": false},
+  {"args": ["0001"], "expected": "0001", "visible": false},
+  {"args": ["1110"], "expected": "1101", "visible": false},
+  {"args": ["01101"], "expected": "11001", "visible": true},
+  {"args": ["10111"], "expected": "11101", "visible": false},
+  {"args": ["101010101"], "expected": "111100001", "visible": false},
+  {"args": ["101110101010100010001"], "expected": "111111111000000000001", "visible": false},
+  {"args": ["1010100010011101010011001110111011100001010101001110110001011"], "expected": "1111111111111111111111111111111000000000000000000000000000001", "visible": false},
+  {"args": ["1001111001110010001000110001010101101000001000100110110000111100111010100101101000001111010110000011"], "expected": "1111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000001", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "What makes a binary number odd?",
+  "A 1 at the end.",
+  "Count the 1s. Keep one for the last place and put all others at the front. The zeros stand between them."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-odd-binary-number/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["100"], "100", "cc2831ae5494be8d"], "submit": [2, "wrong_answer", ["01"], "10", "8108dd939296bc29"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["01101"], "00111", "91928da063e46aad"], "submit": [6, "wrong_answer", ["1110"], "0111", "f04b06777d116642"]}}
+}

@@ -12,6 +12,8 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "app/src-tauri/bundle"
+# Signs the updates for Windows. An installed JOASE takes no update without this signature, so the key belongs into every backup.
+KEY = ROOT / "app/src-tauri/joase-update.key"
 CACHE = ROOT / "app/src-tauri/target/downloads"
 VERSION = "3.12.10"
 URL = f"https://www.python.org/ftp/python/{VERSION}/python-{VERSION}-embed-amd64.zip"
@@ -55,7 +57,7 @@ def installer():
     # Rust writes the place of every library into the program, and with it the name of the Windows user.
     flags = "\x1f".join(f"--remap-path-prefix={place}={name}" for place, name in ((home, "home"), (ROOT, "joase")))
     subprocess.run([shutil.which("npx"), "tauri", "build", "--config", "src-tauri/tauri.installer.json"], cwd=ROOT / "app", check=True,
-                   env={**os.environ, "CARGO_ENCODED_RUSTFLAGS": flags})
+                   env={**os.environ, "CARGO_ENCODED_RUSTFLAGS": flags, "TAURI_SIGNING_PRIVATE_KEY": str(KEY), "TAURI_SIGNING_PRIVATE_KEY_PASSWORD": KEY.with_suffix(".password").read_text(encoding="ascii")})
     private = [str(p).encode(code) for p in (home, ROOT) for code in ("utf8", "utf-16-le")]
     private += [p.replace(b"\\", b"/") for p in private]
     found = [f for f in [ROOT / "app/src-tauri/target/release/joase.exe", *OUT.rglob("*")] if f.is_file() and any(p in f.read_bytes() for p in private)]

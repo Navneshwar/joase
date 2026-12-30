@@ -1,0 +1,43 @@
+{
+ "id": "all-short-word-bridges",
+ "title": "All Shortest Word Bridges",
+ "topic": "graphs",
+ "method": "breadth-first-search",
+ "order": 120,
+ "difficulty": "hard",
+ "statement": "You want to turn the word `begin` into the word `end`. In each step you change exactly one letter, and every new word must be in the list `words`. All words have the same length and are different. Return all shortest ways, each as the list of its words from `begin` to `end`, in any order. If there is no way or `begin` equals `end`, return an empty list.",
+ "examples": [
+  {"input": ["cold", "warm", ["cord", "card", "ward", "warm", "word", "worm"]], "output": [["cold", "cord", "word", "worm", "warm"], ["cold", "cord", "word", "ward", "warm"], ["cold", "cord", "card", "ward", "warm"]], "why": "From cord you can go over card or word, and from word over ward or worm."},
+  {"input": ["cat", "dog", ["cot", "dot"]], "output": [], "why": "dog is not in the list."}
+ ],
+ "constraints": ["1 <= len(words) <= 500", "1 <= len(begin) <= 5", "At most 100000 ways"],
+ "function": "all_short_word_bridges",
+ "compare": "return_unordered",
+ "tests": [
+  {"args": ["a", "b", ["b"]], "expected": [["a", "b"]], "visible": false},
+  {"args": ["a", "a", ["a", "b"]], "expected": [], "visible": false},
+  {"args": ["ab", "cd", ["cb", "cd"]], "expected": [["ab", "cb", "cd"]], "visible": false},
+  {"args": ["aa", "bb", ["ab", "cc"]], "expected": [], "visible": false},
+  {"args": ["cat", "dog", ["cot", "dot"]], "expected": [], "visible": true},
+  {"args": ["ab", "cd", ["cb", "ad", "cd"]], "expected": [["ab", "ad", "cd"], ["ab", "cb", "cd"]], "visible": false},
+  {"args": ["aa", "cb", ["cb", "ca", "ba", "bb", "bc"]], "expected": [["aa", "ca", "cb"]], "visible": false},
+  {"args": ["cold", "warm", ["cord", "card", "ward", "warm", "word", "worm"]], "expected": [["cold", "cord", "word", "worm", "warm"], ["cold", "cord", "word", "ward", "warm"], ["cold", "cord", "card", "ward", "warm"]], "visible": true},
+  {"args": ["cbb", "bcc", ["acc", "aaa", "bcc", "ccc", "abc", "cca", "bab", "bac"]], "expected": [], "visible": false},
+  {"args": ["abc", "cbc", ["bba", "acc", "bcc", "cac", "cab", "bac", "aac", "cba", "abc", "cbc", "bca", "cbb", "abb", "cca"]], "expected": [["abc", "cbc"]], "visible": false},
+  {"args": ["cac", "cad", ["aaa", "ccb", "cbc", "ddd", "bcb", "cad", "dbc", "dad", "cda", "bda", "abd", "bba", "ddc", "cab", "bac", "bbb", "bcc", "bbd", "dab", "bdb", "ddb", "dcb", "bab"]], "expected": [["cac", "cad"]], "visible": false},
+  {"args": ["cacb", "caaa", ["cbab", "caac", "ccca", "cbba", "acab", "abca", "acca", "bcca", "cabc", "abbc", "cbbc", "cacc", "caaa", "bcaa", "aaaa", "abac", "ccbc", "aaca", "babb", "cbcc", "acaa", "bbbb", "baca"]], "expected": [["cacb", "cacc", "caac", "caaa"]], "visible": false},
+  {"args": ["baab", "cdba", ["abdc", "bcad", "daac", "ccca", "dcbb", "cbba", "dcab", "aadc", "dcdb", "daba", "bcac", "cdac", "bcca", "cdba", "cabc", "cbdc", "bada", "bdbb", "cadd", "ddda", "babd", "ddab", "dcad", "abad", "acdb", "daca", "cacc", "caaa", "adbc", "cbaa", "ccdb", "dbcc", "bcaa", "bbcb", "cbcb", "bdad", "ddca", "adac", "dcbc", "dcac", "dcbd", "cbad", "bcba", "acba", "daad", "bcdc", "addc", "dbbd", "aadb", "bdcb", "bbba", "bbbd", "baca", "bbbc"]], "expected": [], "visible": false},
+  {"args": ["adda", "affe", ["edbd", "ecac", "ecca", "deef", "ddbd", "bdba", "bbfb", "befd", "babd", "face", "edce", "cbda", "eede", "cfdf", "facd", "aeaf", "badd", "cefb", "ecdb", "aaea", "aeac", "afaa", "eeef", "ccbe", "dddd", "adfd", "bdde", "dffb", "bcaf", "ccfd", "deeb", "eabd", "ccde", "aacf", "afcd", "bcce", "adff", "ceee", "afcf", "fafd", "ccbd", "cfba", "eaca", "bdbc", "adcd", "cbcd", "afbb", "deaf", "bfea", "efdb", "cdad", "fbfa", "aabb", "decd", "cefd", "ddca", "cbef", "dcba", "cabe", "dceb", "adfc", "acfb", "bdbd", "caba", "caee", "ebae", "bcdb", "bdec", "ccef", "accf", "abca", "bcfb", "abdb", "acca", "fcaa", "fbbd", "daca", "bfff", "ffdf", "ccdb", "eaec", "ccbb", "bdce", "dcac", "cace", "fdfa", "eefb", "bcfc", "adba", "fcca", "dfad", "bbbf", "eefa", "eabb", "ecae", "efbc", "edfe", "baaa", "baef", "ccbf", "cffc", "efbe", "cbac", "eabf", "fbae", "edad", "bbac", "bcbf", "fcbe", "febf", "bbfc", "baca", "aaad", "dfcd", "debb", "fddb", "edcf", "ddce", "adee", "ccaf", "defd", "ceae", "ecfa", "aabe", "eecd", "aacb", "ceea", "dcca", "aecb", "bbda", "fdbf", "afef", "afec", "cfda", "bccc", "bfcf", "efab", "cbdb", "daae", "ddef", "dafa", "bfef", "debc", "acdf", "eeea", "acdb", "bdfe", "fdff", "bebc", "ceaf", "decb", "dfdd", "bece", "fffa", "bdaf", "cded", "dcbb", "ceff", "fdce", "dfeb", "cdaf", "ccdf", "eebf", "befb", "abbc", "bacf", "ebdc", "fdde", "cfac", "bdea", "ddaa", "dcbe", "beae", "ccda", "efca", "aecd", "debf", "edee", "fade", "aacd", "dbfc", "edbc", "cdba", "bbbe", "cbbc", "bccf", "ffbd", "caaa", "ecda", "cacf", "bdca", "fccc", "dfba", "aabc", "fceb", "acba", "cbce", "ccac", "dade", "fdcd", "feef", "ddfb", "ebab", "fdfc", "abeb", "caec", "fdbe", "fecf", "aeeb", "baab", "aeea", "aeef", "ecab", "affe", "cfca", "caef", "ffce", "ddfa", "cddc", "bfbc", "decc", "cebf", "cfee", "abde", "cecc", "bdfb", "ceec", "afab", "dfcb", "bdef", "fbbc", "ebfc", "eedf", "ebef", "fbef", "bddb", "dafb", "aaba", "abac", "bfbe", "abdf", "eecb", "ebce", "ceda", "edae", "daaf", "cfef", "dcaf", "ffcb", "fbcd", "abed", "ebfe", "baff", "aacc", "ffab", "fcdf", "daeb", "fbba", "aace", "dfea", "cbeb", "ffef", "fcdd", "dacf", "ceef", "fcef", "afee", "fbff", "babb", "dcea", "faef", "aeda", "fece", "ffac", "fbca", "dccc", "ecaa", "baec", "feac", "fdcf", "ecfd", "cafc", "dfbc", "eaba", "bfdb", "adab", "eaea", "bace", "eecf", "daaa", "abad", "cdcc", "becb", "aaaf", "daea", "cdfd", "affb", "dada", "defc", "ffdb", "efdd", "ffbc", "cfdb", "bdff", "bcee", "edbe", "ccec", "bada", "faff", "fdcc", "efdf", "dccb", "caab", "bffb", "ecbf", "dbea", "ebdf", "eccb", "bdac", "fded", "cafe", "ffba", "bbca", "dbac", "cccc", "abbf", "abec", "fbfd", "aafa", "dcef", "afce", "dddc", "dfbe", "adbe", "bffc", "aaed", "eeee", "befc", "bdcb", "dbff", "bbae", "cbea", "bcda", "efce", "fdbc", "efef", "ffda", "abcd", "adaa", "bddc", "bacd", "ebec"]], "expected": [["adda", "adba", "adbe", "adee", "afee", "affe"], ["adda", "adaa", "afaa", "afab", "affb", "affe"], ["adda", "adaa", "adab", "afab", "affb", "affe"]], "visible": false}
+ ],
+ "time": "O(n * length * 26) plus the size of the answer",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "The shortest way is a job for a search level by level. What must you store to get all ways?",
+  "For each word, all words of the level before that lead to it.",
+  "Search level by level and note for each new word every word it came from. Remove words from the list only when a level is complete, so that other ways can still reach them. Then walk back from the end and collect the ways."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/word-ladder-ii/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["cold", "warm", ["cord", "card", "ward", "warm", "word", "worm"]], [["cold", "cord", "word", "worm", "warm"]], "c1b0de5705ca3a99"], "submit": [11, "wrong_answer", ["ab", "cd", ["cb", "ad", "cd"]], [["ab", "cb", "cd"]], "881ed29f114b24e0"]}}
+}

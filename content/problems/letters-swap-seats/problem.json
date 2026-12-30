@@ -1,0 +1,42 @@
+{
+ "id": "letters-swap-seats",
+ "title": "Only the Letters Change Seats",
+ "topic": "two-pointers",
+ "method": "opposite-ends",
+ "order": 142,
+ "difficulty": "easy",
+ "statement": "Reverse the order of the letters in `text`. All other characters, such as digits, dashes and spaces, stay exactly where they are. Return the new text.",
+ "examples": [
+  {"input": ["b2-de!"], "output": "e2-db!", "why": "b, d, e become e, d, b."},
+  {"input": ["7-7"], "output": "7-7", "why": "There are no letters."}
+ ],
+ "constraints": ["1 <= len(text) <= 100", "Only English letters count as letters"],
+ "function": "letters_swap_seats",
+ "compare": "return",
+ "tests": [
+  {"args": ["a"], "expected": "a", "visible": false},
+  {"args": ["ab"], "expected": "ba", "visible": false},
+  {"args": ["7-7"], "expected": "7-7", "visible": true},
+  {"args": ["a-b"], "expected": "b-a", "visible": false},
+  {"args": ["-a-"], "expected": "-a-", "visible": false},
+  {"args": ["ab-cd"], "expected": "dc-ba", "visible": false},
+  {"args": ["YXYba"], "expected": "abYXY", "visible": false},
+  {"args": ["b2-de!"], "expected": "e2-db!", "visible": true},
+  {"args": ["1a2b3c"], "expected": "1c2b3a", "visible": false},
+  {"args": ["-1a XY a "], "expected": "-1a YX a ", "visible": false},
+  {"args": ["Xb1-XX-1Y1Y-cb- 1 ab"], "expected": "ba1-bc-1Y1Y-XX- 1 bX", "visible": false},
+  {"args": ["c-Ybaa1cXXXXY1c 1ba111-cX -b1Y 1111-cb-acbab Y c-b a1Y1-cca-"], "expected": "a-ccYa1bcYbab1c 1ab111-cY -b1X 1111-ca-bcYXX X X-c a1a1-bYc-", "visible": false},
+  {"args": ["-1XX   aYc1aa-Y X XXcY1XX-bY1-Ybab--a Y1-bY-1YacX aa --cabb1 1X1b c YaY  aac1cbbc-c- 1bYYX-cX1YX1a1b"], "expected": "-1ba   XYX1cX-Y Y bccb1bc-ca1-aYaY--c b1-Xb-1baca aX --caYY1 1b1Y a bab  YYb1XXYc-X- 1XXYa-ac1Ya1X1X", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "pointer_not_moved"],
+ "hints": [
+  "How do you find the two letters that change places?",
+  "Let two pointers start at both ends and skip everything that is no letter.",
+  "Move the left pointer over non-letters, then the right one. When both stand on letters, swap them and move both inwards."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "pointer_not_moved"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-only-letters/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["b2-de!"], "!ed-2b", "fc9f84b488e8569d"], "submit": [7, "wrong_answer", ["b2-de!"], "!ed-2b", "a4575e033b4728d7"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["b2-de!"], "e2-bd!", "95ae84383c186e4d"], "submit": [5, "wrong_answer", ["ab-cd"], "da-bc", "ffd38ec9165fc4d5"]}}
+}

@@ -1,0 +1,41 @@
+{
+ "id": "folded-bunting",
+ "title": "Folded Bunting",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 105,
+ "difficulty": "easy",
+ "statement": "A strip of bunting spells the even-length text `strip`. Fold it exactly in half. Return whether both halves contain the same number of vowels. Count each occurrence of a, e, i, o or u in either case.",
+ "examples": [
+  {"input": ["MIntPlUm"], "output": true, "why": "Mint and plum each have one vowel."},
+  {"input": ["AEzz"], "output": false, "why": "Both vowels occur before the fold."}
+ ],
+ "constraints": ["2 <= len(strip) <= 1000, even", "Only English letters appear."],
+ "function": "folded_bunting",
+ "compare": "return",
+ "tests": [
+  {"args": ["Yy"], "expected": true, "visible": false},
+  {"args": ["Az"], "expected": false, "visible": false},
+  {"args": ["bU"], "expected": false, "visible": false},
+  {"args": ["Io"], "expected": true, "visible": false},
+  {"args": ["AEzz"], "expected": false, "visible": true},
+  {"args": ["aAAa"], "expected": true, "visible": false},
+  {"args": ["YYyy"], "expected": true, "visible": false},
+  {"args": ["eBBE"], "expected": true, "visible": false},
+  {"args": ["steamY"], "expected": true, "visible": false},
+  {"args": ["paperS"], "expected": true, "visible": false},
+  {"args": ["MIntPlUm"], "expected": true, "visible": true},
+  {"args": ["ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbc"], "expected": false, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How does each vowel affect the difference?",
+  "Maintain a balance between halves.",
+  "Add one for a vowel before the fold. Subtract one for a vowel after it and check the final balance."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/determine-if-string-halves-are-alike/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["AEzz"], true, "73ac9bc040000cf2"], "submit": [6, "wrong_answer", ["Az"], true, "aa88db4a41048408"]}}
+}

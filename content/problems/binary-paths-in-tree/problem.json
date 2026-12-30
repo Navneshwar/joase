@@ -1,0 +1,42 @@
+{
+ "id": "binary-paths-in-tree",
+ "title": "Binary Numbers in the Tree",
+ "topic": "trees",
+ "method": "tree-depth-first",
+ "order": 140,
+ "difficulty": "easy",
+ "statement": "Every node of a binary tree holds 0 or 1. Each way from the root down to a leaf spells a binary number, the root first. Return the sum of all these numbers.",
+ "examples": [
+  {"input": [[1, 0, 1, 1, null, 0]], "output": 11, "why": "101 is 5 and 110 is 6."},
+  {"input": [[0, 1]], "output": 1, "why": "01 is 1."}
+ ],
+ "constraints": ["1 <= number of nodes <= 1000"],
+ "function": "binary_paths_in_tree",
+ "compare": "return",
+ "tests": [
+  {"args": [[0]], "expected": 0, "visible": false},
+  {"args": [[1]], "expected": 1, "visible": false},
+  {"args": [[0, 1]], "expected": 1, "visible": true},
+  {"args": [[1, 1]], "expected": 3, "visible": false},
+  {"args": [[1, null, 0]], "expected": 2, "visible": false},
+  {"args": [[0, 1, 0, 1, 0]], "expected": 5, "visible": false},
+  {"args": [[1, 0, 1, 1, null, 0]], "expected": 11, "visible": true},
+  {"args": [[1, 0, 1, 0, 1, 0, 1]], "expected": 22, "visible": false},
+  {"args": [[1, 1, null, 1, 0, 1, 1, 1, 1]], "expected": 56, "visible": false},
+  {"args": [[1, 1, 0, 1, 0, 0, 1, 1, 1, null, null, 1, null, null, 1, 0, 0, 1]], "expected": 117, "visible": false},
+  {"args": [[1, 1, 1, 0, 1, 1, null, null, 1, 0, 0, null, null, 1, null, null, 0, 1, 0, 0, 0, 1, 1, 1, null, 1, 1, 1, null, null, 0, 0, 1, 1, null, null, 1, null, 0, 1, null, null, 1, 1, 1, 0, 1, null, 1, 1, null, 1, 1, 0, 1, 0]], "expected": 2744, "visible": false},
+  {"args": [[0, 0, null, 0, 0, 1, 1, 0, 0, 0, 0, 1, null, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, null, 1, 0, 1, null, null, null, 1, 0, 0, null, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, null, 1, null, 1, null, 1, 1, 0, 1, 1, 0, 0, 0, 1, null, 1, 1, null, null, null, 1, 1, null, 1, 1, 1, null, 0, 0, 0, 1, null, 1, 0, 0, 1, 1, 0, 0, null, 1, null, 0, 1, 0, 0, 0, null, null, null, 1, null, 0, null, 0, null, 1, 0, 1, 1, null, null, null, 1, null, 1, 0, 1, 0, null, null, 0, null, 1, 0, 0, 1, null, 0, 0, 1, 1, 0, null, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, null, 1, 0, 1, 1, 0, null, 1, null, 1, null, 1, null, 1, 0, 1, 0, 0, null, null, null, 0, null, null, null, 1, 0, 0, 0, null, 0, 1, 0, 1, null, 0, 1, null, 0, 0, 0, null, 1, 1, 0, 1, 0, 1, null, 1, 0, null, 0, 0, null, 1, 0, null, 0, 0, 0, 0, 1, 1, 1, 1, 1, null, null, 0, null, 1, 0, 0, null, 0, 0, 0, 0, null, null, 0, 0, 1, 0, null, null, null, 1, 1, 0, 1, null, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, null, 1, 0, null, 0, 1, 1, null, 1, 0, null, 1, 0, 1, null, 1, 1, 1, 1, 1, 0, 0, null, 1, null, null, 0, 0, null, 0, 0, null, 1, null, 1, 0, null, 0, null, 1, 1, 0, 0, 1, 1, 1, null, 1, null, 1, 1, 0, 0, 1, 0, null, 1, 1, 1, 1, 0, 1, 0, null, null, 1, 1, null, 1, null, null, 0, 1, null, 0, 0, 0, 1, 0, 0, null, 1, 0, 0, 0, 1, 0, 0, 1, null, null, 1, null, 0, 1, 0, 1, null, 1, 1, 1, 1, 1, null, 0, null, 0, 1, 0, 0, 1, null, 1, null, 0, null, 1, null, 0, 1, 1, 1, null, 0, 0, 0, null, 0, 1, 0, null, 1, null, null, null, 0, 0, 1, 0, 1, 1, null, 1, 1, 0, 1, null, 0, 0, 1, null, null, 0]], "expected": 24236, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(height)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "If the number so far is 5 and the next bit is 1, what is the new number?",
+  "5 * 2 + 1.",
+  "Walk down and carry the number. At each node double it and add the bit. At a leaf the number is complete, so return it. Otherwise add the results of both sides."
+ ],
+ "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-root-to-leaf-binary-numbers/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, null, 0]], 16, "5c95cb7834556f6f"], "submit": [5, "wrong_answer", [[1, 1]], 4, "0f5568c55832a0da"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 0, 1, 1, null, 0]], 211, "22dc5d8a5ee7de61"], "submit": [3, "wrong_answer", [[1, 1]], 11, "ff70d0a0d60cc952"]}}
+}

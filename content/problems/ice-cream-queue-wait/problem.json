@@ -1,0 +1,41 @@
+{
+ "id": "ice-cream-queue-wait",
+ "title": "Waiting for the Last Ice Cream",
+ "topic": "others",
+ "method": "simulation",
+ "order": 139,
+ "difficulty": "easy",
+ "statement": "People stand in a queue for ice cream, and `wants[i]` is how many person i wants. Everybody can buy only one at a time, which takes one minute. Whoever wants more goes back to the end of the queue, the others leave. Return the number of minutes until the person who stands at place `k` at the start has all of theirs.",
+ "examples": [
+  {"input": [[3, 1, 2, 4], 2], "output": 6, "why": "The first round takes 4 minutes, in the second one person 0 and then person 2 buy."},
+  {"input": [[5], 0], "output": 5, "why": "Five minutes alone."}
+ ],
+ "constraints": ["1 <= len(wants) <= 100", "1 <= wants[i] <= 100", "0 <= k < len(wants)"],
+ "function": "ice_cream_queue_wait",
+ "compare": "return",
+ "tests": [
+  {"args": [[5], 0], "expected": 5, "visible": true},
+  {"args": [[1, 1], 0], "expected": 1, "visible": false},
+  {"args": [[1, 1], 1], "expected": 2, "visible": false},
+  {"args": [[2, 3, 2], 2], "expected": 6, "visible": false},
+  {"args": [[1, 9, 9], 0], "expected": 1, "visible": false},
+  {"args": [[3, 1, 2, 4], 2], "expected": 6, "visible": true},
+  {"args": [[5, 1, 1, 1], 0], "expected": 8, "visible": false},
+  {"args": [[1, 3, 5, 5], 3], "expected": 14, "visible": false},
+  {"args": [[8, 7, 7, 3, 5, 1], 0], "expected": 31, "visible": false},
+  {"args": [[1, 5, 2, 5, 2, 2, 5, 5, 1, 9, 6, 2], 11], "expected": 22, "visible": false},
+  {"args": [[7, 17, 7, 12, 6, 7, 4, 20, 5, 2, 20, 7, 4, 17, 7, 5, 2, 18, 13, 20, 12, 16, 3, 12, 18, 18, 14, 3, 16, 6, 2, 1, 1, 10, 18, 2, 18, 9, 18, 10], 16], "expected": 57, "visible": false},
+  {"args": [[30, 59, 14, 33, 76, 96, 49, 43, 23, 66, 60, 45, 89, 27, 13, 61, 41, 68, 23, 65, 3, 10, 36, 4, 32, 82, 17, 100, 40, 49, 100, 26, 36, 83, 70, 97, 93, 18, 88, 9, 21, 35, 16, 40, 6, 76, 48, 69, 28, 5, 41, 59, 26, 40, 92, 82, 54, 26, 40, 35, 33, 62, 56, 96, 27, 83, 28, 63, 9, 32, 35, 90, 56, 92, 100, 44, 97, 13, 72, 67, 51, 41, 98, 76, 56, 48, 31, 57, 70, 12, 66, 18, 15, 85, 63, 73, 43, 90, 65, 15], 22], "expected": 3002, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "How often does each other person buy before person k is done?",
+  "At most as often as k, and one time less if they stand behind k.",
+  "Playing the queue works. Faster: for everybody up to k add min(want, wants[k]), and for everybody behind k add min(want, wants[k] - 1)."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/time-needed-to-buy-tickets/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1, 2, 4], 2], 7, "527bae6fa94b0316"], "submit": [7, "wrong_answer", [[1, 1], 0], 2, "07e3c6eda8815579"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[5], 0], 4, "0dd843c2d6ef1578"], "submit": [0, "wrong_answer", [[5], 0], 4, "95a7c9ab625e7805"]}}
+}

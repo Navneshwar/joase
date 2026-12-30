@@ -1,0 +1,42 @@
+{
+ "id": "fizzle-out-ab-cd",
+ "title": "AB and CD Fizzle Out",
+ "topic": "stack",
+ "method": "matching-stack",
+ "order": 112,
+ "difficulty": "easy",
+ "statement": "As long as `AB` or `CD` appears in the text of capital letters, you may remove one of them. The rest moves together. Return the smallest length that the text can reach.",
+ "examples": [
+  {"input": ["XCABDY"], "output": 2, "why": "AB goes, then C and D meet and go too."},
+  {"input": ["BA"], "output": 2, "why": "The order is wrong."}
+ ],
+ "constraints": ["1 <= len(text) <= 100"],
+ "function": "fizzle_out_ab_cd",
+ "compare": "return",
+ "tests": [
+  {"args": ["A"], "expected": 1, "visible": false},
+  {"args": ["BA"], "expected": 2, "visible": true},
+  {"args": ["AB"], "expected": 0, "visible": false},
+  {"args": ["CD"], "expected": 0, "visible": false},
+  {"args": ["AABB"], "expected": 0, "visible": false},
+  {"args": ["ACDB"], "expected": 0, "visible": false},
+  {"args": ["ACBD"], "expected": 4, "visible": false},
+  {"args": ["XCABDY"], "expected": 2, "visible": true},
+  {"args": ["DDDDCB"], "expected": 6, "visible": false},
+  {"args": ["CCDBBCBBAADC"], "expected": 10, "visible": false},
+  {"args": ["DCDCBCDACDCCCCCABCBCCDABABCCBD"], "expected": 16, "visible": false},
+  {"args": ["ADACCCCDADCCCAABBCDADAADBBBADABACDACDABDBBACDADCCCBBACCCCDAA"], "expected": 40, "visible": false},
+  {"args": ["BCDCCADDADBAACAACABCCADCBDDDCBCBBCBCDCADABDBDDCBBBBCADDDDCADAAADCABBCADADCCDDCABCCCCBDADAADBBDBCCABA"], "expected": 82, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "What can happen after you remove a pair?",
+  "The letters on both sides meet and can form a new pair.",
+  "Read the text letter by letter with a stack. If the top and the new letter form AB or CD, remove the top. Otherwise add the letter. The size of the stack is the answer."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-string-length-after-removing-substrings/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["XCABDY"], 4, "77df6df5ef4af096"], "submit": [8, "wrong_answer", ["AABB"], 2, "76370674782b666d"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["BA"], "BA", "4e9ed4d846f23bc6"], "submit": [0, "wrong_answer", ["A"], "A", "5e04f8bf283d2221"]}}
+}

@@ -1,0 +1,41 @@
+{
+ "id": "shared-type-tray",
+ "title": "Shared Type Tray",
+ "topic": "hashing",
+ "method": "counting",
+ "order": 104,
+ "difficulty": "easy",
+ "statement": "A printer lays out each word in `labels` with separate letter tiles. Return a list containing each letter as many times as it occurs in every layout, using the smallest count across layouts. Any order is fine. Return an empty list if no tile is shared.",
+ "examples": [
+  {"input": [["spool", "loops", "pool"]], "output": ["p", "o", "o", "l"], "why": "Every layout has two o tiles, one p and one l."},
+  {"input": [["ink", "wax"]], "output": [], "why": "The two layouts share no letter."}
+ ],
+ "constraints": ["1 <= len(labels) <= 100", "Each word contains 1 to 100 lowercase English letters."],
+ "function": "shared_type_tray",
+ "compare": "return_unordered",
+ "tests": [
+  {"args": [["z"]], "expected": ["z"], "visible": false},
+  {"args": [["tattoo"]], "expected": ["t", "t", "t", "a", "o", "o"], "visible": false},
+  {"args": [["ab", "ba"]], "expected": ["a", "b"], "visible": false},
+  {"args": [["ink", "wax"]], "expected": [], "visible": true},
+  {"args": [["aaa", "aaaa"]], "expected": ["a", "a", "a"], "visible": false},
+  {"args": [["fog", "frog"]], "expected": ["f", "o", "g"], "visible": false},
+  {"args": [["x", "xx", "y"]], "expected": [], "visible": false},
+  {"args": [["aaa", "a", "aa"]], "expected": ["a"], "visible": false},
+  {"args": [["ax", "xb", "cx"]], "expected": ["x"], "visible": false},
+  {"args": [["spool", "loops", "pool"]], "expected": ["p", "o", "o", "l"], "visible": true},
+  {"args": [["paper", "pepper", "per"]], "expected": ["p", "e", "r"], "visible": false},
+  {"args": [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]], "expected": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a"], "visible": false}
+ ],
+ "time": "O(total letters)",
+ "space": "O(number of words + alphabet size), excluding output",
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "How many copies can the shortest supply support?",
+  "Count letters separately for each layout.",
+  "Intersect the counts using the smaller count for each letter. Expand the final counts into tiles."
+ ],
+ "wrong": {"wrong_1.py": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-common-characters/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["spool", "loops", "pool"]], ["p", "o", "l"], "19d1bd1dea648648"], "submit": [8, "wrong_answer", [["tattoo"]], ["t", "a", "o"], "a26799abe7852fb5"]}}
+}

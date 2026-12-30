@@ -1,4 +1,4 @@
-"""Builds and signs the Android app from E:/joase-mobile/web. No Gradle: the app is two Java files. Started by tools/mobile.py --apk."""
+"""Builds and signs the Android app from E:/joase-mobile/web. No Gradle: the app is three Java files. Started by tools/mobile.py --apk."""
 import json
 import os
 from pathlib import Path

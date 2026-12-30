@@ -1,0 +1,41 @@
+{
+ "id": "word-starts-with",
+ "title": "Which Word Starts Like This?",
+ "topic": "others",
+ "method": "text-matching",
+ "order": 115,
+ "difficulty": "easy",
+ "statement": "The words of `sentence` are separated by single spaces. Return the place of the first word that starts with `start`, counted from 1. If there is none, return -1.",
+ "examples": [
+  {"input": ["my tea and a teapot", "teap"], "output": 5, "why": "tea is too short, teapot fits."},
+  {"input": ["the outside", "side"], "output": -1, "why": "side stands only at the end of a word."}
+ ],
+ "constraints": ["1 <= len(sentence) <= 100", "1 <= len(start) <= 10"],
+ "function": "word_starts_with",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", "a"], "expected": 1, "visible": false},
+  {"args": ["a", "b"], "expected": -1, "visible": false},
+  {"args": ["ab a", "a"], "expected": 1, "visible": false},
+  {"args": ["b ab", "a"], "expected": 2, "visible": false},
+  {"args": ["aba b aa", "b"], "expected": 2, "visible": false},
+  {"args": ["aabb a aa b b", "b"], "expected": 4, "visible": false},
+  {"args": ["the outside", "side"], "expected": -1, "visible": true},
+  {"args": ["ab abc abcd", "abcd"], "expected": 3, "visible": false},
+  {"args": ["my tea and a teapot", "teap"], "expected": 5, "visible": true},
+  {"args": ["a a ba abb bbabb aba aaa aa", "a"], "expected": 1, "visible": false},
+  {"args": ["abbb abb baabb aabbb bb aabbb a b bbaa abba ba bbba baaa baaaa", "aba"], "expected": -1, "visible": false},
+  {"args": ["baaba bab aba bab bbba abaa baab bba bab bab a ababb babb baba baabb bbbb bbb aaba babaa bbab aaaab baa abbba b b", "a"], "expected": 3, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Is it enough if the text appears somewhere in a word?",
+  "No, only at its start.",
+  "Split the sentence at the spaces and number the words from 1. Return the first number whose word starts with the text."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["the outside", "side"], 2, "fbb7966e34a14d7e"], "submit": [8, "wrong_answer", ["aba b aa", "b"], 1, "deb720eda338da14"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["my tea and a teapot", "teap"], 4, "77df6df5ef4af096"], "submit": [3, "wrong_answer", ["a", "a"], 0, "1619d39b9c6afd79"]}}
+}

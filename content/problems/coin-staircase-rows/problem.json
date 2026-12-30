@@ -1,0 +1,42 @@
+{
+ "id": "coin-staircase-rows",
+ "title": "The Coin Staircase",
+ "topic": "binary-search",
+ "method": "search-the-answer",
+ "order": 118,
+ "difficulty": "easy",
+ "statement": "You build a staircase from `n` coins: 1 coin in the first row, 2 in the second, 3 in the third and so on. Return the number of complete rows. `n` can be very large.",
+ "examples": [
+  {"input": [13], "output": 4, "why": "1 + 2 + 3 + 4 = 10. The fifth row has only 3 coins."},
+  {"input": [6], "output": 3, "why": "1 + 2 + 3 is exactly 6."}
+ ],
+ "constraints": ["1 <= n <= 10000000000"],
+ "function": "coin_staircase_rows",
+ "compare": "return",
+ "tests": [
+  {"args": [6], "expected": 3, "visible": true},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 1, "visible": false},
+  {"args": [3], "expected": 2, "visible": false},
+  {"args": [4], "expected": 2, "visible": false},
+  {"args": [5], "expected": 2, "visible": false},
+  {"args": [13], "expected": 4, "visible": true},
+  {"args": [10], "expected": 4, "visible": false},
+  {"args": [11], "expected": 4, "visible": false},
+  {"args": [35356], "expected": 265, "visible": false},
+  {"args": [2147483647], "expected": 65535, "visible": false},
+  {"args": [5000050000], "expected": 100000, "visible": false},
+  {"args": [5000049999], "expected": 99999, "visible": false}
+ ],
+ "time": "O(log n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "How many coins do k rows need?",
+  "k * (k + 1) / 2.",
+  "Look for the largest number of rows that needs at most n coins. A binary search halves the range in each step. Taking the coins away row by row also works, but is slower."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/arranging-coins/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [6], 2, "fbb7966e34a14d7e"], "submit": [8, "wrong_answer", [6], 2, "22116bc7a6dd6805"]}, "wrong_2.py": {"run": [0, "wrong_answer", [6], 4, "0dd843c2d6ef1578"], "submit": [0, "wrong_answer", [6], 4, "f028642e9df9873b"]}}
+}

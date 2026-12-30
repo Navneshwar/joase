@@ -1,0 +1,44 @@
+{
+ "id": "replant-family-tree",
+ "title": "Plant the Tree Again",
+ "topic": "trees",
+ "method": "search-tree-order",
+ "order": 137,
+ "difficulty": "medium",
+ "statement": "Before a storm, somebody read a binary search tree in this order: first the node, then everything on its left, then everything on its right. All values are different. Build the tree again from the list `readings` and return its root.",
+ "examples": [
+  {"input": [[9, 4, 2, 6, 12]], "output": [9, 4, 12, 2, 6], "why": "4 and 12 are the children of 9, 2 and 6 those of 4."},
+  {"input": [[3, 5]], "output": [3, null, 5], "why": "5 is on the right."}
+ ],
+ "constraints": ["1 <= len(readings) <= 100", "All values are different"],
+ "function": "replant_family_tree",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": [1], "visible": false},
+  {"args": [[3, 5]], "expected": [3, null, 5], "visible": true},
+  {"args": [[2, 1]], "expected": [2, 1], "visible": false},
+  {"args": [[2, 1, 3]], "expected": [2, 1, 3], "visible": false},
+  {"args": [[3, 2, 1]], "expected": [3, 2, null, 1], "visible": false},
+  {"args": [[1, 2, 3]], "expected": [1, null, 2, null, 3], "visible": false},
+  {"args": [[9, 4, 2, 6, 12]], "expected": [9, 4, 12, 2, 6], "visible": true},
+  {"args": [[35, 8, 122, 197]], "expected": [35, 8, 122, null, null, null, 197], "visible": false},
+  {"args": [[71, 39, 7, 36, 32, 142]], "expected": [71, 39, 142, 7, null, null, null, null, 36, 32], "visible": false},
+  {"args": [[135, 58, 37, 39, 130, 167, 139, 193, 172]], "expected": [135, 58, 167, 37, 130, 139, 193, null, 39, null, null, null, null, 172], "visible": false},
+  {"args": [[41, 26, 10, 5, 37, 147, 58, 106, 96, 92, 133, 125, 197, 183, 175]], "expected": [41, 26, 147, 10, 37, 58, 197, 5, null, null, null, null, 106, 183, null, null, null, 96, 133, 175, null, 92, null, 125], "visible": false},
+  {"args": [[28, 17, 13, 11, 6, 5, 12, 33, 184, 49, 48, 42, 40, 35, 91, 50, 80, 77, 70, 173, 111, 102, 92, 159, 130, 122, 121, 118, 115, 120, 123, 124, 154, 144, 156, 164, 162, 177, 182, 196]], "expected": [28, 17, 33, 13, null, null, 184, 11, null, 49, 196, 6, 12, 48, 91, null, null, 5, null, null, null, 42, null, 50, 173, null, null, 40, null, null, 80, 111, 177, 35, null, 77, null, 102, 159, null, 182, null, null, 70, null, 92, null, 130, 164, null, null, null, null, null, null, 122, 154, 162, null, 121, 123, 144, 156, null, null, 118, null, null, 124, null, null, null, null, 115, 120], "visible": false},
+  {"args": [[138, 61, 7, 3, 2, 6, 45, 29, 28, 10, 9, 11, 21, 17, 12, 20, 23, 25, 24, 31, 34, 32, 35, 39, 41, 42, 43, 54, 46, 50, 47, 53, 58, 60, 59, 78, 73, 72, 64, 67, 65, 68, 71, 77, 75, 82, 80, 127, 103, 83, 93, 87, 90, 100, 95, 98, 96, 102, 125, 114, 107, 104, 110, 111, 115, 118, 122, 123, 126, 134, 130, 137, 135, 136, 197, 174, 170, 154, 153, 142, 141, 148, 147, 155, 162, 156, 160, 173, 171, 187, 186, 184, 183, 180, 176, 185, 189, 188, 196, 191]], "expected": [138, 61, 197, 7, 78, 174, null, 3, 45, 73, 82, 170, 187, 2, 6, 29, 54, 72, 77, 80, 127, 154, 173, 186, 189, null, null, null, null, 28, 31, 46, 58, 64, null, 75, null, null, null, 103, 134, 153, 155, 171, null, 184, null, 188, 196, 10, null, null, 34, null, 50, null, 60, null, 67, null, null, 83, 125, 130, 137, 142, null, null, 162, null, null, 183, 185, null, null, 191, null, 9, 11, 32, 35, 47, 53, 59, null, 65, 68, null, 93, 114, 126, null, null, 135, null, 141, 148, 156, null, 180, null, null, null, null, null, null, null, null, 21, null, null, null, 39, null, null, null, null, null, null, null, null, null, 71, 87, 100, 107, 115, null, null, null, 136, null, null, 147, null, null, 160, 176, null, 17, 23, null, 41, null, null, null, 90, 95, 102, 104, 110, null, 118, null, null, null, null, null, null, null, null, 12, 20, null, 25, null, 42, null, null, null, 98, null, null, null, null, null, 111, null, 122, null, null, null, null, 24, null, null, 43, 96, null, null, null, null, 123], "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(height)",
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "The first value is the root. Where do the values of the left side end?",
+  "At the first value that is larger than the root.",
+  "Read the list once and give every call an upper limit. If the next value is above the limit, there is no node here. Otherwise take it, build the left side with this value as the limit and the right side with the old limit."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/"},
+ "kinds": [null],
+ "nodes_out": true,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[3, 5]], [3, 5], "abe2c1852320fd79"], "submit": [3, "wrong_answer", [[3, 5]], [3, 5], "b31b1de9d74153db"]}}
+}

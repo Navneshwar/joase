@@ -1,0 +1,43 @@
+{
+ "id": "equal-backpacks",
+ "title": "Equally Heavy Backpacks",
+ "topic": "backtracking",
+ "method": "constraint-search",
+ "order": 146,
+ "difficulty": "medium",
+ "statement": "Put all `weights` into exactly `k` backpacks so that every backpack has the same total weight. Return True if it is possible, otherwise False. All weights are positive.",
+ "examples": [
+  {"input": [[6, 3, 5, 4, 2, 4], 3], "output": true, "why": "6 + 2, 5 + 3 and 4 + 4."},
+  {"input": [[5, 5, 5, 1], 2], "output": false, "why": "The total is 16, but 8 cannot be reached."}
+ ],
+ "constraints": ["1 <= k <= len(weights) <= 16", "1 <= weights[i] <= 10000"],
+ "function": "equal_backpacks",
+ "compare": "return",
+ "tests": [
+  {"args": [[1], 1], "expected": true, "visible": false},
+  {"args": [[1, 1], 2], "expected": true, "visible": false},
+  {"args": [[1, 2], 2], "expected": false, "visible": false},
+  {"args": [[10, 1, 1], 2], "expected": false, "visible": false},
+  {"args": [[5, 5, 5, 1], 2], "expected": false, "visible": true},
+  {"args": [[2, 2, 2, 3, 3], 2], "expected": true, "visible": false},
+  {"args": [[6, 8, 3, 6, 7], 2], "expected": true, "visible": false},
+  {"args": [[6, 3, 5, 4, 2, 4], 3], "expected": true, "visible": true},
+  {"args": [[4, 3, 2, 3, 5, 2, 1], 4], "expected": true, "visible": false},
+  {"args": [[6, 1, 1, 6, 2, 2, 7], 3], "expected": false, "visible": false},
+  {"args": [[6, 6, 4, 4, 4, 3, 3, 3, 3], 2], "expected": true, "visible": false},
+  {"args": [[8, 1, 5, 4, 6, 3, 2, 5, 8], 3], "expected": true, "visible": false},
+  {"args": [[5, 5, 3, 5, 9, 2, 8, 1, 6, 9], 2], "expected": false, "visible": false},
+  {"args": [[3, 3, 3, 3, 2, 2, 2, 2, 5, 5, 5, 5], 4], "expected": true, "visible": false}
+ ],
+ "time": "O(k to the power of n) at worst",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How heavy must each backpack be?",
+  "The total divided by k. If this is no whole number, it is impossible.",
+  "Put the heaviest things in first. For each thing try every backpack that has room, and take it out again if the rest does not work. If a thing does not work in an empty backpack, the other empty ones will not help either."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[5, 5, 5, 1], 2], true, "73ac9bc040000cf2"], "submit": [13, "wrong_answer", [[5, 5, 5, 1], 2], true, "912a1a5a57080d9e"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", [[6, 6, 4, 4, 4, 3, 3, 3, 3], 2], false, "8a38d09e3d1db74d"]}}
+}

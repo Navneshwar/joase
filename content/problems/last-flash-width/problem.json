@@ -1,0 +1,42 @@
+{
+ "id": "last-flash-width",
+ "title": "Last Flash Width",
+ "topic": "others",
+ "method": "simulation",
+ "order": 111,
+ "difficulty": "easy",
+ "statement": "A lamp sends a sequence of signals as `bits`. A short signal is 0. A long signal is either 10 or 11. Read consecutive signals from left to right without gaps. The nonempty sequence ends in 0. Return True if its last signal is short, or False if the final zero belongs to a long signal.",
+ "examples": [
+  {"input": [[0, 1, 1, 0]], "output": true, "why": "The signals are 0, 11 and 0."},
+  {"input": [[1, 1, 0, 1, 0]], "output": false, "why": "The signals are 11, 0 and 10."}
+ ],
+ "constraints": ["1 <= len(bits) <= 1000", "Every element is 0 or 1. The final element is 0."],
+ "function": "last_flash_width",
+ "compare": "return",
+ "tests": [
+  {"args": [[0]], "expected": true, "visible": false},
+  {"args": [[1, 0]], "expected": false, "visible": false},
+  {"args": [[0, 0]], "expected": true, "visible": false},
+  {"args": [[1, 1, 0]], "expected": true, "visible": false},
+  {"args": [[0, 1, 1, 0]], "expected": true, "visible": true},
+  {"args": [[0, 0, 1, 0]], "expected": false, "visible": false},
+  {"args": [[1, 1, 0, 1, 0]], "expected": false, "visible": true},
+  {"args": [[0, 1, 0, 0, 0, 0]], "expected": true, "visible": false},
+  {"args": [[0, 1, 0, 1, 1, 0, 0, 1, 0]], "expected": false, "visible": false},
+  {"args": [[1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0]], "expected": true, "visible": false},
+  {"args": [[0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0]], "expected": false, "visible": false},
+  {"args": [[0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0]], "expected": true, "visible": false},
+  {"args": [[1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0]], "expected": true, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Can the first bit tell you a signal's length?",
+  "Jump from the start of one signal to the next.",
+  "A one consumes two bits and a zero consumes one. Check whether a jump lands exactly on the last bit."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/1-bit-and-2-bit-characters/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 1, 0, 1, 0]], true, "f1483dae6407968a"], "submit": [8, "wrong_answer", [[1, 0]], true, "9f6945d6ed615d1f"]}}
+}

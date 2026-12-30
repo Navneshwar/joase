@@ -1,0 +1,42 @@
+{
+ "id": "closing-tickets",
+ "title": "Closing Tickets",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 102,
+ "difficulty": "easy",
+ "statement": "Two clerks take turns closing 1, 2, or 3 open tickets, up to the number left. You move first. Whoever closes the last ticket wins. Given the positive integer `tickets`, return whether you can force a win against a clerk who plays optimally.",
+ "examples": [
+  {"input": [14], "output": true, "why": "Close two tickets and leave twelve. Each pair of later turns can close four."},
+  {"input": [20], "output": false, "why": "The other clerk can make each pair of turns close four tickets."}
+ ],
+ "constraints": ["1 <= tickets <= 2^31 - 1"],
+ "function": "closing_tickets",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": true, "visible": false},
+  {"args": [2], "expected": true, "visible": false},
+  {"args": [3], "expected": true, "visible": false},
+  {"args": [5], "expected": true, "visible": false},
+  {"args": [6], "expected": true, "visible": false},
+  {"args": [7], "expected": true, "visible": false},
+  {"args": [8], "expected": false, "visible": false},
+  {"args": [14], "expected": true, "visible": true},
+  {"args": [20], "expected": false, "visible": true},
+  {"args": [11], "expected": true, "visible": false},
+  {"args": [12], "expected": false, "visible": false},
+  {"args": [2147483644], "expected": false, "visible": false},
+  {"args": [2147483647], "expected": true, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "What happens with four tickets?",
+  "Look for positions where every move helps the opponent.",
+  "From a multiple of four, the opponent can make the two moves total four. From any other positive number, leave a multiple of four on your first turn."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/nim-game/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [20], true, "f1483dae6407968a"], "submit": [8, "wrong_answer", [3], false, "87c8e4c2fe5380d2"]}}
+}

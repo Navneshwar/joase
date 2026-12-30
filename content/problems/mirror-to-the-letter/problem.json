@@ -1,0 +1,41 @@
+{
+ "id": "mirror-to-the-letter",
+ "title": "Turn the Start Round",
+ "topic": "two-pointers",
+ "method": "opposite-ends",
+ "order": 140,
+ "difficulty": "easy",
+ "statement": "Take the part of `text` from its start to the first `letter`, including this letter, and reverse it. The rest stays as it is. If the letter does not appear, return the text unchanged.",
+ "examples": [
+  {"input": ["window", "d"], "output": "dniwow", "why": "wind becomes dniw."},
+  {"input": ["plum", "z"], "output": "plum", "why": "There is no z."}
+ ],
+ "constraints": ["1 <= len(text) <= 250"],
+ "function": "mirror_to_the_letter",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", "a"], "expected": "a", "visible": false},
+  {"args": ["a", "b"], "expected": "a", "visible": false},
+  {"args": ["ab", "a"], "expected": "ab", "visible": false},
+  {"args": ["ab", "b"], "expected": "ba", "visible": false},
+  {"args": ["plum", "z"], "expected": "plum", "visible": true},
+  {"args": ["abcb", "b"], "expected": "bacb", "visible": false},
+  {"args": ["dcbb", "c"], "expected": "cdbb", "visible": false},
+  {"args": ["window", "d"], "expected": "dniwow", "visible": true},
+  {"args": ["acacbbc", "b"], "expected": "bcacabc", "visible": false},
+  {"args": ["dcccbdccaddc", "a"], "expected": "accdbcccdddc", "visible": false},
+  {"args": ["abdadbbdddcaccbaccdcabacbcbcdaaddacddaba", "a"], "expected": "abdadbbdddcaccbaccdcabacbcbcdaaddacddaba", "visible": false},
+  {"args": ["adbddcdcaacbaddaaadabaddbdbdcbaccabacadbcbbadabacbcdbdcaaaacbabbbcdddcbbdbcddcabbbcdccdcdcbacdcbbbdadaddcddadcaabcbacbacbabddcabaabbacbaacabbcbdabadcaddcacdddbbdbaccaadaaccbbbdaddaaaabcccacdccbadbcbadccacaadaadbccddbacddddccbbbabbabdcdadaddcbccaabdbb", "a"], "expected": "adbddcdcaacbaddaaadabaddbdbdcbaccabacadbcbbadabacbcdbdcaaaacbabbbcdddcbbdbcddcabbbcdccdcdcbacdcbbbdadaddcddadcaabcbacbacbabddcabaabbacbaacabbcbdabadcaddcacdddbbdbaccaadaaccbbbdaddaaaabcccacdccbadbcbadccacaadaadbccddbacddddccbbbabbabdcdadaddcbccaabdbb", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Where does the part end that you have to turn round?",
+  "At the first place of the letter, which find gives you.",
+  "Look for the letter. Reverse everything up to and including it with a slice and add the rest."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/reverse-prefix-of-word/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", ["abcb", "b"], "bcba", "174ba10195f18f57"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["plum", "z"], "ulpm", "d08489b3e5787b89"], "submit": [5, "wrong_answer", ["ab", "b"], "ab", "d7aa11bb6e01e830"]}}
+}

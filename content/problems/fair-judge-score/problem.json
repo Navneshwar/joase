@@ -1,0 +1,42 @@
+{
+ "id": "fair-judge-score",
+ "title": "The Fair Judges",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 122,
+ "difficulty": "easy",
+ "statement": "Judges give different points. To be fair, the lowest and the highest value do not count. Return the average of all others, rounded to 5 decimals.",
+ "examples": [
+  {"input": [[7, 2, 10, 5]], "output": 6.0, "why": "(7 + 5) / 2 = 6."},
+  {"input": [[6, 9, 1]], "output": 6.0, "why": "Only 6 is left."}
+ ],
+ "constraints": ["3 <= len(points) <= 100", "All values are different"],
+ "function": "fair_judge_score",
+ "compare": "return",
+ "tests": [
+  {"args": [[6, 9, 1]], "expected": 6.0, "visible": true},
+  {"args": [[1, 2, 3]], "expected": 2.0, "visible": false},
+  {"args": [[3, 2, 1]], "expected": 2.0, "visible": false},
+  {"args": [[1, 2, 4, 8]], "expected": 3.0, "visible": false},
+  {"args": [[7, 2, 10, 5]], "expected": 6.0, "visible": true},
+  {"args": [[10, 20, 30, 41, 50]], "expected": 30.33333, "visible": false},
+  {"args": [[9270, 391, 6728, 5905]], "expected": 6316.5, "visible": false},
+  {"args": [[1166, 5778, 2749, 2893, 4892]], "expected": 3511.33333, "visible": false},
+  {"args": [[9855, 8021, 6949, 1046, 4355, 5412]], "expected": 6184.25, "visible": false},
+  {"args": [[9114, 483, 5400, 5053, 3792, 6791, 8463, 2883, 5402]], "expected": 5397.71429, "visible": false},
+  {"args": [[377, 5568, 8692, 267, 6699, 3088, 7558, 6452, 9076, 9626, 6914, 4026, 1317, 6902, 9531, 3056, 6788, 8709, 1200, 3905]], "expected": 5547.66667, "visible": false},
+  {"args": [[9784, 9666, 5825, 4052, 392, 9878, 9051, 1485, 7783, 2059, 637, 6797, 2169, 3234, 3336, 4781, 4712, 9703, 6283, 2964, 8827, 2651, 903, 712, 1483, 5190, 4349, 608, 7161, 5822, 2321, 1316, 7223, 907, 5330, 6535, 6590, 5419, 2411, 9437, 5441, 5166, 6749, 3575, 8967, 8511, 8894, 7248, 4881, 8639, 3156, 7413, 3106, 2167, 70, 9866, 9469, 3845, 1541, 1827]], "expected": 5006.36207, "visible": false},
+  {"args": [[7426, 4984, 1927, 2370, 3768, 209, 5382, 8926, 3013, 2874, 163, 3759, 9483, 8251, 4620, 8671, 4156, 1428, 7639, 5592, 1826, 7908, 715, 9708, 9583, 1018, 9342, 40, 1839, 6974, 7168, 7866, 1189, 1971, 2656, 7308, 5376, 4495, 1877, 8231, 4537, 1510, 7293, 6571, 2368, 3278, 3680, 5309, 5036, 103, 6280, 2331, 5546, 1200, 5460, 8696, 6597, 9103, 2162, 752, 5662, 234, 6022, 89, 4952, 4551, 8481, 2087, 8094, 7514, 3004, 1222, 4639, 3566, 8728, 3380, 2817, 2342, 487, 4372, 3036, 6604, 3949, 2136, 7041, 2765, 7141, 4766, 2509, 1084, 1102, 6708, 5853, 732, 60, 5580, 2771, 3879, 164, 1626]], "expected": 4301.46939, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "How many values are left?",
+  "Two fewer than before.",
+  "Take the sum, subtract the smallest and the largest value and divide by the number of values minus 2."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/average-salary-excluding-the-minimum-and-maximum-salary/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[6, 9, 1]], 2.0, "fa63d2723eda8b95"], "submit": [0, "wrong_answer", [[6, 9, 1]], 2.0, "5efe248592a946b9"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[6, 9, 1]], 15.0, "9687c6738021a93e"], "submit": [0, "wrong_answer", [[6, 9, 1]], 15.0, "dc915d264f472b94"]}}
+}

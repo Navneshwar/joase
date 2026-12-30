@@ -1,0 +1,43 @@
+{
+ "id": "meter-countdown",
+ "title": "Meter Countdown",
+ "topic": "others",
+ "method": "simulation",
+ "order": 111,
+ "difficulty": "easy",
+ "statement": "A meter shows the nonnegative integer `reading`. While it is positive, one tick halves it if it is even or subtracts one if it is odd. Return the number of ticks until it first shows zero. A meter that starts at zero takes zero ticks.",
+ "examples": [
+  {"input": [11], "output": 6, "why": "The readings after each tick are 10, 5, 4, 2, 1 and 0."},
+  {"input": [16], "output": 5, "why": "Four halvings reach 1, then one subtraction reaches 0."}
+ ],
+ "constraints": ["0 <= reading <= 1000000"],
+ "function": "meter_countdown",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": 0, "visible": false},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 2, "visible": false},
+  {"args": [3], "expected": 3, "visible": false},
+  {"args": [6], "expected": 4, "visible": false},
+  {"args": [11], "expected": 6, "visible": true},
+  {"args": [16], "expected": 5, "visible": true},
+  {"args": [15], "expected": 7, "visible": false},
+  {"args": [31], "expected": 9, "visible": false},
+  {"args": [65], "expected": 8, "visible": false},
+  {"args": [101], "expected": 10, "visible": false},
+  {"args": [2048], "expected": 12, "visible": false},
+  {"args": [65535], "expected": 31, "visible": false},
+  {"args": [1000000], "expected": 26, "visible": false}
+ ],
+ "time": "O(log(reading + 2))",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Which action does the current reading allow?",
+  "Simulate a single tick at a time.",
+  "Check parity before each tick. Increase the counter for either action and stop immediately when the new reading is zero."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [11], 5, "64c3a03b38305a54"], "submit": [1, "wrong_answer", [1], 0, "748d7e2b71b8e4f2"]}}
+}

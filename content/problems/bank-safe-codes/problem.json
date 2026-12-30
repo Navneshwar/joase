@@ -1,0 +1,42 @@
+{
+ "id": "bank-safe-codes",
+ "title": "Codes for the Safe",
+ "topic": "others",
+ "method": "fast-power",
+ "order": 142,
+ "difficulty": "medium",
+ "statement": "A code has `n` digits, and it may start with 0. The places count from 0. On every even place there must be an even digit: 0, 2, 4, 6 or 8. On every odd place there must be 2, 3, 5 or 7. Return the number of possible codes modulo 1000000007. `n` can be very large.",
+ "examples": [
+  {"input": [3], "output": 100, "why": "5 * 4 * 5."},
+  {"input": [2], "output": 20, "why": "5 * 4."}
+ ],
+ "constraints": ["1 <= n <= 1000000000000000"],
+ "function": "bank_safe_codes",
+ "compare": "return",
+ "tests": [
+  {"args": [3], "expected": 100, "visible": true},
+  {"args": [2], "expected": 20, "visible": true},
+  {"args": [1], "expected": 5, "visible": false},
+  {"args": [4], "expected": 400, "visible": false},
+  {"args": [5], "expected": 2000, "visible": false},
+  {"args": [10], "expected": 3200000, "visible": false},
+  {"args": [50], "expected": 564908303, "visible": false},
+  {"args": [51], "expected": 824541501, "visible": false},
+  {"args": [1000], "expected": 36020987, "visible": false},
+  {"args": [1000000000], "expected": 142875001, "visible": false},
+  {"args": [701875894383], "expected": 536222210, "visible": false},
+  {"args": [806166225460393], "expected": 643535977, "visible": false},
+  {"args": [1000000000000000], "expected": 711414395, "visible": false}
+ ],
+ "time": "O(log n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "How many choices does each place have?",
+  "5 on the even places and 4 on the odd ones. Multiply them all.",
+  "There are (n + 1) // 2 even places and n // 2 odd places. The answer is 5 to the first power times 4 to the second. Use fast powers: square the base and halve the exponent."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/count-good-numbers/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [3], 20, "b498f1ae10f93c16"], "submit": [7, "wrong_answer", [3], 20, "423c74cf971a9edd"]}, "wrong_2.py": {"run": [1, "wrong_answer", [3], 80, "99209bb033396598"], "submit": [7, "wrong_answer", [3], 80, "d6ff7f4554f287ca"]}}
+}

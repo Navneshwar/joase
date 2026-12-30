@@ -1,0 +1,44 @@
+{
+ "id": "bottom-crate-total",
+ "title": "Bottom Crate Total",
+ "topic": "trees",
+ "method": "tree-level-order",
+ "order": 114,
+ "difficulty": "medium",
+ "statement": "A storage diagram is a nonempty binary tree `root`. Each crate records a positive item count and has up to two child crates. Depth counts the links from the root. Return the sum of the item counts in all leaves at the greatest depth anywhere in the diagram. A lone root counts as a leaf.",
+ "examples": [
+  {"input": [[8, 6, 2, 3, null, 4, 9]], "output": 16, "why": "At depth two the counts are 3, 4 and 9, totaling 16."},
+  {"input": [[5, null, 7, 3]], "output": 3, "why": "The crate holding 3 is one level below the crate holding 7."}
+ ],
+ "constraints": ["1 to 10000 nodes", "1 <= count <= 100"],
+ "function": "bottom_crate_total",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": 1, "visible": false},
+  {"args": [[100]], "expected": 100, "visible": false},
+  {"args": [[4, 2]], "expected": 2, "visible": false},
+  {"args": [[1, 5, 5]], "expected": 10, "visible": false},
+  {"args": [[9, null, 2]], "expected": 2, "visible": false},
+  {"args": [[6, 4, 9, 7]], "expected": 7, "visible": false},
+  {"args": [[5, null, 7, 3]], "expected": 3, "visible": true},
+  {"args": [[8, 6, 2, 3, null, 4, 9]], "expected": 16, "visible": true},
+  {"args": [[3, 2, 8, null, null, null, 9]], "expected": 9, "visible": false},
+  {"args": [[94, 77, 38, 93, 85, 7, 55, 9, 6]], "expected": 15, "visible": false},
+  {"args": [[12, 64, 91, 12, 85, 66, 75, 32, 51, 45, 22, 8, 72, 9, 97, 85]], "expected": 85, "visible": false},
+  {"args": [[17, 75, 11, 82, 85, 22, 45, 100, 99, 56, 74, 26, 53, 28, 81, 9, 71, 25, 45, 9, 82, 69, 31, 73, 57, 95]], "expected": 566, "visible": false},
+  {"args": [[8, 23, 92, 13, 90, 9, 43, 73, 15, 89, 24, 73, 82, 67, 24, 91, 40, 72, 10, 83, 43, 60, 85, 37, 47, 91, 23, 6, 28, 52, 85, 42, 9, 11, 100, 87, 9, 81, 98, 29, 51, 99, 41, 71, 47, 85, 95]], "expected": 955, "visible": false},
+  {"args": [[30, 76, 92, 45, 2, 98, 87, 1, 52, 16, 24, 17, 62, 47, 69, 63, 87, 22, 26, 74, 80, 3, 92, 64, 30, 11, 48, 84, 67, 65, 40, 31, 91, 43, 66, 97, 4, 88, 56, 14, 12, 7, 99, 54, 4, 76, 67, 4, 71, 57, 87, 72, 1, 21, 7, 32, 5, 56, 37, 76, 40, 17, 85, 60, 36, 36, 97, 83, 12, 1, 15, 82]], "expected": 422, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(w) for maximum level width",
+ "mistakes": ["misread", "wrong_start"],
+ "hints": [
+  "What do all crates in the last occupied level have in common?",
+  "Process one level at a time.",
+  "Reset the sum at the start of each level and collect its children. When there are no children left, the sum just computed belongs to the deepest leaves."
+ ],
+ "wrong": {"wrong_1.py": "wrong_start"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/deepest-leaves-sum/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[5, null, 7, 3]], 8, "79920f2a37fb5cec"], "submit": [0, "wrong_answer", [[1]], 2, "efcd61aa4474a72e"]}}
+}

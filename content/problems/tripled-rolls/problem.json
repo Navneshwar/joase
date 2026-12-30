@@ -1,0 +1,42 @@
+{
+ "id": "tripled-rolls",
+ "title": "Tripled Rolls",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "A paper counter starts at one roll and triples its reading at each delivery. Could it ever display the integer `reading`, including before the first delivery? Return a boolean.",
+ "examples": [
+  {"input": [243], "output": true, "why": "Five deliveries give 243 rolls."},
+  {"input": [45], "output": false, "why": "Working backwards from 45 gives 15 and then 5, where division stops."}
+ ],
+ "constraints": ["-2^31 <= reading <= 2^31 - 1"],
+ "function": "tripled_rolls",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": false, "visible": false},
+  {"args": [1], "expected": true, "visible": false},
+  {"args": [3], "expected": true, "visible": false},
+  {"args": [9], "expected": true, "visible": false},
+  {"args": [45], "expected": false, "visible": true},
+  {"args": [-3], "expected": false, "visible": false},
+  {"args": [80], "expected": false, "visible": false},
+  {"args": [81], "expected": true, "visible": false},
+  {"args": [82], "expected": false, "visible": false},
+  {"args": [243], "expected": true, "visible": true},
+  {"args": [1162261467], "expected": true, "visible": false},
+  {"args": [2147483647], "expected": false, "visible": false},
+  {"args": [-2147483648], "expected": false, "visible": false}
+ ],
+ "time": "O(log |reading|) for |reading| > 1",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_start"],
+ "hints": [
+  "What was the reading one delivery earlier?",
+  "Undo a delivery with exact division.",
+  "Divide while the positive reading is divisible by three. Check whether you reach the initial reading."
+ ],
+ "wrong": {"wrong_1.py": "wrong_start"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/power-of-three/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [12, "wrong_answer", [1], false, "680a8168a4d5faaf"]}}
+}

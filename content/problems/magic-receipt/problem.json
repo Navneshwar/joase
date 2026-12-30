@@ -1,0 +1,44 @@
+{
+ "id": "magic-receipt",
+ "title": "The Magic Receipt",
+ "topic": "others",
+ "method": "simulation",
+ "order": 117,
+ "difficulty": "easy",
+ "statement": "A strange shop changes every amount on your receipt. An odd amount is multiplied by its last digit. An even amount is multiplied by its first digit. Digits are always positive or zero, also for a negative amount: the first digit of -46 is 4. No amount is 0. Return the sum of all changed amounts.",
+ "examples": [
+  {"input": [[23, 58, -7]], "output": 310, "why": "23 * 3 + 58 * 5 - 7 * 7 = 310."},
+  {"input": [[-46, 200]], "output": 216, "why": "-46 * 4 + 200 * 2 = 216."}
+ ],
+ "constraints": ["1 <= len(amounts) <= 100", "-1000000 <= amounts[i] <= 1000000, never 0"],
+ "function": "magic_receipt",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": 1, "visible": false},
+  {"args": [[-1]], "expected": -1, "visible": false},
+  {"args": [[10]], "expected": 10, "visible": false},
+  {"args": [[-10]], "expected": -10, "visible": false},
+  {"args": [[-13]], "expected": -39, "visible": false},
+  {"args": [[11, -11]], "expected": 0, "visible": false},
+  {"args": [[-46, 200]], "expected": 216, "visible": true},
+  {"args": [[23, 58, -7]], "expected": 310, "visible": true},
+  {"args": [[100000, -99999]], "expected": -799991, "visible": false},
+  {"args": [[562, -347, -7267]], "expected": -50488, "visible": false},
+  {"args": [[143, 511, 5885, -1302, -6994, -9961]], "expected": -22862, "visible": false},
+  {"args": [[-121, 4744, 8027, -3336, -3483, -2640, -1030, 8517, -8005, -6811, -3229, -488]], "expected": 30047, "visible": false},
+  {"args": [[-6623, 2547, 7322, -8626, 6299, 7265, -332, -5333, 6724, -9543, -5972, 1864, 116, -9061, -8586, 6392, 3963, -550, 1446, -5236, 3578, -7543, 7161, -5604, -2225, -6725, 9902, 801, 1446, -9548, -9439, -3604, 8423, 1733, -221, 5634, 2002, -8313, 9938, -1760]], "expected": -57600, "visible": false},
+  {"args": [[5262, 6036, 4775, -2810, -758, 5096, -5285, 5131, 5408, 1933, 7032, -6953, -4052, -2867, -3859, 5871, 9022, -7679, 8890, -3479, 8416, -8992, -5151, -3716, -7292, 4087, -3964, -4884, -317, -1893, 1827, 928, -9936, -5503, -7310, -4824, -7923, 6249, 9565, 9567, -1418, 9493, -2073, 3705, 6598, -1620, 3126, 3083, 5190, 7426, 1376, 8965, -8776, 2202, 3339, -5554, 9220, -1460, 4224, -6859, 242, 7538, 3547, 5275, 349, -2706, -1096, -2342, 6949, -9223, -22, 7610, -5222, -3360, 2274, 5078, 6905, 4165, -9742, -5427, 9208, 1476, 9531, 9171, 7094, -1268, 3313, -2436, 2768, -8080, 9401, -1047, 2652, 240, -4428, 2491, -3632, 8462, -2116, -6577]], "expected": 434720, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "python_slip"],
+ "hints": [
+  "How do you get the first and the last digit of a number?",
+  "Look at the number without its sign. As text, the digits are easy to reach.",
+  "Take the absolute value first, because in Python -46 % 10 is 4, not 6, and the text has a minus sign. For an odd amount use the last digit, for an even one the first. Multiply the amount with its sign and add it up."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "python_slip"},
+ "link": null,
+ "also": "magic-receipt",
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[-46, 200]], -276, "56f627018bb0ac20"], "submit": [3, "wrong_answer", [[10]], 0, "71d8146668a69d18"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[-46, 200]], 2516, "6a7bce4027f62a8a"], "submit": [2, "wrong_answer", [[-1]], -9, "52694c7e4307be16"]}}
+}

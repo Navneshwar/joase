@@ -1,0 +1,43 @@
+{
+ "id": "swap-fare-digits",
+ "title": "Swap Fare Digits",
+ "topic": "greedy",
+ "method": "sort-then-pick",
+ "order": 103,
+ "difficulty": "medium",
+ "statement": "A fare board shows the nonnegative integer `fare` in decimal with no leading zeros. You may exchange two digit positions once or leave them alone. Return the largest integer the board can show.",
+ "examples": [
+  {"input": [4818], "output": 8814, "why": "Swapping 4 with the last 8 gives 8814."},
+  {"input": [7610], "output": 7610, "why": "The digits already run from largest to smallest."}
+ ],
+ "constraints": ["0 <= fare <= 100000000"],
+ "function": "swap_fare_digits",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": 0, "visible": false},
+  {"args": [7], "expected": 7, "visible": false},
+  {"args": [11], "expected": 11, "visible": false},
+  {"args": [18], "expected": 81, "visible": false},
+  {"args": [81], "expected": 81, "visible": false},
+  {"args": [4818], "expected": 8814, "visible": true},
+  {"args": [7610], "expected": 7610, "visible": true},
+  {"args": [6226], "expected": 6622, "visible": false},
+  {"args": [10009], "expected": 90001, "visible": false},
+  {"args": [91998], "expected": 99918, "visible": false},
+  {"args": [630421], "expected": 640321, "visible": false},
+  {"args": [12345678], "expected": 82345671, "visible": false},
+  {"args": [70000007], "expected": 77000000, "visible": false},
+  {"args": [100000000], "expected": 100000000, "visible": false}
+ ],
+ "time": "O(d) for d digits",
+ "space": "O(d)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which place matters most when two fares differ?",
+  "Improve the first digit with a larger digit to its right.",
+  "Try larger digits from highest to lowest. For equal candidates, moving the rightmost one delays the smaller replacement."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-swap/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [4818], 8418, "917499d3050641af"], "submit": [10, "wrong_answer", [4818], 8418, "541f7942ac8518e9"]}}
+}

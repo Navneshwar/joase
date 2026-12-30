@@ -1,0 +1,45 @@
+{
+ "id": "saving-for-a-kite",
+ "title": "Saving for a Kite",
+ "topic": "others",
+ "method": "simulation",
+ "order": 125,
+ "difficulty": "easy",
+ "statement": "A child saves for a kite that costs `t` rupees and already has `x` rupees. The first day of saving is a Sunday, and the child saves `y` rupees on it. On every other day they save 1 rupee more than the day before. But on each Sunday they start again, with 1 rupee more than on the Sunday before. Return the number of days until they have at least `t` rupees.",
+ "examples": [
+  {"input": [40, 10, 6], "output": 4, "why": "6 + 7 + 8 = 21 is not enough, with 9 more it is exactly 30."},
+  {"input": [100, 30, 5], "output": 10, "why": "The first week brings 56. On the second Sunday they save 6, then 7 and 8 more."}
+ ],
+ "constraints": ["1 <= t <= 10000", "0 <= x < t", "1 <= y <= 100"],
+ "function": "saving_for_a_kite",
+ "compare": "return",
+ "tests": [
+  {"args": [1, 0, 1], "expected": 1, "visible": false},
+  {"args": [2, 0, 1], "expected": 2, "visible": false},
+  {"args": [10, 9, 1], "expected": 1, "visible": false},
+  {"args": [28, 0, 1], "expected": 7, "visible": false},
+  {"args": [29, 0, 1], "expected": 8, "visible": false},
+  {"args": [30, 0, 1], "expected": 8, "visible": false},
+  {"args": [31, 0, 1], "expected": 9, "visible": false},
+  {"args": [40, 10, 6], "expected": 4, "visible": true},
+  {"args": [1, 0, 100], "expected": 1, "visible": false},
+  {"args": [100, 30, 5], "expected": 10, "visible": true},
+  {"args": [706, 13, 2], "expected": 73, "visible": false},
+  {"args": [355, 3, 18], "expected": 17, "visible": false},
+  {"args": [5000, 17, 3], "expected": 229, "visible": false},
+  {"args": [10000, 0, 1], "expected": 351, "visible": false},
+  {"args": [10000, 5000, 100], "expected": 48, "visible": false}
+ ],
+ "time": "O(number of days)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "How much does the child save on day 10?",
+  "It depends on the number of the week and on the day in the week.",
+  "Count the days from 0. Then days // 7 is the week and days % 7 the weekday. The amount is y + week + weekday. Add it up until the money is enough."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": null,
+ "also": "saving-for-a-kite",
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [40, 10, 6], 5, "4a4b636cbb6a877c"], "submit": [10, "wrong_answer", [1, 0, 1], 2, "41f2cfc4c4efb2ab"]}, "wrong_2.py": {"run": [1, "wrong_answer", [100, 30, 5], 9, "a3bc2816bb41810f"], "submit": [8, "wrong_answer", [31, 0, 1], 8, "df44e12e51c5fdce"]}}
+}

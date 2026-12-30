@@ -1,0 +1,44 @@
+{
+ "id": "courtyard-patches",
+ "title": "Courtyard Patches",
+ "topic": "graphs",
+ "method": "flood-fill",
+ "order": 103,
+ "difficulty": "medium",
+ "statement": "On the rectangular plan `tiles`, zero marks soil and one marks paving. Soil tiles joined along an edge form a patch. Corner contact does not join patches. Count the soil patches with no tile in the first or last row or column. Return zero if none qualify.",
+ "examples": [
+  {"input": [[[0, 1, 1], [1, 0, 1], [1, 1, 1]]], "output": 1, "why": "The center patch touches the corner patch only diagonally."},
+  {"input": [[[1, 0, 1], [1, 0, 1], [1, 1, 1]]], "output": 0, "why": "The middle soil tile connects directly to the top edge."}
+ ],
+ "constraints": ["1 <= rows, columns <= 100", "Every tile is 0 or 1"],
+ "function": "courtyard_patches",
+ "compare": "return",
+ "tests": [
+  {"args": [[[1]]], "expected": 0, "visible": false},
+  {"args": [[[0]]], "expected": 0, "visible": false},
+  {"args": [[[1], [0]]], "expected": 0, "visible": false},
+  {"args": [[[0, 0, 1]]], "expected": 0, "visible": false},
+  {"args": [[[0, 1, 1], [1, 0, 1], [1, 1, 1]]], "expected": 1, "visible": true},
+  {"args": [[[1, 0, 1], [1, 0, 1], [1, 1, 1]]], "expected": 0, "visible": true},
+  {"args": [[[1, 1, 0, 1], [1, 0, 1, 0], [1, 1, 1, 0]]], "expected": 1, "visible": false},
+  {"args": [[[1, 1, 1, 1, 1], [1, 0, 1, 0, 1], [1, 1, 1, 1, 1]]], "expected": 2, "visible": false},
+  {"args": [[[0, 0, 0, 1, 1], [0, 1, 0, 0, 1], [1, 1, 1, 0, 0], [0, 0, 1, 0, 0]]], "expected": 0, "visible": false},
+  {"args": [[[0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 1, 1], [1, 0, 1, 1, 0, 0, 1], [1, 1, 0, 0, 1, 1, 0], [0, 0, 1, 0, 1, 1, 1]]], "expected": 0, "visible": false},
+  {"args": [[[1, 1, 1, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 1], [0, 0, 1, 0, 1, 0, 1], [1, 0, 1, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 0], [0, 1, 0, 0, 1, 1, 0]]], "expected": 0, "visible": false},
+  {"args": [[[1, 1, 1, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 1], [0, 0, 1, 0, 1, 0, 1], [1, 0, 1, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 0], [0, 1, 0, 0, 1, 1, 0]]], "expected": 0, "visible": false},
+  {"args": [[[0, 0, 1, 1, 0, 0, 1, 0, 1], [0, 0, 0, 1, 0, 0, 0, 0, 1], [1, 1, 0, 0, 1, 1, 1, 1, 1], [1, 0, 0, 1, 1, 0, 0, 0, 1], [0, 1, 0, 1, 1, 0, 1, 1, 1], [1, 0, 0, 1, 1, 0, 0, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 0], [0, 1, 0, 1, 1, 1, 1, 1, 0]]], "expected": 1, "visible": false},
+  {"args": [[[1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0], [0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1], [0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1], [0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1], [1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0], [0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0], [0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], [1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1], [1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0]]], "expected": 6, "visible": false},
+  {"args": [[[0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1], [1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0], [0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0], [0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1], [0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0], [1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1], [0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0], [1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1], [0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1], [1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0], [1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0], [1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0], [1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1], [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0]]], "expected": 14, "visible": false}
+ ],
+ "time": "O(rows × columns)",
+ "space": "O(rows × columns)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Can you decide whether to count a patch by looking at only its first tile?",
+  "Flood-fill each patch and remember whether it touches the rim.",
+  "Mark soil as soon as you put it on the stack. Finish exploring even after finding a rim tile, so you never count a fragment twice."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/number-of-closed-islands/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[[1, 0, 1], [1, 0, 1], [1, 1, 1]]], 1, "1dc9faa8827ee02c"], "submit": [9, "wrong_answer", [[[1, 0, 1], [1, 0, 1], [1, 1, 1]]], 1, "46e612f09fd4deef"]}}
+}

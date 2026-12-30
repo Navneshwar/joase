@@ -1,0 +1,44 @@
+{
+ "id": "same-melody-part",
+ "title": "The Longest Common Tune",
+ "topic": "dynamic-programming",
+ "method": "two-text-dp",
+ "order": 110,
+ "difficulty": "medium",
+ "statement": "Two songs are written as texts, one letter for each note. Return the length of the longest piece without gaps that appears in both songs. If they share no note, return 0.",
+ "examples": [
+  {"input": ["cdefgab", "xxefgay"], "output": 4, "why": "The piece efga is in both songs."},
+  {"input": ["cde", "gab"], "output": 0, "why": "They share no note."}
+ ],
+ "constraints": ["0 <= len(a), len(b) <= 1000"],
+ "function": "same_melody_part",
+ "compare": "return",
+ "tests": [
+  {"args": ["", ""], "expected": 0, "visible": false},
+  {"args": ["a", ""], "expected": 0, "visible": false},
+  {"args": ["", "b"], "expected": 0, "visible": false},
+  {"args": ["a", "a"], "expected": 1, "visible": false},
+  {"args": ["ab", "ba"], "expected": 1, "visible": false},
+  {"args": ["cde", "gab"], "expected": 0, "visible": true},
+  {"args": ["aaaa", "aa"], "expected": 2, "visible": false},
+  {"args": ["abcde", "abfde"], "expected": 2, "visible": false},
+  {"args": ["aabbb", "baabbcb"], "expected": 4, "visible": false},
+  {"args": ["cdefgab", "xxefgay"], "expected": 4, "visible": true},
+  {"args": ["cbbacccacbab", "cbcbcccbc"], "expected": 3, "visible": false},
+  {"args": ["accbcabaccbaaacaaaacbbbcacaaca", "abbbabcaaacaccbccbcaaccacaccaabcccbccaba"], "expected": 5, "visible": false},
+  {"args": ["bbbbaabcacbbcaaabccccbbcabcbcccbacccbbbcaaaccccbcbcaccbbcbacabbbbcaacbbcbbcccbacbbacbcbabb", "cacccabbcabcbccbbbbacbcbcacbcccbbbaabbcaabcbcabcbabbcbbabacacabbacaacabcabbaacac"], "expected": 9, "visible": false},
+  {"args": ["aaaabaaaaaaaaabaabaabaabbbaabbaaabbabaababbbaabbabbaabbbbbabbbababbbbbabbbbababbbabbbbbaaaaababaaaabaaaabbbabaabaaaaababbbaaabbaaaababaaababbbaabbabababbbbabbbabbbbbbbaaabaaabaaaabaababbabaaabaaabaabbabababbbababaabaababaaaaaabaaaaaaabbabbabbbabbbbabbbbaabbbbababbbbabababbabaaaaabbbaaaabbabbabababbbaabbbbaabbbbbaaaaaabbbabbaaabbbbbbbaabbaaaababaabbaaabbaabaabbaaaaaaaaabaaaababbbbabbababaabbaabbaaabbbabaaabbbbabbbaabbaaaababbbbbbaabaaaabbabbbabaabaaababbbbabbbababaaabbbbaaabbbbbabaabababaaababbbbabbbbaaaaabbaabbabbbbbbbbbaabaabbbbbaabaaabbaaabaaababababaaabaabbbaaababbbbbaabbbbaabbbabbaabbaaaaabbbabbaababababaaabbaabbbabbaabaababbbbabbbbaababbbbababbaaabbbbaaaabbbabbbbbabababbaaababaabababbbaabaabaabaaaababbbbbbbbabbbbaababbbbabaabbabaabbababaabbaaababbaaaaabbaababaaabbaabbaaaabaababbbbaaab", "aaabbbabbbbababbbbbaabbbbbabaaabaaaaabbabaabaabbabbbbbbbaaaabaaaaaaabbaababaabaabbbabbaaaabaaabaababaaaabbbaaaabbbaaaabbbababbbabbaaaaabaaabababababbabaaabbbbaaaaaabbbbabbabbbbaabaaabbbbbabbbbaabbaaaaaabaabaaaabbbabbbbababaaabbaaabbabbbababaaabaabbaabbbbbaabaababaabababaaabaababbbabbaabbabababaaaabaaabbbbababaaabbabbababbababaabbbbbababbbbaabbbaaaabababbbaabbbbabbaabbaababbabaaabbbbabaaabbaaabbbaabbaabaaabaaabbabbaaaabaabaabbbbaababbabaabbabaaabbaabbabbaaabbbaaaaaabbbaabbbbbabaabbbbaababbbaaaabbabaaaabababaabbbaaaabbbaaaaabbabbbaabaabbababbabbbbbbabaaabaaabbbbababaabaabaabbaaababababbbaababbbbbbbbbabaabbbaaaabbbabaaababaabbbababbbbabaabbaaabbbbaabbababaaabbababbabbaaababbbbabbbaaaaaababababbabaaaaaaaaabbabaaabbbbbaabaaaaaaaaababbbbbbbaaaabaabbabababbbaaababaaaaabbaaaabaabbaabaaababbaaaababaabbbbbbabaaabbaaababbbababbbabbbabbbabbbbbaabaaaabaaaabaabaaaababbbababbaaaaaabbbbaabaabbbabaaabbba"], "expected": 17, "visible": false}
+ ],
+ "time": "O(n * m)",
+ "space": "O(m)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "If two pieces end with the same note, how long is the common piece that ends there?",
+  "One longer than the common piece that ended one note earlier in both songs.",
+  "Fill a table with one row per note of a and one column per note of b. If the notes are equal, the value is the one diagonally before plus 1, otherwise 0. The largest value is the answer. Two rows are enough."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
+ "link": null,
+ "also": "same-melody-part",
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", ["abcde", "abfde"], 4, "9cf8edb497626ae5"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["cdefgab", "xxefgay"], 0, "d501047485906ffa"], "submit": [7, "wrong_answer", ["ab", "ba"], 0, "25dfa04b4705eda6"]}}
+}

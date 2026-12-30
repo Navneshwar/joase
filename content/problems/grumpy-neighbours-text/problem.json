@@ -1,0 +1,42 @@
+{
+ "id": "grumpy-neighbours-text",
+ "title": "Letters That Cannot Stand Each Other",
+ "topic": "stack",
+ "method": "matching-stack",
+ "order": 139,
+ "difficulty": "easy",
+ "statement": "In a text, two neighbours quarrel if they are the same letter, one in upper case and one in lower case, like `aA` or `Aa`. Both then leave, and the letters around them become neighbours. Repeat this until nobody quarrels. Return the text that is left. The order of the steps does not matter.",
+ "examples": [
+  {"input": ["kbBKat"], "output": "at", "why": "bB leaves, then k and K meet and leave."},
+  {"input": ["aabb"], "output": "aabb", "why": "Equal case does not quarrel."}
+ ],
+ "constraints": ["1 <= len(text) <= 100"],
+ "function": "grumpy_neighbours_text",
+ "compare": "return",
+ "tests": [
+  {"args": ["a"], "expected": "a", "visible": false},
+  {"args": ["aA"], "expected": "", "visible": false},
+  {"args": ["Aa"], "expected": "", "visible": false},
+  {"args": ["aAa"], "expected": "a", "visible": false},
+  {"args": ["aabb"], "expected": "aabb", "visible": true},
+  {"args": ["abBA"], "expected": "", "visible": false},
+  {"args": ["AAaa"], "expected": "", "visible": false},
+  {"args": ["BABbB"], "expected": "BAB", "visible": false},
+  {"args": ["kbBKat"], "expected": "at", "visible": true},
+  {"args": ["BbBBAAaaa"], "expected": "BBa", "visible": false},
+  {"args": ["BbAAAaaBBAbbaAa"], "expected": "ABBAbba", "visible": false},
+  {"args": ["aAAaBbBbbBBBbBAabbAaAabaAbbaABABAaBaabaB"], "expected": "bbABBaabaB", "visible": false},
+  {"args": ["ABBaaABAbbaBbbBBBBbAaaBABbAbAAbabBaababABBBabbaAbABAbABbBbBbBbBBBBAaBbAbBAaBbbbBabBaBBaaBBBAabAbaABA"], "expected": "ABBaBAbbaBBaBAAbAAbaaababABBBabbbABAbABBBBAbaaBBaaBBAA", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "When two letters leave, who meets next?",
+  "The letter before them and the letter after them. A stack always knows the letter before.",
+  "Put letters on a stack. If the new letter quarrels with the top, remove the top and do not add the new one. What is left on the stack is the answer."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/make-the-string-great/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["aabb"], "", "17e319ee0715128f"], "submit": [8, "wrong_answer", ["aabb"], "", "234327035715de14"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["kbBKat"], "kKat", "a4d916ed3c9b4927"], "submit": [6, "wrong_answer", ["abBA"], "aA", "77916a5fe4f65167"]}}
+}

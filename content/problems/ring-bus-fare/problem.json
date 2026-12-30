@@ -1,0 +1,44 @@
+{
+ "id": "ring-bus-fare",
+ "title": "Ring Bus Fare",
+ "topic": "others",
+ "method": "simulation",
+ "order": 126,
+ "difficulty": "easy",
+ "statement": "A city bus drives in a circle through the stops in `stops`, always in the same direction. After the last stop comes the first one again. `path[i]` is the distance in metres from the stop before stop i to stop i, so `path[0]` is the way from the last stop to the first. A ride costs 5 rupees per 1000 metres. A part of a rupee is rounded up to a full one. Return the fare from stop `start` to stop `goal`. If both are the same stop, the fare is 0.",
+ "examples": [
+  {"input": [["AB", "CD", "EF", "GH"], [700, 500, 900, 1300], "CD", "GH"], "output": 11, "why": "900 + 1300 = 2200 metres cost exactly 11 rupees."},
+  {"input": [["AB", "CD", "EF"], [400, 600, 800], "EF", "CD"], "output": 5, "why": "400 + 600 = 1000 metres, past the end of the list."}
+ ],
+ "constraints": ["2 <= len(stops) == len(path) <= 100", "All stop names are different"],
+ "function": "ring_bus_fare",
+ "compare": "return",
+ "tests": [
+  {"args": [["A", "B"], [100, 100], "A", "A"], "expected": 0, "visible": false},
+  {"args": [["A", "B"], [100, 200], "A", "B"], "expected": 1, "visible": false},
+  {"args": [["A", "B"], [100, 201], "A", "B"], "expected": 2, "visible": false},
+  {"args": [["A", "B"], [201, 100], "B", "A"], "expected": 2, "visible": false},
+  {"args": [["AB", "CD", "EF"], [400, 600, 800], "EF", "CD"], "expected": 5, "visible": true},
+  {"args": [["PX", "PY", "PZ"], [1500, 1400, 1500], "PY", "PZ"], "expected": 8, "visible": false},
+  {"args": [["AB", "CD", "EF", "GH"], [700, 500, 900, 1300], "CD", "GH"], "expected": 11, "visible": true},
+  {"args": [["PX", "PY", "PZ", "QX"], [1900, 1750, 1100, 1250], "PZ", "PZ"], "expected": 0, "visible": false},
+  {"args": [["PX", "PY", "PZ", "QX", "QY"], [300, 1650, 1300, 1400, 950], "QY", "PX"], "expected": 2, "visible": false},
+  {"args": [["PX", "PY", "PZ", "QX", "QY", "QZ", "RX", "RY"], [950, 550, 1750, 1350, 450, 1750, 350, 1550], "RY", "QY"], "expected": 26, "visible": false},
+  {"args": [["PX", "PY", "PZ", "QX", "QY", "QZ", "RX", "RY"], [1400, 150, 400, 600, 1700, 950, 1550, 1400], "PX", "PY"], "expected": 1, "visible": false},
+  {"args": [["PX", "PY", "PZ", "QX", "QY", "QZ", "RX", "RY", "RZ", "SX", "SY", "SZ"], [2000, 400, 1900, 350, 800, 50, 900, 1800, 1300, 500, 750, 1850], "SZ", "QX"], "expected": 24, "visible": false},
+  {"args": [["PX", "PY", "PZ", "QX", "QY", "QZ", "RX", "RY", "RZ", "SX", "SY", "SZ", "TX", "TY", "TZ", "UX", "UY", "UZ"], [900, 1300, 1150, 200, 2000, 1400, 1250, 250, 250, 1950, 450, 50, 950, 500, 400, 1750, 1450, 1100], "SZ", "QZ"], "expected": 66, "visible": false},
+  {"args": [["PX", "PY", "PZ", "QX", "QY", "QZ", "RX", "RY", "RZ", "SX", "SY", "SZ", "TX", "TY", "TZ", "UX", "UY", "UZ"], [600, 1900, 750, 850, 1000, 200, 1400, 1500, 450, 1750, 1300, 1700, 650, 1150, 750, 1300, 1650, 1150], "PX", "SZ"], "expected": 64, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "wrong_return"],
+ "hints": [
+  "Which entry of path belongs to the way to the next stop?",
+  "Move from stop to stop, and use the remainder to get from the last stop to the first.",
+  "Find the index of both stops. Step forward with (here + 1) % n and add path at the new stop, until you reach the goal. Then work out 5 rupees per 1000 metres and round up."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_return"},
+ "link": null,
+ "also": "ring-bus-fare",
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["AB", "CD", "EF"], [400, 600, 800], "EF", "CD"], 6, "50f0421fd507bb4b"], "submit": [3, "wrong_answer", [["A", "B"], [100, 201], "A", "B"], 1, "e2def5fc34c1f626"]}, "wrong_2.py": {"run": null, "submit": [6, "wrong_answer", [["A", "B"], [100, 201], "A", "B"], 1, "01c58317848f5711"]}}
+}

@@ -1,0 +1,41 @@
+{
+ "id": "stamp-ink-count",
+ "title": "Ink at the Stamp Table",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "At a stamp table, each letter in `wanted` names a different ink. Each letter in `strip` records one stamp. Count the stamps made with a wanted ink. Uppercase and lowercase letters name different inks. Return zero if none match.",
+ "examples": [
+  {"input": ["Qb", "bBBQb"], "output": 3, "why": "Two b stamps and one Q stamp qualify."},
+  {"input": ["u", "UU"], "output": 0, "why": "The cases differ."}
+ ],
+ "constraints": ["1 <= len(wanted), len(strip) <= 50", "English letters only. The letters in wanted are distinct."],
+ "function": "stamp_ink_count",
+ "compare": "return",
+ "tests": [
+  {"args": ["k", "k"], "expected": 1, "visible": false},
+  {"args": ["u", "UU"], "expected": 0, "visible": true},
+  {"args": ["aA", "AaAa"], "expected": 4, "visible": false},
+  {"args": ["Fgh", "ghF"], "expected": 3, "visible": false},
+  {"args": ["Qb", "bBBQb"], "expected": 3, "visible": true},
+  {"args": ["pq", "zzzzz"], "expected": 0, "visible": false},
+  {"args": ["Fgh", "FgHfH"], "expected": 2, "visible": false},
+  {"args": ["Fgh", "HfhhHFf"], "expected": 3, "visible": false},
+  {"args": ["Fgh", "ghHFfHffh"], "expected": 4, "visible": false},
+  {"args": ["Fgh", "gfHHfHhHHhgfHh"], "expected": 5, "visible": false},
+  {"args": ["Fgh", "hhhFgHFFhHFHgHfFFFFgfFHHFgfHHHF"], "expected": 19, "visible": false},
+  {"args": ["Fgh", "FFffhFHhgHhFHFhfgFfHhhfHhgHHggFFFfgHHhHfHghfHFfhHg"], "expected": 28, "visible": false}
+ ],
+ "time": "O(w + s)",
+ "space": "O(w)",
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "Can the same ink earn several counts?",
+  "Use a set of wanted inks.",
+  "Visit every stamp on the strip. Add one each time its ink belongs to the set."
+ ],
+ "wrong": {"wrong_1.py": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/jewels-and-stones/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["Qb", "bBBQb"], 2, "4668d0b70e7b0bf4"], "submit": [5, "wrong_answer", ["aA", "AaAa"], 2, "913830b73529c5b4"]}}
+}

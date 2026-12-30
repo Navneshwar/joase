@@ -1,0 +1,42 @@
+{
+ "id": "mow-every-lawn-tile",
+ "title": "Over Every Tile Once",
+ "topic": "backtracking",
+ "method": "constraint-search",
+ "order": 144,
+ "difficulty": "hard",
+ "statement": "A small yard is a grid: 1 is the start, 2 is the end, 0 is grass and -1 is a tree. You walk up, down, left or right. Return the number of ways from the start to the end that cross every grass field exactly once and never touch a tree.",
+ "examples": [
+  {"input": [[[1, 0, 0], [0, 0, 0], [0, 0, 2]]], "output": 2, "why": "Two ways go through every row or every column in turn."},
+  {"input": [[[0, 1], [2, 0]]], "output": 0, "why": "No way crosses both grass fields."}
+ ],
+ "constraints": ["1 <= rows, columns", "rows * columns <= 20"],
+ "function": "mow_every_lawn_tile",
+ "compare": "return",
+ "tests": [
+  {"args": [[[1, 2]]], "expected": 1, "visible": false},
+  {"args": [[[1, 0, 2]]], "expected": 1, "visible": false},
+  {"args": [[[1, -1, 2]]], "expected": 0, "visible": false},
+  {"args": [[[0, 1], [2, 0]]], "expected": 0, "visible": true},
+  {"args": [[[1, 0], [0, 2]]], "expected": 0, "visible": false},
+  {"args": [[[0, 0, 1], [0, 2, 0]]], "expected": 0, "visible": false},
+  {"args": [[[1, 0, 0], [0, 0, 0], [0, 0, 2]]], "expected": 2, "visible": true},
+  {"args": [[[0, 0, 0], [0, 1, 0], [2, 0, -1]]], "expected": 0, "visible": false},
+  {"args": [[[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 2, -1]]], "expected": 2, "visible": false},
+  {"args": [[[0, 0, -1, 0], [1, 0, 0, 0], [0, 0, 0, 2]]], "expected": 0, "visible": false},
+  {"args": [[[0, 0, 0, 0, 1, 0, 0], [0, 0, 0, -1, 0, 2, 0]]], "expected": 0, "visible": false},
+  {"args": [[[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 2]]], "expected": 0, "visible": false},
+  {"args": [[[0, 0, 0, 2], [0, 0, 0, -1], [0, -1, 1, 0], [0, -1, 0, 0]]], "expected": 0, "visible": false}
+ ],
+ "time": "O(3 to the power of the number of fields)",
+ "space": "O(rows * columns)",
+ "mistakes": ["changed_while_looping", "misread"],
+ "hints": [
+  "How do you know at the end that you have crossed every field?",
+  "Count the grass before you start, and count down on the way.",
+  "Try all four directions. Mark a field as blocked before you go on, and free it when you come back. At the end field, a way counts only if no grass is left."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "changed_while_looping"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/unique-paths-iii/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[[0, 1], [2, 0]]], 2, "3e6a0f76a3957988"], "submit": [3, "wrong_answer", [[[0, 1], [2, 0]]], 2, "710e0153f259f4bc"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[[1, 0, 0], [0, 0, 0], [0, 0, 2]]], 1, "1dc9faa8827ee02c"], "submit": [11, "wrong_answer", [[[1, 0, 0], [0, 0, 0], [0, 0, 2]]], 1, "940b80c9a25e2f3f"]}}
+}

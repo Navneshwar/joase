@@ -29,6 +29,17 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 .green .button { background: #ffb02e; color: #2a1533 }
 .green .button:hover { background: #ffc35c }
 
+.news { background: #f3b9a2; padding: 96px 0 }
+.news h2 { margin-bottom: 28px }
+.news details { border-top: 3px solid #17343b; padding: 20px 0 }
+.news details:last-of-type { border-bottom: 3px solid #17343b; margin-bottom: 28px }
+.news summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; cursor: pointer; list-style: none }
+.news summary::-webkit-details-marker { display: none }
+.news summary h3 { font-size: 30px; font-weight: 800 }
+.news summary::after { content: 'Show changes'; margin-left: auto; text-decoration: underline; text-underline-offset: 3px }
+.news [open] summary::after { content: 'Hide changes' }
+.news ul { padding-left: 22px; margin-top: 16px; display: grid; gap: 10px }
+
 .split { display: grid; grid-template-columns: 5fr 8fr; gap: 48px; align-items: center }
 .split > div { display: grid; gap: 18px }
 .split img { border-radius: 12px }
@@ -43,7 +54,7 @@ footer { padding: 48px 0 64px; display: grid; gap: 8px; font-size: 16px }
 
 @media (max-width: 860px) {
   .split { grid-template-columns: minmax(0, 1fr) }
-  .purple, .mint, .green { padding: 64px 0 }
+  .purple, .mint, .news, .green { padding: 64px 0 }
   .hero { padding: 24px 0 40px }
   .peach { background: linear-gradient(#f3b9a2 calc(100% - 80px), #321a45 0) }
   .button { flex: 1 1 240px }

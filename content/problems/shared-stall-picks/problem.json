@@ -1,0 +1,41 @@
+{
+ "id": "shared-stall-picks",
+ "title": "Shared Market Stall Picks",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 108,
+ "difficulty": "easy",
+ "statement": "Two shoppers rank market stalls from favorite to least favorite in `first` and `second`. Each list contains distinct names and they share at least one stall. For a shared stall, add its zero-based positions in the two lists. Return every stall with the smallest sum, in any order. Match names exactly.",
+ "examples": [
+  {"input": [["Fig", "Flax", "Mint"], ["Flax", "Fig"]], "output": ["Flax", "Fig"], "why": "Fig and Flax both score one."},
+  {"input": [["Clay", "Rice", "Tea"], ["Tea", "Rice", "Oats"]], "output": ["Tea", "Rice"], "why": "Tea and Rice both score two."}
+ ],
+ "constraints": ["1 to 1000 names per list, each 1 to 30 characters.", "Names use English letters and spaces."],
+ "function": "shared_stall_picks",
+ "compare": "return_unordered",
+ "tests": [
+  {"args": [["Dye"], ["Dye"]], "expected": ["Dye"], "visible": false},
+  {"args": [["Red", "red"], ["red"]], "expected": ["red"], "visible": false},
+  {"args": [["A B", "AB"], ["AB", "A B"]], "expected": ["AB", "A B"], "visible": false},
+  {"args": [["A", "B", "C"], ["A", "C", "B"]], "expected": ["A"], "visible": false},
+  {"args": [["Fig", "Flax", "Mint"], ["Flax", "Fig"]], "expected": ["Flax", "Fig"], "visible": true},
+  {"args": [["Ash", "Bee", "Mud", "Tea"], ["Tea", "Ash"]], "expected": ["Ash"], "visible": false},
+  {"args": [["Clay", "Rice", "Tea"], ["Tea", "Rice", "Oats"]], "expected": ["Tea", "Rice"], "visible": true},
+  {"args": [["A", "B", "C", "D", "E"], ["E", "A", "C", "B", "D"]], "expected": ["A"], "visible": false},
+  {"args": [["A", "B", "C", "D", "E", "F", "G"], ["E", "G", "C", "A", "F", "B", "D"]], "expected": ["A"], "visible": false},
+  {"args": [["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], ["G", "B", "C", "F", "A", "E", "J", "D", "I", "H"]], "expected": ["B"], "visible": false},
+  {"args": [["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"], ["D", "J", "O", "H", "C", "N", "I", "A", "B", "E", "M", "L", "K", "G", "F"]], "expected": ["D"], "visible": false},
+  {"args": [["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V"], ["A", "D", "H", "S", "C", "V", "P", "E", "R", "B", "O", "G", "F", "U", "T", "L", "K", "M", "Q", "N", "J", "I"]], "expected": ["A"], "visible": false}
+ ],
+ "time": "O(m + n) expected for bounded names",
+ "space": "O(m)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "How can you look up a stall's rank quickly?",
+  "Map each first-list name to its position.",
+  "Scan the second ranking and add the two positions for each match. Clear old winners on a lower sum and collect all ties."
+ ],
+ "wrong": {"wrong_1.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-index-sum-of-two-lists/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", [["Ash", "Bee", "Mud", "Tea"], ["Tea", "Ash"]], ["Tea", "Ash"], "7da94bc635d4d069"]}}
+}

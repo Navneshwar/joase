@@ -1,0 +1,42 @@
+{
+ "id": "sun-rain-week",
+ "title": "Rain First, Sun Later",
+ "topic": "arrays",
+ "method": "prefix-sum",
+ "order": 106,
+ "difficulty": "easy",
+ "statement": "`days` is a text of 0 for a rainy day and 1 for a sunny day. Split it into two parts with at least one day each. The score is the number of rainy days in the left part plus the number of sunny days in the right part. Return the best possible score.",
+ "examples": [
+  {"input": ["0100111"], "output": 6, "why": "0100 and 111 give 3 + 3."},
+  {"input": ["11"], "output": 1, "why": "Only 1 and 1 is possible."}
+ ],
+ "constraints": ["2 <= len(days) <= 500"],
+ "function": "sun_rain_week",
+ "compare": "return",
+ "tests": [
+  {"args": ["11"], "expected": 1, "visible": true},
+  {"args": ["00"], "expected": 1, "visible": false},
+  {"args": ["01"], "expected": 2, "visible": false},
+  {"args": ["10"], "expected": 0, "visible": false},
+  {"args": ["111"], "expected": 2, "visible": false},
+  {"args": ["000"], "expected": 2, "visible": false},
+  {"args": ["1100"], "expected": 1, "visible": false},
+  {"args": ["11110"], "expected": 3, "visible": false},
+  {"args": ["0100111"], "expected": 6, "visible": true},
+  {"args": ["01111011"], "expected": 7, "visible": false},
+  {"args": ["1001100111110"], "expected": 9, "visible": false},
+  {"args": ["1001011100011110001000000000100000110011"], "expected": 27, "visible": false},
+  {"args": ["1101010000010011011101011101010001100111000001100100111010000011011000001001111001101001010000001100010110001101110100001000101100001000011110011010100101111111011110000111111111010111110111111100110100010101000001110111100010000110000110010000100000111111110100010101111010110111000111010000100011110111101001010110100111111100001000011110110001111111110001011101101010111111110111000000001101100001"], "expected": 228, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "pointer_not_moved"],
+ "hints": [
+  "What changes in the score when the split moves one day to the right?",
+  "One day leaves the right part and joins the left part.",
+  "Count all sunny days first. Then move the split from left to right: a rainy day adds one on the left, a sunny day is lost on the right. Keep the best score."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "pointer_not_moved"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-score-after-splitting-a-string/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", ["00"], 2, "b999d1494e85e56a"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["11"], 2, "3d49c5c43e606761"], "submit": [3, "wrong_answer", ["11"], 2, "09ae57251ea74e44"]}}
+}

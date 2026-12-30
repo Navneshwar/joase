@@ -1,0 +1,41 @@
+{
+ "id": "pottery-rack-spacing",
+ "title": "Pottery Rack Spacing",
+ "topic": "greedy",
+ "method": "sort-then-pick",
+ "order": 106,
+ "difficulty": "easy",
+ "statement": "A potter can reorder the integer height marks in `marks`. Return True if some ordering uses the same signed difference from each mark to the next. Use every mark exactly once. A difference of zero is allowed, and two marks always work.",
+ "examples": [
+  {"input": [[11, -1, 5, 17]], "output": true, "why": "In order the marks rise by 6 each time."},
+  {"input": [[2, 9, 13]], "output": false, "why": "The two gaps are 7 and 4."}
+ ],
+ "constraints": ["2 to 1000 marks, each from -1000000 to 1000000."],
+ "function": "pottery_rack_spacing",
+ "compare": "return",
+ "tests": [
+  {"args": [[0, 0]], "expected": true, "visible": false},
+  {"args": [[-8, 19]], "expected": true, "visible": false},
+  {"args": [[5, 5, 6]], "expected": false, "visible": false},
+  {"args": [[2, 9, 13]], "expected": false, "visible": true},
+  {"args": [[-7, -3, -1]], "expected": false, "visible": false},
+  {"args": [[1, 3, 3, 7]], "expected": false, "visible": false},
+  {"args": [[0, 1, 4, 5]], "expected": false, "visible": false},
+  {"args": [[7, 3, -1, -5]], "expected": true, "visible": false},
+  {"args": [[11, -1, 5, 17]], "expected": true, "visible": true},
+  {"args": [[3, 3, 3, 3, 3, 3, 3]], "expected": true, "visible": false},
+  {"args": [[1000000, 0, -1000000]], "expected": true, "visible": false},
+  {"args": [[84, 77, 70, 63, 56, 49, 42, 35, 28, 21, 14, 7, 0]], "expected": true, "visible": false}
+ ],
+ "time": "O(n log n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "What would the marks look like in increasing order?",
+  "Sort the marks and examine the gaps.",
+  "Take the first gap as the target. Every later adjacent pair must have exactly that gap."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[2, 9, 13]], true, "73ac9bc040000cf2"], "submit": [10, "wrong_answer", [[2, 9, 13]], true, "8a31c640a673e83d"]}}
+}

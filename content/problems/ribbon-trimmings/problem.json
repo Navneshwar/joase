@@ -1,0 +1,44 @@
+{
+ "id": "ribbon-trimmings",
+ "title": "Ribbon Trimmings",
+ "topic": "dynamic-programming",
+ "method": "interval-dp",
+ "order": 104,
+ "difficulty": "hard",
+ "statement": "A ribbon carries lowercase letters in `printwork`. You may cut out at most `k` individual letters from any positions. Keep the other letters in order. Return True if the remaining print can read the same forward and backward, including when it already does. Otherwise return False.",
+ "examples": [
+  {"input": ["lanternl", 3], "output": true, "why": "Cut a, e and r to leave lntnl, which reads the same in both directions."},
+  {"input": ["tupqt", 1], "output": false, "why": "The t's already match. The three distinct letters between them need two cuts to leave a palindrome."}
+ ],
+ "constraints": ["1 <= len(printwork) <= 1000", "1 <= k <= len(printwork)", "Only lowercase English letters"],
+ "function": "ribbon_trimmings",
+ "compare": "return",
+ "tests": [
+  {"args": ["x", 1], "expected": true, "visible": false},
+  {"args": ["az", 1], "expected": true, "visible": false},
+  {"args": ["abcd", 4], "expected": true, "visible": false},
+  {"args": ["abca", 1], "expected": true, "visible": false},
+  {"args": ["tupqt", 1], "expected": false, "visible": true},
+  {"args": ["mossom", 1], "expected": true, "visible": false},
+  {"args": ["rotors", 1], "expected": true, "visible": false},
+  {"args": ["aaabbb", 2], "expected": false, "visible": false},
+  {"args": ["lanternl", 3], "expected": true, "visible": true},
+  {"args": ["adcccccad", 3], "expected": true, "visible": false},
+  {"args": ["cbdaadcba", 3], "expected": true, "visible": false},
+  {"args": ["baabbabbdbdccdbdb", 5], "expected": false, "visible": false},
+  {"args": ["dbcdbdccddbdbcaddcbdbdadadcbaaca", 10], "expected": false, "visible": false},
+  {"args": ["bcdbdbbaabccccddcbdbbacbdcddcadccdcabacbbdcbabdaacddcaaaddddcadbcbbdcabddaacacadbabad", 28], "expected": false, "visible": false},
+  {"args": ["dacbdadcddabddcbcaacdacbccddabdcbccbbbdbaddcaccbcbdbabdadcaddcbaccddacbcadaabbddcaaababcccadacbadcacbabbabdabcbddacaabbaacababcadbabccbdbbcbcadcbaccbdbaddaabadbaadabbcbacccbbacadbcbadacddddaacdddacbbbdcadbadacabcbcccabddcbbddbcbbcbddaccdcdcdcaaddbdbddaddbdabcccbcbbababdbacccdcaddaaabbaaabccacadabacbcccdcaabbccbbddbabbacaccbcadbacabaadadbacabdcdaadcbbcadccbccbcbdbbddbdbaddbdadaabbacbadcbaccbbbcccbcaacbadabbbdbdaabcdddadacbbcbddbaaadbdaaacbdaabacdadccaaaaabccacddabcacddbbccccdccadbdadaaabcbbdaaadaacbabbdbcdacaaaaacbbdcbaddcbacdccabbbddcaaabbcbbacdadabcbcabbbddddcacdddbbacccdcdcbdacdbcbddcdcabdacdbdbcdcbdcbddcdbdcdc", 206], "expected": false, "visible": false}
+ ],
+ "time": "O(n²)",
+ "space": "O(n)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "What can you do when the two end letters differ?",
+  "Find the minimum deletions for each interval.",
+  "Keep matching ends and use the inner cost. For different ends, pay one deletion and take the cheaper of the two shorter intervals."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/valid-palindrome-iii/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["lanternl", 3], false, "680a8168a4d5faaf"], "submit": [10, "wrong_answer", ["az", 1], false, "091c4b1aebf9cdee"]}}
+}

@@ -1,0 +1,43 @@
+{
+ "id": "decision-tree-vote",
+ "title": "The Family Vote",
+ "topic": "trees",
+ "method": "tree-depth-first",
+ "order": 133,
+ "difficulty": "easy",
+ "statement": "A tree describes a decision. A leaf is 0 for no or 1 for yes. Every other node has two children: 2 means OR, at least one side says yes, and 3 means AND, both sides say yes. Return the decision of the root as True or False.",
+ "examples": [
+  {"input": [[3, 2, 1, 0, 1]], "output": true, "why": "0 or 1 is yes, and yes and 1 is yes."},
+  {"input": [[2, 0, 0]], "output": false, "why": "Both say no."}
+ ],
+ "constraints": ["1 <= number of nodes <= 1000"],
+ "function": "decision_tree_vote",
+ "compare": "return",
+ "tests": [
+  {"args": [[0]], "expected": false, "visible": false},
+  {"args": [[1]], "expected": true, "visible": false},
+  {"args": [[2, 0, 0]], "expected": false, "visible": true},
+  {"args": [[2, 0, 1]], "expected": true, "visible": false},
+  {"args": [[3, 0, 1]], "expected": false, "visible": false},
+  {"args": [[3, 1, 1]], "expected": true, "visible": false},
+  {"args": [[3, 0, 0]], "expected": false, "visible": false},
+  {"args": [[3, 2, 1, 0, 1]], "expected": true, "visible": true},
+  {"args": [[2, 1, 3, null, null, 0, 1]], "expected": true, "visible": false},
+  {"args": [[3, 1, 2, null, null, 0, 0]], "expected": false, "visible": false},
+  {"args": [[2, 3, 2, 2, 2, 3, 2, 0, 1, 0, 0, 1, 0, 0, 0]], "expected": false, "visible": false},
+  {"args": [[2, 3, 3, 3, 2, 3, 1, 3, 3, 3, 0, 3, 1, null, null, 1, 1, 0, 0, 0, 1, null, null, 1, 1, null, null]], "expected": true, "visible": false},
+  {"args": [[2, 1, 2, null, null, 2, 3, 1, 3, 3, 0, null, null, 2, 2, 2, 2, null, null, 0, 1, 1, 0, 0, 1, 1, 1]], "expected": true, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(height)",
+ "mistakes": ["misread", "wrong_return"],
+ "hints": [
+  "What do you need before you can decide at a node?",
+  "The decisions of both children.",
+  "A leaf answers directly. For other nodes ask both sides first and combine the answers with or for 2 and with and for 3."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_return"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/evaluate-boolean-binary-tree/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[2, 0, 1]], false, "6d2da3d50fd0100b"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 0, 0]], true, "73ac9bc040000cf2"], "submit": [7, "wrong_answer", [[0]], true, "61bf70156958f84c"]}}
+}

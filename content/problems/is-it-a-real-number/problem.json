@@ -1,0 +1,51 @@
+{
+ "id": "is-it-a-real-number",
+ "title": "Is This a Number?",
+ "topic": "others",
+ "method": "simulation",
+ "order": 139,
+ "difficulty": "hard",
+ "statement": "Return True if `text` is a valid number. A valid number has an optional sign `+` or `-`, then digits that may contain one dot, with at least one digit before or after the dot. After that an exponent may follow: `e` or `E`, an optional sign and at least one digit, without a dot. So `-.5` and `2e10` are valid, `.` and `3e1.5` are not. Nothing else is allowed, no spaces either.",
+ "examples": [
+  {"input": ["-12.5e+3"], "output": true, "why": "Sign, digits with a dot, and an exponent with a sign."},
+  {"input": ["7e"], "output": false, "why": "The exponent has no digits."}
+ ],
+ "constraints": ["1 <= len(text) <= 100"],
+ "function": "is_it_a_real_number",
+ "compare": "return",
+ "tests": [
+  {"args": ["0"], "expected": true, "visible": false},
+  {"args": ["."], "expected": false, "visible": false},
+  {"args": ["+"], "expected": false, "visible": false},
+  {"args": ["7e"], "expected": false, "visible": true},
+  {"args": [".5"], "expected": true, "visible": false},
+  {"args": ["5."], "expected": true, "visible": false},
+  {"args": ["e3"], "expected": false, "visible": false},
+  {"args": ["2-"], "expected": false, "visible": false},
+  {"args": ["+.8"], "expected": true, "visible": false},
+  {"args": ["--2"], "expected": false, "visible": false},
+  {"args": ["1E9"], "expected": true, "visible": false},
+  {"args": ["+-3"], "expected": false, "visible": false},
+  {"args": ["abc"], "expected": false, "visible": false},
+  {"args": ["4e+"], "expected": false, "visible": false},
+  {"args": [".e1"], "expected": false, "visible": false},
+  {"args": ["1e5e"], "expected": false, "visible": false},
+  {"args": ["6e-1"], "expected": true, "visible": false},
+  {"args": ["1e1.5"], "expected": false, "visible": false},
+  {"args": ["1.2.3"], "expected": false, "visible": false},
+  {"args": ["46.e3"], "expected": true, "visible": false},
+  {"args": ["-12.5e+3"], "expected": true, "visible": true},
+  {"args": ["Infinity"], "expected": false, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which signs are possible, and what must have come before each of them?",
+  "Go sign by sign and remember three facts: digit seen, dot seen, exponent seen.",
+  "A digit is always fine. A sign must be first or follow an e. A dot may come once and not after an e. An e may come once and needs a digit before it, and afterwards a new digit is needed. At the end a digit must have been seen."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread", "wrong_3.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/valid-number/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["7e"], true, "73ac9bc040000cf2"], "submit": [20, "wrong_answer", ["7e"], true, "ee3b796356aca060"]}, "wrong_2.py": {"run": null, "submit": [21, "wrong_answer", ["1e1.5"], true, "4f392f9923fed576"]}, "wrong_3.py": {"run": null, "submit": [19, "wrong_answer", ["2-"], true, "d6114b1a4a7de818"]}}
+}

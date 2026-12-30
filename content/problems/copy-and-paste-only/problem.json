@@ -1,0 +1,44 @@
+{
+ "id": "copy-and-paste-only",
+ "title": "Only Copy and Paste",
+ "topic": "others",
+ "method": "number-theory",
+ "order": 125,
+ "difficulty": "medium",
+ "statement": "The screen shows one letter A. You have two keys: one copies everything on the screen, the other pastes what was copied last. Return the smallest number of key presses until exactly `n` letters are on the screen.",
+ "examples": [
+  {"input": [12], "output": 7, "why": "2 + 2 + 3."},
+  {"input": [7], "output": 7, "why": "One copy and six pastes."}
+ ],
+ "constraints": ["1 <= n <= 1000"],
+ "function": "copy_and_paste_only",
+ "compare": "return",
+ "tests": [
+  {"args": [7], "expected": 7, "visible": true},
+  {"args": [1], "expected": 0, "visible": false},
+  {"args": [2], "expected": 2, "visible": false},
+  {"args": [3], "expected": 3, "visible": false},
+  {"args": [4], "expected": 4, "visible": false},
+  {"args": [6], "expected": 5, "visible": false},
+  {"args": [8], "expected": 6, "visible": false},
+  {"args": [9], "expected": 6, "visible": false},
+  {"args": [12], "expected": 7, "visible": true},
+  {"args": [18], "expected": 8, "visible": false},
+  {"args": [97], "expected": 97, "visible": false},
+  {"args": [100], "expected": 14, "visible": false},
+  {"args": [512], "expected": 18, "visible": false},
+  {"args": [997], "expected": 997, "visible": false},
+  {"args": [1000], "expected": 21, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "wrong_loop"],
+ "hints": [
+  "What does it cost to make the text 5 times as long?",
+  "One copy and four pastes, so 5 presses.",
+  "To reach n you multiply the length several times. Small factors are cheaper: a factor of 6 costs 6, but 2 and 3 cost only 5. So the answer is the sum of the prime factors of n."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "wrong_loop"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/2-keys-keyboard/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [7], 1, "c477d4ea80bcc79a"], "submit": [1, "wrong_answer", [7], 1, "f481e7504ab63d8b"]}, "wrong_2.py": {"run": [1, "timeout", [12], null, null], "submit": [4, "timeout", [4], null, null]}}
+}

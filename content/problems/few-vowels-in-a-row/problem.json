@@ -1,0 +1,44 @@
+{
+ "id": "few-vowels-in-a-row",
+ "title": "Few Vowels in a Row",
+ "topic": "dynamic-programming",
+ "method": "state-dp",
+ "order": 124,
+ "difficulty": "medium",
+ "statement": "A robot invents words of exactly `n` lower-case letters. A word may never have more than `k` vowels directly next to each other. The vowels are a, e, i, o and u. Return how many different words are possible, modulo 1000000007.",
+ "examples": [
+  {"input": [2, 1], "output": 651, "why": "26 * 26 = 676 words, minus the 25 with two vowels."},
+  {"input": [3, 0], "output": 9261, "why": "Only consonants are allowed: 21 * 21 * 21."}
+ ],
+ "constraints": ["1 <= n <= 500", "0 <= k <= n"],
+ "function": "few_vowels_in_a_row",
+ "compare": "return",
+ "tests": [
+  {"args": [2, 1], "expected": 651, "visible": true},
+  {"args": [3, 0], "expected": 9261, "visible": true},
+  {"args": [1, 0], "expected": 21, "visible": false},
+  {"args": [1, 1], "expected": 26, "visible": false},
+  {"args": [2, 0], "expected": 441, "visible": false},
+  {"args": [2, 2], "expected": 676, "visible": false},
+  {"args": [3, 1], "expected": 16401, "visible": false},
+  {"args": [3, 2], "expected": 17451, "visible": false},
+  {"args": [5, 2], "expected": 11660376, "visible": false},
+  {"args": [8, 3], "expected": 618713127, "visible": false},
+  {"args": [30, 4], "expected": 369843222, "visible": false},
+  {"args": [12, 12], "expected": 993679491, "visible": false},
+  {"args": [200, 7], "expected": 2655455, "visible": false},
+  {"args": [400, 50], "expected": 734277872, "visible": false}
+ ],
+ "time": "O(n * k)",
+ "space": "O(k)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "What do you have to know about a word before you add one more letter?",
+  "Only the number of vowels at its end matters.",
+  "Keep one count for each number of vowels at the end, from 0 to k. A consonant (21 choices) brings every word back to 0. A vowel (5 choices) moves a word one place up, and words that already have k vowels cannot take one."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
+ "link": null,
+ "also": "few-vowels-in-a-row",
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [2, 1], 441, "725d4d1888155227"], "submit": [3, "wrong_answer", [2, 1], 441, "8f72e18346cee9f0"]}, "wrong_2.py": {"run": [0, "wrong_answer", [2, 1], 676, "361620bcbd69b51e"], "submit": [3, "wrong_answer", [2, 1], 676, "2a5d1272d474e5e6"]}, "wrong_3.py": {"run": [1, "wrong_answer", [2, 1], 546, "4de6a44655a0db59"], "submit": [4, "wrong_answer", [2, 1], 546, "2fb70fe9b1f86261"]}}
+}

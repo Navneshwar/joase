@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "JOASE",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "identifier": "app.joase.desktop",
   "build": { "beforeDevCommand": "npm run dev", "devUrl": "http://127.0.0.1:1420", "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
   "app": {
@@ -11,5 +11,6 @@
       "dangerousDisableAssetCspModification": ["style-src"]
     }
   },
-  "bundle": { "active": true, "targets": ["nsis"], "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"] }
+  "bundle": { "active": true, "targets": ["nsis"], "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"] },
+  "plugins": { "updater": { "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDAxRkNCRTI2MjcxRDMxREQKUldUZE1SMG5Kcjc4QVNIRHhvaGc2VER2cWpzVkxjZnpIS1hIVzJQbXZkeThRY1BkK0lINUZxK0EK", "endpoints": ["https://navneshwar.github.io/joase/latest.json"], "windows": { "installMode": "passive" } } }
 }

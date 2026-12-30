@@ -1,0 +1,42 @@
+{
+ "id": "notice-wordcount",
+ "title": "Notice Wordcount",
+ "topic": "arrays",
+ "method": "one-pass",
+ "order": 104,
+ "difficulty": "easy",
+ "statement": "A board holds one or more `notices`. Each contains lowercase English words separated by single spaces, with no spaces at either end. Return the number of words on the wordiest notice. Ties give the same count.",
+ "examples": [
+  {"input": [["paint wet", "please use side door"]], "output": 4, "why": "The side-door notice contains four words."},
+  {"input": [["open", "stop"]], "output": 1, "why": "Both notices contain one word."}
+ ],
+ "constraints": ["1 <= len(notices) <= 100", "1 <= characters per notice <= 100"],
+ "function": "notice_wordcount",
+ "compare": "return",
+ "tests": [
+  {"args": [["a"]], "expected": 1, "visible": false},
+  {"args": [["abc def"]], "expected": 2, "visible": false},
+  {"args": [["a b", "c d"]], "expected": 2, "visible": false},
+  {"args": [["a b c", "q"]], "expected": 3, "visible": false},
+  {"args": [["open", "stop"]], "expected": 1, "visible": true},
+  {"args": [["red", "a b", "yellow"]], "expected": 2, "visible": false},
+  {"args": [["paint wet", "please use side door"]], "expected": 4, "visible": true},
+  {"args": [["go now", "go now", "go now", "a a a"]], "expected": 3, "visible": false},
+  {"args": [["go now", "go now", "go now", "go now", "go now", "a a a a a"]], "expected": 5, "visible": false},
+  {"args": [["go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "a a a a a a a a"]], "expected": 8, "visible": false},
+  {"args": [["go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "a a a a a a a a a a a a"]], "expected": 12, "visible": false},
+  {"args": [["go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a"]], "expected": 30, "visible": false},
+  {"args": [["go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "go now", "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a"]], "expected": 50, "visible": false}
+ ],
+ "time": "O(total characters)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "What separates neighboring words?",
+  "Count the spaces on each notice.",
+  "A notice starts with one word. Each space introduces one more word, so take the largest count plus one."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["open", "stop"]], 0, "67ae692c33ae8959"], "submit": [0, "wrong_answer", [["a"]], 0, "94e4840e8c883891"]}}
+}

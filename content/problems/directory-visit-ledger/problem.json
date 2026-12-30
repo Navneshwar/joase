@@ -1,0 +1,42 @@
+{
+ "id": "directory-visit-ledger",
+ "title": "Directory Visit Ledger",
+ "topic": "hashing",
+ "method": "counting",
+ "order": 112,
+ "difficulty": "medium",
+ "statement": "A directory logs `entries` as strings containing a positive count, one space and a full domain name. Each visit counts once for the full name and for every suffix obtained by dropping whole labels from the left. Add counts across all entries. Return one string per distinct name in the same count-space-name format, in any order.",
+ "examples": [
+  {"input": [["6 ink.kit.art", "3 kit.art"]], "output": ["6 ink.kit.art", "9 kit.art", "9 art"], "why": "kit.art and art each get nine visits, and ink.kit.art gets six."},
+  {"input": [["4 pen.map", "7 pencil.map", "2 pen.ink"]], "output": ["4 pen.map", "11 map", "7 pencil.map", "2 pen.ink", "2 ink"], "why": "map receives eleven visits and ink receives two."}
+ ],
+ "constraints": ["1 <= len(entries) <= 100", "1 <= count <= 10000; each entry has at most 100 characters.", "Names have two or three nonempty lowercase English-letter labels separated by dots."],
+ "function": "directory_visit_ledger",
+ "compare": "return_unordered",
+ "tests": [
+  {"args": [["1 a.b"]], "expected": ["1 a.b", "1 b"], "visible": false},
+  {"args": [["2 a.b.c"]], "expected": ["2 a.b.c", "2 b.c", "2 c"], "visible": false},
+  {"args": [["10000 z.q"]], "expected": ["10000 z.q", "10000 q"], "visible": false},
+  {"args": [["1 a.b", "1 a.b"]], "expected": ["2 a.b", "2 b"], "visible": false},
+  {"args": [["4 f.g", "2 g.f"]], "expected": ["4 f.g", "4 g", "2 g.f", "2 f"], "visible": false},
+  {"args": [["2 x.y.z", "9 y.z"]], "expected": ["2 x.y.z", "11 y.z", "11 z"], "visible": false},
+  {"args": [["5 in.art", "3 pin.art"]], "expected": ["5 in.art", "8 art", "3 pin.art"], "visible": false},
+  {"args": [["6 ink.kit.art", "3 kit.art"]], "expected": ["6 ink.kit.art", "9 kit.art", "9 art"], "visible": true},
+  {"args": [["4 pen.map", "7 pencil.map", "2 pen.ink"]], "expected": ["4 pen.map", "11 map", "7 pencil.map", "2 pen.ink", "2 ink"], "visible": true},
+  {"args": [["1 shelf.a.shop", "2 shelf.b.shop", "3 shelf.c.shop", "4 shelf.d.shop"]], "expected": ["1 shelf.a.shop", "1 a.shop", "10 shop", "2 shelf.b.shop", "2 b.shop", "3 shelf.c.shop", "3 c.shop", "4 shelf.d.shop", "4 d.shop"], "visible": false},
+  {"args": [["1 shelf.a.shop", "2 shelf.b.shop", "3 shelf.c.shop", "4 shelf.d.shop", "5 shelf.a.shop", "6 shelf.b.shop", "7 shelf.c.shop", "8 shelf.d.shop"]], "expected": ["6 shelf.a.shop", "6 a.shop", "36 shop", "8 shelf.b.shop", "8 b.shop", "10 shelf.c.shop", "10 c.shop", "12 shelf.d.shop", "12 d.shop"], "visible": false},
+  {"args": [["1 shelf.a.shop", "2 shelf.b.shop", "3 shelf.c.shop", "4 shelf.d.shop", "5 shelf.a.shop", "6 shelf.b.shop", "7 shelf.c.shop", "8 shelf.d.shop", "9 shelf.a.shop", "10 shelf.b.shop", "11 shelf.c.shop", "12 shelf.d.shop", "13 shelf.a.shop", "14 shelf.b.shop", "15 shelf.c.shop", "16 shelf.d.shop"]], "expected": ["28 shelf.a.shop", "28 a.shop", "136 shop", "32 shelf.b.shop", "32 b.shop", "36 shelf.c.shop", "36 c.shop", "40 shelf.d.shop", "40 d.shop"], "visible": false},
+  {"args": [["1 shelf.a.shop", "2 shelf.b.shop", "3 shelf.c.shop", "4 shelf.d.shop", "5 shelf.a.shop", "6 shelf.b.shop", "7 shelf.c.shop", "8 shelf.d.shop", "9 shelf.a.shop", "10 shelf.b.shop", "11 shelf.c.shop", "12 shelf.d.shop", "13 shelf.a.shop", "14 shelf.b.shop", "15 shelf.c.shop", "16 shelf.d.shop", "17 shelf.a.shop", "18 shelf.b.shop", "19 shelf.c.shop", "20 shelf.d.shop", "21 shelf.a.shop", "22 shelf.b.shop", "23 shelf.c.shop", "24 shelf.d.shop", "25 shelf.a.shop", "26 shelf.b.shop", "27 shelf.c.shop", "28 shelf.d.shop", "29 shelf.a.shop", "30 shelf.b.shop", "31 shelf.c.shop", "32 shelf.d.shop", "33 shelf.a.shop", "34 shelf.b.shop", "35 shelf.c.shop", "36 shelf.d.shop", "37 shelf.a.shop", "38 shelf.b.shop", "39 shelf.c.shop", "40 shelf.d.shop"]], "expected": ["190 shelf.a.shop", "190 a.shop", "820 shop", "200 shelf.b.shop", "200 b.shop", "210 shelf.c.shop", "210 c.shop", "220 shelf.d.shop", "220 d.shop"], "visible": false}
+ ],
+ "time": "O(L) for total input length L",
+ "space": "O(L)",
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "What does a visit to a three-label name add to its last two labels?",
+  "Accumulate counts in a dictionary keyed by suffix.",
+  "Credit the full name first. Drop the leftmost label and repeat until the final label has received its count."
+ ],
+ "wrong": {"wrong_1.py": "wrong_duplicates"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/subdomain-visit-count/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["6 ink.kit.art", "3 kit.art"]], ["6 ink.kit.art", "3 kit.art", "3 art"], "74848221d0d7155c"], "submit": [4, "wrong_answer", [["1 a.b", "1 a.b"]], ["1 a.b", "1 b"], "943ebe7ed29830a1"]}}
+}

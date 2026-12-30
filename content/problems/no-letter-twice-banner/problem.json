@@ -1,0 +1,41 @@
+{
+ "id": "no-letter-twice-banner",
+ "title": "The Banner without Repeats",
+ "topic": "backtracking",
+ "method": "choose-or-skip",
+ "order": 142,
+ "difficulty": "medium",
+ "statement": "Choose some of the words in `parts` and hang them side by side as a banner. No letter may appear twice on the banner. Return the largest number of letters it can have. A word that repeats a letter itself can never be used.",
+ "examples": [
+  {"input": [["sun", "at", "nail", "tub"]], "output": 7, "why": "nail and tub share no letter. No other choice has 7 letters."},
+  {"input": [["pop"]], "output": 0, "why": "The word repeats its own p."}
+ ],
+ "constraints": ["1 <= len(parts) <= 16", "1 <= len(parts[i]) <= 26"],
+ "function": "no_letter_twice_banner",
+ "compare": "return",
+ "tests": [
+  {"args": [["a"]], "expected": 1, "visible": false},
+  {"args": [["pop"]], "expected": 0, "visible": true},
+  {"args": [["aa", "bb"]], "expected": 0, "visible": false},
+  {"args": [["ab", "bc", "ca"]], "expected": 2, "visible": false},
+  {"args": [["un", "iq", "ue"]], "expected": 4, "visible": false},
+  {"args": [["ab", "cd", "abcd"]], "expected": 4, "visible": false},
+  {"args": [["fcce", "a", "hcg"]], "expected": 4, "visible": false},
+  {"args": [["sun", "at", "nail", "tub"]], "expected": 7, "visible": true},
+  {"args": [["jda", "bd", "bb", "ie", "lkb"]], "expected": 8, "visible": false},
+  {"args": [["kb", "lacc", "dgal", "gbei", "fchd", "blia", "gg"]], "expected": 8, "visible": false},
+  {"args": [["hgad", "cdg", "hj", "k", "jhga", "jf", "gg", "ef", "glke"]], "expected": 8, "visible": false},
+  {"args": [["dafe", "d", "cggh", "idek", "dd", "jg", "g", "d", "ld", "i", "jei", "cddi"]], "expected": 7, "visible": false}
+ ],
+ "time": "O(2 to the power of n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "Which choice do you have for each word?",
+  "Take it or skip it.",
+  "Go through the words and carry the set of letters on the banner. Skipping is always possible. Taking is possible if the word has no repeated letter and shares none with the banner. Return the larger result."
+ ],
+ "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [["pop"]], 2, "fbb7966e34a14d7e"], "submit": [8, "wrong_answer", [["pop"]], 2, "d4187e5675a7d19f"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["sun", "at", "nail", "tub"]], 5, "b640b2a698579644"], "submit": [9, "wrong_answer", [["sun", "at", "nail", "tub"]], 5, "10db559c0d4fe380"]}}
+}

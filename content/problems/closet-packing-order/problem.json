@@ -1,0 +1,43 @@
+{
+ "id": "closet-packing-order",
+ "title": "Closet Packing Order",
+ "topic": "trees",
+ "method": "tree-depth-first",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "A closet organizer has a left and a right compartment, each of which can hold another organizer. Given its binary tree `root`, list the number on every node in packing order. Finish the left subtree, then the right subtree, then the node itself. Keep repeated numbers. Return an empty list for an empty closet.",
+ "examples": [
+  {"input": [[8, 4, 6, null, 1]], "output": [1, 4, 6, 8], "why": "Pack 1 before 4, then 6 before closing 8."},
+  {"input": [[9, null, 9]], "output": [9, 9], "why": "Both compartments carry 9."}
+ ],
+ "constraints": ["0 to 100 nodes, each numbered from -100 to 100."],
+ "function": "closet_packing_order",
+ "compare": "return",
+ "tests": [
+  {"args": [[]], "expected": [], "visible": false},
+  {"args": [[0]], "expected": [0], "visible": false},
+  {"args": [[8, 8]], "expected": [8, 8], "visible": false},
+  {"args": [[7, 5, 9]], "expected": [5, 9, 7], "visible": false},
+  {"args": [[9, null, 9]], "expected": [9, 9], "visible": true},
+  {"args": [[-1, -2, -3]], "expected": [-2, -3, -1], "visible": false},
+  {"args": [[1, null, -2]], "expected": [-2, 1], "visible": false},
+  {"args": [[2, 1, null, 0]], "expected": [0, 1, 2], "visible": false},
+  {"args": [[6, null, 2, 4]], "expected": [4, 2, 6], "visible": false},
+  {"args": [[8, 4, 6, null, 1]], "expected": [1, 4, 6, 8], "visible": true},
+  {"args": [[4, 5, 6, null, 7, 8]], "expected": [7, 5, 8, 6, 4], "visible": false},
+  {"args": [[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]], "expected": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "visible": false},
+  {"args": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]], "expected": [15, 16, 7, 17, 18, 8, 3, 19, 20, 9, 21, 22, 10, 4, 1, 23, 24, 11, 25, 26, 12, 5, 27, 28, 13, 29, 30, 14, 6, 2, 0], "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(h) auxiliary for height h",
+ "mistakes": ["misread", "wrong_order"],
+ "hints": [
+  "When is a compartment ready to close?",
+  "Use a depth-first traversal.",
+  "Visit each child before recording its parent. Start with the left child at every fork."
+ ],
+ "wrong": {"wrong_1.py": "wrong_order"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[8, 4, 6, null, 1]], [6, 1, 4, 8], "f4bf1ea343c715ef"], "submit": [8, "wrong_answer", [[7, 5, 9]], [9, 5, 7], "1d633360955e9d12"]}}
+}

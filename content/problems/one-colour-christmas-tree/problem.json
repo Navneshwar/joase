@@ -1,0 +1,44 @@
+{
+ "id": "one-colour-christmas-tree",
+ "title": "A Tree in One Colour",
+ "topic": "trees",
+ "method": "tree-depth-first",
+ "order": 126,
+ "difficulty": "easy",
+ "statement": "Every node of a binary tree has a colour number. Return True if all nodes have the same colour, otherwise False.",
+ "examples": [
+  {"input": [[4, 4, 4, null, 4]], "output": true, "why": "Four nodes with colour 4."},
+  {"input": [[2, 2, 2, 5]], "output": false, "why": "5 is different."}
+ ],
+ "constraints": ["1 <= number of nodes <= 100"],
+ "function": "one_colour_christmas_tree",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": true, "visible": false},
+  {"args": [[1, 1]], "expected": true, "visible": false},
+  {"args": [[2, 2, 2, 5]], "expected": false, "visible": true},
+  {"args": [[1, null, 2]], "expected": false, "visible": false},
+  {"args": [[7, 7, 7, 7, 7]], "expected": true, "visible": false},
+  {"args": [[4, 4, 4, null, 4]], "expected": true, "visible": true},
+  {"args": [[1, 1, 1, 1, 1, null, 1]], "expected": true, "visible": false},
+  {"args": [[1, 1, 1, 1, 1, null, 2]], "expected": false, "visible": false},
+  {"args": [[1, null, 2, null, 1, 2]], "expected": false, "visible": false},
+  {"args": [[2, 1, 1, null, 2, 1, 1]], "expected": false, "visible": false},
+  {"args": [[7, null, 7, 7, 7, 7, 7, null, 7, 7, 7, 7, null, 7, 7, 7, null, 7, 7, 7, 7, null, null, 7, 7, 7]], "expected": true, "visible": false},
+  {"args": [[7, null, 7, 7, 7, 7, 7, 7, null, null, 7, 7, 7, null, 7, 7, 7, 7, 7, 7, 7, 7, null, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, null, 8]], "expected": false, "visible": false},
+  {"args": [[1, 1, null, null, 2, 1, 2, null, null, 1, null, null, 1, 1, 2, 2, 1, 2, 2, null, 2, 1, 2, 1, null, 1, null, null, null, 1, 1, 2, 1, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2, null, null, null, 2, 1, 2, 2, 2, 2, 1, 2]], "expected": false, "visible": false},
+  {"args": [[7, 7, 7, 7, 7, null, 7, 7, 7, null, 7, 7, 7, 7, 7, null, 7, 7, 7, 7, 7, null, 7, null, null, 7, 7, 7, null, null, 7, 7, 7, 7, 7, 7, 7, 7, null, 7, null, 7, 7, 7, null, null, 7, null, 7, 7, 7, 7, null, 7, 7, 7, 7, null, null, 7, 7, 7, 7, 7, 7, null, 7, 7, 7, 7, 7, 7, 7, null, null, null, 7, null, 7, 7, 7, null, 7, null, 7, null, null, 7, null, 7, 7, 7, null, 7, null, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, null, 7, 7, 7, 7, 7, 7, 7, 7, null, 7, null, 7, 7, 7]], "expected": true, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(height)",
+ "mistakes": ["misread"],
+ "hints": [
+  "With which colour do you compare each node?",
+  "With the colour of the root.",
+  "Walk through the whole tree. If one node differs from the root, the answer is False. A missing node is always fine."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/univalued-binary-tree/"},
+ "kinds": ["tree"],
+ "signs": {"wrong_1.py": {"run": null, "submit": [9, "wrong_answer", [[1, null, 2]], true, "503e5b7d7812ce43"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[2, 2, 2, 5]], true, "73ac9bc040000cf2"], "submit": [10, "wrong_answer", [[2, 2, 2, 5]], true, "409aea82f18031cd"]}}
+}

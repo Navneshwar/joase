@@ -1,0 +1,41 @@
+{
+ "id": "words-inside-words",
+ "title": "Words Inside Other Words",
+ "topic": "others",
+ "method": "text-matching",
+ "order": 142,
+ "difficulty": "easy",
+ "statement": "All entries of `words` are different. Return those that are part of another entry without a gap, like `art` in `party`. Any order is fine.",
+ "examples": [
+  {"input": [["art", "party", "par", "tea"]], "output": ["art", "par"], "why": "art and par are inside party."},
+  {"input": [["ab", "ba"]], "output": [], "why": "Neither is inside the other."}
+ ],
+ "constraints": ["1 <= len(words) <= 100", "1 <= len(words[i]) <= 30"],
+ "function": "words_inside_words",
+ "compare": "return_unordered",
+ "tests": [
+  {"args": [["a"]], "expected": [], "visible": false},
+  {"args": [["a", "ab"]], "expected": ["a"], "visible": false},
+  {"args": [["ab", "ba"]], "expected": [], "visible": true},
+  {"args": [["abc", "b"]], "expected": ["b"], "visible": false},
+  {"args": [["a", "b", "c"]], "expected": [], "visible": false},
+  {"args": [["a", "aa", "aaa"]], "expected": ["a", "aa"], "visible": false},
+  {"args": [["cbab", "bb", "cba", "cab"]], "expected": ["cba"], "visible": false},
+  {"args": [["art", "party", "par", "tea"]], "expected": ["art", "par"], "visible": true},
+  {"args": [["acc", "cb", "ab", "aaa", "bc", "c", "abc"]], "expected": ["ab", "bc", "c"], "visible": false},
+  {"args": [["ca", "ccb", "aa", "a", "cbb", "cbcb", "ab", "bac", "abc", "b", "bbc"]], "expected": ["a", "ab", "b"], "visible": false},
+  {"args": [["bbcc", "baca", "cca", "bbb", "cc", "caba", "baac", "baa", "ac", "cbbc", "cbc", "a", "c", "bbcb", "bb", "ba", "acca", "ccc", "acac", "bcba", "cb", "b", "cab"]], "expected": ["cca", "cc", "baa", "ac", "a", "c", "bb", "ba", "cb", "b", "cab"], "visible": false},
+  {"args": [["aaabb", "aaad", "aabc", "aabccbaad", "aabddbaa", "aacab", "aacca", "aacd", "aacdbddda", "aada", "abaaba", "ababb", "abbbbb", "abbbc", "abbcaddbb", "abcbdbabc", "abcc", "abccbbabc", "abccdc", "abd", "abdcd", "aca", "accad", "acccdb", "acdaaccdc", "acdbbc", "adaacaddb", "adabc", "adb", "adbcaaacd", "adccabdcd", "addba", "addbcda", "baad", "baba", "babcd", "bac", "bad", "badaddb", "baddc", "baddcadcd", "bbab", "bbbcdda", "bbdac", "bcaddc", "bccccd", "bccdd", "bcdadbacc", "bcdadbd", "bcddc", "bda", "bdab", "bdabbcbaa", "bddaaa", "bddcabd", "bddccac", "cabada", "cabba", "cadccba", "cbbbcbd", "cbcdcca", "cbdabbcc", "cbdbcbbd", "cbddcddcc", "ccabbbaa", "ccbabd", "ccc", "cccabadc", "cccbaddcd", "cccc", "cccdddca", "ccdc", "cdadbdd", "cdc", "cdcbbcbdc", "daadba", "dabbda", "dabd", "dabdcad", "dabdd", "dacdb", "dacdbdc", "dba", "dbbdccb", "dbdaabb", "dbdbab", "dbddcaaca", "dcbcbdaa", "dcbdaaacb", "dcdcbbbbb", "dcdcdab", "ddabdcba", "ddbacbbc", "ddbba", "ddcabaac", "ddcabbdcc", "ddd", "dddddcd"]], "expected": ["aabc", "aacd", "abcc", "abd", "abdcd", "aca", "adb", "baad", "bac", "bad", "baddc", "bbab", "bda", "bdab", "ccc", "cccc", "ccdc", "cdc", "dabd", "dacdb", "dba", "ddd"], "visible": false}
+ ],
+ "time": "O(n * n * length)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How do you test if one word is inside another?",
+  "With `in`. But every word is inside itself.",
+  "Compare each word with all others, but not with itself. If one of them contains it, add it once."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/string-matching-in-an-array/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [["ab", "ba"]], ["ab", "ba"], "32e7946f4b29a312"], "submit": [0, "wrong_answer", [["a"]], ["a"], "1adf924d4e798a59"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["art", "party", "par", "tea"]], ["par"], "f077cae5fcdc6670"], "submit": [7, "wrong_answer", [["abc", "b"]], [], "9755bc013c3d5117"]}}
+}

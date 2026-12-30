@@ -1,0 +1,43 @@
+{
+ "id": "scrabble-tile-rows",
+ "title": "Rows of Letter Tiles",
+ "topic": "backtracking",
+ "method": "arrangements",
+ "order": 130,
+ "difficulty": "medium",
+ "statement": "Each tile shows one capital letter. Choose at least one tile and lay the chosen tiles in a row. Return how many different texts are possible. Tiles with the same letter look the same.",
+ "examples": [
+  {"input": ["XYX"], "output": 8, "why": "X, Y, XX, XY, YX, XXY, XYX and YXX."},
+  {"input": ["Z"], "output": 1, "why": "Only Z."}
+ ],
+ "constraints": ["1 <= len(tiles) <= 7"],
+ "function": "scrabble_tile_rows",
+ "compare": "return",
+ "tests": [
+  {"args": ["Z"], "expected": 1, "visible": true},
+  {"args": ["AA"], "expected": 2, "visible": false},
+  {"args": ["AB"], "expected": 4, "visible": false},
+  {"args": ["XYX"], "expected": 8, "visible": true},
+  {"args": ["AAA"], "expected": 3, "visible": false},
+  {"args": ["ABC"], "expected": 15, "visible": false},
+  {"args": ["AAAA"], "expected": 4, "visible": false},
+  {"args": ["AABB"], "expected": 18, "visible": false},
+  {"args": ["ABCD"], "expected": 64, "visible": false},
+  {"args": ["ABCDE"], "expected": 325, "visible": false},
+  {"args": ["AAABBC"], "expected": 188, "visible": false},
+  {"args": ["AAAAAAB"], "expected": 34, "visible": false},
+  {"args": ["ABCDEFG"], "expected": 13699, "visible": false},
+  {"args": ["AABBCCD"], "expected": 1840, "visible": false}
+ ],
+ "time": "O(number of texts)",
+ "space": "O(n)",
+ "mistakes": ["changed_while_looping", "misread"],
+ "hints": [
+  "How do you avoid counting the same text twice?",
+  "At each place, try each different letter only once.",
+  "Keep a count for every letter. For the next place take each letter that is left: this gives one new text and all texts that go on from it. Put the letter back afterwards."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "changed_while_looping"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/letter-tile-possibilities/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", ["Z"], 0, "026f44eb2e9ba3f2"], "submit": [0, "wrong_answer", ["Z"], 0, "5f7b9aa8cc45dabd"]}, "wrong_2.py": {"run": [1, "wrong_answer", ["XYX"], 3, "468e3586580d700f"], "submit": [4, "wrong_answer", ["AB"], 2, "5f2b8450f452de34"]}}
+}

@@ -1,0 +1,41 @@
+{
+ "id": "extra-letter-stamp",
+ "title": "The Extra Letter",
+ "topic": "hashing",
+ "method": "counting",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "`after` has the same letters as `before`, in a new order, plus one more letter. Return the letter that was added.",
+ "examples": [
+  {"input": ["plum", "mulpe"], "output": "e", "why": "e is new."},
+  {"input": ["aab", "abaa"], "output": "a", "why": "There is one more a."}
+ ],
+ "constraints": ["0 <= len(before) <= 1000, only lower-case letters"],
+ "function": "extra_letter_stamp",
+ "compare": "return",
+ "tests": [
+  {"args": ["", "x"], "expected": "x", "visible": false},
+  {"args": ["a", "aa"], "expected": "a", "visible": false},
+  {"args": ["ab", "cba"], "expected": "c", "visible": false},
+  {"args": ["aab", "abaa"], "expected": "a", "visible": true},
+  {"args": ["abc", "bcab"], "expected": "b", "visible": false},
+  {"args": ["plum", "mulpe"], "expected": "e", "visible": true},
+  {"args": ["efcc", "cacef"], "expected": "a", "visible": false},
+  {"args": ["bcafcea", "aabccfae"], "expected": "a", "visible": false},
+  {"args": ["bdddcafadfef", "bffddcedaabdf"], "expected": "b", "visible": false},
+  {"args": ["edbfcdebeffbaddabfbccacdbccacf", "efdfccebccbcbdbfbaddaceeacfdbaf"], "expected": "e", "visible": false},
+  {"args": ["dbdffeafacfffadeacbcfbefdefcacccabbedafcddbfededbbafedbdbfbddaefbcbdfbfeeefeaebcaddcbadede", "cfbbeedfbeecdbbbcfeedacafabedebdcbaaedaabcbbfddfabacdfbcafeddeedfaedfaeffcdfdeccdbffdbfedfg"], "expected": "g", "visible": false},
+  {"args": ["baffeccfbddeacbaafdbeaafbcffacbabcaafafaeabeedacaddcdffacaeeecffefaaeedbeaeaddbaeeaebfdeadfcdbedbbfeaebaefabbefffacccbaabcdefdcbeaadfefacdefccdecbebdeaaaaadcdcdbfeeabcaeafcdffcbbbbffddaedabdadfedaeaecfbcbbadfeefdedfedffdddcbbffdbfeaeedfebeedcdccdeabadbfddffaafcdebfcbecbebcbdaefaeaacfafaadcfdbbdbddafffdffeacddccceecbbbdefcbacffebbeadeccfebbffaebcbbccabaabfaeecfeaebdceabbfafafabdbacbcbcedcddcdaebadfffdafafedbefcdeebafdceaaaafefcecbccfbebfcfbefeabdabddbfedfbddfacafbcfcdbbabadadbaacdbacdbaafabfebbfbeeaacdeeacebdfbbebaeaaebfedbfddcfeedaffdcabdecdaeccfbdacfcaebcacefdfbdddfcefcbedacbbcdbcbeefabdabadacddcbfcfdceabdfbecabeeddedbdbdcecaaabbbaaeddcfabeefddddcadedbabbecacbbbdcbabcdfdcebdfaeeedbcccedcbcbdbcadcafadeefdadcbdcfcefbddecffcaffefaefddfceccaaeabcccbbdeefddfcceaeedeccabcfacbbdfdacbeadadeabdeddcebdfbebaedbccadeacfcdbdecbaaefebcfbbacbfcbeabbbfdfccdecbefeeaefbadbfdcddabccecaeeabefdbabafecebabaeddaafedcffddedfeddacdffbcacdfbcbfeebbeaeedcabddfdedbdadfecdfecfadcabedecbcffaedbeffefdabefcaefcbcdba", "decdaeedefdebabeabfedcddfdedabbaffebcecadaafaaabaafafccbeeaaeddfaeacfdabcaeccbaafbbddfeebbdccededafdaececaaefaadeafabadbafdaedbfddbcffcbaabedfbacaaefbfcdaaacedbebcbfaaebadabbdedccbeeeaebceaddefddddbcdfccbdadedcedcdeceddcbfeecbaabeceebdaadbaedcdeebeafdedcfbeaadffceebbdcedcfcddfbaeecbeaafcfdfecfacccceadafeedbbfdeeecfdfadbfccfcdfdafcbeebafefbfaceddaeadcdceeebdffbccfddacedbcdcbcebbeafacabadadeebedfbdddbccbfbdefdfabcbeeeefabefbeecdedffacaafbafefeebffcaadabcdbecebdbadefdafbaacbdaddfcfebcadfaacbecfbbfedaabcdfdceeecddcbbafeebceabdcbbcffffaacbdfceacedfbccaecfeccbafcbcacaaacfafadbbcebbbadcfebfdacaedddeefcbacbdaafeccfccbcbfbccbafbfbbebaefdbaacaeeddfbbefcabcfbbbcdcefedbaebddbccecaffebcdfafecebecebffcafeeabfbecfecacfabffcddeaaedbbadcdaacfeabfddaaeddbebfccceadaaeebbdcfebfdfeaeefacfffadfdabfbdcfdbeaccadfbcffbeceaebaadddbfabdbbdbfdeffabecffabeeaecfddbbeccdfdbcddadbbdebdccfaeefcbaefdbddbadfbddbbaedcbbaacaacadabfdddfbeadbcfdefadcdadbfaaffdbadbbbbedbffffdbaceadcdceeeecedabcbbdabcddacfefbfddfebdcccebbefeff"], "expected": "c", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Is it enough to look for a letter that is not in the first text?",
+  "No, the new letter can be one that was there already. Compare the counts.",
+  "Count the letters of both texts. One letter has a larger count in the second. Another way: XOR all character codes, then all pairs cancel and the new letter is left."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/find-the-difference/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [8, "wrong_answer", ["bcafcea", "aabccfae"], "e", "b7146427be2d22db"]}}
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cousins-in-family-tree",
+ "title": "Are They Cousins?",
+ "topic": "trees",
+ "method": "tree-level-order",
+ "order": 122,
+ "difficulty": "easy",
+ "statement": "All numbers in a family tree, a binary tree, are different. Two people are cousins if they are on the same level but have different parents. Return True if `x` and `y` are cousins. Both are in the tree and different.",
+ "examples": [
+  {"input": [[1, 4, 6, 2, null, 9], 2, 9], "output": true, "why": "Both are on level 3, under 4 and under 6."},
+  {"input": [[1, 4, 6, 2, 3], 2, 3], "output": false, "why": "They are brothers or sisters."}
+ ],
+ "constraints": ["2 <= number of nodes <= 100"],
+ "function": "cousins_in_family_tree",
+ "compare": "return",
+ "tests": [
+  {"args": [[1, 2], 1, 2], "expected": false, "visible": false},
+  {"args": [[1, 2, 3], 2, 3], "expected": false, "visible": false},
+  {"args": [[1, 2, 3, 4], 4, 3], "expected": false, "visible": false},
+  {"args": [[1, 4, 6, 2, 3], 2, 3], "expected": false, "visible": true},
+  {"args": [[1, 4, 6, 2, null, 9], 2, 9], "expected": true, "visible": true},
+  {"args": [[1, 2, 3, 4, 5, 6, 7], 5, 6], "expected": true, "visible": false},
+  {"args": [[1, 2, 3, null, 4, null, 5], 5, 4], "expected": true, "visible": false},
+  {"args": [[30, 3, 33, 46, null, 1, 16], 1, 16], "expected": false, "visible": false},
+  {"args": [[37, 10, 60, 66, 11, 17, 65, null, 26], 65, 37], "expected": false, "visible": false},
+  {"args": [[37, 34, 60, 27, 50, 98, null, 89, 106, null, 76, 104, 57, 64], 57, 37], "expected": false, "visible": false},
+  {"args": [[74, null, 16, 113, 3, 69, 25, null, 125, 42, null, 93, null, 17, 44, 51, 47, 31, 30], 44, 69], "expected": false, "visible": false},
+  {"args": [[87, null, 38, null, 7, null, 130, 134, 93, 154, 129, 89, 56, 12, 163, null, 63, 66, 35, 112, 79, 119, 22, 72], 130, 87], "expected": false, "visible": false},
+  {"args": [[170, 58, 110, 3, 108, 290, 14, 366, 349, null, 322, 417, 515, 530, 150, 184, null, null, 42, null, 451, null, 96, 385, 476, null, null, 423, null, 68, 488, null, 240, 467, 139, 192, 437, 175, 330, null, null, 313, 380, null, 468, 305, 251, null, 75, 146, 504, 492, 474, 311, 400, 408, 434, 370, 237, 430, 114, 209, null, 507, 387, 127, 325, 355, 17, 391, 153, 38, null, 131, 144], 370, 387], "expected": true, "visible": false},
+  {"args": [[334, 579, null, 117, 575, null, null, 15, 242, 192, 766, 879, 416, 58, 236, 411, null, 742, null, 670, 741, 508, 214, 147, 3, 739, 687, 353, 149, null, 533, 339, 364, 80, 413, null, 320, 674, 617, null, null, 213, 538, 88, 837, 788, null, 554, null, 786, 356, null, null, 824, 845, null, null, 351, 425, 759, 525, null, 401, 74, null, 819, 473, 780, 648, 290, 628, 534, 266, 371, 19, 564, 410, null, 441, null, 630, 402, null, null, 521, 891, 433, 899, 622, 768, 581, 388, 869, 880, null, null, 814, 33, null, 405, 568, 226, 39, 595, null, 815, null, 323, 793, null, 890, 342, null, 589, 127, null, 802, 470, null, 206, null, 11, 580, 329, 427, 430, 7, 325, 472, null, 218, 57], 628, 521], "expected": true, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Which two things do you need to know about each person?",
+  "The level and the parent.",
+  "Go through the tree and carry the parent and the level of every node. Compare both for x and y: equal levels, different parents."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/cousins-in-binary-tree/"},
+ "kinds": ["tree", null, null],
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[1, 4, 6, 2, 3], 2, 3], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [[1, 2, 3], 2, 3], true, "b85070563337e316"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", [[1, 2], 1, 2], true, "b128121280b6eb3a"]}}
+}

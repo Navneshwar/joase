@@ -1,0 +1,42 @@
+{
+ "id": "growing-greedy-handfuls",
+ "title": "Handfuls That Grow",
+ "topic": "dynamic-programming",
+ "method": "state-dp",
+ "order": 143,
+ "difficulty": "medium",
+ "statement": "Alice and Bob take turns, and Alice begins. In front of them is a row of piles with coins. M is 1 at the start. In a turn a player takes the first X piles that are left, with 1 <= X <= 2 * M, and then M becomes the larger of M and X. Both play as well as possible. Return the largest number of coins that Alice can get.",
+ "examples": [
+  {"input": [[4, 6, 3, 8, 5]], "output": 15, "why": "Alice takes 4, Bob takes 6, Alice takes 3 and 8, and Bob gets the last 5."},
+  {"input": [[7]], "output": 7, "why": "She takes everything."}
+ ],
+ "constraints": ["1 <= len(piles) <= 100", "1 <= piles[i] <= 10000"],
+ "function": "growing_greedy_handfuls",
+ "compare": "return",
+ "tests": [
+  {"args": [[7]], "expected": 7, "visible": true},
+  {"args": [[1, 2]], "expected": 3, "visible": false},
+  {"args": [[1, 1, 9]], "expected": 2, "visible": false},
+  {"args": [[4, 6, 3, 8, 5]], "expected": 15, "visible": true},
+  {"args": [[2, 7, 9, 4, 4]], "expected": 10, "visible": false},
+  {"args": [[15, 22, 20, 30]], "expected": 45, "visible": false},
+  {"args": [[1, 2, 3, 4, 5, 100]], "expected": 104, "visible": false},
+  {"args": [[10, 11, 19, 27, 1, 22]], "expected": 56, "visible": false},
+  {"args": [[28, 1, 26, 10, 20, 18, 28]], "expected": 92, "visible": false},
+  {"args": [[28, 3, 17, 23, 30, 1, 19, 12, 8]], "expected": 85, "visible": false},
+  {"args": [[14, 22, 30, 3, 22, 16, 18, 21, 18, 26, 10, 2, 5, 23]], "expected": 124, "visible": false},
+  {"args": [[10, 30, 6, 3, 4, 28, 22, 22, 25, 5, 1, 19, 29, 10, 6, 21, 27, 24, 19, 28, 23, 22, 7, 24, 11, 25, 26, 28, 6, 15]], "expected": 279, "visible": false},
+  {"args": [[7268, 4799, 6840, 3950, 3822, 7570, 8578, 4365, 5142, 7368, 6016, 7387, 3718, 560, 34, 8410, 2730, 5944, 8113, 8517, 8928, 2932, 1435, 9132, 2983, 4128, 5225, 4657, 4588, 8278, 1556, 821, 5506, 9211, 8827, 5292, 6286, 5134, 1204, 2526, 8508, 612, 6231, 7795, 1408, 577, 1567, 2410, 211, 9205, 5913, 7748, 8607, 1684, 1469, 2323, 2950, 2363, 2443, 7121, 4964, 6851, 1775, 9828, 8369, 6863, 2939, 9451, 3868, 9191, 3395, 9554, 66, 2552, 8408, 4404, 5276, 6654, 1723, 1904, 9761, 3894, 9788, 7531, 3171, 1205, 4535, 191, 8992, 5625, 3908, 8337, 4608, 4253, 4503, 3905, 8107, 2922, 2099, 4745]], "expected": 256104, "visible": false}
+ ],
+ "time": "O(n * n * n)",
+ "space": "O(n * n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "What does the rest of the game depend on?",
+  "Only on the first pile that is left and on M.",
+  "If a player takes X piles, the other one gets the best result of what is left. So the player gets all coins from here on minus this result. Try every X and remember the results."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/stone-game-ii/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[4, 6, 3, 8, 5]], 7, "527bae6fa94b0316"], "submit": [2, "wrong_answer", [[1, 1, 9]], 1, "ce1c4695e03ba980"]}, "wrong_2.py": {"run": null, "submit": [10, "wrong_answer", [[14, 22, 30, 3, 22, 16, 18, 21, 18, 26, 10, 2, 5, 23]], 125, "a903b96564702f62"]}}
+}

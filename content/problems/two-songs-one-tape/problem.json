@@ -1,0 +1,43 @@
+{
+ "id": "two-songs-one-tape",
+ "title": "Both Words in One",
+ "topic": "dynamic-programming",
+ "method": "two-text-dp",
+ "order": 141,
+ "difficulty": "hard",
+ "statement": "Find the shortest text that contains both `a` and `b`, where the letters of each word appear in order but may have others in between. There can be several shortest texts, so return the one that comes first in the alphabet.",
+ "examples": [
+  {"input": ["cart", "art"], "output": "cart", "why": "art is inside cart."},
+  {"input": ["ab", "ba"], "output": "aba", "why": "aba and bab are equally short, and aba comes first."}
+ ],
+ "constraints": ["1 <= len(a), len(b) <= 1000"],
+ "function": "two_songs_one_tape",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", "a"], "expected": "a", "visible": false},
+  {"args": ["a", "b"], "expected": "ab", "visible": false},
+  {"args": ["b", "a"], "expected": "ab", "visible": false},
+  {"args": ["ab", "ba"], "expected": "aba", "visible": true},
+  {"args": ["aaa", "bb"], "expected": "aaabb", "visible": false},
+  {"args": ["abc", "bca"], "expected": "abca", "visible": false},
+  {"args": ["cart", "art"], "expected": "cart", "visible": true},
+  {"args": ["abac", "cab"], "expected": "cabac", "visible": false},
+  {"args": ["babcc", "aaca"], "expected": "ababcac", "visible": false},
+  {"args": ["cabccbb", "ccbccbbc"], "expected": "cacbccbbc", "visible": false},
+  {"args": ["ccccacccaabb", "cbacaaccba"], "expected": "cbacaccaccbcaabb", "visible": false},
+  {"args": ["acacbcbacbcbaacbbccacaaba", "cbcabcbaaaaaabbaccba"], "expected": "acacbcbacbcbaaaaaacbbaccacaaba", "visible": false},
+  {"args": ["abcbbcbaaccaaacbbacbabcabcbccbacbabaabcabaccbbabbaacbbcbabbc", "ccccbaccabaabaccbacbabaaabaacaaaabaccbaabcbcbacbba"], "expected": "abcbbcccbaaccaaacbbacbabcabcbccbacbabaaabaacaaaabaccbababbaacbbcbacbbac", "visible": false},
+  {"args": ["abbbdcdcaabcccbdddddcbadcaccbbbccdcbbbadbddbabcbdaadaaadcbacdcbcbbcdcbcccddcdbcabbcabaadacabadddbaadabbcadabddbbdcdbbcdbabbbccbabcabbcdbabadcaaadcacdbcbbaabdddadaaacacabdadddccdcbadaabcbdcccbdbbcccabdddaddcbdcddacddadbbddcaadcbcabbdadcbcaadabcddbddaacccaadcdcadacaaaacaaaacaccacaadaccaddbacddbddcbbbddababbbaacdbadcdadddaadcbdaaccdbdaacacaaadcbcbabbd", "dddabcbaabcdcaadbcabdcdcbdcdaaaadcccdbabdbdcacdabaabdccaaadadbacbcacbbbaaaabddcbbabaabbbbccdaaadcdaadcacdddcbadcddcabcbdddcaabaabacabcbddcbcdbabdadccdccabccadabcbccbcabbbaaababcdadbcbadcbababbcbcabcdcbadacbbbccbcdaddbdddcbdbbbddababadcacaadccacdbdbdddbbcddcacacdbadaabcadbadcdcdbacaddbcdaccabbdbbdcca"], "expected": "abbbdcddabcbaabcccbdddddcabadbcaccbbbccdcbbbadcbddbabcbdaadaaadcbaccdcbacbbcdcbcccddcdbcabbcdabaabdaccaabadaddbaacbcdacbbbaacadabddbbdcdbbacdbaabbbccbabcabbcdababadcadaadcacdbddcbbaabdcddadaaacabcabdadddcaacdcbaabdacabcbdccdcbcdbbcccabdddadccdcbdcddabccaddadbcbddcaadcbcabbbdadcbcaabdabcdadbcbadcbdababbcbccaabdcdcbadacaaaabbbcaaaacabccacaadaccaddbacddbdcbdcbbbddababbbadcacaadbccadcdabdbddaadbbcbdadcacacdbadaabcacaadbadcdcdbacaddbcdaccabbdbbdcca", "visible": false}
+ ],
+ "time": "O(n * m)",
+ "space": "O(n * m)",
+ "mistakes": ["misread", "missed_empty"],
+ "hints": [
+  "Which letters can both words share?",
+  "Those of a longest common part. Everything else must be written once.",
+  "Fill a table with the shortest length for every pair of word ends. Then build the text from the front: a common letter is written once, otherwise take the choice with the shorter rest, and in a tie the smaller letter."
+ ],
+ "wrong": {"wrong_1.py": "missed_empty", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/shortest-common-supersequence/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["ab", "ba"], "ab", "18cccdfb2e4c641a"], "submit": [3, "wrong_answer", ["a", "b"], "a", "16b480d9572c40b9"]}, "wrong_2.py": {"run": null, "submit": [8, "wrong_answer", ["b", "a"], "ba", "bb825dba66783187"]}}
+}

@@ -1,0 +1,43 @@
+{
+ "id": "lamp-post-gap",
+ "title": "The Longest Gap between Lights",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 116,
+ "difficulty": "easy",
+ "statement": "The binary form of `n` shows a street: 1 is a lamp that is on, 0 a lamp that is off. Return the longest distance between two neighbouring lamps that are on, with only lamps that are off between them. Two lit lamps side by side have distance 1. If fewer than two lamps are on, return 0.",
+ "examples": [
+  {"input": [37], "output": 3, "why": "37 is 100101 in binary: the distances are 3 and 2."},
+  {"input": [64], "output": 0, "why": "Only one lamp is on."}
+ ],
+ "constraints": ["1 <= n <= 1000000000"],
+ "function": "lamp_post_gap",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": 0, "visible": false},
+  {"args": [2], "expected": 0, "visible": false},
+  {"args": [3], "expected": 1, "visible": false},
+  {"args": [5], "expected": 2, "visible": false},
+  {"args": [6], "expected": 1, "visible": false},
+  {"args": [9], "expected": 3, "visible": false},
+  {"args": [8], "expected": 0, "visible": false},
+  {"args": [37], "expected": 3, "visible": true},
+  {"args": [64], "expected": 0, "visible": true},
+  {"args": [22], "expected": 2, "visible": false},
+  {"args": [3192], "expected": 4, "visible": false},
+  {"args": [536870913], "expected": 29, "visible": false},
+  {"args": [617740581], "expected": 4, "visible": false},
+  {"args": [1000000000], "expected": 3, "visible": false}
+ ],
+ "time": "O(log n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "pointer_not_moved"],
+ "hints": [
+  "Which place do you have to remember while you walk along the street?",
+  "The place of the last lamp that was on.",
+  "Read the bits from the right with n & 1 and n >> 1. At each 1, compare its place with the place of the 1 before, and keep the longest distance."
+ ],
+ "wrong": {"wrong_1.py": "pointer_not_moved", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/binary-gap/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [10, "wrong_answer", [22], 3, "45688c8473517587"]}, "wrong_2.py": {"run": [1, "wrong_answer", [37], 2, "fbb7966e34a14d7e"], "submit": [4, "wrong_answer", [3], 0, "aa1c1d680ac3e149"]}}
+}

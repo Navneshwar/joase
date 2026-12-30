@@ -1,0 +1,41 @@
+{
+ "id": "real-mailboxes-count",
+ "title": "How Many Real Mailboxes?",
+ "topic": "hashing",
+ "method": "hash-lookup",
+ "order": 102,
+ "difficulty": "easy",
+ "statement": "An address has a name, an `@` and a domain. In the name, dots do not count, and everything from the first `+` on is ignored. In the domain nothing changes. So `an.na+news@shop.com` arrives at `anna@shop.com`. Return the number of different mailboxes that get a mail if you write to every address in `addresses`.",
+ "examples": [
+  {"input": [["a.nna@shop.com", "anna+x@shop.com", "anna@sh.op.com"]], "output": 2, "why": "The first two are the same mailbox. The domain sh.op.com is a different one."},
+  {"input": [["b@c.de", "b.b@c.de"]], "output": 2, "why": "b and bb are different."}
+ ],
+ "constraints": ["1 <= len(addresses) <= 100", "Exactly one @ in each address"],
+ "function": "real_mailboxes_count",
+ "compare": "return",
+ "tests": [
+  {"args": [["a@b.com"]], "expected": 1, "visible": false},
+  {"args": [["b@c.de", "b.b@c.de"]], "expected": 2, "visible": true},
+  {"args": [["a@b.com", "a@b.com"]], "expected": 1, "visible": false},
+  {"args": [["a@b.c.com", "a@bc.com"]], "expected": 2, "visible": false},
+  {"args": [["a+b@c.com", "a+c@c.com", "a@c.com"]], "expected": 1, "visible": false},
+  {"args": [["a.b+y.z@x.com", "ab+x@x.com", "a.b+y.z@x.com"]], "expected": 1, "visible": false},
+  {"args": [["a.nna@shop.com", "anna+x@shop.com", "anna@sh.op.com"]], "expected": 2, "visible": true},
+  {"args": [["a.b+y.z@x.y.com", "a.b+y.z@x.y.com", "b.a+ab@x.com", "ab+x@x.com", "b.a+aa@y+z.com"]], "expected": 4, "visible": false},
+  {"args": [["ab+x@x.com", "a.b+y.z@y+z.com", "a.b+y.z@x.y.com", "a.b@x.com", "bb@x.y.com", "b.a+bb@x.y.com", "a.b@y+z.com", "ab+x@y+z.com"]], "expected": 5, "visible": false},
+  {"args": [["b.a+ab@x.com", "aa@x.y.com", "a.b+y.z@x.com", "ab+x@y+z.com", "bb@x.com", "ab+x@y+z.com", "a.b+y.z@y+z.com", "a.b@y+z.com", "ab+x@y+z.com", "b.a+bb@y+z.com", "a.b@x.com", "ab+x@x.y.com", "ab+x@x.y.com", "a.b@y+z.com", "b.a+ba@x.y.com"]], "expected": 8, "visible": false},
+  {"args": [["ab+x@x.com", "ab@y+z.com", "a.b+y.z@y+z.com", "ab+x@x.y.com", "ba@x.y.com", "b.a+ba@x.y.com", "a.b+y.z@y+z.com", "aa@y+z.com", "a.b@x.com", "a.b@y+z.com", "ab+x@x.com", "ab@y+z.com", "ab+x@x.com", "b.a+bb@y+z.com", "a.b+y.z@y+z.com", "a.b+y.z@x.y.com", "ab+x@x.com", "ab+x@x.y.com", "a.b+y.z@x.com", "bb@y+z.com", "b.a+ba@x.y.com", "bb@x.com", "a.b@y+z.com", "a.b+y.z@y+z.com", "b.a+bb@y+z.com", "a.b+y.z@x.y.com", "a.b@y+z.com", "a.b@x.y.com", "ab+x@y+z.com", "a.b@x.com", "ab@y+z.com", "a.b@y+z.com", "a.b+y.z@x.y.com", "a.b+y.z@y+z.com", "b.a+bb@x.com", "ab@x.y.com", "a.b@x.y.com", "b.a+ba@x.y.com", "b.a+ab@x.com", "a.b+y.z@x.com"]], "expected": 9, "visible": false},
+  {"args": [["b.a+ba@x.y.com", "a.b@x.y.com", "ab@x.com", "a.b+y.z@x.y.com", "b.a+aa@y+z.com", "bb@y+z.com", "ab+x@x.com", "a.b@x.com", "a.b+y.z@x.y.com", "a.b@y+z.com", "ab+x@y+z.com", "ab+x@x.com", "aa@x.com", "aa@x.y.com", "b.a+aa@x.y.com", "ab@x.y.com", "b.a+aa@y+z.com", "aa@y+z.com", "bb@x.com", "a.b@y+z.com", "a.b@x.com", "ab@y+z.com", "ab+x@y+z.com", "a.b+y.z@x.com", "a.b@x.y.com", "aa@x.y.com", "b.a+ab@x.y.com", "a.b@x.com", "a.b+y.z@y+z.com", "b.a+aa@y+z.com", "aa@x.y.com", "ab+x@y+z.com", "ab+x@x.y.com", "bb@y+z.com", "bb@x.y.com", "ab@y+z.com", "aa@x.com", "a.b+y.z@y+z.com", "ba@x.com", "a.b@y+z.com", "a.b+y.z@y+z.com", "b.a+aa@x.y.com", "ab+x@x.com", "ba@x.com", "a.b@x.com", "ba@x.com", "ab+x@x.com", "a.b+y.z@y+z.com", "b.a+ba@y+z.com", "bb@y+z.com", "ab+x@x.y.com", "ab+x@x.y.com", "b.a+ab@x.y.com", "a.b@x.y.com", "a.b@x.com", "ab+x@y+z.com", "a.b+y.z@x.y.com", "b.a+ab@y+z.com", "a.b+y.z@x.y.com", "a.b@x.com", "ab+x@x.y.com", "a.b+y.z@x.com", "b.a+bb@x.y.com", "b.a+ab@x.com", "a.b+y.z@x.com", "a.b+y.z@x.y.com", "a.b+y.z@x.y.com", "a.b+y.z@x.com", "a.b+y.z@x.y.com", "b.a+bb@x.com", "ab+x@y+z.com", "a.b+y.z@x.y.com", "a.b@y+z.com", "a.b@x.com", "a.b+y.z@x.com", "b.a+bb@x.y.com", "a.b@x.y.com", "a.b+y.z@x.y.com", "bb@x.com", "b.a+ab@x.com", "b.a+ab@x.y.com", "a.b@y+z.com", "b.a+bb@y+z.com", "a.b+y.z@x.y.com", "bb@x.com", "ab+x@x.com", "b.a+aa@x.y.com", "ba@x.com", "ab+x@x.y.com", "a.b+y.z@x.com", "a.b@x.com", "a.b+y.z@x.y.com", "a.b+y.z@x.com", "b.a+ab@x.y.com", "a.b@x.com", "bb@x.y.com", "b.a+bb@x.com", "ab+x@y+z.com", "ab@x.y.com", "ab@y+z.com"]], "expected": 12, "visible": false}
+ ],
+ "time": "O(total length)",
+ "space": "O(total length)",
+ "mistakes": ["misread"],
+ "hints": [
+  "To which part do the rules apply?",
+  "Only to the name before the @.",
+  "Split at the @. Cut the name at the first + and remove its dots. Put name and domain into a set and count the entries."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/unique-email-addresses/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [["a@b.c.com", "a@bc.com"]], 1, "68839cca2093715a"]}, "wrong_2.py": {"run": [1, "wrong_answer", [["a.nna@shop.com", "anna+x@shop.com", "anna@sh.op.com"]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [["a+b@c.com", "a+c@c.com", "a@c.com"]], 3, "c17a247ad02a116c"]}}
+}

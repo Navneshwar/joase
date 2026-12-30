@@ -1,0 +1,42 @@
+{
+ "id": "counter-calendar",
+ "title": "Counter Calendar",
+ "topic": "dynamic-programming",
+ "method": "linear-dp",
+ "order": 100,
+ "difficulty": "easy",
+ "statement": "A window display shows 0 on day 0 and 1 on day 1. Each later day shows the sum of the previous two displays. Return the number shown on day `n`.",
+ "examples": [
+  {"input": [7], "output": 13, "why": "Days 5 and 6 show 5 and 8, so day 7 shows 13."},
+  {"input": [9], "output": 34, "why": "The preceding displays are 13 and 21."}
+ ],
+ "constraints": ["0 <= n <= 30"],
+ "function": "counter_calendar",
+ "compare": "return",
+ "tests": [
+  {"args": [7], "expected": 13, "visible": true},
+  {"args": [9], "expected": 34, "visible": true},
+  {"args": [0], "expected": 0, "visible": false},
+  {"args": [1], "expected": 1, "visible": false},
+  {"args": [2], "expected": 1, "visible": false},
+  {"args": [3], "expected": 2, "visible": false},
+  {"args": [4], "expected": 3, "visible": false},
+  {"args": [5], "expected": 5, "visible": false},
+  {"args": [8], "expected": 21, "visible": false},
+  {"args": [11], "expected": 89, "visible": false},
+  {"args": [15], "expected": 610, "visible": false},
+  {"args": [22], "expected": 17711, "visible": false},
+  {"args": [30], "expected": 832040, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Which days determine tomorrow's display?",
+  "Keep the two neighboring numbers.",
+  "Start at day zero. Advance the pair once per day."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/fibonacci-number/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [7], 21, "721fc680316c1b57"], "submit": [1, "wrong_answer", [7], 21, "05f03518a7d78a03"]}}
+}

@@ -1,0 +1,41 @@
+{
+ "id": "never-below-one-coin",
+ "title": "Never Below One Coin",
+ "topic": "arrays",
+ "method": "prefix-sum",
+ "order": 114,
+ "difficulty": "easy",
+ "statement": "You start a game with some coins. In round i, `changes[i]` coins are added, or taken if it is negative. You must have at least 1 coin after every round, and also at the start. Return the smallest whole number of coins to start with.",
+ "examples": [
+  {"input": [[-2, 5, -6, 1]], "output": 4, "why": "The lowest sum is -3 after round 3."},
+  {"input": [[3, 1]], "output": 1, "why": "Even 1 coin is enough."}
+ ],
+ "constraints": ["1 <= len(changes) <= 100", "-100 <= changes[i] <= 100"],
+ "function": "never_below_one_coin",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": 1, "visible": false},
+  {"args": [[-1]], "expected": 2, "visible": false},
+  {"args": [[3, 1]], "expected": 1, "visible": true},
+  {"args": [[-5, -2, 9]], "expected": 8, "visible": false},
+  {"args": [[1, -2, -3]], "expected": 5, "visible": false},
+  {"args": [[-2, 5, -6, 1]], "expected": 4, "visible": true},
+  {"args": [[-3, -8, 3, -8]], "expected": 17, "visible": false},
+  {"args": [[-3, 2, -3, 4, 2]], "expected": 5, "visible": false},
+  {"args": [[-3, 8, 3, 4, -3, 5, -4]], "expected": 4, "visible": false},
+  {"args": [[-1, -9, -6, 2, 5, -3, -2, 5, 1, -5, -7, -3, 1, -5, 9]], "expected": 28, "visible": false},
+  {"args": [[-4, 4, 9, -9, 6, 4, 7, -8, -3, 5, -2, 9, -1, 2, -3, 4, 0, 9, -9, -2, -2, 5, -4, 3, -7, 3, 9, -8, -4, -8, -9, -1, -2, -7, -6, 3, 4, -4, 7, -3]], "expected": 21, "visible": false},
+  {"args": [[6, -4, 2, 3, 1, -7, -7, -3, -9, 4, -5, -5, -6, -5, 2, 8, 2, 4, -3, 8, 6, -8, -7, -1, -4, -8, 4, 7, 5, -3, -2, -9, 6, -7, 9, 6, 2, 4, 2, 4, -9, -3, -3, -4, 5, 1, -7, 4, 4, -8, -2, -6, 6, 1, -3, -2, -4, -7, -2, 8, 7, -1, -8, 7, -5, -7, -8, 7, 2, -7, -7, -2, 4, 2, 0, 7, -4, 6, -9, -9, -5, 3, 2, -5, -5, -4, -4, -5, -2, 7, -6, -1, 8, 0, -7, 5, -3, -3, 5, 7]], "expected": 90, "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "wrong_start"],
+ "hints": [
+  "When is it most dangerous?",
+  "At the point where the running sum is lowest.",
+  "Carry the running sum from 0 and remember its lowest value, but never more than 0. The start must lift this lowest point to 1, so it is 1 minus the lowest value."
+ ],
+ "wrong": {"wrong_1.py": "wrong_start", "wrong_2.py": "off_by_one", "wrong_3.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [[3, 1]], -2, "36368e5d7373f8cd"], "submit": [10, "wrong_answer", [[1]], 0, "cd20dfc757efe0bb"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[3, 1]], 0, "67ae692c33ae8959"], "submit": [0, "wrong_answer", [[1]], 0, "91654b7b6ecb8d5b"]}, "wrong_3.py": {"run": [1, "wrong_answer", [[-2, 5, -6, 1]], 3, "468e3586580d700f"], "submit": [5, "wrong_answer", [[-5, -2, 9]], 1, "d5f63b1aa52a6f85"]}}
+}

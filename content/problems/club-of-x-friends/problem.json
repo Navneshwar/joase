@@ -1,0 +1,43 @@
+{
+ "id": "club-of-x-friends",
+ "title": "The Special Number",
+ "topic": "binary-search",
+ "method": "search-the-answer",
+ "order": 132,
+ "difficulty": "easy",
+ "statement": "A list is special if there is a number `x` such that exactly x of its numbers are at least x. This x does not have to be in the list. Return x, or -1 if there is none. There is never more than one.",
+ "examples": [
+  {"input": [[1, 6, 4, 0, 8]], "output": 3, "why": "6, 4 and 8 are at least 3."},
+  {"input": [[2, 2, 2]], "output": -1, "why": "3 numbers are at least 2, but none is at least 3."}
+ ],
+ "constraints": ["1 <= len(numbers) <= 100", "0 <= numbers[i] <= 1000"],
+ "function": "club_of_x_friends",
+ "compare": "return",
+ "tests": [
+  {"args": [[0]], "expected": -1, "visible": false},
+  {"args": [[1]], "expected": 1, "visible": false},
+  {"args": [[5]], "expected": 1, "visible": false},
+  {"args": [[0, 0]], "expected": -1, "visible": false},
+  {"args": [[3, 5]], "expected": 2, "visible": false},
+  {"args": [[2, 2, 2]], "expected": -1, "visible": true},
+  {"args": [[1, 6, 4, 0, 8]], "expected": 3, "visible": true},
+  {"args": [[0, 4, 3, 0, 4]], "expected": 3, "visible": false},
+  {"args": [[3, 6, 7, 7, 0]], "expected": -1, "visible": false},
+  {"args": [[3, 1, 0, 0, 2]], "expected": 2, "visible": false},
+  {"args": [[10, 8, 7, 12, 5, 9, 6, 5, 5]], "expected": 6, "visible": false},
+  {"args": [[16, 16, 32, 39, 9, 10, 8, 38, 6, 23, 35, 21, 27, 13, 13, 10, 30, 0, 6, 1, 35, 29, 38, 32, 16, 29, 15, 21, 12, 0]], "expected": -1, "visible": false},
+  {"args": [[36, 50, 81, 53, 32, 6, 70, 86, 72, 27, 90, 81, 89, 74, 79, 79, 14, 57, 24, 29, 20, 57, 22, 37, 90, 86, 74, 41, 3, 47, 50, 38, 8, 23, 19, 74, 75, 57, 2, 79, 12, 25, 63, 75, 27, 41, 2, 38, 75, 84, 16, 35, 81, 16, 90, 83, 68, 9, 21, 83, 59, 4, 7, 79, 79, 27, 71, 84, 19, 42, 56, 37, 2, 32, 55, 18, 47, 62, 17, 49, 85, 53, 23, 61, 36, 73, 37, 71, 84, 76, 87, 58, 2, 6, 30, 3, 30, 64, 4, 45]], "expected": -1, "visible": false},
+  {"args": [[116, 73, 109, 145, 61, 169, 5, 16, 51, 26, 64, 40, 189, 177, 70, 35, 69, 169, 74, 149, 126, 97, 57, 150, 10, 158, 60, 66, 31, 87, 116, 190, 115, 184, 74, 47, 16, 164, 94, 196, 74, 137, 85, 76, 0, 10, 178, 192, 152, 70, 113, 121, 172, 10, 76, 33, 16, 22, 38, 87, 97, 3, 93, 37, 64, 131, 198, 75, 13, 49, 175, 96, 58, 122, 150, 189, 88, 5, 27, 107, 188, 130, 132, 73, 178, 195, 55, 32, 109, 25, 49, 196, 84, 77, 46, 144, 2, 51, 24, 57]], "expected": 64, "visible": false}
+ ],
+ "time": "O(n log n)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Which values can x have?",
+  "0 to the length of the list, because x is also a count.",
+  "Try every x from 0 to n and count the numbers that are at least x. It can be faster with a binary search, because a larger x never has a larger count."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/special-array-with-x-elements-greater-than-or-equal-x/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [5, "wrong_answer", [[0]], 0, "84e9f595a8857631"]}, "wrong_2.py": {"run": [1, "wrong_answer", [[1, 6, 4, 0, 8]], -1, "48a167ed1a06b808"], "submit": [11, "wrong_answer", [[5]], -1, "cdf2c26bc37e08dc"]}}
+}

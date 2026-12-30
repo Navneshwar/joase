@@ -1,0 +1,41 @@
+{
+ "id": "conductor-letter-order",
+ "title": "Letters in the Conductor's Order",
+ "topic": "hashing",
+ "method": "counting",
+ "order": 119,
+ "difficulty": "medium",
+ "statement": "`order` gives an order for some letters, each at most once. Sort the letters of `text`: first come all letters that are in `order`, arranged in this order. Then come all other letters, in the order in which they stand in `text`. Return the new text.",
+ "examples": [
+  {"input": ["tap", "patxat"], "output": "ttaapx", "why": "Both t, then both a, then p, and x at the end."},
+  {"input": ["z", "abc"], "output": "abc", "why": "No letter has a rule."}
+ ],
+ "constraints": ["1 <= len(order) <= 26", "1 <= len(text) <= 200"],
+ "function": "conductor_letter_order",
+ "compare": "return",
+ "tests": [
+  {"args": ["a", "a"], "expected": "a", "visible": false},
+  {"args": ["z", "abc"], "expected": "abc", "visible": true},
+  {"args": ["ba", "ab"], "expected": "ba", "visible": false},
+  {"args": ["cba", "abcd"], "expected": "cbad", "visible": false},
+  {"args": ["ac", "cagag"], "expected": "aacgg", "visible": false},
+  {"args": ["tap", "patxat"], "expected": "ttaapx", "visible": true},
+  {"args": ["kqep", "pekeq"], "expected": "kqeep", "visible": false},
+  {"args": ["adc", "faeaebcbd"], "expected": "aadcfeebb", "visible": false},
+  {"args": ["eabdf", "cgebbcgaaebegbcdebfa"], "expected": "eeeeaaabbbbbdfcgcggc", "visible": false},
+  {"args": ["decbfa", "dccafaedagdgedfbffgeegcbbcfbgggcfgaaafbcfggcdgaddegfbeegaccb"], "expected": "dddddddeeeeeeecccccccccbbbbbbbfffffffffaaaaaaaaggggggggggggg", "visible": false},
+  {"args": ["dcfb", "feabfacbgbaabbcgegcdbgccffcedafgegafbecdaafeabacgcgdbadfbgagbeacaebffgbaebgbbcfgbagfgcecaa"], "expected": "dddddcccccccccccccffffffffffffbbbbbbbbbbbbbbbbbeaagaageggeagegaeaaeaaggagageaaegaeggaggeaa", "visible": false},
+  {"args": ["acdbfe", "cgeffgeabaaeegbcagdbccfecfcbcefacgbfbdaaeccfddadafefcegebfdgbdcbgeffefefabbeafeeabfgfagcdbbdbaggaaedgafbgbdbegaddfeddbgeeebafadadecbggdadbgccbcgcddagcdbadfagacbaggaabcacbedbcfcbbeebafdfdfbbfcebddacgbg"], "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaccccccccccccccccccccccccccddddddddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeeeeeeeeeeegggggggggggggggggggggggggg", "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(n)",
+ "mistakes": ["misread", "wrong_duplicates"],
+ "hints": [
+  "How often must each letter of the order be written?",
+  "As often as it is in the text.",
+  "Count the letters of the text. Walk through order and write each letter count times. Then add the letters that are not in order."
+ ],
+ "wrong": {"wrong_1.py": "wrong_duplicates", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/custom-sort-string/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["tap", "patxat"], "tapx", "f8d331ccf768c150"], "submit": [4, "wrong_answer", ["ac", "cagag"], "acgg", "ee7a9cd72e3a4bcb"]}, "wrong_2.py": {"run": [0, "wrong_answer", ["z", "abc"], "", "b7ec3a2fb231ce7a"], "submit": [3, "wrong_answer", ["z", "abc"], "", "10b091bdee3b1e00"]}}
+}

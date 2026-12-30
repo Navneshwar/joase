@@ -1,0 +1,44 @@
+{
+ "id": "two-square-gardens",
+ "title": "Two Square Gardens",
+ "topic": "two-pointers",
+ "method": "opposite-ends",
+ "order": 103,
+ "difficulty": "medium",
+ "statement": "You have exactly `area` square tiles and want to lay two square gardens with them, using all tiles. A garden may also have side length 0, and both may be equal. Return True if it is possible, so if a * a + b * b == area for whole numbers a and b.",
+ "examples": [
+  {"input": [52], "output": true, "why": "4 * 4 + 6 * 6."},
+  {"input": [22], "output": false, "why": "22 - 16 = 6 and 22 - 9 = 13 are no squares, and so on."}
+ ],
+ "constraints": ["0 <= area <= 2147483647"],
+ "function": "two_square_gardens",
+ "compare": "return",
+ "tests": [
+  {"args": [0], "expected": true, "visible": false},
+  {"args": [1], "expected": true, "visible": false},
+  {"args": [2], "expected": true, "visible": false},
+  {"args": [3], "expected": false, "visible": false},
+  {"args": [4], "expected": true, "visible": false},
+  {"args": [8], "expected": true, "visible": false},
+  {"args": [7], "expected": false, "visible": false},
+  {"args": [52], "expected": true, "visible": true},
+  {"args": [22], "expected": false, "visible": true},
+  {"args": [98], "expected": true, "visible": false},
+  {"args": [5868], "expected": false, "visible": false},
+  {"args": [999999999], "expected": false, "visible": false},
+  {"args": [2147483600], "expected": true, "visible": false},
+  {"args": [2147482647], "expected": false, "visible": false},
+  {"args": [1800000000], "expected": true, "visible": false}
+ ],
+ "time": "O(square root of area)",
+ "space": "O(1)",
+ "mistakes": ["misread", "off_by_one", "wrong_start"],
+ "hints": [
+  "How large can one side be at most?",
+  "At most the square root of the area.",
+  "Start with one side 0 and the other at the square root. If the sum is too small, make the small side longer. If it is too large, make the large side shorter."
+ ],
+ "wrong": {"wrong_1.py": "off_by_one", "wrong_2.py": "wrong_start"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/sum-of-square-numbers/"},
+ "signs": {"wrong_1.py": {"run": null, "submit": [11, "wrong_answer", [0], false, "3d26d723415d81b6"]}, "wrong_2.py": {"run": null, "submit": [12, "wrong_answer", [0], false, "22f232b39157fd40"]}}
+}

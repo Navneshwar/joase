@@ -312,6 +312,21 @@
   "body": "Open Settings and look at Your data.\n\nSave my notebook writes one page with every question you solved, your code and your notes. Open it in a browser and print it, or save it as a PDF.\n\nSave a copy writes everything into one file. Load a copy brings it back, also on another PC. It replaces what is there, and JOASE keeps a safety copy first."
  },
  {
+  "id": "update",
+  "title": "How do I update JOASE?",
+  "group": "Using JOASE",
+  "words": [
+   "update",
+   "version",
+   "new",
+   "upgrade",
+   "install",
+   "newest",
+   "latest"
+  ],
+  "body": "Open Settings and press Update JOASE. JOASE looks for a new version only then, never by itself.\n\n- On Windows it downloads the new version, checks its signature and installs it. JOASE closes and opens again by itself.\n- On Android it downloads the new version, and then Android asks if you want to update. The first time, you must also allow JOASE to install updates.\n- In the browser it downloads the new version and opens the page again.\n\nYour progress stays. If the download breaks off, nothing is changed and you can press the button again. See what is new opens the list of all changes on the website."
+ },
+ {
   "id": "another-way",
   "title": "What do I see after I solve a question?",
   "group": "Using JOASE",
@@ -324,7 +339,7 @@
    "similar",
    "after"
   ],
-  "body": "On the left you can compare your code with the model solution. For more than 300 questions there is also another way to solve it, with a different idea, for example sorting instead of a dictionary. Every one was run against all tests. Some are simple but slow, and JOASE says so.\n\nBelow it are questions that use the same idea. Trying one of them at once is the best way to keep it.\n\nYou can also race the model solution, rebuild it from loose lines, and write your own notes."
+  "body": "On the left you can compare your code with the model solution. For more than 600 questions there is also another way to solve it, with a different idea, for example sorting instead of a dictionary. Every one was run against all tests. Some are simple but slow, and JOASE says so.\n\nBelow it are questions that use the same idea. Trying one of them at once is the best way to keep it.\n\nYou can also race the model solution, rebuild it from loose lines, and write your own notes."
  },
  {
   "id": "core-subjects",

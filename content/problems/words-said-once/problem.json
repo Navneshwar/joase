@@ -1,0 +1,41 @@
+{
+ "id": "words-said-once",
+ "title": "Words Said Only Once",
+ "topic": "hashing",
+ "method": "counting",
+ "order": 107,
+ "difficulty": "easy",
+ "statement": "Two people each say a sentence, `a` and `b`. The words are separated by single spaces. Return all words that were said exactly once in total: once by one person and never by the other. The order does not matter.",
+ "examples": [
+  {"input": ["the tea is hot", "the hot soup"], "output": ["tea", "is", "soup"], "why": "the and hot were said twice."},
+  {"input": ["go go", "stop"], "output": ["stop"], "why": "go was said twice by the same person."}
+ ],
+ "constraints": ["1 <= len(a), len(b) <= 200"],
+ "function": "words_said_once",
+ "compare": "return_unordered",
+ "tests": [
+  {"args": ["a", "a"], "expected": [], "visible": false},
+  {"args": ["a", "b"], "expected": ["a", "b"], "visible": false},
+  {"args": ["a b", "b a"], "expected": [], "visible": false},
+  {"args": ["a a b", "c"], "expected": ["b", "c"], "visible": false},
+  {"args": ["go go", "stop"], "expected": ["stop"], "visible": true},
+  {"args": ["ac aa a", "bc a c c"], "expected": ["ac", "aa", "bc"], "visible": false},
+  {"args": ["c c a b a b", "b c cc c cc"], "expected": [], "visible": false},
+  {"args": ["the tea is hot", "the hot soup"], "expected": ["tea", "is", "soup"], "visible": true},
+  {"args": ["b b a b b b b aa b", "cb bb c ab ca ca ca bc a"], "expected": ["aa", "cb", "bb", "c", "ab", "bc"], "visible": false},
+  {"args": ["a cb b c ab c b aa a a a cc a ac bc c cc ba c a", "bc bb ba aa ba bb c b ba b ac bc a aa ac"], "expected": ["cb", "ab"], "visible": false},
+  {"args": ["cc b ab cc ac b bc b cb cb a c ab b ac bb a ac cb b b ca ca ab ac cb bc c bc ba bb c cb a c ca b c c cc c a cb b ac ac ac bc cb c ac a a bb cc b cc a aa a", "aa c cc c ac"], "expected": ["ba"], "visible": false},
+  {"args": ["ca c ac b c ba ac ac cc c ba b b ba c a bb a ac ca bc b bc a ca bc ac a a cb cc a ca ba cc b ca ca a bb", "aa c cc b c c b bc ab a b a bc bb c bb a cb a b b bc b a c c c b c ba a a b cb b bc ca ba b a"], "expected": ["aa", "ab"], "visible": false}
+ ],
+ "time": "O(n + m)",
+ "space": "O(n + m)",
+ "mistakes": ["misread"],
+ "hints": [
+  "Do you need to look at both sentences separately?",
+  "No. Count all words together.",
+  "Split both sentences and count the words of both lists in one counter. The words with count 1 are the answer."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/uncommon-words-from-two-sentences/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", ["go go", "stop"], ["go", "stop"], "a44ef87cce1205fd"], "submit": [4, "wrong_answer", ["a a b", "c"], ["a", "c", "b"], "ef04f196a20ee7af"]}}
+}

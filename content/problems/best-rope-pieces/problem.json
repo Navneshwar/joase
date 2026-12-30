@@ -1,0 +1,42 @@
+{
+ "id": "best-rope-pieces",
+ "title": "The Best Pieces of Rope",
+ "topic": "dynamic-programming",
+ "method": "linear-dp",
+ "order": 136,
+ "difficulty": "medium",
+ "statement": "A rope of `n` metres must be cut into at least two pieces of whole metres. Multiply the lengths of all pieces. Return the largest possible product.",
+ "examples": [
+  {"input": [8], "output": 18, "why": "3 * 3 * 2."},
+  {"input": [3], "output": 2, "why": "1 * 2, because one cut is a must."}
+ ],
+ "constraints": ["2 <= n <= 58"],
+ "function": "best_rope_pieces",
+ "compare": "return",
+ "tests": [
+  {"args": [8], "expected": 18, "visible": true},
+  {"args": [3], "expected": 2, "visible": true},
+  {"args": [2], "expected": 1, "visible": false},
+  {"args": [4], "expected": 4, "visible": false},
+  {"args": [5], "expected": 6, "visible": false},
+  {"args": [6], "expected": 9, "visible": false},
+  {"args": [7], "expected": 12, "visible": false},
+  {"args": [9], "expected": 27, "visible": false},
+  {"args": [10], "expected": 36, "visible": false},
+  {"args": [13], "expected": 108, "visible": false},
+  {"args": [20], "expected": 1458, "visible": false},
+  {"args": [35], "expected": 354294, "visible": false},
+  {"args": [58], "expected": 1549681956, "visible": false}
+ ],
+ "time": "O(n * n)",
+ "space": "O(n)",
+ "mistakes": ["misread"],
+ "hints": [
+  "After you cut off the first piece, which two choices are there for the rest?",
+  "Leave it whole or cut it again.",
+  "Work out the best product for every length from 2 up. Try each first piece and take the larger of rest and best[rest]. Pieces of 3 turn out to be the best."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/integer-break/"},
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [8], 0, "026f44eb2e9ba3f2"], "submit": [0, "wrong_answer", [8], 0, "5127a644d6fe1cf5"]}, "wrong_2.py": {"run": [1, "wrong_answer", [8], 16, "8ff92a4d3f221608"], "submit": [6, "wrong_answer", [8], 16, "c2abe1efda804eb2"]}}
+}

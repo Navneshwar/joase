@@ -1,0 +1,43 @@
+{
+ "id": "comb-the-tree-straight",
+ "title": "Comb the Tree Straight",
+ "topic": "trees",
+ "method": "search-tree-order",
+ "order": 124,
+ "difficulty": "easy",
+ "statement": "Change a binary search tree into one long line: the smallest number becomes the root, no node has a left child, and every node has the next larger number as its right child. Return the new root.",
+ "examples": [
+  {"input": [[6, 3, 8, null, 4]], "output": [3, null, 4, null, 6, null, 8], "why": "The line is 3, 4, 6, 8."},
+  {"input": [[2, 1]], "output": [1, null, 2], "why": "1, then 2."}
+ ],
+ "constraints": ["1 <= number of nodes <= 100", "All numbers are different"],
+ "function": "comb_the_tree_straight",
+ "compare": "return",
+ "tests": [
+  {"args": [[1]], "expected": [1], "visible": false},
+  {"args": [[2, 1]], "expected": [1, null, 2], "visible": true},
+  {"args": [[2, 1, 3]], "expected": [1, null, 2, null, 3], "visible": false},
+  {"args": [[1, null, 2]], "expected": [1, null, 2], "visible": false},
+  {"args": [[14, 9, 18, 5]], "expected": [5, null, 9, null, 14, null, 18], "visible": false},
+  {"args": [[3, 2, null, 1]], "expected": [1, null, 2, null, 3], "visible": false},
+  {"args": [[6, 3, 8, null, 4]], "expected": [3, null, 4, null, 6, null, 8], "visible": true},
+  {"args": [[36, 34, 43, 6, null, 42, null, null, 22]], "expected": [6, null, 22, null, 34, null, 36, null, 42, null, 43], "visible": false},
+  {"args": [[46, 27, 47, 1, 34, null, 65, null, 4, null, null, 49, 67]], "expected": [1, null, 4, null, 27, null, 34, null, 46, null, 47, null, 49, null, 65, null, 67], "visible": false},
+  {"args": [[131, 71, null, 18, 109, 11, 66, 98, 128, 6, null, 31, null, 91, null, 116, null, null, null, 20, 47, null, null, null, null, null, null, 41]], "expected": [6, null, 11, null, 18, null, 20, null, 31, null, 41, null, 47, null, 66, null, 71, null, 91, null, 98, null, 109, null, 116, null, 128, null, 131], "visible": false},
+  {"args": [[350, 65, null, 15, 134, null, 16, 67, 310, null, 46, null, 77, 301, 337, 34, 56, null, 93, 272, 302, 332, 344, null, 45, 51, null, 90, 113, 156, 279, null, 309, 320, null, null, null, null, null, null, null, null, null, null, 125, 138, 199, null, 284, null, null, null, 325, null, null, null, 143, null, 212, 282, null, null, null, null, 150, null, 244, null, null, null, null, 227, 271, null, null, 263, null, 258]], "expected": [15, null, 16, null, 34, null, 45, null, 46, null, 51, null, 56, null, 65, null, 67, null, 77, null, 90, null, 93, null, 113, null, 125, null, 134, null, 138, null, 143, null, 150, null, 156, null, 199, null, 212, null, 227, null, 244, null, 258, null, 263, null, 271, null, 272, null, 279, null, 282, null, 284, null, 301, null, 302, null, 309, null, 310, null, 320, null, 325, null, 332, null, 337, null, 344, null, 350], "visible": false},
+  {"args": [[758, 429, 836, 357, 581, 816, 881, 15, 368, 559, 733, 796, 821, 878, 889, 0, 322, 359, 392, 461, 579, 618, 739, 786, 801, 818, 822, 859, null, null, null, null, null, 184, 335, null, 365, 385, 393, 444, 484, 574, null, 608, 630, null, 745, 760, 794, null, null, null, null, null, null, null, null, 157, 210, 324, 352, null, null, null, null, null, 401, null, null, null, 524, null, null, 584, null, 626, 703, 740, null, null, null, null, null, 126, 158, 206, 265, null, 329, 343, null, null, 423, 497, 544, null, 586, null, null, 650, 705, null, null, 121, 129, null, 176, 186, null, 245, 315, 325, null, null, null, null, null, 491, 503, 535, 546, null, null, 649, 668, null, null, 53, 123, null, 130, null, 182, null, null, 218, null, 307, 321, null, null, null, null, null, 504, null, null, 545, null, null, null, null, null, 29, 56, null, null, null, 150, null, null, 214, 223, 299, null, null, null, null, null, null, null, 20, 34, null, 64, null, null, null, null, null, null, 292, null, null, null, null, null, null, 89, 284, null, null, 102, null, 287, null, 116]], "expected": [0, null, 15, null, 20, null, 29, null, 34, null, 53, null, 56, null, 64, null, 89, null, 102, null, 116, null, 121, null, 123, null, 126, null, 129, null, 130, null, 150, null, 157, null, 158, null, 176, null, 182, null, 184, null, 186, null, 206, null, 210, null, 214, null, 218, null, 223, null, 245, null, 265, null, 284, null, 287, null, 292, null, 299, null, 307, null, 315, null, 321, null, 322, null, 324, null, 325, null, 329, null, 335, null, 343, null, 352, null, 357, null, 359, null, 365, null, 368, null, 385, null, 392, null, 393, null, 401, null, 423, null, 429, null, 444, null, 461, null, 484, null, 491, null, 497, null, 503, null, 504, null, 524, null, 535, null, 544, null, 545, null, 546, null, 559, null, 574, null, 579, null, 581, null, 584, null, 586, null, 608, null, 618, null, 626, null, 630, null, 649, null, 650, null, 668, null, 703, null, 705, null, 733, null, 739, null, 740, null, 745, null, 758, null, 760, null, 786, null, 794, null, 796, null, 801, null, 816, null, 818, null, 821, null, 822, null, 836, null, 859, null, 878, null, 881, null, 889], "visible": false}
+ ],
+ "time": "O(n)",
+ "space": "O(height)",
+ "mistakes": ["misread", "off_by_one"],
+ "hints": [
+  "Which walk through a search tree gives the numbers in rising order?",
+  "Left side, node, right side.",
+  "Start with an extra node in front. During the walk, hang each node on the right of the last one and remove its left link. The answer is the node behind the extra one."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "off_by_one"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/increasing-order-search-tree/"},
+ "kinds": ["tree"],
+ "nodes_out": true,
+ "signs": {"wrong_1.py": {"run": [0, "wrong_answer", [[2, 1]], [2], "6f77c0ebd72014c0"], "submit": [2, "wrong_answer", [[2, 1]], [2], "14d848acbb578f5b"]}, "wrong_2.py": {"run": [0, "wrong_answer", [[2, 1]], [0, null, 1, null, 2], "86d9cfdd2a1d4c4d"], "submit": [0, "wrong_answer", [[1]], [0, null, 1], "ce7f351e82a19927"]}}
+}

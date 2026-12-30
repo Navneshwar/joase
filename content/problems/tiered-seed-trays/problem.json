@@ -1,0 +1,43 @@
+{
+ "id": "tiered-seed-trays",
+ "title": "Tiered Seed Trays",
+ "topic": "dynamic-programming",
+ "method": "grid-dp",
+ "order": 113,
+ "difficulty": "medium",
+ "statement": "A greenhouse has 100 triangular rows of water trays. Row 0 has one tray. Row r has r+1 trays, numbered from 0 on the left. Pour `water` units into the top tray. Each tray holds one unit and sends half of any excess to each of the two trays immediately below it, at its own index and the next index. Excess from the bottom row drains away. Return the fraction full in tray `slot` of `row` after flow stops, rounded to 9 decimal places. A dry tray gives 0 and a full one gives 1.",
+ "examples": [
+  {"input": [5, 2, 1], "output": 1.0, "why": "Each tray in row 1 receives two units and sends half a unit to the center, filling it."},
+  {"input": [8, 2, 0], "output": 1.0, "why": "The outer tray receives 1.25 units and holds one."}
+ ],
+ "constraints": ["0 <= water <= 1000000000, an integer.", "0 <= slot <= row < 100"],
+ "function": "tiered_seed_trays",
+ "compare": "return",
+ "tests": [
+  {"args": [5, 2, 1], "expected": 1.0, "visible": true},
+  {"args": [8, 2, 0], "expected": 1.0, "visible": true},
+  {"args": [0, 0, 0], "expected": 0.0, "visible": false},
+  {"args": [1, 0, 0], "expected": 1.0, "visible": false},
+  {"args": [1, 1, 0], "expected": 0.0, "visible": false},
+  {"args": [2, 1, 1], "expected": 0.5, "visible": false},
+  {"args": [6, 2, 2], "expected": 0.75, "visible": false},
+  {"args": [18, 4, 1], "expected": 1.0, "visible": false},
+  {"args": [30, 5, 3], "expected": 1.0, "visible": false},
+  {"args": [70, 7, 2], "expected": 1.0, "visible": false},
+  {"args": [0, 99, 99], "expected": 0.0, "visible": false},
+  {"args": [999, 15, 4], "expected": 1.0, "visible": false},
+  {"args": [1000000000, 31, 0], "expected": 0.0, "visible": false},
+  {"args": [1000000000, 99, 49], "expected": 1.0, "visible": false}
+ ],
+ "time": "O((row + 1)^2)",
+ "space": "O(row + 1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "How much of the incoming water can leave a tray?",
+  "Simulate the rows in order.",
+  "Reserve one unit in each tray and split any positive remainder equally. Add contributions from both parents before processing the next row."
+ ],
+ "wrong": {"wrong_1.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/champagne-tower/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [5, 2, 1], 0.0, "b4b8437609b8f868"], "submit": [6, "wrong_answer", [5, 2, 1], 0.0, "771727baccb68045"]}}
+}

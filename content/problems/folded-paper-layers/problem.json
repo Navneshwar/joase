@@ -1,0 +1,44 @@
+{
+ "id": "folded-paper-layers",
+ "title": "Folding in Four",
+ "topic": "others",
+ "method": "bit-tricks",
+ "order": 117,
+ "difficulty": "easy",
+ "statement": "Return True if `n` is a power of four: 1, 4, 16, 64 and so on. Otherwise return False. `n` can also be 0 or negative.",
+ "examples": [
+  {"input": [1024], "output": true, "why": "4 * 4 * 4 * 4 * 4."},
+  {"input": [32], "output": false, "why": "32 is a power of two, but not of four."}
+ ],
+ "constraints": ["-2147483648 <= n <= 2147483647"],
+ "function": "folded_paper_layers",
+ "compare": "return",
+ "tests": [
+  {"args": [1], "expected": true, "visible": false},
+  {"args": [0], "expected": false, "visible": false},
+  {"args": [2], "expected": false, "visible": false},
+  {"args": [4], "expected": true, "visible": false},
+  {"args": [8], "expected": false, "visible": false},
+  {"args": [32], "expected": false, "visible": true},
+  {"args": [16], "expected": true, "visible": false},
+  {"args": [-4], "expected": false, "visible": false},
+  {"args": [-1], "expected": false, "visible": false},
+  {"args": [12], "expected": false, "visible": false},
+  {"args": [100], "expected": false, "visible": false},
+  {"args": [1024], "expected": true, "visible": true},
+  {"args": [536870912], "expected": false, "visible": false},
+  {"args": [1073741824], "expected": true, "visible": false},
+  {"args": [2147483647], "expected": false, "visible": false}
+ ],
+ "time": "O(1)",
+ "space": "O(1)",
+ "mistakes": ["misread"],
+ "hints": [
+  "What happens if you divide a power of four by 4 again and again?",
+  "You arrive at exactly 1.",
+  "Exclude numbers below 1. Then divide by 4 as long as there is no rest. The answer is True if 1 is left. The bit way: only one 1 bit, and not one of the powers of two in between."
+ ],
+ "wrong": {"wrong_1.py": "misread", "wrong_2.py": "misread"},
+ "link": {"title": "Similar on LeetCode", "url": "https://leetcode.com/problems/power-of-four/"},
+ "signs": {"wrong_1.py": {"run": [1, "wrong_answer", [32], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [2], true, "6894aea1199f9605"]}, "wrong_2.py": {"run": [1, "wrong_answer", [32], true, "73ac9bc040000cf2"], "submit": [11, "wrong_answer", [1], false, "450f2eb7c3d1b13b"]}}
+}
